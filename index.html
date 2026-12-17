@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1026">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أبطال الرقمي">
+<title>أبطال العالم الرقمي | لعبة منهج ICT للصف الثالث الإعدادي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--bg:#0a1026;--panel:#141f42;--panel2:#1e2b57;--cyan:#62e9ed;--gold:#ffd166;--pink:#ff75a8;--green:#78e6a7;--violet:#a18cff;--text:#f5f7ff;--muted:#afbce4;--line:#3d4e7d;--danger:#ff7b9c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:'Cairo',Tahoma,Arial,sans-serif;background:radial-gradient(ellipse 700px 420px at 12% -5%,#27407d 0,transparent 55%),radial-gradient(ellipse 650px 420px at 92% 8%,#4b2866 0,transparent 55%),radial-gradient(ellipse 800px 600px at 50% 115%,#123a52 0,transparent 60%),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(#b8faff55 1.2px,transparent 1.4px),radial-gradient(#ffd16644 1px,transparent 1.3px);background-size:120px 120px,190px 190px;background-position:20px 30px,80px 90px;opacity:.5}
+button,input,select{font:inherit}button{cursor:pointer}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:auto;padding:16px 18px 8px}
+.view{display:none}.view.active{display:block;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes pop{0%{transform:scale(.25) rotate(-16deg)}70%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes floatup{to{transform:translateY(-64px);opacity:0}}
+@keyframes shake{20%,60%{transform:translateX(6px)}40%,80%{transform:translateX(-6px)}}
+@keyframes pulseRed{50%{opacity:.45}}
+.top{position:sticky;top:10px;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 15px;border:1px solid var(--line);border-radius:18px;background:#141f42d9;backdrop-filter:blur(10px);box-shadow:0 10px 30px #0006;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:11px;background:none;border:0;color:var(--text);text-align:right;padding:0}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),#9a86ff);display:grid;place-items:center;font-size:25px;box-shadow:0 0 22px #62e9ed55}
+.brand h1{font-size:18px;margin:0;line-height:1.2}.brand small{color:var(--muted);font-size:12px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{padding:6px 12px;background:#ffffff10;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}.pill b{color:var(--gold)}
+.profileChip{display:flex;align-items:center;gap:9px;background:#ffffff10;border:1px solid var(--line);border-radius:14px;padding:5px 11px 5px 6px;color:var(--text)}
+.profileChip .av{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#2a3d75,#43265f);display:grid;place-items:center;font-size:20px}
+.profileChip b{font-size:14px}.profileChip small{display:block;color:var(--cyan);font-size:11px;line-height:1.1}
+.iconbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#ffffff10;color:var(--text);font-size:18px;display:grid;place-items:center}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.35fr .65fr;gap:14px;align-items:center;padding:26px;border:1px solid #53658e;border-radius:27px;background:linear-gradient(115deg,#203364,#35234f)}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff18;border-radius:50%;left:-90px;bottom:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 72px #ffffff05;pointer-events:none}
+.eyebrow{color:var(--cyan);font-size:13px;font-weight:900;letter-spacing:.2px}
+.hero h2{font-size:clamp(27px,4.4vw,44px);line-height:1.3;margin:8px 0 10px}
+.hero p{line-height:1.95;color:#dbe4ff;margin:0 0 17px;max-width:560px}
+.mascotbox{text-align:center;position:relative;z-index:1}
+.mascot{font-size:clamp(82px,13vw,132px);filter:drop-shadow(0 16px 22px #0008);animation:bob 2.8s ease-in-out infinite;display:inline-block}
+.speech{background:#ffffff14;border:1px solid #ffffff2b;border-radius:15px;padding:9px 13px;font-size:13px;line-height:1.8;color:#e6edff;margin-top:10px;min-height:52px}
+.btn{border:0;border-radius:13px;padding:11px 18px;font-weight:900;background:linear-gradient(90deg,var(--cyan),#a0f1c4);color:#101832;box-shadow:0 8px 20px #62e9ed2b;transition:.18s}
+.btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.secondary{background:#ffffff12;border:1px solid var(--line);color:var(--text);box-shadow:none}
+.btn.pink{background:linear-gradient(90deg,var(--pink),var(--gold));color:#2a1030}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.small{padding:8px 13px;font-size:13px;border-radius:11px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:26px 0 12px;flex-wrap:wrap}
+.sectionhead h3{margin:0;font-size:21px}.muted{color:var(--muted);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.statcard{background:#ffffff0b;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.statcard .ic{font-size:22px}.statcard b{display:block;font-size:19px;margin-top:2px}.statcard span{color:var(--muted);font-size:12px}
+.progressline{height:10px;border-radius:99px;background:#ffffff19;overflow:hidden;margin-top:8px}
+.progressline i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0;transition:width .6s ease}
+.levelbar{height:12px;border-radius:99px;background:#ffffff19;overflow:hidden}
+.levelbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .6s ease}
+.unitbanner{display:flex;align-items:center;gap:12px;margin:28px 0 13px;padding:14px 17px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(100deg,#1d2f66,#182547)}
+.unitbanner .uic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:25px;background:#62e9ed1f;border:1px solid #62e9ed44}
+.unitbanner.u2 .uic{background:#ff75a81f;border-color:#ff75a844}
+.unitbanner h3{margin:0;font-size:18px}.unitbanner p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.missions{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.mission{position:relative;background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:16px;min-height:218px;display:flex;flex-direction:column;transition:.2s;overflow:hidden}
+.mission:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 14px 30px #0004}
+.mission.locked{opacity:.72}.mission.locked:hover{transform:none;border-color:var(--line);box-shadow:none}
+.mission .icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:27px;background:#ffffff10;border:1px solid #ffffff1f;margin-bottom:9px}
+.mission h4{margin:3px 0 5px;font-size:16.5px;line-height:1.55}
+.mission p{font-size:13px;line-height:1.75;color:var(--muted);margin:0 0 10px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.mission .actionsrow{display:flex;gap:8px;margin-top:12px}
+.mission .actionsrow .btn{flex:1}
+.stars{color:var(--gold);font-size:16px;letter-spacing:2px}.stars .off{color:#ffffff2b}
+.lockbadge{position:absolute;inset-inline-start:12px;top:12px;background:#00000055;border:1px solid #ffffff30;border-radius:10px;padding:4px 9px;font-size:12px}
+.bigcard{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:20px;border-radius:22px;border:1px solid #6b5a8e;background:linear-gradient(115deg,#2b2350,#57264d)}
+.bigcard h3{margin:4px 0 6px;font-size:20px}.bigcard p{margin:0;color:#e3dcff;line-height:1.9;font-size:14px;max-width:620px}
+.bigcard.alt{border-color:#4c6a8e;background:linear-gradient(115deg,#1c2f5e,#173f4e)}
+.toggle{display:inline-flex;align-items:center;gap:9px;background:#ffffff10;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:13px;color:var(--text)}
+.switch{width:46px;height:25px;border-radius:99px;background:#ffffff22;border:1px solid var(--line);position:relative;flex:none}
+.switch:after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:19px;height:19px;border-radius:50%;background:#cdd8ff;transition:.2s}
+.toggle input{display:none}.toggle input:checked+.switch{background:var(--cyan)}.toggle input:checked+.switch:after{transform:translateX(-20px);background:#0c1a3a}
+.panel{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3.4vw,28px);box-shadow:0 18px 45px #0005}
+.backrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tag{display:inline-block;background:#62e9ed1a;color:var(--cyan);border:1px solid #62e9ed44;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:800}
+.tag.pink{background:#ff75a81a;color:#ffa8c8;border-color:#ff75a844}
+.tag.gold{background:#ffd1661a;color:var(--gold);border-color:#ffd16644}
+.learnpts{display:grid;gap:9px;margin:14px 0}
+.learnpt{display:flex;gap:10px;background:#ffffff09;border:1px solid #ffffff14;border-radius:14px;padding:11px 13px;line-height:1.85;font-size:14.5px}
+.learnpt .ck{flex:none;width:26px;height:26px;border-radius:9px;background:#78e6a722;color:var(--green);display:grid;place-items:center;font-weight:900}
+.gloss{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.glosschip{background:#a18cff1a;border:1px solid #a18cff44;color:#d5ccff;border-radius:12px;padding:7px 11px;font-size:12.5px;line-height:1.7}
+.glosschip b{color:#fff}
+pre.code{direction:ltr;text-align:left;background:#0b142c;border:1px solid #39507e;border-inline-start:4px solid var(--cyan);color:#d7f6ff;border-radius:13px;padding:13px 15px;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:1.75;overflow-x:auto;white-space:pre;margin:10px 0}
+code.inl{direction:ltr;display:inline-block;background:#0b142c;border:1px solid #39507e;border-radius:8px;padding:1px 8px;font-family:Consolas,monospace;color:#aef3ff;font-size:.92em}
+.gamecard{max-width:840px;margin:6px auto}
+.gamebar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.timerwrap{display:flex;align-items:center;gap:9px;flex:1;min-width:180px}
+.timerbar{flex:1;height:9px;border-radius:99px;background:#ffffff19;overflow:hidden}
+.timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:100%}
+.timerbar.low i{background:linear-gradient(90deg,#ff5f7e,var(--pink));animation:pulseRed .5s infinite}
+.comboflame{font-weight:900;color:var(--gold)}
+.story{padding:12px 15px;border-right:4px solid var(--gold);border-radius:13px;background:#ffffff0c;line-height:1.9;color:#e2e9ff;margin:15px 0;font-size:14.5px}
+.story .who{font-weight:900;color:var(--gold)}
+.question{font-weight:900;font-size:clamp(17px,2.6vw,20px);line-height:1.9;margin:14px 0 12px}
+table.mini{border-collapse:collapse;margin:8px 0;font-size:14px}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 14px;text-align:center}
+table.mini th{background:#62e9ed1c;color:var(--cyan)}
+.options{display:grid;gap:9px}
+.option{text-align:right;color:var(--text);background:#ffffff0b;border:1px solid #435681;border-radius:13px;padding:12px 15px;transition:.16s;line-height:1.8;white-space:pre-line}
+.option:hover:not(:disabled){border-color:var(--cyan);transform:translateX(-3px)}
+.option:disabled{cursor:default}
+.option.correct{border-color:var(--green)!important;background:#78e6a71f;color:#c9ffde}
+.option.wrong{border-color:var(--pink)!important;background:#ff75a81f;color:#ffd3e2}
+.option.eliminated{opacity:.32;text-decoration:line-through}
+.letter{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#62e9ed22;color:var(--cyan);font-weight:900;font-size:13px;margin-left:8px;flex:none}
+.feedback{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;line-height:1.95}
+.feedback.show{display:block;animation:appear .25s}
+.feedback.good{background:#78e6a71a;border:1px solid #78e6a755;color:#c9ffde}
+.feedback.bad{background:#ff75a81a;border:1px solid #ff75a855;color:#ffd9e7}
+.actionsrow2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.stepdots{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+.stepdots i{width:26px;height:8px;border-radius:99px;background:#ffffff22}
+.stepdots i.done{background:var(--green)}.stepdots i.now{background:var(--cyan);width:34px}
+.orderpool,.orderans{display:flex;gap:8px;flex-wrap:wrap;min-height:52px;border-radius:14px;padding:11px}
+.orderpool{background:#ffffff08;border:1px dashed #53658e}
+.orderans{background:#62e9ed0d;border:1.5px dashed var(--cyan);margin-bottom:9px}
+.chip{background:#23336b;border:1px solid #54679b;color:var(--text);border-radius:11px;padding:9px 13px;font-weight:700;line-height:1.7;transition:.15s}
+.chip:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.chip.inans{background:#0f5f63;border-color:var(--cyan)}
+.chip .num{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--gold);color:#2a1c00;font-size:12px;font-weight:900;margin-left:6px}
+.matchcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.matchcol{display:grid;gap:8px;align-content:start}
+.matchbtn{text-align:right;background:#ffffff0b;border:1px solid #435681;color:var(--text);border-radius:12px;padding:11px 13px;line-height:1.75;font-weight:700;transition:.15s}
+.matchbtn:hover:not(:disabled){border-color:var(--cyan)}
+.matchbtn.sel{border-color:var(--gold);background:#ffd1661e;box-shadow:0 0 0 2px #ffd16655}
+.matchbtn.matched{border-color:var(--green);background:#78e6a71a;color:#c9ffde;cursor:default}
+.matchbtn.shake{animation:shake .35s;border-color:var(--pink)}
+.result{text-align:center;padding:8px 4px}
+.trophy{font-size:74px;animation:pop .6s ease;display:inline-block}
+.resultstars{font-size:42px;letter-spacing:8px;margin:6px 0}
+.resultstars .off{color:#ffffff2b}.resultstars span{animation:pop .5s ease backwards;display:inline-block}
+.resultstars span:nth-child(2){animation-delay:.18s}.resultstars span:nth-child(3){animation-delay:.36s}
+.result p{line-height:1.95;color:var(--muted)}
+.summary{background:#62e9ed10;border:1px solid #62e9ed44;padding:14px;border-radius:14px;line-height:2;margin:14px auto;max-width:560px;text-align:right}
+.reviewitem{border:1px solid var(--line);background:#ffffff08;border-radius:13px;padding:11px 14px;margin-top:9px;line-height:1.9;text-align:right;font-size:14px}
+.reviewitem .corr{color:var(--green);font-weight:800}.reviewitem .yours{color:var(--pink)}
+.xpfly{position:fixed;z-index:60;font-weight:900;color:var(--gold);font-size:22px;pointer-events:none;animation:floatup 1.15s ease forwards;text-shadow:0 2px 10px #000a}
+.confetti{position:fixed;top:-14px;width:9px;height:14px;z-index:70;pointer-events:none;border-radius:2px;animation:confall linear forwards}
+@keyframes confall{to{transform:translateY(108vh) rotate(720deg);opacity:.7}}
+.toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-110px);background:#16264e;border:1px solid var(--cyan);color:var(--text);padding:10px 18px;border-radius:13px;z-index:90;transition:.35s;box-shadow:0 12px 30px #0009;font-weight:800;font-size:14px;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.modalbg{position:fixed;inset:0;background:#04081acc;z-index:80;display:none;place-items:center;padding:16px}
+.modalbg.show{display:grid}
+.modal{width:min(480px,100%);background:linear-gradient(160deg,#223260,#151f42);border:1px solid #53658e;border-radius:20px;padding:22px;animation:pop .3s ease}
+.modal h3{margin:0 0 8px}.modal p{color:var(--muted);line-height:1.9;margin:0 0 16px}
+.field{margin-bottom:13px}.field label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.inputname,select.inputname{width:100%;background:#101a39;border:1px solid #53658e;border-radius:12px;padding:11px 13px;color:#fff;outline:none}
+.inputname:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #62e9ed33}
+.avatargrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.avatarpick{font-size:30px;padding:11px;border-radius:15px;background:#ffffff0b;border:2px solid var(--line);transition:.15s}
+.avatarpick:hover{transform:translateY(-2px)}
+.avatarpick.sel{border-color:var(--gold);background:#ffd1661c;box-shadow:0 0 0 3px #ffd16644}
+.onboard{max-width:640px;margin:26px auto}
+.onboard h2{font-size:clamp(24px,4vw,33px);margin:8px 0}.onboard .sub{color:var(--muted);line-height:1.95}
+.profilehead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bigav{width:96px;height:96px;border-radius:27px;background:linear-gradient(135deg,#2a3d75,#43265f);border:2px solid #62e9ed66;display:grid;place-items:center;font-size:54px;box-shadow:0 0 26px #62e9ed33}
+.statgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.badges{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.badge{background:#ffffff09;border:1px solid var(--line);border-radius:15px;padding:12px 8px;text-align:center}
+.badge .bi{font-size:30px}.badge b{display:block;font-size:12.5px;margin-top:4px;line-height:1.6}
+.badge.locked{opacity:.45;filter:grayscale(1)}
+.badge .bdesc{font-size:11px;color:var(--muted);line-height:1.6}
+.profrow{display:flex;align-items:center;gap:11px;background:#ffffff09;border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-top:9px;flex-wrap:wrap}
+.profrow .av{width:42px;height:42px;border-radius:12px;background:#ffffff12;display:grid;place-items:center;font-size:23px}
+.footer{text-align:center;color:#8492bd;font-size:12px;padding:24px 10px;line-height:1.9}
+#certPrint{display:none}
+.cert{max-width:720px;margin:auto;background:linear-gradient(160deg,#fff8e7,#ffeecb);color:#33260a;border-radius:8px;padding:44px 38px;text-align:center;border:8px double #b8860b;box-shadow:0 20px 50px #0007}
+.cert .seal{font-size:64px}.cert h2{font-size:30px;margin:8px 0;color:#7a5200}
+.cert p{line-height:2;font-size:16.5px;margin:6px 0}
+.cert .cname{font-size:30px;font-weight:900;color:#5b3d00}
+.cert .cline{width:60%;height:2px;background:#b8860b;margin:16px auto}
+@media(max-width:900px){.missions{grid-template-columns:1fr 1fr}.statgrid{grid-template-columns:repeat(3,1fr)}.statgrid2{grid-template-columns:1fr 1fr}.badges{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.hero{grid-template-columns:1fr;padding:20px}.missions{grid-template-columns:1fr}.bigcard{grid-template-columns:1fr}.wrap{padding:12px}.matchcols{gap:8px}.statgrid{grid-template-columns:repeat(2,1fr)}.avatargrid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
+/* ---- animated background & extra motion ---- */
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.gloworb{position:fixed;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;opacity:.55}
+.gloworb.o1{width:340px;height:340px;background:#2563eb66;top:-90px;inset-inline-start:-80px;animation:orbFloat 14s ease-in-out infinite alternate}
+.gloworb.o2{width:300px;height:300px;background:#7c3aed55;bottom:-90px;inset-inline-end:-70px;animation:orbFloat 18s ease-in-out infinite alternate-reverse}
+@keyframes orbFloat{to{transform:translate(70px,55px) scale(1.15)}}
+.mission:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff14 48%,transparent 62%);transform:translateX(120%);transition:transform .7s ease;pointer-events:none}
+.mission:hover:before{transform:translateX(-120%)}
+.levelbar i,.progressline i{background-image:repeating-linear-gradient(45deg,#ffffff26 0 10px,transparent 10px 20px),linear-gradient(90deg,var(--cyan),var(--green));animation:stripes 1.1s linear infinite}
+.levelbar i{background-image:repeating-linear-gradient(45deg,#ffffff30 0 10px,transparent 10px 20px),linear-gradient(90deg,var(--gold),var(--pink))}
+@keyframes stripes{to{background-position:28px 0,0 0}}
+.pill.bump{animation:pop .45s ease}
+.mascotwrap{position:relative;display:inline-block}
+.mascotring{position:absolute;inset:-22px;border:2px dashed #62e9ed55;border-radius:50%;animation:ringspin 16s linear infinite;pointer-events:none}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+.orbitc{position:absolute;font-size:22px;filter:drop-shadow(0 4px 8px #0009);animation:orbitfloat 3.2s ease-in-out infinite}
+.orbitc.c1{top:-8px;inset-inline-start:-16px}.orbitc.c2{top:16px;inset-inline-end:-26px;animation-delay:-1s}.orbitc.c3{bottom:-6px;inset-inline-start:8px;animation-delay:-2s;font-size:19px}
+@keyframes orbitfloat{50%{transform:translateY(-11px) rotate(8deg)}}
+.finalcard{position:relative;overflow:hidden;border:2px solid #ffd16688;border-radius:24px;padding:22px;background:linear-gradient(120deg,#3a2b10,#4a1f3d 55%,#173a5e);animation:finalglow 2.2s ease-in-out infinite}
+@keyframes finalglow{50%{box-shadow:0 0 34px #ffd16655;border-color:#ffd166}}
+.finalcard.locked{opacity:.75;animation:none;border-color:var(--line)}
+.finalcard h3{margin:5px 0 6px;font-size:21px}.finalcard p{color:#f3e6c8;line-height:1.95;margin:0;font-size:14px;max-width:640px}
+.typechips{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.typechip{border:1px solid var(--line);background:#ffffff0d;color:var(--muted);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:800;transition:.15s}
+.typechip.sel{background:linear-gradient(90deg,var(--gold),var(--pink));color:#24102e;border-color:transparent}
+.adminstat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.attempt{border:1px solid var(--line);background:#ffffff08;border-radius:16px;padding:13px 15px;margin-top:10px}
+.attempt.pending{border-color:#ffd16677;background:#ffd1660d}
+.attempt summary{cursor:pointer;font-weight:800;line-height:1.8}
+details.attempt .anslist{margin-top:10px;display:grid;gap:7px}
+.ansitem{border:1px solid #ffffff17;background:#00000026;border-radius:11px;padding:9px 12px;font-size:13px;line-height:1.85}
+.ansitem .ok{color:var(--green);font-weight:900}.ansitem .no{color:var(--pink);font-weight:900}
+.admintabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.admintab{border:1px solid var(--line);background:#ffffff0d;color:var(--muted);border-radius:12px;padding:9px 16px;font-weight:800}
+.admintab.sel{background:#62e9ed22;color:var(--cyan);border-color:#62e9ed66}
+.studrow{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#ffffff08;border-radius:14px;padding:10px 13px;margin-top:9px;flex-wrap:wrap}
+.countbadge{position:absolute;top:-7px;inset-inline-end:-7px;background:var(--pink);color:#fff;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:99px;display:none;place-items:center;padding:0 5px;border:2px solid #141f42}
+.iconbtn{position:relative}
+.musicbtn.off{opacity:.45}
+/* ---- leaderboard, frames, reward chest ---- */
+.rankrow{display:flex;align-items:center;gap:11px;background:#ffffff09;border:1px solid var(--line);border-radius:15px;padding:10px 14px;margin-top:8px;flex-wrap:wrap}
+.rankrow.me{border-color:var(--gold);background:#ffd16612;box-shadow:0 0 16px #ffd16626}
+.rankrow .rk{font-size:21px;min-width:38px;text-align:center;font-weight:900}
+.rankrow .av{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2a3d75,#43265f);display:grid;place-items:center;font-size:23px;flex:none}
+.frame-gold{box-shadow:0 0 0 3px var(--gold),0 0 16px #ffd16688!important;border-color:var(--gold)!important}
+.frame-turquoise{box-shadow:0 0 0 3px #2dd4bf,0 0 18px #14b8a6aa!important;border-color:#2dd4bf!important;animation:glowpulse 1.6s ease-in-out infinite}
+@keyframes glowpulse{50%{box-shadow:0 0 0 3px #5eead4,0 0 22px #2dd4bfcc!important}}
+.frame-diamond{box-shadow:0 0 0 3px #b8faff,0 0 22px #62e9edcc!important;border-color:#b8faff!important;animation:glowpulse 1.2s ease-in-out infinite}
+.rewardbtn{animation:chestshake 1s ease-in-out infinite}
+@keyframes chestshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.5deg) scale(1.03)}45%{transform:rotate(2.5deg)}70%{transform:rotate(-1.5deg)}}
+.mistakebadge{background:var(--pink);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:900}
+@media(max-width:700px){.adminstat{grid-template-columns:1fr 1fr}}
+/* ---- Responsive polish: phones first, then large screens ---- */
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.option{min-height:54px}
+.chip{min-height:44px}
+.story{overflow-x:auto}
+pre.code{max-width:100%}
+.wrap{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+@media(min-width:1500px){.wrap{max-width:1320px}.missions{gap:18px}.hero h2{font-size:48px}.gamecard{max-width:880px}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.mascotbox{order:-1}.mascot{font-size:84px}}
+@media(max-width:640px){
+ .top{position:static;padding:10px 12px}
+ .brand small{display:none}.brand h1{font-size:16px}.logo{width:42px;height:42px;font-size:21px;border-radius:13px}
+ .pill{font-size:12px;padding:5px 9px}.profileChip b{font-size:13px}
+ .iconbtn{width:38px;height:38px;font-size:16px}
+ .hero{padding:18px;border-radius:20px}
+ .bigcard .btn,.finalcard .btn{width:100%}
+ .timerwrap{flex-basis:100%}
+ .actionsrow2 .btn{flex:1 1 auto}
+ .inputname{font-size:16px}
+ select.inputname{font-size:16px}
+ .matchbtn{font-size:13px;padding:10px}
+ .bigav{width:76px;height:76px;font-size:42px;border-radius:21px}
+ .cert{padding:26px 16px}.cert .cname{font-size:23px}.cert h2{font-size:24px}
+ .modal{max-height:92vh;overflow:auto}
+ #attemptsPane>div:first-of-type{grid-template-columns:1fr!important}
+ .mission{min-height:0}
+ .option{font-size:15px}
+ pre.code{font-size:13px;padding:11px 12px}
+ .question{font-size:17px}
+ .unitbanner{padding:12px 13px}
+}
+@media(max-width:400px){
+ .wrap{padding:10px}
+ .badges{grid-template-columns:repeat(2,1fr)}
+ .hero h2{font-size:25px}
+ .matchbtn{font-size:12.5px;padding:9px 8px}
+ .avatarpick{font-size:24px;padding:9px}
+ .statcard b{font-size:16px}
+ .rankrow{gap:8px;padding:9px 10px}
+}
+@media print{body>*{display:none!important}#certPrint{display:block!important}}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="gloworb o1" aria-hidden="true"></div><div class="gloworb o2" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modalbg" id="modalBg"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle">
+<h3 id="modalTitle"></h3><p id="modalText"></p>
+<div style="display:flex;gap:9px;justify-content:flex-start;flex-wrap:wrap"><button class="btn pink" id="modalOk">تمام</button><button class="btn secondary" id="modalCancel">إلغاء</button></div>
+</div></div>
+
+<div class="wrap">
+<header class="top" id="topbar" style="display:none">
+<button class="brand" data-action="home" aria-label="الرئيسية"><span class="logo">🧠</span><span><h1>أبطال العالم الرقمي</h1><small>منهج ICT · الثالث الإعدادي · الترم الأول</small></span></button>
+<div class="stats">
+<div class="pill">⭐ <b id="hXp">0</b> XP</div>
+<div class="pill">⭐⭐ <b id="hStars">0</b></div>
+<div class="pill">🔥 <b id="hStreak">0</b></div>
+<button class="iconbtn" id="musicBtn" data-action="music" title="الموسيقى الخلفية" aria-label="تشغيل أو إيقاف الموسيقى الخلفية">🎵</button>
+<button class="iconbtn" id="soundBtn" data-action="sound" title="المؤثرات الصوتية" aria-label="تشغيل أو إيقاف المؤثرات الصوتية">🔊</button>
+<button class="iconbtn" data-action="admin" title="لوحة الأدمن / المعلم" aria-label="فتح لوحة الأدمن">🔐<span class="countbadge" id="adminBadge">0</span></button>
+<button class="profileChip" data-action="profile" id="hProfileBtn"><span class="av" id="hAvatar">🤖</span><span style="text-align:right"><b id="hName">بطل</b><small id="hLevel">مستكشف</small></span></button>
+</div>
+</header>
+
+<!-- ONBOARD -->
+<section class="view" id="view-onboard"><div class="panel onboard">
+<div class="eyebrow">🚀 أهلاً بك في مركز القيادة الرقمية</div>
+<h2 id="onboardTitle">أنشئ ملف البطل بتاعك</h2>
+<p class="sub">اكتب اسمك واختار الأفاتار بتاعك وصفك الدراسي، وهنحتفظ بنقاطك ومستواك وكل إنجازاتك على جهازك. تقدر تعمل أكتر من ملف لأخواتك أو زمايلك.</p>
+<div class="field"><label for="obName">اسم البطل</label><input id="obName" class="inputname" maxlength="20" placeholder="مثال: عمر، سارة، أحمد..." autocomplete="name"></div>
+<div class="field"><label>اختار الأفاتار</label><div class="avatargrid" id="obAvatars"></div></div>
+<div class="field"><label for="obGrade">الصف الدراسي</label><select id="obGrade" class="inputname">
+<option>أولى إعدادي</option><option>ثانية إعدادي</option><option selected>ثالثة إعدادي</option>
+</select></div>
+<div class="field"><label for="obSchool">المدرسة (اختياري)</label><input id="obSchool" class="inputname" maxlength="40" placeholder="اسم مدرستك"></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" data-action="create-profile" style="flex:1">ابدأ المغامرة ⚡</button><button class="btn secondary" data-action="home" id="obCancel" style="display:none">رجوع</button></div>
+<div style="margin-top:14px;text-align:center"><button class="btn secondary small" data-action="admin">🔐 دخول لوحة المعلم / الأدمن</button></div>
+</div></section>
+
+<!-- HOME -->
+<section class="view" id="view-home">
+<div class="hero"><div>
+<div class="eyebrow">🤖 رفيقك زيرو بيقولك أهلاً!</div>
+<h2 id="heroTitle">مستعد تنقذ العالم الرقمي؟</h2>
+<p id="heroText">9 مهمات من منهج الكمبيوتر للصف الثالث الإعدادي: تفكير حاسوبي، خوارزميات، Python، ذكاء اصطناعي وأمن سيبراني. اتعلم الأول، بعدين العب واجمع النجوم والشارات!</p>
+<div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+<button class="btn" data-action="continue">▶ أكمل المغامرة</button>
+<button class="btn secondary" data-action="learn-next">📘 اتعلم قبل ما تلعب</button>
+<button class="btn secondary" data-action="tip">💬 نصيحة زيرو</button>
+</div>
+<div style="margin-top:16px;max-width:520px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>تقدمك في المنهج كله</b><span class="muted" id="overallPct">0%</span></div><div class="progressline"><i id="overallBar"></i></div><div class="muted" id="overallText" style="margin-top:6px;font-size:12.5px"></div></div>
+</div>
+<div class="mascotbox"><span class="mascotwrap"><span class="mascotring"></span><span class="orbitc c1">🧠</span><span class="orbitc c2">💻</span><span class="orbitc c3">⭐</span><span class="mascot" aria-hidden="true">🤖</span></span><div class="speech" id="zeroTip" aria-live="polite">أنا زيرو! كل مهمة فيها شرح سريع من الكتاب قبل الأسئلة. يلا بينا! 🚀</div></div>
+</div>
+
+<div class="statgrid" id="homeStats"></div>
+
+<div class="sectionhead"><h3>🗺️ خريطة المهمات</h3>
+<label class="toggle"><input type="checkbox" id="freeToggle" data-action-change="freeplay"><span class="switch"></span>العب بحرية (فتح كل المهمات)</label></div>
+<div id="unitsWrap"></div>
+
+<div id="finalWrap" style="margin-top:22px"></div>
+
+<div class="sectionhead"><h3>🏆 لوحة الشرف</h3><span class="muted" id="leaderHint">ترتيب الأبطال على الجهاز ده حسب نقاط الخبرة</span></div>
+<div id="leaderWrap"></div>
+
+<div class="sectionhead"><h3>⚔️ أوضاع إضافية</h3><span class="muted">غيّر سرعتك ونافس نفسك</span></div>
+<div style="display:grid;gap:13px">
+<div class="bigcard"><div><div class="eyebrow" style="color:var(--gold)">📝 امتحان تدريبي</div><h3 id="examTitle">امتحان السرعة: 20 سؤالاً من المنهج كله</h3><p id="examDesc">أسئلة عشوائية من كل الدروس بدرجات الاستعداد للامتحان. في مؤقّت 15 دقيقة، وبعدها هتشوف تقديرك ومراجعة أخطاءك.</p>
+<div class="typechips" id="examTypeChips">
+<button type="button" class="typechip" data-action="exam-type" data-type="mixed">📚 مختلط (نظري + عملي)</button>
+<button type="button" class="typechip" data-action="exam-type" data-type="theory">📖 نظري فقط</button>
+<button type="button" class="typechip" data-action="exam-type" data-type="practical">💻 عملي (كود بايثون)</button>
+</div></div><button class="btn pink" data-action="exam">ابدأ الامتحان ⏱️</button></div>
+<div class="bigcard alt"><div><div class="eyebrow">🌟 تحدي اليوم</div><h3 id="dailyTitle">تحدي اليوم: 5 أسئلة + مكافأة 200 XP</h3><p id="dailyDesc">كل يوم أسئلة جديدة على حسب تاريخ النهاردة. كملها مرة واحدة وخد المكافأة!</p></div><button class="btn" data-action="daily" id="dailyBtn">العب تحدي اليوم ⚡</button></div>
+<div class="bigcard"><div><div class="eyebrow" style="color:#ffa8c8">📓 دفتر الأخطاء</div><h3 id="mistakesTitle">راجع أسئلتك اللي غلطت فيها</h3><p id="mistakesDesc">كل سؤال تغلط فيه بيتحفظ هنا. العبهم تاني لحد ما تجاوبهم صح ويتشالوا من الدفتر — دي أسرع طريقة تقفل بيها المنهج قبل الامتحان!</p></div><button class="btn pink" data-action="review-start" id="mistakesBtn">افتح الدفتر 📓</button></div>
+</div>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="view-learn"><div class="panel" id="learnCard" style="max-width:840px;margin:auto"></div></section>
+
+<!-- GAME -->
+<section class="view" id="view-game"><div class="panel gamecard" id="gameCard"></div></section>
+
+<!-- PROFILE -->
+<section class="view" id="view-profile"><div class="panel" id="profileCard"></div></section>
+
+<!-- ADMIN -->
+<section class="view" id="view-admin"><div class="panel" id="adminCard" style="max-width:920px;margin:auto"></div></section>
+
+<!-- CERT -->
+<section class="view" id="view-cert"><div id="certWrap"></div>
+<div style="display:flex;gap:9px;justify-content:center;margin-top:16px;flex-wrap:wrap"><button class="btn" data-action="print-cert">🖨️ طباعة الشهادة</button><button class="btn secondary" data-action="profile">رجوع للبروفايل</button></div></section>
+
+<div class="footer">لعبة تعليمية مبنية على كتاب ICT للصف الثالث الإعدادي (الترم الأول 2026/2027) — الوحدة الأولى: الذكاء الاصطناعي ولغات البرمجة · الوحدة الثانية: الذكاء الاصطناعي والأمن السيبراني.<br>النقاط والملفات محفوظة على نفس الجهاز والمتصفح فقط.</div>
+</div>
+<div id="certPrint"></div>
+
+<script>
+"use strict";
+/* ================= DATA: curriculum (from ICT_EN_Prp3_TR1.pdf) ================= */
+const LEVELS=[{xp:0,title:"مستكشف مبتدئ 🌱"},{xp:500,title:"نجم صاعد ⭐"},{xp:1200,title:"مبرمج واعد 💻"},{xp:2200,title:"خبير رقمي 🛡️"},{xp:3500,title:"بطل العالم الرقمي 👑"}];
+const AVATARS=["🤖","🦊","🐱","🦸","🧑‍💻","👾","🚀","🐼"];
+const FRAMES=[{id:"none",name:"بدون إطار",icon:"○"},{id:"gold",name:"ذهبي",icon:"🥇",xp:1000,reqText:"1000 XP"},{id:"turquoise",name:"فيروزي ملكي",icon:"🔷",xp:2200,reqText:"2200 XP"},{id:"diamond",name:"ماسي",icon:"💎",xp:3500,reqText:"3500 XP + إكمال المنهج"}];
+function frameUnlocked(p,id){const f=FRAMES.find(x=>x.id===id);if(!f||id==="none")return true;if((p.xp||0)<(f.xp||0))return false;if(id==="diamond"&&doneCount(p)<9)return false;return true}
+function frameClass(p){return p&&p.frame&&p.frame!=="none"?"frame-"+p.frame:""}
+const TIPS=["اقرأ شرح زيرو قبل كل مهمة.. المعلومة اللي هتتعلمها هنا هي نفسها اللي في الامتحان! 📘","ركز على كلمة «ليه؟» بعد كل إجابة.. دي أهم من الإجابة نفسها. 💡","الترتيب مهم في الخوارزمية زي الترتيب في الطبخ.. خطوة مكانها بيغير النتيجة! 👨‍🍳","في Python الفهرس بيبدأ من صفر.. text[0] هو أول حرف دايماً! 🔤","لما تغلط متقفلش اللعبة.. راجع التوضيح وجرب تاني، الغلط هنا بيعلمك. 🌱","الذكاء الاصطناعي بيتعلم من البيانات.. البرنامج التقليدية بتنفذ خطوات ثابتة. 🤖","سلسلة صحيحة ورا بعضها بتكبر الكومبو 🔥 وبتزود نقاطك!"];
+const MISSIONS=[
+{id:1,unit:1,icon:"🧩",color:"#62e9ed",title:"شفرة الإنقاذ: التفكير الحاسوبي",en:"Computational Thinking & Problem Solving",desc:"اتعلم تفكر زي الكمبيوتر: قسّم المشكلة، لاحظ الأنماط، ركز على المهم، واكتب خطوات الحل.",
+learn:["التفكير الحاسوبي (Computational Thinking): طريقة منظمة للتفكير تساعدنا نحل المشكلات زي ما الكمبيوتر بيحلها، وتقدر تستخدمها في حياتك اليومية مش في البرمجة بس.","أربع خطوات أساسية: (1) تقسيم المشكلة Decomposition يعني نجزّأ المشكلة الكبيرة لأجزاء صغيرة. (2) التعرف على الأنماط Pattern Recognition يعني نلاحظ أوجه التشابه بين المشكلات. (3) التجريد Abstraction يعني نركز على المعلومات المهمة ونسيب التفاصيل غير الضرورية. (4) تصميم الخوارزمية Algorithm Design يعني نكتب خطوات واضحة ومرتبة للحل.","خطوات حل أي مشكلة بالترتيب: فهم المشكلة ← تحديد المدخلات والمخرجات ← وضع خطوات الحل (الخوارزمية) ← تحويل الحل إلى كود ← اختبار الحل. والتفكير الحاسوبي هو الأساس النظري، وخطوات الحل هي تطبيقه العملي.","أمثلة الكتاب: العدد الزوجي باقي قسمته على 2 يساوي صفر (num % 2 == 0). متوسط 3 أعداد = (a+b+c)/3 ونستخدم float عشان الناتج ممكن يكون عشري زي 85.5. مساحة المستطيل = الطول × العرض.","تنبيهات امتحانية: الدالة int() لا تحول كلمة مثل «five» أو «ten» لرقم، بل تعطي ValueError. والدالة range(1, 6) تعطي الأعداد 1 إلى 5 فقط (الحد الأخير غير داخل). والرمز % يعني باقي القسمة."],
+terms:[["Decomposition","تقسيم المشكلة الكبيرة لأجزاء صغيرة"],["Pattern Recognition","ملاحظة التشابه بين المشكلات"],["Abstraction","التركيز على المهم وترك غير الضروري"],["Algorithm","خطوات واضحة ومرتبة لحل المشكلة"]],
+qs:[
+{t:"mcq",story:"نظام المدرسة مش عارف يطلع تقرير الحضور. أول خطوة ذكية إننا نقسم المشكلة لأجزاء أصغر: إدخال البيانات، الحساب، ثم العرض.",q:"ما اسم خطوة التفكير الحاسوبي التي تعني تقسيم المشكلة الكبيرة إلى أجزاء صغيرة؟",opts:["التجريد","تقسيم المشكلة إلى أجزاء صغيرة (Decomposition)","التعرف على الأنماط","اختبار الحل"],a:1,why:"تقسيم المشكلة (Decomposition) يعني تجزئة المشكلة الكبيرة إلى أجزاء صغيرة يسهل حل كل جزء منها."},
+{t:"mcq",story:"لاحظت إن طريقة حل مسألة المتوسط الرياضي تشبه طريقة حل مسائل حسابية كثيرة أخرى: نجمع ثم نقسم.",q:"ملاحظة أوجه التشابه بين المشكلات وحلولها تسمى:",opts:["التعرف على الأنماط (Pattern Recognition)","التجريد","تصميم الواجهة","إدخال البيانات"],a:0,why:"التعرف على الأنماط هو ملاحظة التشابه، ويساعدنا نستخدم نفس طريقة الحل في مشكلات مشابهة."},
+{t:"tf",story:"سمع زيرو طالب بيقول: «أنا هركز بس على البيانات المهمة وهتجاهل لون نافذة البرنامج ونوع الخط».",q:"هل هذا التصرف يُسمى التجريد (Abstraction)؟",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. التجريد يعني التركيز على المعلومات المهمة (الأعداد والنتيجة) وترك التفاصيل غير الضرورية مثل لون النافذة والخط."},
+{t:"mcq",code:"num = 7\nif num % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",story:"اتفرج على الكود ده كويس قبل ما تختار.",q:"ما الناتج المتوقع عند تشغيل الكود؟",opts:["Even","Odd","True","يحدث خطأ"],a:1,why:"باقي قسمة 7 على 2 يساوي 1 وليس صفراً، إذن الشرط خطأ وسيتنفذ فرع else ويطبع Odd."},
+{t:"mcq",story:"عايزين نحسب المتوسط الحسابي لثلاث درجات، والناتج ممكن يكون 85.5.",q:"لماذا يُفضّل استخدام float بدلاً من int عند حساب المتوسط الحسابي؟",opts:["لأنه أسرع في التنفيذ","للحفاظ على الجزء العشري وعدم فقدان الدقة في الناتج","لأن int لا تعمل مع print","لأنه يستهلك مساحة أكبر"],a:1,why:"المتوسط قد يكون عدداً عشرياً، واستخدام int يفقد الجزء العشري، لذلك نستخدم float للحفاظ على الدقة."},
+{t:"order",story:"رتّب خطوات حل المشكلة كما جاءت في الدرس. اضغط الخطوات بالترتيب الصحيح.",q:"ما الترتيب الصحيح لخطوات حل المشكلة؟",steps:["فهم المشكلة","تحديد المدخلات والمخرجات","وضع خطوات الحل (الخوارزمية)","تحويل الحل إلى كود","اختبار الحل"],why:"الترتيب من الكتاب: فهم المشكلة، تحديد المدخلات والمخرجات، وضع خطوات الحل، تحويل الحل إلى كود، ثم اختبار الحل."},
+{t:"mcq",story:"كتبتَ الخوارزمية وحوّلتها إلى كود Python. الكود اشتغل من غير رسائل خطأ ظاهرة.",q:"ما الخطوة التالية في عملية حل المشكلة؟",opts:["اختبار الحل للتأكد من صحته","الرجوع لفهم المشكلة من جديد","تقسيم المشكلة","تحديد المدخلات والمخرجات"],a:0,why:"بعد تحويل الحل إلى كود تأتي خطوة اختبار الحل، وهي الخطوة الأخيرة في مراحل حل المشكلة بالكتاب."},
+{t:"mcq",code:"num = int(input(\"Enter a number: \"))",story:"المستخدم كتب كلمة «ten» بدل الرقم 10.",q:"ماذا يحدث عند تشغيل هذا الكود؟",opts:["تتحول الكلمة تلقائياً إلى الرقم 10","يُخزن الرقم 0 في المتغير","يحدث خطأ ValueError لأن int() لا تحول النصوص إلى أعداد","يُتجاهل الإدخال ويكمل البرنامج"],a:2,why:"الدالة int() تحول نصاً رقمياً فقط مثل «10»، فإذا احتوى النص على حروف يحدث ValueError."}]},
+{id:2,unit:1,icon:"🔀",color:"#a18cff",title:"مختبر الخوارزميات والذكاء الاصطناعي",en:"AI Algorithms & Flowcharts",desc:"اتعرف على رموز المخطط الانسيابي وأنواع الخوارزميات، وافرق بين البرنامج التقليدي والذكاء الاصطناعي.",
+learn:["الخوارزمية: مجموعة خطوات مرتبة ومنطقية لحل مشكلة محددة، زي خطوات عمل كوب شاي: نغلي الماء ← نضيف الشاي ← نضيف السكر.","رموز المخطط الانسيابي (Flowchart): البيضاوي للبداية والنهاية، المستطيل للعمليات الحسابية أو خطوات ثابتة، متوازي الأضلاع للإدخال والإخراج، والمعين للقرار (الشرط). والأسهم توضح تسلسل التنفيذ.","أنواع الخوارزميات: متسلسلة Sequential تُنفذ خطوة بعد خطوة بترتيب ثابت (زي قراءة كتاب من أول صفحة لآخرها)، وشرطية Conditional تعتمد على if/else، وتكرارية Iterative تكرر نفس العملية بـ loops، وبحث Search لإيجاد عنصر، وفرز Sorting لترتيب البيانات بـ sort().","الخوارزميات التقليدية خطواتها ثابتة ومبرمجة بالكامل ولا تتعلم من البيانات. أما خوارزميات الذكاء الاصطناعي فلا نعطيها خطوات مفصلة، بل نعطيها بيانات وأمثلة فتتعلم هي نمط الحل.","تعلم الآلة Machine Learning: نوع من الذكاء الاصطناعي يجعل الكمبيوتر يتعلم من البيانات ويأخذ قرارات، زي التمييز بين البريد المزعج والعادي. والتعلم العميق Deep Learning نوع متقدم منه يستخدم الشبكات العصبية لمحاكاة الدماغ البشري، ويُستخدم في التعرف على الصور والصوت والوجوه والترجمة.","تنبيه مهم: برنامج «لو الدرجة أكبر من أو تساوي 50 إذن ناجح» هو برنامج تقليدي شرطي، وليس ذكاءً اصطناعياً، لأنه ينفذ قاعدة ثابتة كتبها المبرمج."],
+terms:[["Oval","البداية والنهاية في المخطط الانسيابي"],["Diamond","القرار أو الشرط (if)"],["Parallelogram","الإدخال والإخراج"],["Deep Learning","تعلم عميق بشبكات عصبية"]],
+qs:[
+{t:"mcq",story:"بترسم مخططاً انسيابياً لبرنامج يقرر هل العدد موجب أم سالب، وعايز ترسم شكل سؤال القرار.",q:"أي شكل يُستخدم لتمثيل القرار (الشرط) في المخطط الانسيابي؟",opts:["البيضاوي (Oval)","المستطيل (Rectangle)","المعين (Diamond)","متوازي الأضلاع (Parallelogram)"],a:2,why:"المعين يُستخدم للقرارات والشروط مثل «هل num > 0؟»، والإجابة بنعم أو لا تحدد المسار التالي."},
+{t:"mcq",story:"زيرو بيقارن الخوارزمية المتسلسلة بعادة يومية بسيطة ومنظمة.",q:"أي تشبيه من الكتاب يصف الخوارزمية المتسلسلة؟",opts:["اختيار طريقين حسب شرط","قراءة كتاب من الصفحة الأولى إلى الأخيرة","تكرار نفس الصفحة خمس مرات","ترتيب الصفحات من الأصغر للأكبر"],a:1,why:"في الخوارزمية المتسلسلة تُنفذ الخطوات واحدة بعد الأخرى بترتيب ثابت، مثل قراءة الكتاب من أوله لآخره."},
+{t:"mcq",code:"for i in range(3):\n    print(\"Hello\")",story:"الكود بيكرر سطر الطباعة باستخدام حلقة تكرار.",q:"ما الناتج المتوقع؟",opts:["تُطبع Hello مرة واحدة","تُطبع Hello ثلاث مرات","تُطبع Hello خمس مرات","يحدث خطأ في البرنامج"],a:1,why:"الدالة range(3) تعطي القيم 0 و1 و2، فيتكرر سطر print ثلاث مرات."},
+{t:"mcq",code:"numbers = [5, 2, 9, 1]\nnumbers.sort()\nprint(numbers)",story:"عندك قائمة أعداد غير مرتبة وعايز تنظمها من الأصغر للأكبر.",q:"ما الدالة المستخدمة وما ناتجها هنا؟",opts:["reverse() وتعكس ترتيب القائمة [1, 9, 2, 5]","sort() وترتب القائمة لتصبح [1, 2, 5, 9]","find() وتبحث عن الرقم 9","لا توجد دالة للترتيب في Python"],a:1,why:"الدالة sort() ترتب عناصر القائمة تصاعدياً من الأصغر إلى الأكبر، فيصبح الناتج [1, 2, 5, 9]."},
+{t:"tf",code:"score = int(input(\"Enter score: \"))\nif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",story:"طالب بيقول إن البرنامج ده ذكاء اصطناعي لأنه «بيتوقع» نجاح الطالب.",q:"هل هذا البرنامج مثال على خوارزمية ذكاء اصطناعي؟",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. هذا برنامج تقليدي شرطي ينفذ قاعدة ثابتة (50) كتبها المبرمج بيديه، ولا يتعلم من أي بيانات."},
+{t:"mcq",story:"التعلم العميق نوع متطور يستخدم الشبكات العصبية، ويظهر في تطبيقات هواتفنا كل يوم.",q:"أي تطبيق يُعد مثالاً على استخدام التعلم العميق؟",opts:["طباعة نص بسيط على الشاشة","جمع عددين يدوياً","التعرف على وجه المستخدم لفتح الهاتف","زيادة مساحة القرص الصلب"],a:2,why:"التعرف على الوجوه والصوت والصور من أشهر استخدامات التعلم العميق لأنه يعتمد على الشبكات العصبية."},
+{t:"match",story:"وصّل كل رمز من رموز المخطط الانسيابي بوظيفته الصحيحة.",q:"طابِق بين الرمز ووظيفته:",pairs:[["البيضاوي (Oval)","البداية والنهاية"],["المستطيل (Rectangle)","عمليات حسابية وخطوات ثابتة"],["متوازي الأضلاع","الإدخال والإخراج"],["المعين (Diamond)","القرار والشرط"]],why:"البيضاوي للبداية والنهاية، المستطيل للعمليات، متوازي الأضلاع للإدخال والإخراج، والمعين للقرارات."},
+{t:"mcq",story:"برنامج تقليدي بينفذ نفس الخطوات المكتوبة له كل مرة، بينما نظام ذكي تعلم من آلاف الأمثلة أن «free prize» غالباً بريد مزعج.",q:"ما الفرق الجوهري بين الخوارزميات التقليدية وخوارزميات الذكاء الاصطناعي؟",opts:["التقليدية أسرع دائماً في التنفيذ","خوارزميات الذكاء الاصطناعي تتعلم من البيانات، والتقليدية خطواتها ثابتة ومبرمجة","خوارزميات الذكاء الاصطناعي لا تحتاج بيانات","الخوارزميات التقليدية أكثر تعقيداً دائماً"],a:1,why:"الذكاء الاصطناعي يتعلم من البيانات والأمثلة ويتحسن مع الوقت، بينما التقليدي ينفذ تعليمات ثابتة كتبها المبرمج بالكامل."}]},
+{id:3,unit:1,icon:"🐍",color:"#78e6a7",title:"حروف وقوائم بايثون",en:"Strings and Lists in Python",desc:"اتعامل مع النصوص والقوائم: الطول والفهرس والإضافة والحذف والتحويل بينهما.",
+learn:["السلسلة النصية String: تسلسل من الحروف والأرقام والرموز داخل علامتي تنصيص مثل name = \"Ahmed\". والدالة len(text) تعطي عدد الحروف، فـ len(\"hello\") تساوي 5 وlen(\"Python\") تساوي 6.","الوصول لحرف بالفهرس Index يبدأ من صفر! text[0] هو أول حرف، وtext[-1] هو آخر حرف. والفهارس السالبة تبدأ من الآخر: -1 تعني آخر حرف.","للكشف عن حرف داخل نص نستخدم with + in فتعطي True أو False، مثل \"z\" in \"hello\" تعطي False. ولتحويل كل الحروف لكبيرة نستخدم upper() فتصبح \"hello\" هي HELLO.","القائمة List: تجميعة مرتبة من القيم داخل قوسين معقوفين [ ]، ويمكن أن تحتوي أي نوع بيانات، وهي قابلة للتعديل (Mutable): نضيف بـ append() ونحذف بـ remove().","الفرق الجوهري: السلسلة النصية حروف فقط وغير قابلة للتعديل Immutable، والقائمة أي نوع وقابلة للتعديل Mutable ويمكن إضافة عناصر وحذفها.","تحويل النص لقائمة حروف: letters = list(text) فتتحول \"hello\" إلى ['h','e','l','l','o']. وتطبيق الكتاب: فحص قوة كلمة المرور (طول 8 على الأقل + رقم + حرف كبير + رمز) مع إيقاف البحث بـ break عند أول تحقق، وطباعة الأسماء التي تبدأ بحرف A بفحص name[0]."],
+terms:[["len()","عدد حروف السلسلة"],["text[-1]","آخر حرف في النص"],["append()","إضافة عنصر في نهاية القائمة"],["list(text)","تحويل النص لقائمة حروف"]],
+qs:[
+{t:"mcq",code:"text = \"Python\"\nprint(len(text))",story:"سطر بسيط بيحسب طول نص كلمة Python.",q:"ما الناتج المتوقع؟",opts:["5","6","7","خطأ في البرنامج"],a:1,why:"كلمة Python فيها 6 حروف، والدالة len() ترجع عدد حروف السلسلة."},
+{t:"mcq",code:"text = \"hello\"\nprint(text[-1])",story:"الفهرس السالب بيتحرك من الآخر: -1 يعني آخر حرف.",q:"ما الحرف الذي سيُطبع؟",opts:["h","e","l","o"],a:3,why:"الفهرس -1 يشير لآخر حرف من اليمين، وهو الحرف o. وتذكر أن الفهرس الموجب يبدأ من صفر فـ text[0] هو h."},
+{t:"mcq",code:"text = \"hello\"\nprint(\"z\" in text)",story:"عملية البحث داخل النص بـ in تعطي دائماً True أو False.",q:"ما الناتج المتوقع؟",opts:["True","False","الحرف z","خطأ في البرنامج"],a:1,why:"الحرف z غير موجود داخل كلمة hello، لذلك نتيجة البحث False."},
+{t:"mcq",code:"names = [\"Ahmed\", \"Ali\"]\nnames.append(\"Sara\")\nprint(names)",story:"الدالة append تضيف عنصراً جديداً في نهاية القائمة.",q:"ما القائمة بعد تنفيذ الكود؟",opts:["[\"Ahmed\", \"Ali\"]","[\"Sara\", \"Ahmed\", \"Ali\"]","[\"Ahmed\", \"Ali\", \"Sara\"]","خطأ في البرنامج"],a:2,why:"append() تضيف العنصر في النهاية، فتصبح القائمة [\"Ahmed\", \"Ali\", \"Sara\"]."},
+{t:"tf",story:"زميلك بيقول: «أقدر أغير حرفاً داخل السلسلة النصية بعد إنشائها زي القائمة».",q:"هل السلسلة النصية (String) قابلة للتعديل بعد إنشائها؟",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. السلسلة النصية Immutable أي لا يمكن تغيير عناصرها بعد إنشائها، بينما القائمة Mutable ويمكن تعديلها."},
+{t:"mcq",story:"قارن بين النص \"abc\" والقائمة [10, \"Ali\", 3.5] من حيث النوع وقابلية التعديل.",q:"ما الفرق الأساسي الصحيح بينهما؟",opts:["النص يستخدم [ ] والقائمة تستخدم علامات التنصيص","القائمة قابلة للتعديل وتحتوي أي نوع بيانات، والنص حروف فقط وغير قابل للتعديل","النص يحتوي أرقاماً فقط","القائمة لا يمكن أن تحتوي نصوصاً"],a:1,why:"النص حروف فقط داخل تنصيص وغير قابل للتعديل، والقائمة داخل [ ] وتحتوي أي نوع بيانات وقابلة للإضافة والحذف والتعديل."},
+{t:"mcq",code:"names = [\"Ahmed\", \"Ali\", \"Sara\", \"Alaa\"]\nfor name in names:\n    if name[0] == \"A\":\n        print(name)",story:"حلقة تمر على الأسماء وتطبع فقط من يبدأ بحرف A (وهو name[0]).",q:"ما الأسماء التي ستُطبع؟",opts:["Sara وAlaa","Ahmed وAli وAlaa","Ahmed فقط","كل الأسماء"],a:1,why:"الأسماء التي أول حرف فيها A هي Ahmed وAli وAlaa، أما Sara فأول حرف فيها S فلا تُطبع."},
+{t:"match",story:"وصّل كل عملية بايثون بناتجها الصحيح.",q:"طابِق بين العملية وناتجها:",pairs:[["len(\"hello\")","5"],["\"hello\"[-1]","o"],["names.append(\"Sara\")","يضيف Sara في نهاية القائمة"],["list(\"hello\")","['h', 'e', 'l', 'l', 'o']"],["\"hello\".upper()","HELLO"]],why:"len يعطي الطول، والفهرس -1 آخر حرف، وappend تضيف في النهاية، وlist() تحول النص لقائمة حروف، وupper() تحول الحروف لكبيرة."}]},
+{id:4,unit:1,icon:"🧮",color:"#ffd166",title:"الدوال ذات المعاملات",en:"Functions with Parameters",desc:"نظّم كودك في دوال تُكتب مرة وتُستخدم مرات، وافهم الفرق بين print و return.",
+learn:["الدالة Function: مجموعة تعليمات تُكتب مرة واحدة وتُستخدم مرات عديدة داخل البرنامج، فتجنبنا تكرار الكود وتنظم البرنامج. زي زر الآلة الحاسبة: تضغطه فيعطيك نتيجة فوراً.","المعاملات Parameters: قيم نمررها للدالة لتعمل عليها، وهي مدخلات الدالة. عند تعريف الدالة نكتبها بين قوسين: def add_numbers(a, b): وعند الاستدعاء add_numbers(3, 5) تسمى القيم الممررة «وسائط» Arguments.","الكلمة def تُستخدم لتعريف الدالة. ويمكن للدالة أن تأخذ معاملاً واحداً مثل square(x) أو أكثر من معامل، لكن عدد القيم عند الاستدعاء يجب أن يساوي عدد المعاملات وإلا يحدث خطأ.","تطبيق الكتاب: مساحة الدائرة = π × نصف القطر × نصف القطر. فالدالة circle_area(5) مع π = 3.14 تعطي 78.5، وcircle_area(10) تعطي 314.0. تغيير قيمة المعامل يغير النتيجة.","المتغيرات داخل الدالة محلية Local: قيمة pi داخل circle_area لا يمكن الوصول إليها من خارج الدالة، ومحاولة طباعتها خارجها تعطي NameError.","الفرق الذهبي: print() تعرض الناتج على الشاشة فقط، أما return فترجع القيمة لمكان الاستدعاء لتُخزن في متغير وتُستخدم في عمليات أخرى. ويمكن استخدام return أكثر من مرة في نفس الدالة."],
+terms:[["def","تعريف الدالة"],["Parameter","قيمة عند تعريف الدالة"],["Argument","قيمة ممررة عند الاستدعاء"],["return","إرجاع قيمة من الدالة"]],
+qs:[
+{t:"mcq",story:"عايز تعرّف دالة جديدة في Python اسمها greet وتستقبل اسماً.",q:"ما الكلمة المفتاحية الصحيحة لتعريف الدالة؟",opts:["function","define","def","func"],a:2,why:"الكلمة def هي المفتاحية لتعريف الدالة، ونكتب بعدها اسم الدالة ثم المعاملات بين قوسين."},
+{t:"mcq",code:"def add_numbers(a, b):\n    result = a + b\n    print(result)\nadd_numbers(3, 5)",story:"في سطر الاستدعاء مررنا القيمتين 3 و5 للدالة.",q:"ماذا تُسمى القيمتان 3 و5 في الاستدعاء؟",opts:["Parameters (معاملات تعريف)","Arguments (وسائط ممررة عند الاستدعاء)","متغيرات محلية","ثوابت عالمية"],a:1,why:"عند التعريف a وb معاملات Parameters، أما القيم الفعلية الممررة عند الاستدعاء (3 و5) فتسمى Arguments."},
+{t:"mcq",code:"def circle_area(radius):\n    pi = 3.14\n    area = pi * radius * radius\n    return area\nresult = circle_area(5)\nprint(result)",story:"الدالة بترجع المساحة بـ return والمكان اللي استدعاها يخزنها في result.",q:"ما الناتج المتوقع؟",opts:["15.7","31.4","78.5","314.0"],a:2,why:"المساحة = 3.14 × 5 × 5 = 78.5، والدالة ترجعها بـ return فتُخزن في result ثم تُطبع."},
+{t:"mcq",story:"دالتان تحسبان الجمع: الأولى تطبع الناتج بـ print، والثانية ترجعه بـ return.",q:"ما الفرق بين print() و return داخل الدالة؟",opts:["لا يوجد فرق بينهما","print() أسرع من return","print() تعرض القيمة على الشاشة، بينما return ترجع القيمة لتُخزن في متغير وتُستخدم لاحقاً","return تعرض القيمة على الشاشة فقط"],a:2,why:"print للعرض فقط ولا يمكن استخدام ناتجها، أما return فيرجع القيمة لمكان الاستدعاء لتخزينها واستخدامها في حسابات أخرى."},
+{t:"tf",code:"def circle_area(radius):\n    pi = 3.14\n    area = pi * radius * radius\n    return area\nprint(pi)",story:"طالب حاول طباعة pi بعد تعريفها داخل الدالة.",q:"هل سيتمكن من الوصول لقيمة pi من خارج الدالة؟",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. pi متغير محلي داخل الدالة، ولا يمكن الوصول إليه من خارجها، وسيحدث NameError."},
+{t:"mcq",code:"def multiply(a, b):\n    return a * b\nx = multiply(4, 5)\ny = multiply(2, 3)\nprint(x + y)",story:"الدالة تُستدعى مرتين وناتج كل استدعاء يُخزن لأنها تستخدم return.",q:"ما ناتج x + y؟",opts:["15","23","26","46"],a:2,why:"x تساوي 4×5=20 وy تساوي 2×3=6، فيكون المجموع 26."},
+{t:"order",story:"رتّب مراحل عمل أي دالة ذات معاملات كما شرحها الدرس.",q:"ما الترتيب الصحيح لعمل الدالة؟",steps:["نعرّف الدالة بـ def ونضع المعاملات بين القوسين","نستدعي الدالة ونمرر لها قيماً (وسائط)","تنفذ الدالة تعليماتها على القيم","تعرض النتيجة بـ print أو ترجعها بـ return"],why:"نبدأ بتعريف الدالة بـ def، ثم الاستدعاء وتمرير القيم، ثم التنفيذ، وأخيراً العرض بـ print أو الإرجاع بـ return."},
+{t:"mcq",code:"def add(a, b):\n    return a + b\nresult = add(5)",story:"الدالة معرفة بمعاملين a وb، لكن الاستدعاء مرر قيمة واحدة فقط.",q:"ما المشكلة في هذا الكود؟",opts:["خطأ في كتابة def","نقص قيمة: مررنا قيمة واحدة بينما تحتاج الدالة قيمتين","خطأ في استخدام return","لا توجد أي مشكلة"],a:1,why:"الدالة تحتاج معاملين لتعمل، واستدعاؤها بقيمة واحدة فقط (add(5)) ناقص ويسبب خطأ."}]},
+{id:5,unit:1,icon:"🛠️",color:"#ff75a8",title:"معالج الأخطاء الشجاع",en:"Handling User Input Errors",desc:"خلي برنامجك ذكي: ما يتوقفش لما المستخدم يدخل بيانات غلط، واستخدم try و except.",
+learn:["المشكلة: عندما يطلب البرنامج رقماً بـ int(input()) ويكتب المستخدم كلمة مثل «Ahmed» يحدث خطأ ValueError ويتوقف البرنامج. لكن int(\"123\") سليم تماماً لأنها نص رقمي.","الحل: try تعني «جرّب تنفيذ هذا الكود الذي قد يخطئ»، و except تعني «لو حدث خطأ، نفذ هذا بدلاً من التوقف واعرض رسالة مناسبة». الترتيب دائماً try أولاً ثم except، وtry قد يحتوي أسطراً كثيرة.","القسمة على صفر تعطي خطأ مختلفاً اسمه ZeroDivisionError، وكتابته بالصيغة 10 / 0 خطأ مؤكد. فبرنامج القسمة يجب أن يعالج نوعين: نص مكان رقم، وقسمة على صفر.","يمكن تحديد نوع الخطأ: except ValueError لرسالة «أدخل أرقاماً فقط»، وexcept ZeroDivisionError لرسالة «لا تقسم على صفر»، فيعطي البرنامج رسالة مختلفة لكل خطأ. أما except بدون نوع فتلتقط كل الأخطاء.","نمط «حاول مرة أخرى»: بينما True (حلقة لا نهائية) مع try/except، فالبرنامج يعيد سؤال المستخدم حتى يدخل قيمة صحيحة، وعند النجاح نخرج من الحلقة بـ break.","try وexcept تُستخدم أيضاً داخل الدوال لتجعلها أقوى وأكثر احترافية في التعامل مع إدخال غير متوقع."],
+terms:[["try","محاولة تنفيذ كود قد يخطئ"],["except","تنفيذ بديل عند حدوث خطأ"],["ValueError","إدخال نص مكان رقم"],["ZeroDivisionError","القسمة على صفر"]],
+qs:[
+{t:"mcq",story:"البرنامج طلب من المستخدم إدخال رقم في int(input())، لكن المستخدم كتب كلمة بدل الرقم.",q:"ما اسم الخطأ الذي يظهر؟",opts:["TypeError","NameError","ValueError","SyntaxError"],a:2,why:"تحويل نص غير رقمي لعدد صحيح بـ int() يعطي ValueError."},
+{t:"mcq",code:"try:\n    num = int(\"abc\")\nexcept:\n    print(\"Error!\")",story:"الكود بيحاول تحويل abc لرقم، والناتج باين من التعليمة except.",q:"ما الناتج المتوقع؟",opts:["abc","لا يُطبع شيء","Error!","يتوقف البرنامج بخطأ"],a:2,why:"التحويل يفشل فيحدث خطأ فينتقل التنفيذ إلى except ويُطبع Error! بدل توقف البرنامج."},
+{t:"mcq",story:"برنامج قسمة طلب رقمين من المستخدم، وأحدهما كان صفراً عند القسمة عليه.",q:"ما نوع الخطأ عند القسمة على صفر؟",opts:["ValueError","TypeError","ZeroDivisionError","IndexError"],a:2,why:"القسمة على صفر في Python تعطي خطأ ZeroDivisionError، وعلاجه يكون بـ except مخصص له."},
+{t:"mcq",code:"try:\n    num = int(\"50\")\n    print(num * 2)\nexcept ValueError:\n    print(\"Wrong input!\")",story:"هذه المرة النص رقمي «50» والتحويل سينجح.",q:"ما الناتج المتوقع؟",opts:["Wrong input!","50","100","يتوقف البرنامج بخطأ"],a:2,why:"int(\"50\") تحول النص الرقمي لعدد 50 بنجاح، فيُطبع 100 ولا يُنفذ except أبداً لأنه لم يحدث خطأ."},
+{t:"tf",story:"طالب فاهم استخدام except بالعكس، وبيقول إنه بيشتغل طول الوقت.",q:"هل كود except يُنفذ فقط إذا لم يحدث أي خطأ في try؟",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. كود except يُنفذ فقط عند حدوث خطأ في كود try، وإذا نجح try لا يعمل except نهائياً."},
+{t:"mcq",code:"while True:\n    try:\n        num = int(input(\"Enter number:\"))\n        break\n    except:\n        print(\"Try again!\")",story:"هذا هو نمط «حاول مرة أخرى» من الدرس.",q:"ما فائدة الجمع بين while True و try/except مع break؟",opts:["تنفيذ الكود مرة واحدة فقط","إعادة سؤال المستخدم حتى يدخل قيمة صحيحة، والخروج بـ break عند النجاح","إيقاف البرنامج فوراً","تسريع تنفيذ البرنامج"],a:1,why:"الحلقة تكرر طلب الإدخال عند كل خطأ، وعند نجاح الإدخال ننفذ break للخروج، فلا يتوقف البرنامج أبداً."},
+{t:"mcq",story:"المستخدم أدخل «hello» أولاً ثم أدخل «5» في المحاولة التالية، والبرنامج بنمط حاول مرة أخرى.",q:"ما تسلسل الرسائل المتوقع؟",opts:["You entered: hello ثم يتوقف","Invalid! Try again. ثم You entered: 5","Invalid! Try again. ثم يتوقف","يتوقف فوراً عند أول خطأ"],a:1,why:"أول إدخال نصي يسبب خطأ فتظهر «Invalid! Try again.» ثم يعاد السؤال، وعند إدخال 5 ينجح التحويل ويتوقف التكرار."},
+{t:"match",story:"وصّل كل كلمة أو خطأ في بايثون بمعناه الصحيح.",q:"طابِق بين الكلمة/الخطأ ودوره:",pairs:[["ValueError","إدخال نص مكان رقم"],["ZeroDivisionError","القسمة على صفر"],["try","محاولة كود قد يحدث فيه خطأ"],["except","تنفيذ بديل عند حدوث الخطأ"]],why:"ValueError لخطأ تحويل النص، وZeroDivisionError للقسمة على صفر، وtry للتجربة، وexcept للمعالجة عند الخطأ."}]},
+{id:6,unit:2,icon:"🔮",color:"#62e9ed",title:"حارس التنبؤ الذكي",en:"Prediction Using an AI Model",desc:"ازاي الكمبيوتر يتعلم من البيانات السابقة ويتنبأ بالمستقبل بنموذج خطي بسيط؟",
+learn:["البرمجة التقليدية: قواعد وتعليمات ثابتة يكتبها المبرمج خطوة بخطوة فتعطي نفس النتيجة دائماً ولا تتعلم من البيانات، مثل الآلة الحاسبة التي تجمع 5 و3 فتعطي 8 كل مرة.","نموذج الذكاء الاصطناعي (تعلم الآلة): نظام يتعلم من البيانات ولا نكتب له القواعد يدوياً، ثم يستخدم ما تعلمه للتنبؤ بنتائج جديدة. ما يتعلمه يسمى النمط (Pattern)، ونتائجه قد تتغير وتتحسن مع بيانات أكثر.","التنبؤ Prediction: تقدير قيمة مجهولة في المستقبل اعتماداً على (1) بيانات سابقة حدثت فعلاً مثل درجات شهور سابقة أو أسعار ذهب سابقة أو طقس أيام سابقة، و(2) وجود نمط أو علاقة متكررة في هذه البيانات.","مثال النمط: كلما زادت ساعات المذاكرة بمقدار ساعة ارتفعت الدرجة 10 درجات: ساعة=50، ساعتان=60، ثلاث ساعات=70. هذا الانتظام الثابت هو النمط الذي سيبني عليه النموذج.","النموذج الخطي Linear Model: y = w × x + b حيث x عدد ساعات المذاكرة (المدخل Input)، وy الدرجة المتوقعة (المخرج Output)، وw الوزن أي مقدار زيادة الدرجة مع كل ساعة، وb الثابت (Bias) أي الدرجة عند x=0 قبل أي مذاكرة (حضور ومشاركة ومعرفة سابقة).","تطبيقات الكتاب: في y = 10x + 40 يكون w=10 وb=40، وعند x=2 تبلغ الدرجة المتوقعة 60. وفي كود predict_grade حيث w=5 وb=10 وعند x=3 يكون الناتج 25. وفي جدول (0 ساعة=30، 1=35، 2=40، 3=45) يكون w=5 وb=30."],
+terms:[["Prediction","تقدير قيمة مجهولة من بيانات سابقة ونمط"],["Pattern","علاقة متكررة داخل البيانات"],["y = w×x + b","معادلة النموذج الخطي"],["w / b","الوزن (لكل ساعة) / الثابت عند صفر"]],
+qs:[
+{t:"mcq",story:"قارن بين آلة حاسبة تجمع عددين بقواعد ثابتة، ونظام تعلم من بيانات درجات سنوات سابقة ليتنبأ بدرجة طالب جديد.",q:"ما الفرق الأساسي بين البرمجة التقليدية وتعلم الآلة؟",opts:["البرمجة التقليدية أسرع في التنفيذ","البرمجة التقليدية تعتمد على أوامر ثابتة، بينما تعلم الآلة يتعلم من البيانات","تعلم الآلة يحتاج أوامر مكتوبة أكثر","تعلم الآلة لا يحتاج أي بيانات"],a:1,why:"البرمجة التقليدية قواعد ثابتة مكتوبة يدوياً، بينما نموذج تعلم الآلة يتعلم من البيانات دون كتابة القواعد يدوياً."},
+{t:"mcq",story:"نظام يحلل درجات طالب في الشهور الماضية ويلاحظ نمطاً فيحاول تقدير درجته في الشهر القادم.",q:"ما مفهوم «التنبؤ» في الذكاء الاصطناعي؟",opts:["كتابة أوامر برمجية جديدة","حذف البيانات القديمة","تقدير قيمة مجهولة اعتماداً على بيانات سابقة ونمط متكرر","تخزين البيانات في قاعدة بيانات"],a:2,why:"التنبؤ هو تقدير قيمة مجهولة بناءً على بيانات سابقة ونمط متكرر، مثل تقدير الدرجة القادمة من درجات الماضي."},
+{t:"mcq",table:"<table class=\"mini\"><tr><th>ساعات المذاكرة (x)</th><th>الدرجة (y)</th></tr><tr><td>1</td><td>50</td></tr><tr><td>2</td><td>60</td></tr><tr><td>3</td><td>70</td></tr></table>",story:"الجدول بيوريك علاقة ساعات المذاكرة بالدرجة في بيانات سابقة.",q:"ما النمط المستخرج من هذا الجدول؟",opts:["كلما قلت الساعات ارتفعت الدرجة","كلما زادت الساعات ساعة واحدة ارتفعت الدرجة 10 درجات","لا توجد علاقة بين الساعات والدرجة","الدرجة ثابتة دائماً"],a:1,why:"النمط أن الدرجة تزيد 10 درجات ثابتة مع كل ساعة مذاكرة إضافية: 50 ثم 60 ثم 70."},
+{t:"mcq",story:"النموذج الخطي من الدرس هو y = 10x + 40 حيث x ساعات المذاكرة.",q:"ما الدرجة المتوقعة عندما يذاكر الطالب ساعتين (x = 2)؟",opts:["42","50","60","80"],a:2,why:"نعوض في المعادلة: y = 10×2 + 40 = 60."},
+{t:"mcq",story:"في نفس المعادلة y = 10x + 40 لاحظ الرقمين 10 و40.",q:"ما قيمتا w (الوزن) و b (الثابت)؟",opts:["w = 40 و b = 10","w = 10 و b = 40","w = x و b = y","w = 0 و b = 50"],a:1,why:"الرقم المضروب في x هو الوزن w ويساوي 10 (درجات كل ساعة)، والثابت المضاف هو b ويساوي 40 (الدرجة عند صفر ساعة)."},
+{t:"mcq",code:"def predict_grade(x):\n    w = 5\n    b = 10\n    y = w * x + b\n    return y\nhours = 3\ngrade = predict_grade(hours)\nprint(grade)",story:"دالة التنبؤ تطبق نفس معادلة النموذج الخطي y = w×x + b.",q:"ما الناتج المتوقع؟",opts:["15","25","35","40"],a:1,why:"y = 5×3 + 10 = 25، وهو الناتج الموضح في شرح الكتاب."},
+{t:"tf",story:"صديقك بيصنف الآلة الحاسبة على أنها نموذج ذكاء اصطناعي لأنها «تحسب بسرعة».",q:"هل الآلة الحاسبة مثال على نموذج ذكاء اصطناعي؟",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. الآلة الحاسبة برنامج تقليدي بقواعد ثابتة مكتوبة يدوياً ولا تتعلم من البيانات، بينما نموذج الذكاء الاصطناعي يتعلم من البيانات."},
+{t:"match",story:"وصّل كل رمز في معادلة النموذج الخطي بمعناه الصحيح.",q:"طابِق بين الرمز ومعناه في y = w×x + b:",pairs:[["x","عدد ساعات المذاكرة (المدخل)"],["y","الدرجة المتوقعة (المخرج)"],["w","زيادة الدرجة مع كل ساعة"],["b","الدرجة عند صفر ساعة (الثابت Bias)"]],why:"x هو المدخل ساعات المذاكرة، وy هو المخرج الدرجة المتوقعة، وw مقدار الزيادة كل ساعة، وb الثابت وهو الدرجة عندما x تساوي صفراً."}]},
+{id:7,unit:2,icon:"⚖️",color:"#ffd166",title:"درع الحقوق الرقمية",en:"AI, Intellectual Property & Privacy",desc:"احمِ بياناتك وأفكارك عند استخدام أدوات الذكاء الاصطناعي، وتعلّم قاعدة المصادر الثلاثة.",
+learn:["قاعدة ذهبية: اعتبر أي معلومة تكتبها لأداة ذكاء اصطناعي «منشوراً عاماً» (Public Post)، لأن البيانات لا تختفي بمجرد إغلاق المتصفح بل قد تُحفظ وتُستخدم لاحقاً.","لا تشارك أبداً مع أدوات الذكاء الاصطناعي: (1) البيانات الشخصية PII مثل الاسم الكامل والعنوان ورقم الهاتف واسم المدرسة، (2) أمور عائلية خاصة، (3) الصور والفيديوهات الخاصة إلا مع تطبيق تثق به تماماً، (4) كلمات المرور أبداً، ولا تطلب من الذكاء الاصطناعي تنظيمها أو حفظها.","شروط خدمة (TOS) أي تطبيق ذكاء اصطناعي فيها 3 نقاط أساسية: الحد الأدنى للسن لاستخدام التطبيق (في تمرين الكتاب: أغلب الأدوات تشترط 13 سنة على الأقل)، وحماية الملكية الفكرية للمحتوى الرقمي، وحق الحذف (Right to Deletion) لمسح محادثاتك نهائياً من خوادم التطبيق عبر إعدادات الخصوصية أو مسح البيانات.","قاعدة المصادر الثلاثة للتحقق: المصدر الأول الذكاء الاصطناعي للأفكار הראשية فقط (مساعد لا بديل عن عقلك)، والمصدر الثاني محرك بحث أو موسوعة موثوقة مثل ويكيبيديا أو المواقع الحكومية أو المجلات العلمية مع التأكد من روابط المصادر، والمصدر الثالث كتاب أو رأي خبير مختلف تماماً.","الاستشهاد والشفافية: إذا استخدمت الذكاء الاصطناعي في بحث أو كتابة اذكر ذلك في هامش أو المراجع (مثال: «تم استخدام ChatGPT للحصول على المعلومات»). فالذكاء الاصطناعي قد يقتبس من كتب دون ذكر المصدر، ونسخ ذلك دون توثيق يوقعك في فخ الانتحال (Plagiarism).","في تمرين الكتاب: صاحب حقوق الصورة التي صممتها باستخدام تطبيق ذكاء اصطناعي هو المستخدم الذي صممها. والخطر الأساسي لمشاركة الصور الخاصة مع تطبيقات غير موثوقة هو إساءة استخدامها أو نشرها دون إذنك."],
+terms:[["PII","بيانات تعريف شخصية: اسم وعنوان وهاتف ومدرسة"],["Right to Deletion","حذف محادثاتك نهائياً من خوادم التطبيق"],["Plagiarism","انتحال/سرقة أدبية دون توثيق"],["Three Sources","AI ثم بحث موثوق ثم كتاب/خبير"]],
+qs:[
+{t:"mcq",story:"قبل تسليم بحثك، عايز تتأكد إن المعلومة التي أخذتها من روبوت محادثة صحيحة تماماً.",q:"ما المقصود بـ «قاعدة المصادر الثلاثة» عند استخدام الذكاء الاصطناعي؟",opts:["الاعتماد على الذكاء الاصطناعي كمصدر وحيد","التحقق من المعلومة عبر ثلاثة مصادر مختلفة: الذكاء الاصطناعي ثم محرك بحث/موسوعة ثم كتاب أو خبير","مشاركة بياناتك مع ثلاثة تطبيقات","استخدام ثلاث كلمات مرور مختلفة"],a:1,why:"نبدأ بالذكاء الاصطناعي للفكرة الأولية، ثم نتحقق في موقع موثوق، ثم في مصدر ثالث مختلف ككتاب أو خبير."},
+{t:"mcq",story:"روبوت محادثة طلب منك معلومات لإنشاء حساب جديد بسرعة.",q:"أي معلومات يجب أن تتجنب مشاركتها تماماً مع تطبيقات الذكاء الاصطناعي؟",opts:["سؤال عام عن الرياضيات","فكرة مشروع مدرسي عامة","اسمك الكامل وعنوان منزلك ورقم هاتفك","قصة قصيرة كتبتها أنت"],a:2,why:"الاسم الكامل والعنوان ورقم الهاتف بيانات تعريف شخصية PII، ويجب اعتبار ما تكتبه لأداة الذكاء الاصطناعي منشوراً عاماً."},
+{t:"mcq",story:"قرأت شروط خدمة تطبيق ذكاء اصطناعي ورأيت بنداً يسمح لك بمسح كل محادثاتك من خوادمه نهائياً.",q:"ما اسم هذا الحق في شروط الخدمة؟",opts:["الحد الأدنى للسن","حق الحذف (Right to Deletion)","حقوق الملكية الفكرية","سياسة الإعلانات"],a:1,why:"حق الحذف يعني قدرتك على حذف محادثاتك نهائياً من خوادم التطبيق عبر إعدادات الخصوصية أو مسح البيانات."},
+{t:"mcq",story:"أغلب تطبيقات الذكاء الاصطناعي تضع شرطاً عمرياً لاستخدامه لحماية المستخدمين الصغار.",q:"حسب تمرين الكتاب، ما الحد الأدنى للسن الذي تشترطه أغلب أدوات الذكاء الاصطناعي؟",opts:["10 سنوات على الأقل","13 سنة على الأقل","21 سنة على الأقل","لا يوجد شرط عمري إطلاقاً"],a:1,why:"حسب تمرين الدرس تشترط أغلب أدوات الذكاء الاصطناعي أن يكون عمر المستخدم 13 سنة على الأقل."},
+{t:"mcq",story:"صممتَ صورة باستخدام أحد تطبيقات الذكاء الاصطناعي وتساءلت: لمن حقوق ملكية هذه الصورة؟",q:"حسب تمرين الكتاب، من يملك عادة الحقوق الفكرية للصورة المصممة؟",opts:["شركة تطوير التطبيق دائماً","الشخص الذي صمم الصورة (المستخدم)","أي شخص يستخدم التطبيق","لا يملكها أحد"],a:1,why:"في تمرين الكتاب صاحب الحقوق هو المستخدم الذي صمم الصورة، مع ضرورة معرفة مالك المحتوى في شروط كل تطبيق."},
+{t:"mcq",story:"سلّمتَ بحثاً استعنت فيه بأداة ذكاء اصطناعي، وأضفت في المراجع: «تم استخدام ChatGPT للحصول على هذه المعلومات».",q:"ما فائدة هذا التوثيق؟",opts:["يجعلك تعتمد كلياً على الذكاء الاصطناعي","يحميك من الوقوع في الانتحال (Plagiarism) ويؤكد شفافية مصادرك","يمنحك درجات أعلى في الامتحان تلقائياً","لأن التطبيق يطالبك بذلك دائماً"],a:1,why:"ذكر استخدام الذكاء الاصطناعي بشفافية يحميك من الانتحال، خاصة أن الأداة قد تقتبس نصوصاً من كتب دون ذكر مصادرها."},
+{t:"tf",story:"زميلك بيعتبر إجابة روبوت المحادثة هي الحكم النهائي لأنه «ذكاء اصطناعي ولازم يكون صح».",q:"هل يُعد الذكاء الاصطناعي المرجع النهائي الوحيد للمعلومات دون تحقق؟",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. الذكاء الاصطناعي مساعد للفكرة الأولية فقط، ويجب دائماً التحقق بمراجعه الموثوقة والكتب والخبراء."},
+{t:"order",story:"رتّب خطوات التحقق من معلومة حصلت عليها من الذكاء الاصطناعي حسب قاعدة المصادر الثلاثة.",q:"ما الترتيب الصحيح للمصادر الثلاثة؟",steps:["الذكاء الاصطناعي لأخذ الفكرة الأولية العامة","محرك بحث أو موسوعة موثوقة للتحقق من المعلومة ومصادرها","كتاب أو رأي خبير كمصدر ثالث مختلف تماماً"],why:"المصدر الأول فكرة أولية من الذكاء الاصطناعي، والثاني تحقق من موسوعة أو موقع موثوق، والثالث كتاب أو خبير كمصدر مختلف تماماً."}]},
+{id:8,unit:2,icon:"🎮",color:"#ff75a8",title:"وعي رقمي: الألعاب الإلكترونية",en:"Cyber Awareness & Video Games",desc:"افهم فوائد الألعاب وأنواعها، واحذر الحيل النفسية والخطيرة التي تستهدف وقتك ومالك.",
+learn:["ألعاب الفيديو برامج رقمية للترفيه أو التعليم أو التدريب على الكمبيوتر أو الهاتف أو أجهزة مثل PlayStation وXbox وNintendo، وتجمع بين الرسوم المتحركة والصوت والذكاء الاصطناعي، وقد تُلعب فردياً أو جماعياً عبر الإنترنت.","أنواع الألعاب وفوائدها: التعليمية تنمي مهارات الرياضيات واللغات، والاستراتيجية تعلم التخطيط والتفكير البديل واتخاذ قرارات سريعة صحيحة تحت الضغط، والجماعية تنمي التعاون وتوزيع الأدوار والتواصل نحو هدف مشترك، والمحاكاة تحاكي الواقع كقيادة السيارة والطيران، والترفيهية للمغامرة والسباق والمتعة.","من فوائد الألعاب عموماً: تنمية المهارات العقلية وحل المشكلات وتنشيط الدماغ والتخطيط الإبداعي والصبر، وتعزيز التعاون والعمل الجماعي، وتحسين سرعة رد الفعل والتركيز.","الألعاب الخطيرة المحرضة على العنف تحتوي مشاهد عنف وألفاظاً غير مناسبة، وتستخدم حيلاً نفسية (Dark Patterns) لإبقاء الطفل مدمناً، وآلية ادفع لتربح (Pay to Win)، وصناديق الغنائم (Loot Boxes) الشبيهة بالقمار القانوني، وقد تسبب عزلة اجتماعية ومشاكل نفسية إن لم تُضبط.","تدابير عالمية للحد من أثر الألعاب الخطيرة على من هم دون 18 سنة: ساعة واحدة فقط في نهاية الأسبوع وبحد أقصى 3 ساعات أسبوعياً، ومنع اللعب في المدرسة أو خارج الأوقات المحددة، ومنع صناديق الغنائم والحيل النفسية الضارة وآلية ادفع لتربح في ألعاب الأطفال.","دور الأسرة «جدار الحماية الأول»: الاتفاق على وقت ثابت للعب، واستخدام أدوات التحكم الأبوي مثل Family Link من Google وScreen Time من Apple لإيقاف اللعب عند انتهاء الوقت، واللعب مع الطفل لفهم المحتوى وبناء حوار مشترك، وتشجيع بدائل كالرياضة والرسم والقراءة، وتوعية الطفل بحيل صناديق الغنائم وFOMO (الخوف من فوات الفرصة) التي تستنزف المال والوقت."],
+terms:[["Loot Boxes","صناديق غنائم شبيهة بالقمار القانوني"],["Dark Patterns","حيل نفسية خفية لإبقاء الطفل مدمناً"],["Pay to Win","ادفع مالاً لتربح أو تتقدم"],["FOMO","الخوف من فوات الفرصة"]],
+qs:[
+{t:"mcq",story:"ألعاب الاستراتيجية تضع اللاعب في مواقف تحتاج خططاً بديلة وقرارات سريعة تحت ضغط الوقت.",q:"ما فائدة ألعاب الاستراتيجية الأساسية؟",opts:["زيادة العزلة الاجتماعية","تعليم الطفل التفكير والتخطيط وابتكار خطط بديلة واتخاذ قرارات سريعة صحيحة","إضاعة الوقت فقط","التحريض على العنف"],a:1,why:"ألعاب الاستراتيجية تنمي التخطيط والتفكير البديل واتخاذ القرارات السريعة الصحيحة تحت الضغط."},
+{t:"mcq",story:"داخل اللعبة تظهر صناديق مغلقة تدفع مالاً حقيقياً لفتحها ولا تعرف محتواها إلا بعد الدفع.",q:"ما المقصود بصناديق الغنائم (Loot Boxes) في الألعاب؟",opts:["أدوات تعليمية","شكل من القمار القانوني (تشبهه لأنك تدفع مقابل نتيجة عشوائية)","وسيلة للتعاون بين اللاعبين","وسيلة لتقليل وقت اللعب"],a:1,why:"صناديق الغنائم تشبه القمار القانوني: تدفع مالاً مقابل مكافأة عشوائية لا تعرفها مسبقاً، لذلك تُمنع في ألعاب الأطفال عالمياً."},
+{t:"mcq",story:"اتفقت دول العالم على تدابير لحماية الأطفال والمراهقين دون 18 سنة من مخاطر الألعاب المحرضة على العنف.",q:"أي مما يلي إجراء عالمي صحيح للحد من الأثر السلبي?",opts:["السماح باللعب طوال اليوم","تحديد وقت اللعب بساعة في نهاية الأسبوع وبحد أقصى 3 ساعات أسبوعياً","تشجيع آلية ادفع لتربح","تجاهل إشراف الوالدين"],a:1,why:"من التدابير العالمية: ساعة واحدة في نهاية الأسبوع بحد أقصى 3 ساعات أسبوعياً، ومنع صناديق الغنائم والحيل النفسية وادفع لتربح."},
+{t:"mcq",story:"بعض الألعاب مصممة بخدع ذكية تجعل الطفل لا يستطيع التوقف عن اللعب حتى بعد ساعات طويلة.",q:"ما المقصود بالحيل النفسية (Dark Patterns) في الألعاب؟",opts:["طرق تدريس مبتكرة","تقنيات خفية لإبقاء الطفل مدمناً على اللعب","أدوات لتقليل وقت اللعب","وسائل لتشجيع التعاون بين اللاعبين"],a:1,why:"الحيل النفسية تقنيات خفية تصممها الشركات لإبقاء الطفل مدمناً على اللعب واستنزاف وقته وماله."},
+{t:"mcq",story:"أدوات مثل Family Link من Google وScreen Time من Apple تثبتها الأسرة على أجهزة الأبناء.",q:"ما دور أدوات التحكم الأبوي هذه؟",opts:["زيادة وقت اللعب","تحديد الوقت وإيقاف اللعبة عند انتهاء الوقت المحدد ومتابعة المحتوى","السماح باللعب دون قيود","مشاركة كلمات المرور مع الأصدقاء"],a:1,why:"أدوات التحكم الأبوي تضبط وقت اللعب وتوقف اللعبة عند انتهاء الوقت المسموح، وتساعد الأسرة في متابعة المحتوى."},
+{t:"mcq",story:"والدا الطفل قررا اللعب معه أحياناً في ألعابه بدل مراقبته من بعيد فقط.",q:"ما فائدة لعب الوالدين مع الطفل؟",opts:["زيادة وقت اللعب فقط","بناء لغة حوار مشتركة وفهم المحتوى ومتابعته بصورة غير مباشرة","السماح للطفل باللعب دون قيود","تقليل اهتمام الطفل باللعب نهائياً"],a:1,why:"اللعب المشترك يبني حواراً مشتركاً، ويمكن الوالدين من فهم المحتوى ومتابعته بصورة غير مباشرة وآمنة."},
+{t:"match",story:"وصّل كل نوع لعبة بفائدته أو طبيعته كما في الدرس.",q:"طابِق بين نوع اللعبة وفائدته:",pairs:[["الألعاب التعليمية","تنمي مهارات الرياضيات واللغات والعقل"],["ألعاب الاستراتيجية","تخطيط وخطط بديلة وقرارات سريعة"],["الألعاب الجماعية","تعاون وتواصل وتوزيع أدوار نحو هدف مشترك"],["ألعاب المحاكاة","محاكاة الواقع كقيادة السيارات والطائرات"]],why:"التعليمية للمهارات العقلية، والاستراتيجية للتخطيط والقرار، والجماعية للتعاون والتواصل، والمحاكاة لمحاكاة أنشطة واقعية."},
+{t:"mcq",story:"تنبيهات اللعبة تقول لك باستمرار: «عرض ينتهي اليوم!» و«أصدقاؤك تقدموا عليك!» حتى لا تفوتك الفرصة.",q:"ما الهدف من توعية الطفل بحيل صناديق الغنائم وFOMO؟",opts:["تشجيعه على شراء ألعاب أكثر","مساعدته على فهم الحيل التجارية وتجنب الوقوع في الاستغلال","منعه من اللعب نهائياً","زيادة إدمانه على اللعب"],a:1,why:"التوعية بحيل مثل Loot Boxes وFOMO (الخوف من فوات الفرصة) تساعد الطفل على فهم الخدع التجارية وتجنب استنزاف ماله ووقته."}]},
+{id:9,unit:2,icon:"🎭",color:"#a18cff",title:"كشف التزييف العميق",en:"Artificial Intelligence and Deepfakes",desc:"افهم كيف تُصنع الفيديوهات المزيفة بتقنية GANs، وتعلّم علامات كشفها وأدوات التحقق.",
+learn:["الذكاء الاصطناعي هو قدرة الكمبيوتر أو الآلة على التفكير والتعلم واتخاذ قرارات مثل الإنسان، وأمثلته: الهاتف الذي يتعرف على وجهك، ومساعدات صوتية مثل Siri وGoogle Assistant.","التزييف العميق Deepfake: استخدام الذكاء الاصطناعي لإنتاج صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جداً، مثل فيديو لشخصية مشهورة تقول ما لم تقله أبداً.","تُصنع الفيديوهات المزيفة غالباً بتقنية الشبكات التوليدية التنافسية GANs (Generative Adversarial Networks) وتتكون من جزأين يتنافسان آلاف المرات في ثوانٍ: المولد Generator يصنع بيانات مزيفة ويحاول جعلها واقعية (كالمزور)، والمميز Discriminator يحاول كشف هل البيانات حقيقية أم مزيفة (كالمحقق). كلما تطورت المنافسة زادت دقة التزوير.","علامات كشف الفيديو المزيف: رمش العين غير الطبيعي أو البطيء جداً، وإضاءة الوجه غير المتسقة مع إضاءة الغرفة أو الخلفية، وعدم تطابق الصوت مع حركة الشفاه، وتشوه أو ضبابية حول حواف الوجه أثناء الحركة، وخلفية غير واضحة أو مشوهة.","أدوات كشف التزييف تحلل الصورة أو الفيديو بالذكاء الاصطناعي لاكتشاف التعديلات غير الطبيعية، مثل: Deepware Scanner وSensity AI وHive Moderation وInVID وMicrosoft Video Authenticator.","مخاطر التزييف العميق: نشر أخبار كاذبة، وتشويه سمعة الناس، والاحتيال الإلكتروني، والإضرار بالمجتمع. والحماية: لا تصدق كل ما تراه على الإنترنت، تحقق من المصدر، استخدم أدوات الكشف، استشر متخصصين عند الشك، ولا تشارك أبداً محتوى قد يكون مزيفاً لأنه قد يضر بالآخرين."],
+terms:[["Deepfake","صور/فيديو/صوت مزيف يبدو حقيقياً"],["GANs","شبكتا مولد ومميز تتنافسان"],["Generator","يصنع التزيف ويجعله واقعياً"],["Discriminator","يكشف الحقيقي من المزيف"]],
+qs:[
+{t:"mcq",story:"وصلتك رسالة صوتية على لسان قريب لك تطلب مالاً بسرعة، لكن صوته يبدو غريباً قليلاً.",q:"ما المقصود بالتزييف العميق (Deepfake)؟",opts:["تقنية لحفظ البيانات بأمان","استخدام الذكاء الاصطناعي لإنشاء صور أو فيديوهات أو أصوات مزيفة تبدو حقيقية جداً","برنامج مكافحة فيروسات","تقنية لتسريع الإنترنت"],a:1,why:"التزييف العميق هو إنتاج محتوى مزيف بالذكاء الاصطناعي يبدو حقيقياً جداً، وقد يشمل تقليد الأصوات والوجوه."},
+{t:"mcq",story:"في تقنية GANs يعمل طرفان في تنافس مستمر لتحسين جودة التزيف خطوة بعد خطوة.",q:"ما دور المولد (Generator) في شبكات GANs؟",opts:["كشف البيانات المزيفة","إنشاء بيانات مزيفة ومحاولة جعلها تبدو حقيقية قدر الإمكان","تحليل الفيديوهات فقط","حذف الملفات المشبوهة"],a:1,why:"المولد يصنع التزيف ويحاول إقناع المميز أنه حقيقي، وكلما تحسنت المنافسة زادت دقة التزوير."},
+{t:"mcq",story:"الطرف الثاني في GANs يفحص كل ناتج ويحاول الإجابة: هل هذا حقيقي أم مزيف؟",q:"ما دور المميز (Discriminator) في شبكات GANs؟",opts:["إنشاء البيانات المزيفة","كشف ما إذا كانت البيانات حقيقية أم مزيفة","تخزين البيانات","تشفير الملفات"],a:1,why:"المميز مثل المحقق الذي يحاول كشف التزوير، بينما المولد مثل المزور، ومنافستهما المستمرة تطور الاثنين."},
+{t:"mcq",story:"تشاهد فيديو لشخص يتكلم، وتلاحظ أن عينيه لا ترمشان بشكل طبيعي أبداً تقريباً.",q:"أي علامة قد تدل على أن الفيديو مزيف؟",opts:["حركة عين ورمش طبيعيان","إضاءة متسقة تماماً","الشخص لا يرمش طبيعياً أو يرمش ببطء شديد","صوت واضح يطابق الصورة تماماً"],a:2,why:"من علامات التزييف العميق أن الشخص في الفيديو المزيف لا يرمش بشكل طبيعي أو يرمش ببطء شديد."},
+{t:"mcq",story:"في مشهد خارجي مشمس، يبدو وجه الشخص مضيئاً كأنه داخل غرفة مظلمة، وظل وجهه لا يطابق إضاءة الخلفية.",q:"ما العلامة التي تكشف احتمال التزيف هنا؟",opts:["إضاءة الوجه متسقة مع الخلفية","إضاءة الوجه غير متسقة مع إضاءة المكان أو الخلفية","حركة شفاه طبيعية","خلفية واضحة تماماً"],a:1,why:"عدم اتساق إضاءة الوجه مع إضاءة الغرفة أو الخلفية من العلامات الشهيرة لكشف الفيديوهات المزيفة."},
+{t:"mcq",story:"عايز تتأكد من فيديو مشكوك فيه قبل مشاركته مع أصدقائك.",q:"أي أداة من التالية تُستخدم لكشف التزييف العميق؟",opts:["Microsoft Word","Deepware Scanner","Google Maps","الآلة الحاسبة"],a:1,why:"Deepware Scanner أداة لكشف التزييف العميق، ومن الأدوات أيضاً Sensity AI وMicrosoft Video Authenticator وInVID."},
+{t:"tf",story:"انتشر فيديو صادم لشخصية مشهورة، وأنت متردد في صحته لكن شكله مقنع جداً.",q:"هل التصرف الصحيح هو مشاركته فوراً مع الجميع قبل التحقق؟",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. التصرف الصحيح: تحقق من المصدر، واستخدم أدوات الكشف، واستشر متخصصاً عند الشك، ولا تشارك محتوى قد يكون مزيفاً لأنه قد يضر بالآخرين."},
+{t:"match",story:"وصّل كل علامة مشاهدة في الفيديو بدلالتها على احتمال التزييف.",q:"طابِق بين العلامة ودلالتها:",pairs:[["رمش غير طبيعي أو بطيء","الفيديو قد يكون مزيفاً لأن الرمش غير واقعي"],["إضاءة وجه غير متسقة مع الخلفية","ظل الوجه لا يطابق إضاءة المكان"],["الصوت لا يطابق حركة الشفاه","الكلمات لا تتزامن مع حركة الفم"],["تشوه حول حواف الوجه","ضبابية أو تشوه يظهر عند حركة الوجه"]],why:"الرمش الشاذ والإضاءة غير المتسقة وعدم تطابق الصوت مع الشفاه والتشوه حول حواف الوجه كلها علامات مذكورة في الدرس لكشف التزييف العميق."}]}
+];
+/* ================= Helpers ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const clone=o=>JSON.parse(JSON.stringify(o));
+function shuffle(arr,rng){const a=arr.slice();const r=rng||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function todayStr(d){const x=d||new Date();const p=n=>String(n).padStart(2,"0");return x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate())}
+function dateAdd(str,days){const[y,m,d]=str.split("-").map(Number);const dt=new Date(y,m-1,d);dt.setDate(dt.getDate()+days);return todayStr(dt)}
+function hashSeed(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function toast(msg){const t=$("toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+/* ---- Share codes (result/profile transfer between devices, no server needed) ---- */
+function encodeShare(obj){return "DHB1:"+btoa(unescape(encodeURIComponent(JSON.stringify(obj))))}
+function decodeShare(str){try{const s=String(str||"").trim();if(!s.startsWith("DHB1:"))return null;return JSON.parse(decodeURIComponent(escape(atob(s.slice(5))||"")))}catch(e){return null}}
+function copyText(txt,okMsg){const done=()=>{toast(okMsg||"✓ اتنسخ بنجاح")};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done))}else fallbackCopy(txt,done)}
+function fallbackCopy(txt,done){try{const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();done&&done()}catch(e){toast("انسخ الكود يدوياً من مربع النص")}}
+/* ---- Optional cloud database (Supabase) for central results.
+   To enable: create a free Supabase project, run the SQL in README,
+   then fill url + anonKey below. Leave disabled to run 100% locally. ---- */
+let CLOUD_CONFIG={enabled:false,url:"",anonKey:"",table:"exam_attempts"};
+function cloudHeaders(){return{"apikey":CLOUD_CONFIG.anonKey,"Authorization":"Bearer "+CLOUD_CONFIG.anonKey,"Content-Type":"application/json"}}
+function attemptToRow(att){return{student_name:att.name,avatar:att.avatar,grade:att.grade,school:att.school,kind:att.kind,exam_type:att.examType,score:att.score,total:att.total,pct:att.pct,xp:att.xp,duration_sec:att.durationSec,exam_date:att.date,reviewed:!!att.reviewed,admin_score:att.adminScore,admin_note:att.adminNote||"",answers:att.answers||[]}}
+function rowToAttempt(r){return{id:"cloud-"+r.id,profileId:"cloud-"+r.id,name:r.student_name||"طالب",avatar:r.avatar||"🤖",grade:r.grade||"",school:r.school||"",kind:r.kind,examType:r.exam_type||"",date:r.exam_date||"",time:"",score:r.score,total:r.total,pct:r.pct,xp:r.xp||0,durationSec:r.duration_sec||0,reviewed:!!r.reviewed,adminScore:r.admin_score,adminNote:r.admin_note||"",cloud:true,answers:r.answers||[]}}
+function syncAttempt(att){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CLOUD_CONFIG.anonKey)return Promise.resolve(false);
+try{return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/"+CLOUD_CONFIG.table,{method:"POST",headers:Object.assign({},cloudHeaders(),{"Prefer":"return=minimal"}),body:JSON.stringify(attemptToRow(att))}).then(r=>r.ok).catch(()=>false)}catch(e){return Promise.resolve(false)}}
+/* ---- Cloud students (global leaderboard across all devices) ---- */
+function studentToRow(p){return{profile_id:p.id,name:p.name,avatar:p.avatar,frame:p.frame==="rainbow"?"turquoise":(p.frame||"none"),grade:p.grade,school:p.school||"",xp:p.xp||0,stars:typeof totalStars==="function"?totalStars(p):0,missions_done:typeof doneCount==="function"?doneCount(p):0,final_best:p.finalBest||0,exam_best:p.examBest||0,accuracy:p.stats&&p.stats.answered?Math.round(p.stats.correct/p.stats.answered*100):0,answered:p.stats?p.stats.answered:0,correct:p.stats?p.stats.correct:0,streak_days:p.streakDays||0,last_played:p.lastPlayed||null,visible:p.showOnBoard!==false,updated_at:new Date().toISOString()}}
+function syncStudent(p){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CLOUD_CONFIG.anonKey||!p)return Promise.resolve(false);
+try{return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/students?on_conflict=profile_id",{method:"POST",headers:Object.assign({},cloudHeaders(),{"Prefer":"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(studentToRow(p))}).then(r=>r.ok).catch(()=>false)}catch(e){return Promise.resolve(false)}}
+let studentSyncTimer=null;
+function queueStudentSync(){if(!CLOUD_CONFIG.enabled||typeof prof!=="function")return;const p=prof();if(!p)return;clearTimeout(studentSyncTimer);studentSyncTimer=setTimeout(()=>{const pp=typeof prof==="function"?prof():null;if(pp)syncStudent(pp)},4000)}
+function fetchStudents(){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CLOUD_CONFIG.anonKey)return Promise.resolve(null);
+return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/students?select=*&order=xp.desc&limit=300",{headers:cloudHeaders()})
+.then(r=>{if(!r.ok)throw new Error("http "+r.status);return r.json()})
+.then(rows=>(rows||[]).map(r=>({id:"cloud-"+r.profile_id,profileId:r.profile_id,name:r.name||"طالب",avatar:r.avatar||"🤖",frame:r.frame==="rainbow"?"turquoise":(r.frame||"none"),grade:r.grade||"",school:r.school||"",xp:r.xp||0,_done:r.missions_done||0,_stars:r.stars||0,finalBest:r.final_best||0,showOnBoard:r.visible!==false})))
+.catch(()=>null)}
+function studentLocalPseudo(p){return Object.assign({},p,{profileId:p.id,_done:typeof doneCount==="function"?doneCount(p):0,_stars:typeof totalStars==="function"?totalStars(p):0})}
+function renderLeaderboard(list,isCloud){const cur=typeof prof==="function"?prof():null;
+const hint=$("leaderHint");if(hint)hint.textContent=isCloud?"☁️ مباشر: كل اللي بيلعبوا اللعبة مرتبين حسب XP — بتتحدث من السحابة":"على جهازك فقط حالياً — فعّل قاعدة البيانات (README) عشان كل زمايلك يظهروا لبعض";
+const sorted=[...(list||[])].filter(pr=>!cur||pr.id===cur.id||pr.profileId===cur.id||pr.showOnBoard!==false)
+.sort((a,b)=>((b.xp||0)-(a.xp||0))||(((b._stars!=null?b._stars:0))-((a._stars!=null?a._stars:0))));
+$("leaderWrap").innerHTML=sorted.length?sorted.map((pr,ix)=>{const medal=ix===0?"🥇":ix===1?"🥈":ix===2?"🥉":String(ix+1);const me=cur&&(pr.id===cur.id||pr.profileId===cur.id);
+const dn=pr._done!=null?pr._done:(typeof doneCount==="function"?doneCount(pr):0);const st=pr._stars!=null?pr._stars:(typeof totalStars==="function"?totalStars(pr):0);
+return `<div class="rankrow ${me?"me":""}"><span class="rk">${medal}</span><span class="av ${typeof frameClass==="function"?frameClass(pr):""}">${esc(pr.avatar||"🤖")}</span><div style="flex:1;min-width:150px"><b>${esc(pr.name||"طالب")}${me?' <span class="tag gold" style="font-size:11px">ده أنت!</span>':""}</b><div class="muted" style="font-size:12px">${esc(typeof levelOf==="function"?levelOf(pr.xp||0).title:"")} · 🗺️ ${dn}/9 · 🏆 نهائي ${(pr.finalBest||0)}%</div></div><b style="color:var(--gold)">${pr.xp||0} XP</b><span style="color:var(--gold)">⭐ ${st}</span></div>`}).join("")+(isCloud?"":(DB.profiles.length<2?`<div class="muted" style="margin-top:8px;font-size:12.5px">لسه لوحدك على الجهاز ده — فعّل السحابة أو اعمل ملف تاني ونافسوا بعض! 👥</div>`:"")):`<div class="muted">لسه مفيش أبطال على الجهاز ده.</div>`}
+function loadCloudLeaderboard(){return fetchStudents().then(rows=>{if(!rows||!rows.length)return;const byKey=new Map();rows.forEach(r=>byKey.set(r.profileId,r));(DB.profiles||[]).forEach(p=>byKey.set(p.id,studentLocalPseudo(p)));renderLeaderboard([...byKey.values()],true)})}
+function fetchCloudAttempts(){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CLOUD_CONFIG.anonKey){toast("☁️ السحابة مش مفعّلة: فعّلها من CLOUD_CONFIG أعلى كود اللعبة (تعليمات Supabase في README)");return Promise.resolve(0)}
+return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/"+CLOUD_CONFIG.table+"?select=*&order=created_at.desc&limit=500",{headers:cloudHeaders()})
+.then(r=>{if(!r.ok)throw new Error("http "+r.status);return r.json()})
+.then(rows=>{let added=0;(rows||[]).forEach(row=>{const att=rowToAttempt(row);if(!(DB.attempts||[]).some(a=>a.id===att.id)){DB.attempts.push(att);added++}});
+DB.attempts.sort((a,b)=>String(b.date).localeCompare(String(a.date)));saveDB();if(typeof renderAdmin==="function"&&adminUnlocked){renderAdminStats();renderPending();renderAttemptList();renderStudentsList()}renderHeader();toast(added?("☁️ اتجاب "+added+" محاولة جديدة من السحابة"):"☁️ مفيش محاولات جديدة في السحابة");return added})
+.catch(()=>{toast("⚠️ تعذر جلب السحابة.. اتأكد من الرابط والمفتاح واسم الجدول");return 0})}
+let modalCb=null;
+function confirmModal(title,text,okLabel,cb){$("modalTitle").textContent=title;$("modalText").textContent=text;$("modalOk").textContent=okLabel||"تمام";modalCb=cb;$("modalBg").classList.add("show")}
+$("modalOk").addEventListener("click",()=>{$("modalBg").classList.remove("show");const c=modalCb;modalCb=null;if(c)c()});
+$("modalCancel").addEventListener("click",()=>{$("modalBg").classList.remove("show");modalCb=null});
+$("modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg"){$("modalBg").classList.remove("show");modalCb=null}});
+/* ================= Sound & Music (original generative, calm & soft) =================
+   All music is composed procedurally in code (soft pads + pentatonic bells
+   over Cmaj9-Am7-Fmaj9-Gadd9). No recorded/copyrighted tracks are used,
+   so it is royalty-free and works fully offline. */
+let audioCtx=null,sfxBus=null,musicBus=null,echoSend=null,masterGain=null;
+let currentMood="calm"; /* calm | focus | exam */
+function ensureAudio(){try{
+ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;audioCtx=new AC();
+  masterGain=audioCtx.createGain();masterGain.gain.value=.9;
+  const comp=audioCtx.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=6;comp.attack.value=.01;comp.release.value=.25;
+  masterGain.connect(comp);comp.connect(audioCtx.destination);
+  const lp=audioCtx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=6500;lp.Q.value=.4;lp.connect(masterGain);
+  sfxBus=audioCtx.createGain();sfxBus.gain.value=.9;sfxBus.connect(lp);
+  musicBus=audioCtx.createGain();musicBus.connect(lp);
+  const dl=audioCtx.createDelay(1);dl.delayTime.value=.38;const fb=audioCtx.createGain();fb.gain.value=.34;const wet=audioCtx.createGain();wet.gain.value=.18;
+  echoSend=audioCtx.createGain();echoSend.gain.value=1;echoSend.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(musicBus);
+ }
+ if(audioCtx.state==="suspended")audioCtx.resume();return true}catch(e){return false}}
+function tone(freq,o){o=o||{};if(!ensureAudio())return;const t=o.when!=null?o.when:audioCtx.currentTime;const dur=o.dur||.3,vol=o.vol==null?.05:o.vol,atk=o.attack||.012;
+ try{const osc=audioCtx.createOscillator();osc.type=o.type||"sine";osc.frequency.setValueAtTime(freq,t);
+ if(o.glideTo)osc.frequency.exponentialRampToValueAtTime(Math.max(20,o.glideTo),t+dur);
+ const g=audioCtx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+atk);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ const dest=o.bus==="music"?musicBus:sfxBus;
+ osc.connect(g);g.connect(dest);
+ if(o.echo&&echoSend)g.connect(echoSend);
+ if(o.harm){const h=audioCtx.createOscillator();h.type="sine";h.frequency.value=freq*2;const hg=audioCtx.createGain();hg.gain.setValueAtTime(0,t);hg.gain.linearRampToValueAtTime(vol*.32,t+atk);hg.gain.exponentialRampToValueAtTime(.0001,t+dur*.7);h.connect(hg);hg.connect(dest);h.start(t);h.stop(t+dur+.05)}
+ osc.start(t);osc.stop(t+dur+.05)}catch(e){}}
+function beep(freq,dur,type){if(!DB.settings.sound)return;tone(freq*(1+(Math.random()-.5)*.006),{type:type==="square"?"sine":(type||"sine"),dur:Math.max(.08,dur||.15),vol:.045})}
+function sfxCorrect(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;const v=1+(Math.random()-.5)*.008;tone(659.25*v,{vol:.055,dur:.5,attack:.008,harm:true,when:t});tone(783.99*v,{vol:.05,dur:.65,attack:.008,harm:true,when:t+.1})}
+function sfxWrong(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;tone(329.63,{vol:.04,dur:.38,attack:.015,glideTo:246.94,when:t});tone(196,{vol:.022,dur:.4,attack:.02,when:t+.02})}
+function sfxVictory(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,{vol:.05,dur:.9,attack:.01,harm:true,when:t+i*.13}));tone(1318.5,{vol:.022,dur:1.4,attack:.05,when:t+.52})}
+function sfxReward(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;[880,1174.66,1567.98].forEach((f,i)=>tone(f,{vol:.042,dur:.7,attack:.008,harm:true,when:t+i*.08}))}
+function sfxAlert(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;tone(783.99,{vol:.04,dur:.5,attack:.01,harm:true,when:t});tone(987.77,{vol:.035,dur:.65,attack:.01,harm:true,when:t+.14})}
+function melody(){sfxVictory()}
+function tickSound(){if(!DB.settings.sound)return;tone(620,{vol:.011,dur:.06,attack:.004})}
+/* ---- Generative calm music engine ---- */
+const CHORDS=[{root:130.81,tones:[130.81,196,246.94,293.66,329.63]},{root:110,tones:[110,164.81,220,261.63,329.63]},{root:174.61,tones:[174.61,220,261.63,293.66,349.23]},{root:98,tones:[98,196,246.94,293.66,392]}];
+const STEP_DUR=60/72/2; /* 8th notes @72bpm */
+let musicTimer=null,musicStep=0,nextStepTime=0,melodyIdx=2;
+function moodFactor(){return currentMood==="exam"?.38:currentMood==="focus"?.55:1}
+function applyMusicVolume(){if(!audioCtx||!musicBus)return;const v=((DB.settings.musicVol==null?55:DB.settings.musicVol)/100);const target=DB.settings.music?v*.5*moodFactor():0;musicBus.gain.setTargetAtTime(target,audioCtx.currentTime,.25)}
+function setMood(m){const changed=m!==currentMood;currentMood=m;if(changed)applyMusicVolume()}
+function schedulePad(chord,t){chord.tones.forEach((f,i)=>{tone(f,{bus:"music",type:i<2?"sine":"triangle",vol:i<2?.020:.012,dur:STEP_DUR*16+1.2,attack:1.4,when:t})});
+ tone(chord.root/2,{bus:"music",type:"sine",vol:.045,dur:STEP_DUR*16,attack:.25,when:t})}
+function schedulePluck(freq,t,vol){tone(freq,{bus:"music",type:"sine",vol:vol,dur:1.3,attack:.006,when:t,harm:true,echo:true})}
+function scheduleStep(s,t){
+ const bar=Math.floor(s/16)%4,chord=CHORDS[bar],inBar=s%16;
+ if(inBar===0)schedulePad(chord,t);
+ const tones2=chord.tones.map(f=>f*2);
+ if(currentMood==="focus"){
+   if(inBar%4===0)schedulePluck(tones2[inBar===0?0:inBar===4?2:1],t,.020);
+   if(inBar===8){melodyIdx=Math.max(0,Math.min(tones2.length-1,melodyIdx+(Math.random()<.5?-1:1)));schedulePluck(tones2[melodyIdx],t,.030)}
+ }else if(currentMood==="exam"){
+   if(inBar===0||inBar===10)schedulePluck(tones2[melodyIdx],t,.024);
+ }else{
+   const pat=[0,3,6,10,12];
+   if(pat.indexOf(inBar)>=0){const stepMove=Math.random()<.42?(Math.random()<.5?-1:1):0;melodyIdx=Math.max(0,Math.min(tones2.length-1,melodyIdx+stepMove));schedulePluck(tones2[melodyIdx]*(Math.random()<.18?2:1),t,.042)}
+ }
+}
+function schedulerTick(){if(!DB.settings.music){stopMusic();return}
+ if(document.hidden)return;
+ scheduleStep(musicStep,audioCtx.currentTime+.06);musicStep++}
+function startMusic(){if(musicTimer||!DB.settings.music)return;if(!ensureAudio())return;applyMusicVolume();
+ musicStep=0;musicTimer=setInterval(schedulerTick,Math.round(STEP_DUR*1000))}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(audioCtx&&musicBus)musicBus.gain.setTargetAtTime(0,audioCtx.currentTime,.15)}
+function ensureMusicGesture(){const h=()=>{if(DB.settings.music)startMusic()};document.addEventListener("pointerdown",h,{once:true});document.addEventListener("keydown",h,{once:true})}
+/* ---- Animated starfield background ---- */
+function initBg(){const cv=$("bgCanvas");if(!cv)return;let g2;try{g2=cv.getContext("2d")}catch(e){return}if(!g2)return;let W=0,H=0,parts=[];
+function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;parts=[];for(let i=0;i<70;i++)parts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,s:Math.random()*.35+.08,c:["#62e9ed","#ffd166","#ff75a8","#a18cff","#ffffff"][Math.floor(Math.random()*5)],tw:Math.random()*6.28})}
+resize();window.addEventListener("resize",resize);
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function frame(t){g2.clearRect(0,0,W,H);for(const p of parts){g2.globalAlpha=Math.max(.08,.4+.3*Math.sin(t/900+p.tw));g2.fillStyle=p.c;g2.beginPath();g2.arc(p.x,p.y,p.r,0,7);g2.fill();if(!reduce&&!document.hidden){p.y-=p.s;if(p.y<-6){p.y=H+6;p.x=Math.random()*W}}}g2.globalAlpha=1;if(!reduce)requestAnimationFrame(frame)}
+if(reduce)frame(0);else requestAnimationFrame(frame)}
+function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#62e9ed","#ffd166","#ff75a8","#78e6a7","#a18cff"];for(let i=0;i<(n||36);i++){const el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%5];el.style.animationDuration=(1.6+Math.random()*1.4)+"s";el.style.animationDelay=(Math.random()*.4)+"s";el.style.transform="rotate("+Math.random()*180+"deg)";document.body.appendChild(el);setTimeout(()=>el.remove(),3800)}}
+/* ================= Storage & Profile ================= */
+const DB_KEY="digitalHeroes_v3";
+function blankProfile(name,avatar,grade,school){return{id:"p"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name:name||"بطل",avatar:avatar||"🤖",grade:grade||"ثالثة إعدادي",school:school||"",createdAt:todayStr(),xp:0,missions:{},examBest:0,examsTaken:0,finalBest:0,finalAttempts:0,dailyDone:{},dailyDate:"",dailyScore:0,stats:{answered:0,correct:0,bestCombo:0},streakDays:0,lastPlayed:"",freePlay:false,mistakes:[],frame:"none"}}
+let DB={profiles:[],activeId:null,attempts:[],settings:{sound:true,music:true,musicVol:55,examType:"mixed",adminPin:"1234"}};
+function loadDB(){try{const raw=localStorage.getItem(DB_KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.profiles)){DB=d}}}catch(e){}
+if(!DB.settings)DB.settings={};if(DB.settings.sound===undefined)DB.settings.sound=true;if(DB.settings.music===undefined)DB.settings.music=true;if(!DB.settings.examType)DB.settings.examType="mixed";if(!DB.settings.adminPin)DB.settings.adminPin="1234";if(DB.settings.musicVol==null)DB.settings.musicVol=55;
+if(!Array.isArray(DB.attempts))DB.attempts=[];
+DB.profiles.forEach(p=>{if(p.finalBest===undefined)p.finalBest=0;if(p.finalAttempts===undefined)p.finalAttempts=0;if(!Array.isArray(p.mistakes))p.mistakes=[];if(!p.frame)p.frame="none";if(p.frame==="rainbow")p.frame="turquoise"})}
+let saveWarned=false;
+function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(DB))}catch(e){if(!saveWarned){saveWarned=true;toast("تنبيه: التقدم محفوظ خلال الجلسة الحالية فقط في هذا المتصفح.")}}queueStudentSync()}
+function prof(){return DB.profiles.find(p=>p.id===DB.activeId)||DB.profiles[0]||null}
+function levelOf(xp){let i=0;for(let k=0;k<LEVELS.length;k++)if(xp>=LEVELS[k].xp)i=k;const cur=LEVELS[i],next=LEVELS[i+1]||null;const pct=next?Math.min(100,Math.round((xp-cur.xp)/(next.xp-cur.xp)*100)):100;return{idx:i,title:cur.title,next:next?next.xp:null,pct:next?pct:100}}
+function totalStars(p){return Object.values(p.missions||{}).reduce((s,m)=>s+(m.stars||0),0)}
+function doneCount(p){return Object.keys(p.missions||{}).length}
+function touchStreak(p){const t=todayStr();if(p.lastPlayed===t)return;if(p.lastPlayed===dateAdd(t,-1))p.streakDays=(p.streakDays||0)+1;else p.streakDays=1;p.lastPlayed=t}
+function badgesOf(p){const done=doneCount(p);const st=p.stats||{answered:0,correct:0,bestCombo:0};
+const perfect=Object.values(p.missions||{}).some(m=>m.stars===3);
+const unit1=[0,1,2,3,4].every(i=>p.missions[i]);
+return[
+{id:"first",icon:"🐾",name:"أول خطوة",desc:"أكمل مهمة واحدة",got:done>=1},
+{id:"xp500",icon:"⭐",name:"نجم صاعد",desc:"اجمع 500 XP",got:p.xp>=500},
+{id:"perfect",icon:"💯",name:"علامة كاملة",desc:"3 نجوم في أي مهمة",got:perfect},
+{id:"u1",icon:"🏅",name:"بطل الوحدة الأولى",desc:"أكمل مهمات الوحدة الأولى الخمس",got:unit1},
+{id:"sharp",icon:"🎯",name:"قناص",desc:"أجب صح على 25 سؤالاً",got:st.correct>=25},
+{id:"combo",icon:"🔥",name:"لا يتوقف",desc:"5 إجابات صحيحة متتالية",got:st.bestCombo>=5},
+{id:"exam",icon:"🎓",name:"متفوق الامتحان",desc:"80% أو أكثر في امتحان شامل",got:p.examBest>=80},
+{id:"streak",icon:"📅",name:"منضبط",desc:"سلسلة 3 أيام متتالية",got:(p.streakDays||0)>=3},
+{id:"daily",icon:"🌟",name:"نجم اليوم",desc:"3 أيام تحدٍّ مختلف",got:Object.keys(p.dailyDone||{}).length>=3},
+{id:"champ",icon:"👑",name:"بطل العالم الرقمي",desc:"أكمل مهمات المنهج التسع كلها",got:done>=9},
+{id:"final",icon:"🏆",name:"خريج الامتحان النهائي",desc:"اجتز الامتحان النهائي الشامل (60%+)",got:(p.finalBest||0)>=60}]}
+/* ================= Navigation ================= */
+function show(view){if(view!=="game")setMood("calm");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const el=$("view-"+view);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function renderHeader(){const p=prof();$("topbar").style.display=p?"flex":"none";if(!p)return;const lv=levelOf(p.xp);$("hXp").textContent=p.xp;$("hStars").textContent=totalStars(p);$("hStreak").textContent=p.streakDays||0;$("hAvatar").textContent=p.avatar;$("hAvatar").className="av "+frameClass(p);$("hName").textContent=p.name;$("hLevel").textContent=lv.title;$("soundBtn").textContent=DB.settings.sound?"🔊":"🔇";const mb=$("musicBtn");if(mb){mb.textContent=DB.settings.music?"🎵":"🔇";mb.classList.toggle("off",!DB.settings.music)}const pending=(DB.attempts||[]).filter(a=>!a.reviewed).length;const ab=$("adminBadge");if(ab){ab.textContent=pending;ab.style.display=pending?"grid":"none"}const ft=$("freeToggle");if(ft)ft.checked=!!p.freePlay}
+function unlocked(p,i){if(i===0)return true;if(p.freePlay)return true;return !!p.missions[i-1]}
+function finalUnlocked(p){return !!(p&&(p.freePlay||doneCount(p)>=9))}
+function qCategory(q){return q&&q.code?"عملي":"نظري"}
+function allQuestionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach((q,qi)=>pool.push({q,mi,qi}))});return pool}
+function tagOrigins(items){return items.map(x=>{if(x&&x.q){const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c}return x})}
+function nextMissionIdx(p){for(let i=0;i<MISSIONS.length;i++)if(!p.missions[i])return i;return MISSIONS.length-1}
+/* ================= Home ================= */
+function renderHome(){const p=prof();if(!p)return;renderHeader();
+$("heroTitle").textContent="أهلاً يا "+p.name+"! مستعد تكمل؟ 🚀";
+const done=doneCount(p),pct=Math.round(done/MISSIONS.length*100);
+$("overallBar").style.width=pct+"%";$("overallPct").textContent=pct+"%";
+$("overallText").textContent=done+" من 9 مهمات مكتملة · "+totalStars(p)+" من 27 نجمة · المستوى: "+levelOf(p.xp).title;
+const acc=p.stats.answered?Math.round(p.stats.correct/p.stats.answered*100):0;
+const cards=[["⭐",p.xp,"نقطة خبرة XP"],["🏆",levelOf(p.xp).title.replace(/^[^\s]+\s/,''),"مستواك الحالي"],["🎯",acc+"%","دقة إجاباتك"],["🔥",(p.streakDays||0)+" يوم","سلسلة الالتزام"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",done+"/9","مهمات مكتملة"]];
+$("homeStats").innerHTML=cards.map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("");
+let html="";
+[1,2].forEach(u=>{const list=MISSIONS.map((m,i)=>({m,i})).filter(x=>x.m.unit===u);
+html+=`<div class="unitbanner ${u===2?"u2":""}"><div class="uic">${u===1?"🤖":"🛡️"}</div><div><h3>الوحدة ${u===1?"الأولى":"الثانية"}: ${u===1?"الذكاء الاصطناعي ولغات البرمجة":"الذكاء الاصطناعي والأمن السيبراني"}</h3><p>${list.length} دروس · ${list.reduce((s,x)=>s+x.m.qs.length,0)} سؤالاً وتحدياً تفاعلياً</p></div></div><div class="missions">`;
+list.forEach(({m,i})=>{html+=missionCard(p,m,i)});html+="</div>"});
+$("unitsWrap").innerHTML=html;
+const et=DB.settings.examType||"mixed";
+document.querySelectorAll("#examTypeChips .typechip").forEach(c=>c.classList.toggle("sel",c.dataset.type===et));
+const etInfo={mixed:["امتحان السرعة: 20 سؤالاً من المنهج كله","مختلط: أسئلة نظرية وأسئلة كود من كل الدروس. أفضل نتيجة لك: "+(p.examBest||0)+"%"],
+theory:["امتحان نظري: 20 سؤال مفاهيم وتعريفات","أسئلة نظرية فقط (تعريفات ومفاهيم وصح/خطأ وترتيب ومطابقة) من غير أسئلة كود."],
+practical:["امتحان عملي: 15 تحدي كود Python","أسئلة كود بايثون فقط: توقّع الناتج واكتشاف الأخطاء من كل دروس البرمجة."]};
+if($("examTitle"))$("examTitle").textContent=etInfo[et][0];
+$("examDesc").textContent=etInfo[et][1]+" في مؤقّت 15 دقيقة، وبعدها هتشوف تقديرك ومراجعة أخطاءك. نتيجتك بتتسجل وتوصل لوحة الأدمن للمراجعة.";
+const finOpen=finalUnlocked(p);
+$("finalWrap").innerHTML=`<div class="finalcard ${finOpen?"":"locked"}"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+<div style="flex:1;min-width:260px"><div class="eyebrow" style="color:var(--gold)">🏆 المستوى الأخير · البوس النهائي</div>
+<h3>الامتحان النهائي الشامل للمنهج كله</h3>
+<p>${finOpen?("خلصت المنهج كله يا "+esc(p.name)+"! الامتحان النهائي ده <b>30 سؤالاً</b>: <b>18 نظرياً (60%)</b> و<b>12 عملياً (كود)</b>، في 20 دقيقة. اجتيازه (60%+) يأكد إنك جاهز للامتحان الحقيقي، ونتيجتك بتروح للأدمن للمراجعة. أفضل نتيجة لك: <b>"+(p.finalBest||0)+"%</b> من "+(p.finalAttempts||0)+" محاولة."):
+("اقفل المهمات التسع كلهم الأول وبعدين المستوى الأخير ده هيتفتح: امتحان شامل <b>30 سؤالاً</b> (18 نظري 60% + 12 عملي كود) في 20 دقيقة عشان تتأكد إن المنهج كله زي الفل. فاضل لك <b>"+(9-doneCount(p))+"</b> مهمة.")}</p></div>
+<button class="btn pink" data-action="final" ${finOpen?"":"disabled"}>${finOpen?"دخول الامتحان النهائي 🏆":"🔒 مقفول — أكمل المنهج"}</button></div></div>`;
+const sorted=[...DB.profiles].sort((a,b)=>(b.xp-a.xp)||(totalStars(b)-totalStars(a)));
+$("leaderWrap").innerHTML=sorted.map((pr,ix)=>{const medal=ix===0?"🥇":ix===1?"🥈":ix===2?"🥉":String(ix+1);const me=pr.id===p.id;
+return `<div class="rankrow ${me?"me":""}"><span class="rk">${medal}</span><span class="av ${frameClass(pr)}">${esc(pr.avatar)}</span><div style="flex:1;min-width:150px"><b>${esc(pr.name)}${me?' <span class="tag gold" style="font-size:11px">ده أنت!</span>':""}</b><div class="muted" style="font-size:12px">${esc(levelOf(pr.xp).title)} · 🗺️ ${doneCount(pr)}/9 · 🏆 نهائي ${(pr.finalBest||0)}%</div></div><b style="color:var(--gold)">${pr.xp} XP</b><span style="color:var(--gold)">⭐ ${totalStars(pr)}</span></div>`}).join("")+(DB.profiles.length<2?`<div class="muted" style="margin-top:8px;font-size:12.5px">اعمل ملف تاني لأخوك أو زميلك من البروفايل ونافسوا بعض على الصدارة! 👥</div>`:"");
+if(CLOUD_CONFIG.enabled&&CLOUD_CONFIG.url)loadCloudLeaderboard();
+const t=todayStr(),dailyDone=p.dailyDone&&p.dailyDone[t];
+$("dailyBtn").textContent=dailyDone?("أنجزت تحدي اليوم ✓ ("+p.dailyScore+"/5)"):("العب تحدي اليوم ⚡");
+$("dailyBtn").disabled=false;
+const mc=(p.mistakes||[]).length;const mb=$("mistakesBtn");if(mb){mb.disabled=mc===0;mb.textContent=mc?("افتح الدفتر 📓 ("+mc+")"):"الدفتر فاضي ✓"}
+const md=$("mistakesDesc");if(md&&mc)md.innerHTML="عندك <b>"+mc+"</b> سؤالاً في الدفتر من الأسئلة اللي غلطت فيها. جاوبهم صح ويتشالوا واحد واحد لحد ما الدفتر يفضى!";
+$("freeToggle").checked=!!p.freePlay;
+}
+function missionCard(p,m,i){const un=unlocked(p,i);const rec=p.missions[i];const stars=rec?rec.stars:0;
+const starsHtml=[1,2,3].map(s=>`<span class="${s<=stars?"":"off"}">★</span>`).join("");
+const meta=rec?`أفضل نتيجة: ${rec.correct}/${rec.total} (${rec.pct}%)`:`${m.qs.length} تحديات`;
+return `<article class="mission ${un?"":"locked"}">
+${un?"":`<span class="lockbadge">🔒 أكمل المهمة ${i} أولاً</span>`}
+<div class="icon" style="border-color:${m.color}55;background:${m.color}1a">${m.icon}</div>
+<div class="eyebrow" style="color:${m.color}">الدرس ${m.id} · الوحدة ${m.unit===1?"الأولى":"الثانية"}</div>
+<h4>${esc(m.title)}</h4><p>${esc(m.desc)}</p>
+<div class="meta"><span>🎯 ${esc(meta)}</span><span class="stars">${starsHtml}</span></div>
+${rec?`<div class="progressline" style="margin-top:8px"><i style="width:${rec.pct}%"></i></div>`:""}
+<div class="actionsrow"><button class="btn small" data-action="play" data-i="${i}" ${un?"":"disabled"}>${rec?"العب مرة تانية ↻":"ابدأ اللعب ←"}</button><button class="btn small secondary" data-action="learn" data-i="${i}" ${un?"":"disabled"}>📘 اتعلم</button></div>
+</article>`}
+/* ================= Learn ================= */
+function renderLearn(i){const p=prof();const m=MISSIONS[i];if(!p||!m)return;if(!unlocked(p,i)){toast("🔒 دي مهمة مقفولة: أكّمل المهمة اللي قبلها أو شغّل «العب بحرية»");return}
+$("learnCard").innerHTML=`
+<div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag" style="border-color:${m.color}66;color:${m.color}">${m.icon} الدرس ${m.id} · ${m.unit===1?"الوحدة الأولى":"الوحدة الثانية"}</span></div>
+<div style="font-size:44px">${m.icon}</div>
+<h2 style="margin:4px 0 2px;font-size:clamp(21px,4vw,28px)">${esc(m.title)}</h2>
+<div class="muted" dir="ltr" style="text-align:right;font-size:13px">${esc(m.en)}</div>
+<div class="eyebrow" style="margin-top:14px">📘 ملخص الدرس في دقائق (من الكتاب)</div>
+<div class="learnpts">${m.learn.map(x=>`<div class="learnpt"><span class="ck">✓</span><span>${x}</span></div>`).join("")}</div>
+<div class="eyebrow">🔑 مصطلحات لازم تعرفها</div>
+<div class="gloss">${m.terms.map(t=>`<span class="glosschip"><b dir="ltr">${esc(t[0])}</b> = ${esc(t[1])}</span>`).join("")}</div>
+<div class="summary" style="margin:14px 0 0">🎯 المهمة دي فيها <b>${m.qs.length} تحديات</b> من نوع أسئلة اختيار من متعدد، صح/خطأ، رتّب الخطوات، وطابِق المصطلحات. كل إجابة صحيحة بتديلك XP وبتزود الكومبو 🔥.</div>
+<div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap"><button class="btn" data-action="play" data-i="${i}" style="flex:1">يلا نلعب! ⚡</button><button class="btn secondary" data-action="home">رجوع للخريطة</button></div>`;
+show("learn")}
+/* ================= Quiz Engine ================= */
+let Q=null;
+function prepareQuestions(list,seedRng){return list.map(q=>{const c=clone(q);
+if(c.t==="match"){c.lefts=shuffle(c.pairs.map(p=>p[0]),seedRng);c.rights=shuffle(c.pairs.map(p=>p[1]),seedRng);c.matched={};c.mistakes=0}
+else if(c.t==="order"){c.pool=shuffle(c.steps,seedRng);c.selected=[]}
+else{c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
+return c})}
+function correctTextOf(q){if(q.t==="match")return q.pairs.map(p=>p[0]+" ← "+p[1]).join("؛ ");if(q.t==="order")return q.steps.join(" ← ");return q.opts[q.a]}
+function questionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach((q,qi)=>{if(q.t==="mcq"||q.t==="tf")pool.push({q,mi,qi})})});return pool}
+function startQuiz(cfg){const p=prof();if(!p)return;stopTimer();
+let rng=null;
+if(cfg.kind==="daily")rng=mulberry32(hashSeed("daily-"+todayStr()));
+let questions;
+if(cfg.kind==="mission"){questions=clone(MISSIONS[cfg.missionIdx].qs);questions.forEach((qq,qi)=>{qq._mi=cfg.missionIdx;qq._qi=qi})}
+else if(cfg.kind==="exam"){const et=DB.settings.examType||"mixed";let pool=questionPool();
+if(et==="theory")pool=pool.filter(x=>!x.q.code);else if(et==="practical")pool=pool.filter(x=>!!x.q.code);
+const size=et==="practical"?15:20;questions=tagOrigins(shuffle(pool).slice(0,size))}
+else if(cfg.kind==="final"){const all=allQuestionPool();const theory=shuffle(all.filter(x=>!x.q.code)).slice(0,18);const practical=shuffle(all.filter(x=>!!x.q.code)).slice(0,12);let picked=theory.concat(practical);if(picked.length<30){const rest=shuffle(all.filter(x=>!picked.includes(x))).slice(0,30-picked.length);picked=picked.concat(rest)}questions=tagOrigins(shuffle(picked))}
+else if(cfg.kind==="daily"){const pool=shuffle(questionPool(),rng).slice(0,5);questions=tagOrigins(pool)}
+else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi]&&MISSIONS[mk.mi].qs[mk.qi]);questions=shuffle(ms).slice(0,20).map(mk=>{const c=clone(MISSIONS[mk.mi].qs[mk.qi]);c._mi=mk.mi;c._qi=mk.qi;return c});if(!questions.length){toast("📓 دفتر الأخطاء فاضي دلوقتي.. اغلط في أي مهمة وارجع راجعها هنا");return}}
+Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1,firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:0,timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null};
+setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":cfg.kind==="review"?"focus":"focus");show("game");renderQuestion()}
+function qTimeLimit(q){return(q.t==="order"||q.t==="match")?70:45}
+function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;const isExam=Q.kind==="exam"||Q.kind==="final";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
+const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
+Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound()}const wrap=$("timerWrap");
+if(isExam){const s=Math.ceil(remain/1000);if(txt)txt.textContent="⏱️ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(remain<=0){stopTimer();submitAnswer(false,"انتهى وقت الامتحان",true)}return}
+const total=qTimeLimit(q)*1000;const pct=Math.round(remain/total*100);bar.style.width=pct+"%";if(txt)txt.textContent="⏱️ "+Math.ceil(remain/1000)+" ث";
+if(wrap)wrap.classList.toggle("low",remain<10000);
+if(remain<=0){stopTimer();submitAnswer(false,"⏰ خلص الوقت!",true)}},200)}
+function stopTimer(){if(Q&&Q.timerId){clearInterval(Q.timerId);Q.timerId=null}}
+function renderQuestion(){const p=prof();const q=Q.list[Q.idx];const total=Q.list.length;Q.locked=false;Q.hintUsed=false;Q.matchSelLeft=null;Q.matchSelRight=null;
+const m=Q.missionIdx!=null?MISSIONS[Q.missionIdx]:null;
+const title=Q.kind==="mission"?(m.icon+" "+m.title):Q.kind==="final"?"🏆 الامتحان النهائي الشامل":Q.kind==="exam"?"📝 امتحان تدريبي":Q.kind==="review"?"📓 دفتر الأخطاء":"🌟 تحدي اليوم";
+const dots=Q.list.map((_,k)=>`<i class="${k<Q.idx?"done":k===Q.idx?"now":""}"></i>`).join("");
+let body="";
+if(q.code)body+=`<pre class="code">${esc(q.code)}</pre>`;
+if(q.table)body+=q.table;
+body+=`<div class="question">${q.q}</div>`;
+if(q.t==="mcq"||q.t==="tf"){
+body+=`<div class="options">${q.displayOpts.map((o,j)=>`<button class="option" data-action="opt" data-j="${j}"><span class="letter">${["أ","ب","ج","د"][j]||"•"}</span>${esc(o.txt)}</button>`).join("")}</div>`}
+else if(q.t==="order"){
+body+=`<div class="muted" style="margin-bottom:7px">اضغط الخطوات من القائمة بالترتيب الصحيح، وضغط أي خطوة مختارة يرجعها مكانها:</div>
+<div class="orderans" id="orderAns">${q.selected.length?q.selected.map((s,k)=>`<button class="chip inans" data-action="order-remove" data-k="${k}"><span class="num">${k+1}</span>${esc(s)}</button>`).join(""):`<span class="muted">لسه مخترتش حاجة…</span>`}</div>
+<div class="orderpool">${q.pool.map((s,k)=>`<button class="chip" data-action="order-add" data-k="${k}">${esc(s)}</button>`).join("")}</div>
+<div style="margin-top:10px"><button class="btn small" id="orderCheck" data-action="order-check" ${q.selected.length===q.steps.length?"":"disabled"}>تأكيد الترتيب ✓</button></div>`}
+else if(q.t==="match"){
+body+=`<div class="muted" style="margin-bottom:9px">اضغط مصطلح من الشمال وبعدين معناه الصحيح من اليمين. أي غلطة هتقلل فرصة العلامة الكاملة:</div>
+<div class="matchcols"><div class="matchcol">${q.lefts.map((l,j)=>{const done=q.matched[l];return `<button class="matchbtn ${done?"matched":""} ${Q.matchSelLeft===l?"sel":""}" data-action="match-left" data-v="${esc(l)}" ${done||Q.locked?"disabled":""}>${esc(l)}</button>`}).join("")}</div>
+<div class="matchcol">${q.rights.map((r,j)=>{const done=Object.values(q.matched).includes(r);return `<button class="matchbtn ${done?"matched":""} ${Q.matchSelRight===r?"sel":""}" data-action="match-right" data-v="${esc(r)}" ${done||Q.locked?"disabled":""}>${esc(r)}</button>`}).join("")}</div></div>`}
+$("gameCard").innerHTML=`
+<div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
+<div class="timerwrap" id="timerWrap"><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
+<div class="stepdots">${dots}</div>
+<div id="mascotLine"><div class="story"><span class="who">🤖 زيرو:</span> ${q.story||""}</div></div>
+${body}
+<div id="feedback" class="feedback" aria-live="polite"></div>
+<div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">خروج ✕</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
+startTimerIfNeeded();const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
+function startTimerIfNeeded(){if(Q.kind!=="exam"||true)startTimer()}
+function calcPoints(isCorrect){if(!isCorrect)return 0;const isTimed=Q.kind==="exam"||Q.kind==="final";const base=isTimed?60:100;const remainFrac=(isTimed||!Q.deadline)?0:Math.max(0,Math.min(1,(Q.deadline-Date.now())/(qTimeLimit(Q.list[Q.idx])*1000)));let pts=base+Math.round(remainFrac*50);if(Q.combo>=2)pts+=Math.min(40,(Q.combo-1)*10);if(Q.hintUsed)pts=Math.round(pts/2);pts=Math.round(pts*Q.replayFactor);return Math.max(10,pts)}
+function flyXP(txt,x,y){const el=document.createElement("div");el.className="xpfly";el.textContent=txt;el.style.left=(x||window.innerWidth/2-30)+"px";el.style.top=(y||window.innerHeight/2)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}
+function submitAnswer(isCorrect,chosenText,timedOut){if(!Q||Q.locked)return;Q.locked=true;stopTimer();const q=Q.list[Q.idx];const p=prof();
+let pts=0;
+if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();confetti(12);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;flyXP("+"+pts+" XP",rc?rc.left:innerWidth/2,rc?rc.top-10:innerHeight/2)}
+else{Q.combo=0;sfxWrong()}
+if(p){p.stats.answered++;if(isCorrect)p.stats.correct++;p.stats.bestCombo=Math.max(p.stats.bestCombo||0,Q.bestCombo)}
+Q.attempts.push({q,correct:isCorrect,chosen:chosenText||"—",correctText:correctTextOf(q),why:q.why,timedOut:!!timedOut,hint:Q.hintUsed});
+if(q._mi!=null&&q._qi!=null&&p){if(!Array.isArray(p.mistakes))p.mistakes=[];const ix=p.mistakes.findIndex(x=>x.mi===q._mi&&x.qi===q._qi);if(isCorrect&&Q.kind==="review"&&ix>=0)p.mistakes.splice(ix,1);else if(!isCorrect&&Q.kind!=="review"&&ix<0)p.mistakes.push({mi:q._mi,qi:q._qi})}
+document.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;const correct=q.displayOpts&&q.displayOpts[j]&&q.displayOpts[j].correct;if(correct)b.classList.add("correct");else if(b.dataset.chosen==="1")b.classList.add("wrong")});
+document.querySelectorAll(".chip,.matchbtn").forEach(b=>{b.disabled=true});
+const fb=$("feedback");fb.className="feedback show "+(isCorrect?"good":"bad");
+fb.innerHTML=(isCorrect?("🎉 إجابة مظبوطة! برافو يا "+esc(p?p.name:"بطل")+". كسبت <b>+"+pts+" XP</b>"+(Q.combo>=2?" وكومبوك وصل ×"+Q.combo+" 🔥":"")):(timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح:":"💡 مش دي المرة دي! ولا يهمك، دي إجابة الصح:"))+"<br><b>الإجابة الصحيحة:</b> "+esc(correctTextOf(q))+"<br><b>ليه؟</b> "+esc(q.why);
+const ml=$("mascotLine");if(ml)ml.innerHTML=`<div class="story"><span class="who">${isCorrect?"🤖 زيرو فرحان بيك 😄":"🤖 زيرو بيطمن عليك 🤔"}</span> ${isCorrect?"إجابة مظبوطة! كمل على كده يا بطل.":"ولا يهمك، الغلط هنا بيعلمك. ركز في «ليه؟» اللي تحت."}</div>`;
+const ct=$("comboTxt");if(ct)ct.textContent=Q.combo>=2?"🔥 كومبو ×"+Q.combo:"";
+const hb=$("hintBtn");if(hb)hb.disabled=true;
+const nb=$("nextBtn");if(nb){nb.style.display="inline-block";nb.focus({preventScroll:true})}
+if(p){touchStreak(p);saveDB();renderHeader();const pill=$("hXp");if(pill&&pill.parentElement){pill.parentElement.classList.remove("bump");void pill.parentElement.offsetWidth;pill.parentElement.classList.add("bump")}}}
+function nextQuestion(){if(!Q)return;if((Q.kind==="exam"||Q.kind==="final")&&Date.now()>Q.examDeadline){finishQuiz();return}if(Q.idx<Q.list.length-1){Q.idx++;renderQuestion()}else finishQuiz()}
+function finishQuiz(){stopTimer();const p=prof();if(!p)return;touchStreak(p);
+const total=Q.list.length;const pct=total?Math.round(Q.correct/total*100):0;
+const stars=pct===100?3:pct>=70?2:1;
+let extraLine="",gradeLine="";
+const lvBefore=levelOf(Q.xpBefore),lvAfter=levelOf(p.xp);
+let title,icon;
+if(Q.kind==="mission"){const m=MISSIONS[Q.missionIdx];const prev=p.missions[Q.missionIdx];
+if(!prev||pct>prev.pct)p.missions[Q.missionIdx]={correct:Q.correct,total,pct,stars:Math.max(prev?prev.stars:0,stars),ts:todayStr()};
+icon=pct===100?"🏆":pct>=70?"🎖️":"🌟";
+title=pct===100?"يا سلام يا بطل! علامة كاملة!":pct>=70?"شغل ممتاز!":"محاولة حلوة.. وكل محاولة بتعلمك!";
+extraLine="⭐ نجوم المهمة: <b>"+Math.max(prev?prev.stars:0,stars)+" من 3</b>"+(Q.replayFactor<1?"<br>↻ دي إعادة لعب: النقاط 25% من الأصل عشان متتضاعفش (نقاط تدريب).":"");
+gradeLine=m.title}
+else if(Q.kind==="final"){p.finalAttempts=(p.finalAttempts||0)+1;p.finalBest=Math.max(p.finalBest||0,pct);
+icon=pct>=85?"🏆":pct>=70?"🎖️":pct>=60?"🌟":"📚";
+title=pct>=60?"🎉 ناجح في الامتحان النهائي! المنهج كله زي الفل":"محاولة قوية! راجع أخطاءك وجرب تاني";
+const fgrade=pct>=85?"ممتاز":pct>=70?"جيد جداً":pct>=60?"ناجح":"يحتاج إعادة";
+extraLine="📊 <b>نتيجتك النهائية: "+fgrade+"</b> ("+pct+"%) · أفضل نتيجة نهائية لك: "+p.finalBest+"%<br>📬 <b>تم إرسال نتيجتك إلى لوحة الأدمن</b> للمراجعة والتأكيد.";
+gradeLine="الامتحان النهائي الشامل (18 نظري + 12 عملي)"}
+else if(Q.kind==="exam"){p.examsTaken=(p.examsTaken||0)+1;p.examBest=Math.max(p.examBest||0,pct);
+icon=pct>=85?"🏆":pct>=70?"🎖️":pct>=50?"🌟":"📚";
+title=pct>=85?"ممتاز! جاهز للامتحان 🎓":pct>=70?"جيد جداً! قربت توصل":pct>=50?"محاولة كويسة، راجع أخطاءك":"بداية طيبة.. الاختبار هو أفضل مدرس!";
+const grade=pct>=85?"ممتاز":pct>=70?"جيد جداً":pct>=50?"جيد":"يحتاج مراجعة";
+extraLine="📊 <b>تقديرك: "+grade+"</b> ("+pct+"%) · أفضل نتيجة امتحان لك: "+p.examBest+"%<br>📬 تم إرسال نتيجتك إلى لوحة الأدمن للمراجعة.";
+gradeLine="امتحان شامل من المنهج كله"}
+else if(Q.kind==="review"){const before=Q.mistakesBefore||0;const remain=(p.mistakes||[]).length;const mastered=Math.max(0,before-remain);
+icon=remain===0?"🏆":"📓";title=remain===0?"الدفتر بقى فاضي! أتقنت كل أخطاءك 🎉":"برافو! كمل تصفية الدفتر";
+extraLine="📓 أتقنت <b>"+mastered+"</b> سؤالاً في الجولة دي · المتبقي في الدفتر: <b>"+remain+"</b>"+(remain?"<br>ارجع العبهم تاني لحد ما يتصفروا خالص!":"");
+gradeLine="مراجعة دفتر الأخطاء"}
+else{const t=todayStr();const firstToday=!p.dailyDone[t];p.dailyDone[t]=60;const isFirst=firstToday;const dayCount=Object.keys(p.dailyDone).length;
+if(isFirst){p.xp+=200;Q.earned+=200}
+icon=pct===100?"🏆":"🌟";title=pct>=80?"تحدي اليوم اتكسر! 🌟":"أحسنت! بكره تحدي جديد";
+extraLine=firstToday?"🎁 مكافأة إكمال تحدي اليوم: <b>+200 XP</b> · أيام التحدي المكتملة: <b>"+dayCount+"</b>":"أنجزت تحدي اليوم قبل كده النهاردة، المكافأة بتتاخد مرة واحدة في اليوم.";
+gradeLine="تحدي اليوم"}
+const wrongs=Q.attempts.filter(a=>!a.correct);
+const reviewHtml=wrongs.length?`<div style="text-align:right;max-width:640px;margin:16px auto 0"><h3 style="text-align:right">🔍 راجع أخطاءك وتعلم منها</h3>${wrongs.map(a=>`<div class="reviewitem"><b>${esc(a.q.q)}</b><br><span class="yours">إجابتك: ${esc(a.chosen)}</span><br><span class="corr">الصح: ${esc(a.correctText)}</span><br><span class="muted">${esc(a.why)}</span></div>`).join("")}</div>`:`<div class="summary" style="max-width:640px;margin:16px auto 0;text-align:center">🎉 مفيش أخطاء! إجاباتك كلها صحيحة.</div>`;
+lastRewardCtx={available:!!Q.firstCompletion,claimed:false,missionIdx:Q.missionIdx};
+if(Q.kind==="exam"||Q.kind==="final"){const att={id:"a"+Date.now()+"_"+Math.random().toString(36).slice(2,6),profileId:p.id,name:p.name,avatar:p.avatar,grade:p.grade,school:p.school,kind:Q.kind,examType:Q.kind==="final"?"نهائي شامل (60% نظري)":({mixed:"مختلط",theory:"نظري",practical:"عملي"}[DB.settings.examType]||"مختلط"),date:todayStr(),time:new Date().toLocaleTimeString("ar-EG"),score:Q.correct,total:total,pct:pct,xp:Q.earned,durationSec:Math.round((Date.now()-Q.started)/1000),reviewed:false,adminScore:null,adminNote:"",answers:Q.attempts.map(a=>({q:a.q.q,code:a.q.code||"",category:qCategory(a.q),chosen:a.chosen,correctText:a.correctText,correct:!!a.correct,why:a.why}))};
+DB.attempts.unshift(att);if(DB.attempts.length>600)DB.attempts.length=600;lastAttemptRef=att;syncAttempt(att)}
+saveDB();
+$("gameCard").innerHTML=`<div class="result">
+<div class="trophy">${icon}</div>
+<div class="eyebrow">${Q.kind==="mission"?"اكتملت المهمة":"انتهى التحدي"}</div>
+<h2 style="font-size:clamp(22px,4vw,30px);margin:6px 0">${esc(title)}</h2>
+<div class="resultstars">${[1,2,3].map(s=>`<span class="${s<= (Q.kind==="mission"?(p.missions[Q.missionIdx]?p.missions[Q.missionIdx].stars:stars):stars)?"":"off"}">★</span>`).join("")}</div>
+<p>«${esc(gradeLine)}» · جاوبت صح على <b>${Q.correct}</b> من <b>${total}</b> تحديات (<b>${pct}%</b>)<br>🔥 أفضل كومبو في الجولة: ×${Q.bestCombo}</p>
+<div class="summary">⭐ نقاط الجولة: <b>${Q.earned} XP</b><br>${extraLine}<br>🏅 مجموع XP الكلي: <b>${p.xp} XP</b> · المستوى: <b>${esc(levelOf(p.xp).title)}</b>${lvAfter.idx>lvBefore.idx?"<br>🚀 <b>مبروك! وصلت لمستوى جديد!</b>":""}</div>
+${reviewHtml}
+<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+<button class="btn" data-action="home">العودة لخريطة المهمات</button>
+${Q.kind==="mission"?`${Q.firstCompletion?`<button class="btn pink rewardbtn" data-action="reward">🎁 افتح صندوق المكافأة</button>`:""}<button class="btn secondary" data-action="replay">↻ إعادة المهمة</button><button class="btn pink" data-action="next-mission" ${Q.missionIdx<MISSIONS.length-1&&unlocked(p,Q.missionIdx+1)?"":"disabled"}>المهمة التالية ←</button>`:""}
+${Q.kind!=="mission"?`<button class="btn secondary" data-action="again">العب تاني</button>`:""}
+${(Q.kind==="exam"||Q.kind==="final")?`<button class="btn pink" data-action="share-result">📤 انسخ كود نتيجتي وابته للمعلم</button>`:""}
+${doneCount(p)>=9?`<button class="btn pink" data-action="cert">🎓 اطبع شهادتي</button>`:""}
+</div></div>`;
+Q=null;setMood("calm");renderHeader();confetti(pct>=70?55:28);melody();
+if(lvAfter.idx>lvBefore.idx)setTimeout(()=>toast("🎉 مستوى جديد: "+levelOf(p.xp).title+"!"),650)}
+/* ================= Profile ================= */
+function renderProfile(){const p=prof();if(!p)return;renderHeader();
+const lv=levelOf(p.xp);const acc=p.stats.answered?Math.round(p.stats.correct/p.stats.answered*100):0;
+const badges=badgesOf(p);const got=badges.filter(b=>b.got).length;
+const dailyDays=Object.keys(p.dailyDone||{}).length;
+const missionsRows=MISSIONS.map((m,i)=>{const r=p.missions[i];const un=unlocked(p,i);
+return `<div class="profrow"><span class="av">${m.icon}</span><div style="flex:1;min-width:150px"><b style="font-size:14px">${esc(m.title)}</b><div class="muted" style="font-size:12px">${un?(r?("أفضل نتيجة "+r.correct+"/"+r.total+" · "+r.pct+"% · آخر مرة "+r.ts):"لسه ملعبتش"):"🔒 مقفولة"}</div></div><span class="stars">${r?[1,2,3].map(s=>`<span class="${s<=r.stars?"":"off"}">★</span>`).join(""):""}</span></div>`}).join("");
+$("profileCard").innerHTML=`
+<div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag gold">👤 ملف البطل</span></div>
+<div class="profilehead"><div class="bigav ${frameClass(p)}">${esc(p.avatar)}</div>
+<div style="flex:1;min-width:230px"><h2 style="margin:0 0 2px;font-size:26px">${esc(p.name)}</h2>
+<div class="muted">🎒 ${esc(p.grade)}${p.school?" · 🏫 "+esc(p.school):""}<br>عضو منذ ${esc(p.createdAt)} · آخر لعب: ${p.lastPlayed||"لسه"}</div>
+<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>${esc(lv.title)}</b><span class="muted">${lv.next?("المستوى الجاي عند "+lv.next+" XP"):("أعلى مستوى!")}</span></div><div class="levelbar" style="margin-top:5px"><i style="width:${lv.pct}%"></i></div></div></div></div>
+<div class="statgrid2">
+${[["⭐",p.xp,"نقطة خبرة"],["🏆",lv.title.replace(/^[^\s]+\s/,''),"المستوى"],["🎯",acc+"%","الدقة"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",doneCount(p)+"/9","مهمات مكتملة"],["⭐",totalStars(p)+"/27","نجوم مجمعة"],["🔥",(p.streakDays||0)+" يوم","سلسلة الالتزام"],["📝",p.examBest+"%","أفضل امتحان"],["🏆",(p.finalBest||0)+"%","أفضل امتحان نهائي"]].map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}
+</div>
+<div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🏅 الشارات (${got}/${badges.length})</h3></div>
+<div class="badges">${badges.map(b=>`<div class="badge ${b.got?"":"locked"}"><div class="bi">${b.icon}</div><b>${esc(b.name)}</b><div class="bdesc">${esc(b.desc)}</div><div style="font-size:11px;margin-top:3px;color:${b.got?"var(--green)":"var(--muted)"}">${b.got?"✓ مكتسبة":"🔒 مقفولة"}</div></div>`).join("")}</div>
+<div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🗺️ إنجازات المهمات</h3></div>
+${missionsRows}
+<div id="editBox" style="display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
+<div class="field"><label for="edName">الاسم</label><input id="edName" class="inputname" maxlength="20" value="${esc(p.name)}"></div>
+<div class="field"><label>الأفاتار</label><div class="avatargrid" id="edAvatars"></div></div>
+<div class="field"><label>إطار الأفاتار (يُفتح بنقاطك ومستواك)</label><div class="typechips" id="edFrames" style="margin-top:2px"></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div class="field"><label for="edGrade">الصف الدراسي</label><select id="edGrade" class="inputname">${["أولى إعدادي","ثانية إعدادي","ثالثة إعدادي"].map(g=>`<option ${g===p.grade?"selected":""}>${g}</option>`).join("")}</select></div>
+<div class="field"><label for="edSchool">المدرسة (اختياري)</label><input id="edSchool" class="inputname" maxlength="40" value="${esc(p.school)}"></div></div>
+<button class="btn" data-action="save-edit">حفظ التعديلات ✓</button>
+</div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px">
+<button class="btn secondary small" data-action="toggle-edit">✏️ تعديل البروفايل</button>
+<button class="btn secondary small" data-action="review-start">📓 دفتر أخطائي (${(p.mistakes||[]).length})</button>
+<button class="btn secondary small" data-action="cert" ${doneCount(p)>=9?"":"disabled"}>🎓 شهادتي ${doneCount(p)>=9?"":"(أكمل المهمات التسع)"}</button>
+<button class="btn secondary small" data-action="sound">${DB.settings.sound?"🔇 كتم الصوت":"🔊 تشغيل الصوت"}</button>
+</div>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:10px 13px">
+<span>🎵 مستوى الموسيقى</span>
+<input type="range" id="musicVol" min="0" max="100" step="1" value="${DB.settings.musicVol==null?55:DB.settings.musicVol}" style="flex:1;min-width:150px" aria-label="مستوى صوت الموسيقى">
+<b id="musicVolVal" style="min-width:42px">${DB.settings.musicVol==null?55:DB.settings.musicVol}%</b>
+<button class="btn secondary small" data-action="test-sound">🔊 اختبار الصوت</button>
+<span class="muted" style="font-size:12px">الموسيقى هادية وتتغير لوحدها: أهدى في الامتحان، وأخف في اللعب</span></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">
+<button class="btn secondary small" data-action="profile-export">📤 نسخ كود تقدمي (نقلي لجهاز تاني)</button>
+<button class="btn secondary small" data-action="profile-import-toggle">📥 عندي كود تقدم.. استورده</button></div>
+<div id="profImportBox" style="display:none;margin-top:10px;background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:12px">
+<div class="muted" style="font-size:12.5px;line-height:1.8;margin-bottom:8px">الصق كود التقدم وهيتعمل ملف جديد بنفس نقاطك وإنجازاتك على الجهاز ده:</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><textarea id="profImportText" class="inputname" rows="2" style="flex:1;min-width:220px;resize:vertical" placeholder="الصق كود التقدم هنا (يبدأ بـ DHB1:)…"></textarea>
+<button class="btn small" data-action="profile-import">استيراد التقدم ✓</button></div></div>
+<div class="sectionhead" style="margin-top:24px"><h3 style="font-size:18px">👥 ملفات على هذا الجهاز (${DB.profiles.length})</h3><button class="btn small" data-action="new-profile">+ ملف جديد</button></div>
+<div id="profilesList">${DB.profiles.map(pr=>`<div class="profrow"><span class="av">${esc(pr.avatar)}</span><div style="flex:1;min-width:140px"><b>${esc(pr.name)}</b> <span class="tag" style="font-size:11px">${pr.id===p.id?"الملف الحالي":""}</span><div class="muted" style="font-size:12px">${esc(pr.grade)} · ${pr.xp} XP · ${doneCount(pr)}/9 مهمات</div></div>${pr.id!==p.id?`<button class="btn small secondary" data-action="switch-profile" data-id="${pr.id}">تبديل</button><button class="btn small secondary" data-action="delete-profile" data-id="${pr.id}">حذف</button>`:""}</div>`).join("")}</div>
+<div style="border-top:1px solid var(--line);margin-top:22px;padding-top:16px">
+<button class="btn small pink" data-action="reset-progress">↺ إعادة تعيين تقدمي (نقاطي وإنجازاتي)</button>
+<div class="muted" style="margin-top:8px;font-size:12px">الملفات والتقدم محفوظة محلياً على هذا الجهاز والمتصفح فقط.</div></div>`;
+show("profile")}
+/* Edit avatar picker */
+let editAvatar=null,editFrame="none";
+function renderFramePickers(){const p=prof();const el=$("edFrames");if(!el||!p)return;editFrame=frameUnlocked(p,p.frame||"none")?(p.frame||"none"):"none";
+el.innerHTML=FRAMES.map(f=>{const un=frameUnlocked(p,f.id);return `<button type="button" class="typechip ${f.id===editFrame?"sel":""}" data-action="pick-frame" data-frame="${f.id}" style="${un?"":"opacity:.55"}">${f.icon} ${esc(f.name)}${un?"":" 🔒 "+esc(f.reqText||"")}</button>`}).join("")}
+function renderAvatarPickers(){const p=prof();editAvatar=p?p.avatar:"🤖";renderFramePickers();
+const ob=$("obAvatars");if(ob)ob.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===(obAvatarSel||"🤖")?"sel":""}" data-action="pick-avatar" data-role="ob" data-av="${a}">${a}</button>`).join("");
+const ed=$("edAvatars");if(ed)ed.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===editAvatar?"sel":""}" data-action="pick-avatar" data-role="ed" data-av="${a}">${a}</button>`).join("")}
+let obAvatarSel="🤖";
+/* ================= Admin ================= */
+let adminUnlocked=false,adminTab="attempts",adminSearch="",adminKindF="all",adminReviewF="all";
+function pendingCount(){return (DB.attempts||[]).filter(a=>!a.reviewed).length}
+function renderAdminGate(){$("adminCard").innerHTML=`
+<div class="backrow"><button class="btn secondary small" data-action="admin-home">← رجوع</button><span class="tag gold">🔐 لوحة الأدمن / المعلم</span></div>
+<div style="text-align:center;padding:16px 4px"><div style="font-size:58px">🔐</div>
+<h2 style="margin:6px 0">منطقة المعلم فقط</h2>
+<p class="muted" style="line-height:1.9">ادخل الرقم السري عشان تشوف محاولات الامتحان النهائي والامتحانات التدريبية لكل الطلاب على الجهاز ده،<br>وتعرف إجابة مين وصلت وتقدر تصححها وتعلّم عليها.</p>
+<div style="max-width:340px;margin:16px auto 0"><label for="adminPinInput" style="font-weight:800;display:block;margin-bottom:7px;text-align:right">الرقم السري</label>
+<input id="adminPinInput" type="password" inputmode="numeric" class="inputname" placeholder="••••" style="text-align:center;font-size:20px;letter-spacing:4px">
+<button class="btn" data-action="admin-enter" style="width:100%;margin-top:11px">فتح لوحة الأدمن ✓</button>
+<div class="muted" style="font-size:12.5px;margin-top:10px">الرقم الافتراضي: <b>1234</b> — غيّره من جوه اللوحة بعد أول دخول.</div></div></div>`;
+show("admin");const pi=$("adminPinInput");if(pi)pi.focus()}
+function gradeWord(pct){return pct>=85?"ممتاز":pct>=70?"جيد جداً":pct>=60?"ناجح":pct>=50?"مقبول":"يحتاج مراجعة"}
+function renderAdminStats(){const el=$("adminStats");if(!el)return;const A=DB.attempts||[];const finals=A.filter(a=>a.kind==="final");
+const avg=A.length?Math.round(A.reduce((s,a)=>s+a.pct,0)/A.length):0;
+const topFin=finals.length?Math.max(...finals.map(a=>a.pct)):0;
+const students=new Set(A.map(a=>a.profileId)).size;
+const cards=[["📬",A.length,"كل المحاولات"],["🏆",finals.length,"امتحانات نهائية"],["🔔",pendingCount(),"بانتظار مراجعتك"],["👥",students,"طالب له محاولات"],["📊",avg+"%","متوسط الدرجات"],["⭐",topFin+"%","أعلى نهائي"]];
+el.innerHTML=cards.map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}
+function renderPending(){const el=$("adminPending");if(!el)return;const pend=(DB.attempts||[]).filter(a=>!a.reviewed);
+el.innerHTML=pend.length?`<div class="attempt pending" style="margin-bottom:12px"><b>🔔 تنبيه: ${pend.length} محاولة جديدة لم تُراجَع بعد</b><div style="margin-top:7px;line-height:2">${pend.slice(0,8).map(a=>`<div>${esc(a.avatar)} <b>${esc(a.name)}</b> — ${a.kind==="final"?"🏆 امتحان نهائي":"📝 امتحان تدريبي ("+esc(a.examType)+")"} · ${esc(a.date)} ${esc(a.time)} · <b>${a.pct}%</b></div>`).join("")}${pend.length>8?`<div class="muted">و${pend.length-8} محاولات تانية…</div>`:""}</div><button class="btn small" style="margin-top:8px" data-action="att-pending-filter">عرض المحاولات المعلقة ←</button></div>`:`<div class="attempt" style="margin-bottom:12px">✅ كل المحاولات اتُراجعت خلاص، مفيش حاجة معلقة.</div>`}
+function filteredAttempts(){let list=(DB.attempts||[]).slice();
+if(adminKindF==="final")list=list.filter(a=>a.kind==="final");else if(adminKindF==="exam")list=list.filter(a=>a.kind==="exam");
+if(adminReviewF==="pending")list=list.filter(a=>!a.reviewed);else if(adminReviewF==="reviewed")list=list.filter(a=>a.reviewed);
+const q=(adminSearch||"").trim();if(q)list=list.filter(a=>(a.name+" "+(a.school||"")+" "+(a.grade||"")).includes(q));
+return list}
+function renderAttemptList(){const el=$("adminList");if(!el)return;const list=filteredAttempts();
+if(!list.length){el.innerHTML=`<div class="attempt" style="text-align:center;color:var(--muted)">مفيش محاولات مطابقة. لسه الطلاب محلوا الامتحان النهائي أو امتحاناً تدريبياً.</div>`;return}
+el.innerHTML=list.map(a=>{const effScore=a.adminScore!=null?a.adminScore:a.score;const effPct=a.total?Math.round(effScore/a.total*100):a.pct;
+return `<details class="attempt ${a.reviewed?"":"pending"}" ${a.reviewed?"":"open"}>
+<summary>${esc(a.avatar)} <b>${esc(a.name)}</b> — ${a.kind==="final"?"🏆 الامتحان النهائي الشامل":"📝 امتحان تدريبي ("+esc(a.examType)+")"}
+<br><span class="muted" style="font-size:12.5px;font-weight:600">🎒 ${esc(a.grade||"")}${a.school?" · 🏫 "+esc(a.school):""} · 🗓️ ${esc(a.date)} ${esc(a.time)} · ⏱️ ${Math.floor((a.durationSec||0)/60)}د ${(a.durationSec||0)%60}ث · XP +${a.xp||0}</span>
+<span class="tag ${a.reviewed?"":"gold"}" style="margin-inline-start:6px">${a.reviewed?"✓ اتراجعت":"🔔 لسه متراجعتش"}</span>
+<span class="tag" style="margin-inline-start:4px">${effScore}/${a.total} · ${effPct}% (${gradeWord(effPct)})${a.adminScore!=null?" · ✏️ درجة الأدمن":""}</span></summary>
+<div class="anslist">${(a.answers||[]).map((ans,i)=>`<div class="ansitem"><b>س${i+1} (${esc(ans.category||"")})</b> ${esc(ans.q)}${ans.code?`<pre class="code" style="margin:7px 0">${esc(ans.code)}</pre>`:""}<br><span class="${ans.correct?"ok":"no"}">${ans.correct?"✓ إجابة الطالب:":"✗ إجابة الطالب:"} ${esc(ans.chosen)}</span>${ans.correct?"":`<br><span class="ok">الإجابة الصحيحة: ${esc(ans.correctText)}</span>`}<br><span class="muted">${esc(ans.why||"")}</span></div>`).join("")}</div>
+${a.adminNote?`<div class="summary" style="margin:10px 0 0">📝 ملحوظة الأدمن: ${esc(a.adminNote)}</div>`:""}
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:11px">
+<button class="btn small ${a.reviewed?"secondary":""}" data-action="att-review" data-id="${a.id}">${a.reviewed?"↩ إلغاء المراجعة":"✓ تأكيد المراجعة والتصحيح"}</button>
+<button class="btn small secondary" data-action="att-edit" data-id="${a.id}">✏️ تعديل الدرجة يدوياً</button>
+<button class="btn small secondary" data-action="att-del" data-id="${a.id}">🗑 حذف المحاولة</button></div>
+<div id="ovr-${a.id}" style="display:none;margin-top:11px;border-top:1px solid var(--line);padding-top:11px">
+<div style="display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;align-items:end;flex-wrap:wrap">
+<div><label style="font-size:12.5px;font-weight:800">عدد الإجابات الصح المعدّلة (من ${a.total})</label><input id="ovrScore-${a.id}" type="number" min="0" max="${a.total}" class="inputname" value="${effScore}"></div>
+<div><label style="font-size:12.5px;font-weight:800">ملحوظة للطالب</label><input id="ovrNote-${a.id}" class="inputname" maxlength="120" value="${esc(a.adminNote||"")}" placeholder="مثال: راجع درس الدوال وركز على return"></div>
+<button class="btn small" data-action="att-save" data-id="${a.id}">حفظ التصحيح ✓</button></div></div>
+</details>`}).join("")}
+function renderStudentsList(){const el=$("adminStudentsList");if(!el)return;
+el.innerHTML=DB.profiles.length?DB.profiles.map(pr=>{const atts=(DB.attempts||[]).filter(a=>a.profileId===pr.id);const fin=atts.filter(a=>a.kind==="final");
+return `<div class="studrow"><span class="${frameClass(pr)}" style="font-size:26px;border-radius:12px;padding:4px 9px;background:#ffffff12">${esc(pr.avatar)}</span><div style="flex:1;min-width:170px"><b>${esc(pr.name)}</b> <span class="tag" style="font-size:11px">${esc(levelOf(pr.xp).title)}</span><div class="muted" style="font-size:12.5px">🎒 ${esc(pr.grade)}${pr.school?" · 🏫 "+esc(pr.school):""}<br>⭐ ${pr.xp} XP · 🗺️ ${doneCount(pr)}/9 مهمات · 🏆 نهائي: ${(pr.finalBest||0)}% (${pr.finalAttempts||0} محاولة) · 📝 تدريبي: ${pr.examBest||0}% · آخر لعب: ${pr.lastPlayed||"—"}</div></div><button class="btn small secondary" data-action="att-student" data-name="${esc(pr.name)}">عرض محاولاته (${atts.length})</button><button class="btn small secondary" data-action="att-report" data-id="${pr.id}">🖨️ تقرير الطالب</button></div>`}).join(""):`<div class="attempt">لسه مفيش ملفات طلاب على الجهاز ده.</div>`}
+function applyAdminTab(){document.querySelectorAll(".admintab").forEach(b=>b.classList.toggle("sel",b.dataset.tab===adminTab));
+const ap=$("attemptsPane"),sp=$("studentsPane");if(ap)ap.style.display=adminTab==="attempts"?"block":"none";if(sp)sp.style.display=adminTab==="students"?"block":"none"}
+function renderAdmin(){if(!adminUnlocked){renderAdminGate();return}
+$("adminCard").innerHTML=`
+<div class="backrow"><button class="btn secondary small" data-action="admin-home">← رجوع للعبة</button><span class="tag gold">🔐 لوحة الأدمن / المعلم${pendingCount()?" · 🔔 "+pendingCount()+" بانتظار المراجعة":""}</span></div>
+<h2 style="margin:2px 0 4px;font-size:24px">📋 تصحيح ومتابعة الامتحانات</h2>
+<p class="muted" style="line-height:1.9;margin:0 0 14px">هنا بتوصل نتائج <b>الامتحان النهائي الشامل</b> والامتحانات التدريبية لكل الطلاب على الجهاز ده. كل محاولة مكتوب عليها اسم صاحبها ودرجته وإجاباته سؤال بسؤال، وتقدر تأكد المراجعة أو تعدّل الدرجة يدوياً وتسيب ملحوظة.</p>
+<div class="adminstat" id="adminStats"></div>
+<div id="adminPending" style="margin-top:14px"></div>
+<div class="admintabs">
+<button type="button" class="admintab" data-action="admin-tab" data-tab="attempts">📝 المحاولات والتصحيح</button>
+<button type="button" class="admintab" data-action="admin-tab" data-tab="students">👥 الطلاب والتقدم</button></div>
+<div id="attemptsPane">
+<div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:9px;margin-bottom:4px">
+<input id="adminSearch" class="inputname" placeholder="🔍 دور باسم الطالب أو المدرسة أو الصف…" value="${esc(adminSearch)}">
+<select id="adminKindSel" class="inputname"><option value="all" ${adminKindF==="all"?"selected":""}>كل الامتحانات</option><option value="final" ${adminKindF==="final"?"selected":""}>🏆 الامتحان النهائي فقط</option><option value="exam" ${adminKindF==="exam"?"selected":""}>📝 الامتحانات التدريبية</option></select>
+<select id="adminReviewSel" class="inputname"><option value="all" ${adminReviewF==="all"?"selected":""}>كل الحالات</option><option value="pending" ${adminReviewF==="pending"?"selected":""}>🔔 بانتظار المراجعة</option><option value="reviewed" ${adminReviewF==="reviewed"?"selected":""}>✓ اتراجعت</option></select></div>
+<div id="adminList"></div></div>
+<div id="studentsPane" style="display:none"><div id="adminStudentsList"></div></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;border-top:1px solid var(--line);padding-top:16px">
+<button class="btn small" data-action="admin-export-csv">⬇️ تنزيل النتائج CSV (Excel)</button>
+<button class="btn small secondary" data-action="admin-export-json">⬇️ تنزيل كامل JSON</button>
+<button class="btn small secondary" data-action="cloud-fetch">☁️ جلب نتائج السحابة</button></div>
+<div style="margin-top:14px;background:#ffffff08;border:1px solid var(--line);border-radius:15px;padding:13px 15px">
+<b>📥 استيراد كود نتيجة طالب</b>
+<div class="muted" style="font-size:12.5px;line-height:1.8;margin:5px 0 9px">لو الطالب على جهاز تاني: يضغط «انسخ كود نتيجتي» بعد الامتحان ويبعتهولك (واتساب/تليجرام)، الصقه هنا وهيظهر في اللوحة باسم صاحبها كمحاولة جديدة بانتظار المراجعة.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><textarea id="attImportText" class="inputname" rows="2" style="flex:1;min-width:220px;resize:vertical" placeholder="الصق كود النتيجة هنا (يبدأ بـ DHB1:)…"></textarea>
+<button class="btn small" data-action="att-import">استيراد ودخول اللوحة ✓</button></div></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin-top:14px">
+<div style="flex:1;min-width:200px;max-width:300px"><label for="newPin" style="font-size:12.5px;font-weight:800;display:block;margin-bottom:5px">تغيير الرقم السري للأدمن</label><input id="newPin" type="password" inputmode="numeric" class="inputname" placeholder="رقم سري جديد (4 أرقام على الأقل)"></div>
+<button class="btn small secondary" data-action="admin-pin-save">حفظ الرقم السري</button>
+<button class="btn small pink" data-action="admin-lock">🔒 قفل اللوحة</button></div>`;
+renderAdminStats();renderPending();renderAttemptList();renderStudentsList();applyAdminTab();show("admin")}
+function downloadFile(name,content,type){try{const b=new Blob([content],{type:type||"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}catch(e){toast("تعذر التنزيل في هذا المتصفح")}}
+function exportCSV(){const A=DB.attempts||[];if(!A.length){toast("مفيش محاولات لسه");return}
+const head=["اسم الطالب","الأفاتار","الصف","المدرسة","نوع الامتحان","التاريخ","الوقت","الدرجة (صح)","من","النسبة %","درجة الأدمن (صح)","نسبة الأدمن %","التقدير","XP","المدة (ث)","الحالة","ملحوظة الأدمن"];
+const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+const rows=A.map(a=>{const eff=a.adminScore!=null?a.adminScore:a.score;const pct=a.total?Math.round(eff/a.total*100):a.pct;
+return [a.name,a.avatar,a.grade,a.school,a.kind==="final"?"امتحان نهائي شامل":("تدريبي "+a.examType),a.date,a.time,a.score,a.total,a.pct,a.adminScore==null?"":a.adminScore,a.adminScore==null?"":pct,gradeWord(pct),a.xp,a.durationSec,a.reviewed?"تمت المراجعة":"بانتظار المراجعة",a.adminNote||""].map(q).join(",")});
+downloadFile("نتائج_الامتحانات.csv","\ufeff"+head.map(q).join(",")+"\n"+rows.join("\n"),"text/csv;charset=utf-8");toast("⬇️ تم تنزيل ملف النتائج CSV")}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="adminSearch"){adminSearch=e.target.value;renderAttemptList()}
+if(e.target&&e.target.id==="musicVol"){DB.settings.musicVol=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0));saveDB();const lab=$("musicVolVal");if(lab)lab.textContent=DB.settings.musicVol+"%";applyMusicVolume()}});
+document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="adminPinInput"&&e.key==="Enter"){const b=document.querySelector('[data-action="admin-enter"]');if(b)b.click()}});
+/* ================= Student report (admin print) ================= */
+function renderReportHTML(pr){if(!pr)return;const atts=(DB.attempts||[]).filter(a=>a.profileId===pr.id);const fins=atts.filter(a=>a.kind==="final");
+const rows=MISSIONS.map((m,i)=>{const r=pr.missions[i];return `<tr><td style="border:1px solid #c9a94e;padding:6px 10px;text-align:right">${m.icon} ${esc(m.title)}</td><td style="border:1px solid #c9a94e;padding:6px 10px;text-align:center">${r?("⭐".repeat(r.stars)+"☆".repeat(3-r.stars)+" · "+r.correct+"/"+r.total+" ("+r.pct+"%)"):"— لم تبدأ"}</td></tr>`}).join("");
+const html=`<div class="cert" style="text-align:right"><div style="text-align:center"><div class="seal">📋</div><div class="eyebrow" style="color:#8a6100">تقرير أداء الطالب</div><h2>أبطال العالم الرقمي</h2>
+<div class="cname">${esc(pr.avatar)} ${esc(pr.name)}</div>
+<p>🎒 الصف: ${esc(pr.grade)}${pr.school?" · 🏫 المدرسة: "+esc(pr.school):""} · المستوى: <b>${esc(levelOf(pr.xp).title)}</b> · ⭐ ${pr.xp} XP · 🔥 سلسلة ${pr.streakDays||0} يوم</p></div>
+<table style="width:100%;border-collapse:collapse;margin:14px auto;max-width:640px"><tr><th style="border:1px solid #c9a94e;padding:7px 10px;background:#f7e3ac;text-align:right">المهمة</th><th style="border:1px solid #c9a94e;padding:7px 10px;background:#f7e3ac;text-align:center">النتيجة</th></tr>${rows}</table>
+<p style="text-align:center">🗺️ المهمات المكتملة: <b>${doneCount(pr)}/9</b> · ⭐ النجوم: <b>${totalStars(pr)}/27</b> · 🎯 الدقة: <b>${pr.stats&&pr.stats.answered?Math.round(pr.stats.correct/pr.stats.answered*100):0}%</b> (${pr.stats?pr.stats.correct:0}/${pr.stats?pr.stats.answered:0})<br>📝 أفضل امتحان تدريبي: <b>${pr.examBest||0}%</b> (${pr.examsTaken||0} محاولة) · 🏆 أفضل امتحان نهائي: <b>${pr.finalBest||0}%</b> (${pr.finalAttempts||0} محاولة) · 📓 في الدفتر: <b>${(pr.mistakes||[]).length}</b> سؤالاً للمراجعة<br><span style="font-size:13px;color:#7c671f">📅 تاريخ التقرير: ${todayStr()} · آخر لعب للطالب: ${pr.lastPlayed||"—"}</span></p></div>`;
+$("certWrap").innerHTML=html;$("certPrint").innerHTML=html;show("cert")}
+/* ================= Certificate ================= */
+function renderCert(){const p=prof();if(!p||doneCount(p)<9)return;const lv=levelOf(p.xp);
+const html=`<div class="cert"><div class="seal">🏆</div>
+<div class="eyebrow" style="color:#8a6100">شهادة إتمام منهج ICT</div>
+<h2>أبطال العالم الرقمي</h2>
+<p>تشهد اللعبة بأن البطل / البطلة</p><div class="cname">${esc(p.name)} ${esc(p.avatar)}</div>
+<div class="cline"></div>
+<p>قد أتمّ بنجاح جميع مهمات منهج الكمبيوتر وتكنولوجيا المعلومات والاتصالات للصف الثالث الإعدادي (الترم الأول)، وجمع <b>${p.xp} XP</b> و<b>${totalStars(p)} نجمة</b> ووصل إلى مستوى <b>${esc(lv.title)}</b>${p.finalBest?("، وحقق في <b>الامتحان النهائي الشامل</b> نتيجة <b>"+p.finalBest+"%</b>"):""}.</p>
+<p style="font-size:13.5px;color:#7c671f">الوحدة الأولى: الذكاء الاصطناعي ولغات البرمجة · الوحدة الثانية: الذكاء الاصطناعي والأمن السيبراني<br>تاريخ الإصدار: ${todayStr()}</p>
+<div style="font-size:34px;margin-top:8px">🤖 🧠 👑</div></div>`;
+$("certWrap").innerHTML=html;$("certPrint").innerHTML=html;show("cert")}
+/* ================= Actions ================= */
+let onboardingReturn=false;
+function fillOnboard(fromProfile){obAvatarSel="🤖";const ob=$("obAvatars");if(ob)ob.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===obAvatarSel?"sel":""}" data-action="pick-avatar" data-role="ob" data-av="${a}">${a}</button>`).join("");$("obName").value="";$("obSchool").value="";$("obGrade").value="ثالثة إعدادي";$("obCancel").style.display=fromProfile?"inline-block":"none";$("onboardTitle").textContent=fromProfile?"أنشئ ملف بطل جديد":"أنشئ ملف البطل بتاعك";$("topbar").style.display="none";show("onboard")}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-action]");if(!el)return;const a=el.dataset.action;const p=prof();
+function home(){stopTimer();Q=null;renderHome();show("home")}
+if(a==="home"){if(!p)fillOnboard(false);else home()}
+else if(a==="profile"){renderAvatarPickers();renderProfile()}
+else if(a==="sound"){DB.settings.sound=!DB.settings.sound;saveDB();renderHeader();if(DB.settings.sound){beep(660,.12);toast("🔊 المؤثرات الصوتية شغالة")}else toast("🔇 تم إيقاف الصوت");if($("view-profile").classList.contains("active"))renderProfile()}
+else if(a==="tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];$("zeroTip").textContent=t;beep(700,.08)}
+else if(a==="continue"){if(!p)return;const i=nextMissionIdx(p);if(doneCount(p)>=9){toast("🎉 خلصت المنهج كله! اطبع شهادتك من بروفايلك");renderProfile()}else renderLearn(i)}
+else if(a==="learn-next"){if(!p)return;renderLearn(nextMissionIdx(p))}
+else if(a==="learn"){renderLearn(Number(el.dataset.i))}
+else if(a==="play"){const i=Number(el.dataset.i);if(!unlocked(p,i)){toast("🔒 أكّمل المهمة اللي قبلها أولاً أو شغّل «العب بحرية»");return}startQuiz({kind:"mission",missionIdx:i})}
+else if(a==="replay"){if(QQmission!=null)startQuiz({kind:"mission",missionIdx:QQmission})}
+else if(a==="next-mission"){if(QQmission!=null&&QQmission<MISSIONS.length-1)renderLearn(QQmission+1)}
+else if(a==="exam"){startQuiz({kind:"exam"})}
+else if(a==="daily"){startQuiz({kind:"daily"})}
+else if(a==="again"){startQuiz({kind:QmetaKind||"exam"})}
+else if(a==="quit"){stopTimer();Q=null;QQmission=null;home();toast("رجعت للخريطة.. تقدم الجولة دي لم يُسجل")}
+else if(a==="cert"){renderCert()}
+else if(a==="print-cert"){window.print()}
+else if(a==="pick-avatar"){const role=el.dataset.role,av=el.dataset.av;
+document.querySelectorAll(`[data-role="${role}"]`).forEach(b=>b.classList.toggle("sel",b.dataset.av===av));
+if(role==="ob")obAvatarSel=av;else editAvatar=av;beep(600,.07)}
+else if(a==="create-profile"){let name=$("obName").value.trim().slice(0,20);if(!name)name="بطل رقمي";
+const np=blankProfile(name,obAvatarSel||"🤖",$("obGrade").value,$("obSchool").value.trim());
+DB.profiles.push(np);DB.activeId=np.id;saveDB();Q=null;renderHome();show("home");toast("أهلاً يا "+np.name+"! زيرو مستنيك في أول مهمة 🚀");confetti(30);melody()}
+else if(a==="new-profile"){onboardingReturn=true;fillOnboard(true)}
+else if(a==="toggle-edit"){const b=$("editBox");const open=b.style.display!=="none";b.style.display=open?"none":"block";if(!open)renderAvatarPickers();if(!open)$("edName").focus()}
+else if(a==="save-edit"){if(!p)return;let name=$("edName").value.trim().slice(0,20);if(name)p.name=name;p.avatar=editAvatar||p.avatar;if(editFrame&&frameUnlocked(p,editFrame))p.frame=editFrame;p.grade=$("edGrade").value;p.school=$("edSchool").value.trim();saveDB();renderProfile();toast("✓ تم حفظ تعديلات البروفايل")}
+else if(a==="switch-profile"){DB.activeId=el.dataset.id;saveDB();renderHome();show("home");toast("تم التبديل إلى ملف "+(prof()?prof().name:""))}
+else if(a==="delete-profile"){const id=el.dataset.id;const target=DB.profiles.find(x=>x.id===id);if(!target)return;if(DB.profiles.length<=1){toast("لازم يكون في ملف واحد على الأقل");return}
+confirmModal("حذف الملف","هل أنت متأكد من حذف ملف «"+target.name+"» بكل تقدمه؟ لا يمكن التراجع.","حذف نهائي",()=>{DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.activeId===id)DB.activeId=DB.profiles[0].id;saveDB();renderProfile();toast("تم حذف الملف")})}
+else if(a==="reset-progress"){confirmModal("إعادة تعيين التقدم","سيتم تصفير نقاط XP والمهام المكتملة والشارات لهذا الملف فقط، مع الاحتفاظ بالاسم والأفاتار والصف.","إعادة تعيين",()=>{const keep={name:p.name,avatar:p.avatar,grade:p.grade,school:p.school,freePlay:p.freePlay};const fresh=blankProfile(keep.name,keep.avatar,keep.grade,keep.school);fresh.freePlay=keep.freePlay;fresh.id=p.id;fresh.createdAt=p.createdAt;const idx=DB.profiles.findIndex(x=>x.id===p.id);DB.profiles[idx]=fresh;saveDB();renderProfile();toast("تم تصفير التقدم.. ابدأ من جديد يا بطل 💪")})}
+else if(a==="opt"){if(!Q||Q.locked)return;const j=Number(el.dataset.j);const q=Q.list[Q.idx];el.dataset.chosen="1";const o=q.displayOpts[j];submitAnswer(!!o.correct,o.txt,false)}
+else if(a==="hint"){if(!Q||Q.locked||Q.hintUsed)return;const q=Q.list[Q.idx];Q.hintUsed=true;el.disabled=true;
+if(q.t==="mcq"||q.t==="tf"){let doneEliminate=false;document.querySelectorAll(".option").forEach((b,j)=>{if(!doneEliminate&&q.displayOpts[j]&&!q.displayOpts[j].correct){b.classList.add("eliminated");b.disabled=true;doneEliminate=true}});toast("💡 اتشال اختيار غلط واحد.. ركز!")}
+else if(q.t==="order"){const nxt=q.steps[q.selected.length];const k=q.pool.indexOf(nxt);if(k>=0){q.pool.splice(k,1);q.selected.push(nxt)}renderQuestionKeepHint()}
+else if(q.t==="match"){const pair=q.pairs.find(pr=>!q.matched[pr[0]]);if(pair){q.matched[pair[0]]=pair[1];if(Object.keys(q.matched).length===q.pairs.length){finishMatch()}else renderQuestionKeepHint()}else renderQuestionKeepHint()}
+toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص")}
+else if(a==="order-add"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.pool[k];q.pool.splice(k,1);q.selected.push(val);refreshOrder()}
+else if(a==="order-remove"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.selected[k];q.selected.splice(k,1);q.pool.push(val);refreshOrder()}
+else if(a==="order-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const ok=q.selected.join("|")===q.steps.join("|");submitAnswer(ok,q.selected.join(" ← "),false)}
+else if(a==="match-left"){if(!Q||Q.locked)return;Q.matchSelLeft=el.dataset.v;Q.matchSelRight=null;refreshMatch();tryMatch()}
+else if(a==="match-right"){if(!Q||Q.locked)return;Q.matchSelRight=el.dataset.v;refreshMatch();tryMatch()}
+else if(a==="next"){nextQuestion()}
+else if(a==="test-sound"){ensureAudio();sfxCorrect();setTimeout(sfxVictory,450);toast("🔊 كده الصوت السليم بيشتغل في اللعبة")}
+else if(a==="music"){DB.settings.music=!DB.settings.music;saveDB();if(DB.settings.music){startMusic();beep(700,.1);toast("🎵 الموسيقى شغالة")}else{stopMusic();toast("🔇 الموسيقى واقفة")}renderHeader()}
+else if(a==="admin"){if(adminUnlocked)renderAdmin();else renderAdminGate()}
+else if(a==="admin-enter"){const v=($("adminPinInput")||{}).value||"";if(v===(DB.settings.adminPin||"1234")){adminUnlocked=true;renderAdmin();sfxAlert();toast("🔓 أهلاً يا أدمن! عندك "+pendingCount()+" محاولة بانتظار المراجعة")}else{sfxWrong();toast("❌ الرقم السري غلط.. حاول تاني")}}
+else if(a==="admin-home"){stopTimer();Q=null;if(prof()){renderHome();show("home")}else fillOnboard(false)}
+else if(a==="admin-lock"){adminUnlocked=false;renderAdminGate();toast("🔒 اتقفلت لوحة الأدمن")}
+else if(a==="admin-tab"){adminTab=el.dataset.tab;applyAdminTab();if(adminTab==="students")renderStudentsList()}
+else if(a==="admin-pin-save"){const v=(($("newPin")||{}).value||"").trim();if(v.length<4){toast("الرقم السري لازم يكون 4 حروف/أرقام على الأقل");return}DB.settings.adminPin=v;saveDB();$("newPin").value="";toast("✓ تم حفظ الرقم السري الجديد")}
+else if(a==="admin-export-csv"){exportCSV()}
+else if(a==="admin-export-json"){if(!(DB.attempts||[]).length){toast("مفيش محاولات لسه");return}downloadFile("نتائج_الامتحانات.json",JSON.stringify(DB.attempts,null,2),"application/json");toast("⬇️ تم تنزيل كل المحاولات JSON")}
+else if(a==="att-review"){const att=(DB.attempts||[]).find(x=>x.id===el.dataset.id);if(att){att.reviewed=!att.reviewed;saveDB();renderAdminStats();renderPending();renderAttemptList();renderHeader();toast(att.reviewed?"✓ تم تأكيد مراجعة محاولة "+att.name:"↩ اتلغت مراجعة محاولة "+att.name)}}
+else if(a==="att-edit"){const box=$("ovr-"+el.dataset.id);if(box)box.style.display=box.style.display==="none"?"block":"none"}
+else if(a==="att-save"){const att=(DB.attempts||[]).find(x=>x.id===el.dataset.id);if(!att)return;const sv=parseInt((($("ovrScore-"+att.id)||{}).value||""),10);if(isNaN(sv)||sv<0||sv>att.total){toast("⚠️ اكتب عدد إجابات صحيح بين 0 و"+att.total);return}att.adminScore=sv;att.adminNote=(($("ovrNote-"+att.id)||{}).value||"").trim().slice(0,120);att.reviewed=true;saveDB();renderAdminStats();renderPending();renderAttemptList();renderHeader();toast("✓ اتحفظ تصحيح الأدمن لمحاولة "+att.name)}
+else if(a==="att-del"){const att=(DB.attempts||[]).find(x=>x.id===el.dataset.id);if(!att)return;confirmModal("حذف المحاولة","حذف محاولة «"+att.name+"» ("+(att.kind==="final"?"الامتحان النهائي":"امتحان تدريبي")+" — "+att.score+"/"+att.total+") نهائياً من لوحة الأدمن؟","حذف نهائي",()=>{DB.attempts=DB.attempts.filter(x=>x.id!==att.id);saveDB();renderAdminStats();renderPending();renderAttemptList();renderStudentsList();renderHeader();toast("تم حذف المحاولة")})}
+else if(a==="att-student"){adminSearch=el.dataset.name||"";adminTab="attempts";renderAdmin()}
+else if(a==="att-pending-filter"){adminReviewF="pending";const s=$("adminReviewSel");if(s)s.value="pending";renderAttemptList();toast("🔔 دي المحاولات اللي لسه متراجعتش")}
+else if(a==="exam-type"){DB.settings.examType=el.dataset.type;saveDB();renderHome();beep(620,.08);toast(el.dataset.type==="theory"?"📖 امتحان نظري: 20 سؤال مفاهيم":el.dataset.type==="practical"?"💻 امتحان عملي: 15 تحدي كود":"📚 امتحان مختلط: 20 سؤال")}
+else if(a==="review-start"){if(!p)return;if(!(p.mistakes||[]).length){toast("📓 الدفتر فاضي! اغلط في أي سؤال وهيتحفظ هنا عشان تراجعه");return}startQuiz({kind:"review"})}
+else if(a==="reward"){if(!lastRewardCtx.available||lastRewardCtx.claimed||!p){toast("🎁 الصندوق اتفتح خلاص أو لسه مفيش صندوق");return}lastRewardCtx.claimed=true;
+const pool=[{kind:"xp",amt:100,label:"🎁 +100 XP"},{kind:"xp",amt:150,label:"🎁 +150 XP يا جامد"},{kind:"xp",amt:75,label:"🎁 +75 XP"}];
+FRAMES.forEach(f=>{if(f.id!=="none"&&frameUnlocked(p,f.id)&&p.frame!==f.id)pool.push({kind:"frame",id:f.id,label:"🎁 فتحت إطار «"+f.name+"» "+f.icon})});
+const rw=pool[Math.floor(Math.random()*pool.length)];
+if(rw.kind==="xp")p.xp+=rw.amt;else p.frame=rw.id;
+touchStreak(p);saveDB();renderHeader();el.disabled=true;el.classList.remove("rewardbtn");el.textContent=rw.label+" ✓";confetti(45);sfxReward();toast(rw.label+(rw.kind==="frame"?" — البسه من ✏️ تعديل البروفايل":""))}
+else if(a==="pick-frame"){const fid=el.dataset.frame;if(!p)return;if(!frameUnlocked(p,fid)){const f=FRAMES.find(x=>x.id===fid);toast("🔒 الإطار ده لسه مقفول: محتاج "+(f?f.reqText:""));return}editFrame=fid;document.querySelectorAll("#edFrames .typechip").forEach(b=>b.classList.toggle("sel",b.dataset.frame===fid));beep(700,.08);toast("✓ اخترت الإطار — احفظ التعديلات")}
+else if(a==="att-report"){const target=DB.profiles.find(x=>x.id===el.dataset.id);if(target)renderReportHTML(target)}
+else if(a==="share-result"){if(!lastAttemptRef){toast("لسه مفيش نتيجة تتشارك");return}copyText(encodeShare({t:"attempt",v:1,att:lastAttemptRef}),"📤 اتنسخ كود نتيجتك! ابعته لمعلمك واتساب أو تليجرام وهيظهر عنده في لوحة الأدمن")}
+else if(a==="cloud-fetch"){fetchCloudAttempts()}
+else if(a==="att-import"){const raw=(($("attImportText")||{}).value||"");const obj=decodeShare(raw);const att=obj&&obj.t==="attempt"?obj.att:null;
+if(!att||!att.name||!att.total){toast("⚠️ الكود مش سليم.. انسخه كامل من زر «انسخ كود نتيجتي»");return}
+const copy=clone(att);copy.id="imp"+Date.now()+"_"+Math.random().toString(36).slice(2,6);copy.reviewed=false;copy.adminScore=null;copy.imported=true;
+att.imported=true;DB.attempts.unshift(copy);saveDB();$("attImportText").value="";renderAdminStats();renderPending();renderAttemptList();renderHeader();sfxAlert();toast("🔔 وصلت نتيجة «"+copy.name+"» ودخلت اللوحة.. بانتظار مراجعتك")}
+else if(a==="profile-export"){if(!p)return;copyText(encodeShare({t:"profile",v:1,p:p}),"📤 اتنسخ كود تقدمك! الصقه في «عندي كود تقدم» على أي جهاز تاني")}
+else if(a==="profile-import-toggle"){const b=$("profImportBox");if(b)b.style.display=b.style.display==="none"?"block":"none"}
+else if(a==="profile-import"){const obj=decodeShare((($("profImportText")||{}).value||""));const src=obj&&obj.t==="profile"?obj.p:null;
+if(!src||!src.name){toast("⚠️ كود التقدم مش سليم.. انسخه كامل من زر «نسخ كود تقدمي»");return}
+const np=clone(src);np.id="p"+Date.now()+"_"+Math.random().toString(36).slice(2,7);if(!Array.isArray(np.mistakes))np.mistakes=[];if(!np.frame||np.frame==="rainbow")np.frame=np.frame==="rainbow"?"turquoise":(np.frame||"none");
+if(DB.profiles.some(x=>x.name===np.name))np.name=np.name+" (مستورد)";
+DB.profiles.push(np);DB.activeId=np.id;saveDB();renderProfile();renderHeader();toast("🎉 اتستورد تقدم «"+np.name+"» بنجاح.. كمل من حيث وقفت!")}
+else if(a==="final"){if(!p)return;if(!finalUnlocked(p)){toast("🔒 الامتحان النهائي بيتفتح لما تكمل المهمات التسع كلهم");return}startQuiz({kind:"final"})}
+});
+document.addEventListener("change",e=>{const fp=e.target.closest&&e.target.closest("[data-action-change='freeplay']");
+if(fp){const p=prof();if(!p)return;p.freePlay=fp.checked;saveDB();touchStreak(p);saveDB();renderHome();toast(fp.checked?"🔓 وضع الحرية شغال: كل المهمات مفتوحة":"🗺️ وضع المغامرة: افتح المهمة اللي بعدها بإكمال اللي قبلها");return}
+if(e.target&&e.target.id==="adminKindSel"){adminKindF=e.target.value;renderAttemptList()}
+if(e.target&&e.target.id==="adminReviewSel"){adminReviewF=e.target.value;renderAttemptList()}});
+function refreshOrder(){const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="order")return;const ans=$("orderAns");if(ans)ans.innerHTML=q.selected.length?q.selected.map((s,k)=>`<button class="chip inans" data-action="order-remove" data-k="${k}"><span class="num">${k+1}</span>${esc(s)}</button>`).join(""):`<span class="muted">لسه مخترتش حاجة…</span>`;const pool=ans&&ans.nextElementSibling;if(pool)pool.innerHTML=q.pool.map((s,k)=>`<button class="chip" data-action="order-add" data-k="${k}">${esc(s)}</button>`).join("");const chk=$("orderCheck");if(chk)chk.disabled=q.selected.length!==q.steps.length}
+function refreshMatch(){if(!Q)return;const q=Q.list[Q.idx];const matchedRights=Object.values(q.matched||{});
+document.querySelectorAll(".matchbtn").forEach(b=>{const v=b.dataset.v;const isMatched=!!(q.matched&&q.matched[v])||matchedRights.includes(v);
+b.classList.toggle("matched",isMatched);b.classList.toggle("sel",v===Q.matchSelLeft||v===Q.matchSelRight);if(isMatched)b.disabled=true})}
+function renderQuestionKeepHint(){const d=Q.deadline,s=Q.qStart;renderQuestion();Q.deadline=d;Q.qStart=s;Q.hintUsed=true;const hb=$("hintBtn");if(hb)hb.disabled=true}
+function tryMatch(){const q=Q?Q.list[Q.idx]:null;if(!q||!Q.matchSelLeft||!Q.matchSelRight)return;
+const pair=q.pairs.find(pr=>pr[0]===Q.matchSelLeft);
+if(pair&&pair[1]===Q.matchSelRight){q.matched[Q.matchSelLeft]=Q.matchSelRight;Q.matchSelLeft=null;Q.matchSelRight=null;beep(880,.1);if(Object.keys(q.matched).length===q.pairs.length){finishMatch()}else refreshMatch()}
+else{q.mistakes++;const l=Q.matchSelLeft,r=Q.matchSelRight;Q.matchSelLeft=null;Q.matchSelRight=null;beep(200,.15,"triangle");
+document.querySelectorAll(".matchbtn").forEach(b=>{if(b.dataset.v===l||b.dataset.v===r)b.classList.add("shake")});
+setTimeout(()=>{if(Q&&!Q.locked){document.querySelectorAll(".matchbtn").forEach(b=>b.classList.remove("shake"));refreshMatch()}},380)}}
+function finishMatch(){const q=Q.list[Q.idx];const ok=(q.mistakes||0)===0;submitAnswer(ok,ok?"كل المطابقات صح من أول مرة":"أكملت المطابقات مع أخطاء",false)}
+/* Track last mission for replay buttons */
+let QQmission=null,QmetaKind=null,lastRewardCtx={available:false,claimed:false,missionIdx:null},lastAttemptRef=null;
+const _origStart=startQuiz;
+/* Wrap startQuiz to remember context for result buttons */
+startQuiz=function(cfg){QQmission=cfg.missionIdx!=null?cfg.missionIdx:null;QmetaKind=cfg.kind==="exam"?"exam":cfg.kind==="daily"?"daily":cfg.kind==="final"?"final":cfg.kind==="review"?"review":null;_origStart(cfg)};
+/* Expose for inline action handler scope (same script) */
+window.addEventListener("load",()=>{
+loadDB();initBg();ensureMusicGesture();
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+if(prof()){renderHome();show("home")}
+else fillOnboard(false);
+});
+</script>
+</body>
+</html>

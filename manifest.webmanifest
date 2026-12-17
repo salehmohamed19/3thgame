@@ -1,0 +1,16 @@
+{
+  "name": "أبطال العالم الرقمي — لعبة ICT للصف الثالث الإعدادي",
+  "short_name": "أبطال الرقمي",
+  "description": "لعبة تعليمية لمنهج الكمبيوتر وتكنولوجيا المعلومات للصف الثالث الإعدادي: مهمات، امتحان شامل، دفتر أخطاء، وشهادة إتمام.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1026",
+  "theme_color": "#0a1026",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
