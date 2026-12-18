@@ -19,6 +19,13 @@
 :root{--bg:#0a1026;--panel:#141f42;--panel2:#1e2b57;--cyan:#62e9ed;--gold:#ffd166;--pink:#ff75a8;--green:#78e6a7;--violet:#a18cff;--text:#f5f7ff;--muted:#afbce4;--line:#3d4e7d;--danger:#ff7b9c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:'Cairo',Tahoma,Arial,sans-serif;background:radial-gradient(ellipse 700px 420px at 12% -5%,#27407d 0,transparent 55%),radial-gradient(ellipse 650px 420px at 92% 8%,#4b2866 0,transparent 55%),radial-gradient(ellipse 800px 600px at 50% 115%,#123a52 0,transparent 60%),var(--bg);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(#b8faff55 1.2px,transparent 1.4px),radial-gradient(#ffd16644 1px,transparent 1.3px);background-size:120px 120px,190px 190px;background-position:20px 30px,80px 90px;opacity:.5}
+/* ---- creator badge ---- */
+.makerbar{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 12px;padding:8px 14px;border-radius:15px;border:1px solid #ffd16666;background:linear-gradient(90deg,#ffd1661a,#ff75a814,#62e9ed14);color:#ffe9b8;font-size:13px;text-align:center;overflow:hidden}
+.makerbar b{color:var(--gold);font-weight:900;letter-spacing:.2px}
+.makerav{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#ff9f68);color:#2a1c00;display:grid;place-items:center;font-weight:900;font-size:13px;box-shadow:0 0 12px #ffd16666;flex:none}
+.makerdot{color:#ffd16688}
+.makerbar:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff26 50%,transparent 65%);transform:translateX(120%);animation:makershine 6s ease-in-out infinite;pointer-events:none}
+@keyframes makershine{0%,55%{transform:translateX(120%)}85%,100%{transform:translateX(-120%)}}
 button,input,select{font:inherit}button{cursor:pointer}
 .wrap{position:relative;z-index:1;max-width:1120px;margin:auto;padding:16px 18px 8px}
 .view{display:none}.view.active{display:block;animation:appear .35s ease}
@@ -297,6 +304,7 @@ pre.code{max-width:100%}
 </div></div>
 
 <div class="wrap">
+<div class="makerbar" role="note" aria-label="من صناعة المهندس صالح محمد صالح"><span class="makerav" aria-hidden="true">ص</span><span>من صناعة <b>م. صالح محمد صالح</b></span><span class="makerdot" aria-hidden="true">•</span><span class="muted">لعبة منهج ICT · الثالث الإعدادي</span></div>
 <header class="top" id="topbar" style="display:none">
 <button class="brand" data-action="home" aria-label="الرئيسية"><span class="logo">🧠</span><span><h1>أبطال العالم الرقمي</h1><small>منهج ICT · الثالث الإعدادي · الترم الأول</small></span></button>
 <div class="stats">
@@ -567,7 +575,7 @@ $("modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg"){$("modalBg
    over Cmaj9-Am7-Fmaj9-Gadd9). No recorded/copyrighted tracks are used,
    so it is royalty-free and works fully offline. */
 let audioCtx=null,sfxBus=null,musicBus=null,echoSend=null,masterGain=null;
-let currentMood="calm"; /* calm | focus | exam */
+let currentMood="hype"; /* hype | focus | exam */
 function ensureAudio(){try{
  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;audioCtx=new AC();
   masterGain=audioCtx.createGain();masterGain.gain.value=.9;
@@ -607,22 +615,34 @@ const MUSIC_THEMES=[
  {shift:4,order:[2,0,3,1],pat:[0,2,5,8,11,14]},
  {shift:-5,order:[3,2,1,0],pat:[0,3,7,11,14]}
 ];
-const STEP_DUR=60/72/2; /* 8th notes @72bpm */
+const STEP_DUR=60/72/2; /* base 8th notes @72bpm */
+let stepDur=STEP_DUR;
 let musicTimer=null,musicStep=0,nextStepTime=0,melodyIdx=2,musicTheme=0,musicTranspose=1;
 function setMusicTheme(i,unit){musicTheme=Math.abs(Math.round(i||0))%MUSIC_THEMES.length;musicTranspose=Math.pow(2,(((unit===2)?-2:0)+(MUSIC_THEMES[musicTheme].shift||0))/12);musicStep=0}
-function moodFactor(){return currentMood==="exam"?.38:currentMood==="focus"?.55:1}
+function moodFactor(){return currentMood==="exam"?.32:currentMood==="focus"?.5:1.15}
 function applyMusicVolume(){if(!audioCtx||!musicBus)return;const v=((DB.settings.musicVol==null?55:DB.settings.musicVol)/100);const target=DB.settings.music?v*.5*moodFactor():0;musicBus.gain.setTargetAtTime(target,audioCtx.currentTime,.25)}
-function setMood(m){const changed=m!==currentMood;currentMood=m;if(changed)applyMusicVolume()}
-function schedulePad(chord,t){chord.tones.forEach((f,i)=>{tone(f*musicTranspose,{bus:"music",type:i<2?"sine":"triangle",vol:i<2?.020:.012,dur:STEP_DUR*16+1.2,attack:1.4,when:t})});
- tone(chord.root/2*musicTranspose,{bus:"music",type:"sine",vol:.045,dur:STEP_DUR*16,attack:.25,when:t})}
+function moodTempo(){return currentMood==="hype"?60/96/2:currentMood==="exam"?60/60/2:60/72/2}
+function applyMusicTempo(){const nd=moodTempo();if(nd===stepDur)return;stepDur=nd;if(musicTimer){clearInterval(musicTimer);musicTimer=setInterval(schedulerTick,Math.round(stepDur*1000))}}
+function setMood(m){const changed=m!==currentMood;currentMood=m;if(changed){applyMusicVolume();applyMusicTempo()}}
+function schedulePad(chord,t){chord.tones.forEach((f,i)=>{tone(f*musicTranspose,{bus:"music",type:i<2?"sine":"triangle",vol:i<2?.020:.012,dur:stepDur*20+1.2,attack:1.4,when:t})});
+ tone(chord.root/2*musicTranspose,{bus:"music",type:"sine",vol:.045,dur:stepDur*16,attack:.25,when:t})}
 function schedulePluck(freq,t,vol){tone(freq*musicTranspose,{bus:"music",type:"sine",vol:vol,dur:1.3,attack:.006,when:t,harm:true,echo:true})}
 function scheduleStep(s,t){
  const th=MUSIC_THEMES[musicTheme];
  const bar=th.order[Math.floor(s/16)%4],chord=CHORDS[bar],inBar=s%16;
  if(inBar===0)schedulePad(chord,t);
- if(inBar===0||inBar===8)tone(chord.root/2*musicTranspose,{bus:"music",type:"sine",vol:.026,dur:.55,attack:.02,when:t});
+ const root=chord.root*musicTranspose;
+ if(currentMood==="hype"){
+  if(inBar%4===0)tone(root/2,{bus:"music",type:"triangle",vol:.05,dur:.3,attack:.008,when:t});
+  if(inBar%4===2)tone(root/4,{bus:"music",type:"sine",vol:.032,dur:.24,attack:.008,when:t});
+  if(inBar%2===0)tone(3600,{bus:"music",type:"sine",vol:.005,dur:.045,attack:.002,when:t});
+  if(inBar%8===6)tone(5200,{bus:"music",type:"sine",vol:.004,dur:.06,attack:.002,when:t});
+ }else if(inBar===0||inBar===8)tone(root/2,{bus:"music",type:"sine",vol:.026,dur:.55,attack:.02,when:t});
  const tones2=chord.tones.map(f=>f*2);
- if(currentMood==="focus"){
+ if(currentMood==="hype"){
+  const hp=[0,2,4,6,8,10,12,14];
+  if(hp.indexOf(inBar)>=0){const accent=inBar%4===0;melodyIdx=Math.max(0,Math.min(tones2.length-1,melodyIdx+(Math.random()<.5?-1:1)));schedulePluck(tones2[melodyIdx]*(Math.random()<.22?2:1),t,accent?.048:.026)}
+ }else if(currentMood==="focus"){
    if(inBar%4===0)schedulePluck(tones2[inBar===0?0:inBar===4?2:1],t,.020);
    if(inBar===8){melodyIdx=Math.max(0,Math.min(tones2.length-1,melodyIdx+(Math.random()<.5?-1:1)));schedulePluck(tones2[melodyIdx],t,.030)}
  }else if(currentMood==="exam"){
@@ -635,8 +655,8 @@ function scheduleStep(s,t){
 function schedulerTick(){if(!DB.settings.music){stopMusic();return}
  if(document.hidden)return;
  scheduleStep(musicStep,audioCtx.currentTime+.06);musicStep++}
-function startMusic(){if(musicTimer||!DB.settings.music)return;if(!ensureAudio())return;applyMusicVolume();
- musicStep=0;musicTimer=setInterval(schedulerTick,Math.round(STEP_DUR*1000))}
+function startMusic(){if(musicTimer||!DB.settings.music)return;if(!ensureAudio())return;applyMusicVolume();applyMusicTempo();
+ musicStep=0;musicTimer=setInterval(schedulerTick,Math.round(stepDur*1000))}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(audioCtx&&musicBus)musicBus.gain.setTargetAtTime(0,audioCtx.currentTime,.15)}
 function ensureMusicGesture(){const h=()=>{if(DB.settings.music)startMusic()};document.addEventListener("pointerdown",h,{once:true});document.addEventListener("keydown",h,{once:true})}
 /* ---- Animated starfield background ---- */
@@ -680,7 +700,7 @@ return[
 {id:"champ",icon:"👑",name:"بطل العالم الرقمي",desc:"أكمل مهمات المنهج التسع كلها",got:done>=9},
 {id:"final",icon:"🏆",name:"خريج الامتحان النهائي",desc:"اجتز الامتحان النهائي الشامل (60%+)",got:(p.finalBest||0)>=60}]}
 /* ================= Navigation ================= */
-function show(view){if(view!=="game")setMood("calm");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const el=$("view-"+view);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function show(view){if(view!=="game")setMood("hype");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const el=$("view-"+view);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
 function renderHeader(){const p=prof();$("topbar").style.display=p?"flex":"none";if(!p)return;const lv=levelOf(p.xp);$("hXp").textContent=p.xp;$("hStars").textContent=totalStars(p);$("hStreak").textContent=p.streakDays||0;$("hAvatar").textContent=p.avatar;$("hAvatar").className="av "+frameClass(p);$("hName").textContent=p.name;$("hLevel").textContent=lv.title;$("soundBtn").textContent=DB.settings.sound?"🔊":"🔇";const mb=$("musicBtn");if(mb){mb.textContent=DB.settings.music?"🎵":"🔇";mb.classList.toggle("off",!DB.settings.music)}const pending=(DB.attempts||[]).filter(a=>!a.reviewed).length;const ab=$("adminBadge");if(ab){ab.textContent=pending;ab.style.display=pending?"grid":"none"}const ft=$("freeToggle");if(ft)ft.checked=!!p.freePlay}
 function unlocked(p,i){if(i===0)return true;if(p.freePlay)return true;return !!p.missions[i-1]}
 function finalUnlocked(p){return !!(p&&(p.freePlay||doneCount(p)>=9))}
@@ -890,7 +910,7 @@ ${Q.kind!=="mission"?`<button class="btn secondary" data-action="again">العب
 ${(Q.kind==="exam"||Q.kind==="final")?`<button class="btn pink" data-action="share-result">📤 انسخ كود نتيجتي وابته للمعلم</button>`:""}
 ${doneCount(p)>=9?`<button class="btn pink" data-action="cert">🎓 اطبع شهادتي</button>`:""}
 </div></div>`;
-Q=null;setMood("calm");renderHeader();confetti(pct>=70?55:28);melody();
+Q=null;setMood("hype");renderHeader();confetti(pct>=70?55:28);melody();
 if(lvAfter.idx>lvBefore.idx)setTimeout(()=>toast("🎉 مستوى جديد: "+levelOf(p.xp).title+"!"),650)}
 /* ================= Profile ================= */
 function renderProfile(){const p=prof();if(!p)return;renderHeader();
