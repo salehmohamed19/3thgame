@@ -193,6 +193,10 @@ table.mini th{background:#62e9ed1c;color:var(--cyan)}
 .gloworb.o1{width:340px;height:340px;background:#2563eb66;top:-90px;inset-inline-start:-80px;animation:orbFloat 14s ease-in-out infinite alternate}
 .gloworb.o2{width:300px;height:300px;background:#7c3aed55;bottom:-90px;inset-inline-end:-70px;animation:orbFloat 18s ease-in-out infinite alternate-reverse}
 @keyframes orbFloat{to{transform:translate(70px,55px) scale(1.15)}}
+/* ---- friendly drifting characters ---- */
+#critters{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.critter{position:absolute;opacity:.8;filter:drop-shadow(0 6px 12px #0008);animation:critterFloat var(--dur,18s) ease-in-out infinite;animation-delay:var(--delay,0s);will-change:transform}
+@keyframes critterFloat{0%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(16px,-20px) rotate(4deg)}50%{transform:translate(-8px,-34px) rotate(-2deg)}75%{transform:translate(20px,-14px) rotate(5deg)}100%{transform:translate(0,0) rotate(-4deg)}}
 .mission:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff14 48%,transparent 62%);transform:translateX(120%);transition:transform .7s ease;pointer-events:none}
 .mission:hover:before{transform:translateX(-120%)}
 .levelbar i,.progressline i{background-image:repeating-linear-gradient(45deg,#ffffff26 0 10px,transparent 10px 20px),linear-gradient(90deg,var(--cyan),var(--green));animation:stripes 1.1s linear infinite}
@@ -285,6 +289,7 @@ pre.code{max-width:100%}
 <body>
 <canvas id="bgCanvas" aria-hidden="true"></canvas>
 <div class="gloworb o1" aria-hidden="true"></div><div class="gloworb o2" aria-hidden="true"></div>
+<div id="critters" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modalbg" id="modalBg"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle">
 <h3 id="modalTitle"></h3><p id="modalText"></p>
@@ -583,8 +588,9 @@ function tone(freq,o){o=o||{};if(!ensureAudio())return;const t=o.when!=null?o.wh
  if(o.harm){const h=audioCtx.createOscillator();h.type="sine";h.frequency.value=freq*2;const hg=audioCtx.createGain();hg.gain.setValueAtTime(0,t);hg.gain.linearRampToValueAtTime(vol*.32,t+atk);hg.gain.exponentialRampToValueAtTime(.0001,t+dur*.7);h.connect(hg);hg.connect(dest);h.start(t);h.stop(t+dur+.05)}
  osc.start(t);osc.stop(t+dur+.05)}catch(e){}}
 function beep(freq,dur,type){if(!DB.settings.sound)return;tone(freq*(1+(Math.random()-.5)*.006),{type:type==="square"?"sine":(type||"sine"),dur:Math.max(.08,dur||.15),vol:.045})}
-function sfxCorrect(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;const v=1+(Math.random()-.5)*.008;tone(659.25*v,{vol:.055,dur:.5,attack:.008,harm:true,when:t});tone(783.99*v,{vol:.05,dur:.65,attack:.008,harm:true,when:t+.1})}
-function sfxWrong(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;tone(329.63,{vol:.04,dur:.38,attack:.015,glideTo:246.94,when:t});tone(196,{vol:.022,dur:.4,attack:.02,when:t+.02})}
+function sfxCorrect(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;const v=1+(Math.random()-.5)*.008;tone(659.25*v,{vol:.055,dur:.5,attack:.008,harm:true,when:t});tone(783.99*v,{vol:.05,dur:.65,attack:.008,harm:true,when:t+.1});tone(1046.5*v,{vol:.026,dur:.45,attack:.006,harm:true,when:t+.2})}
+function sfxWrong(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;tone(329.63,{vol:.04,dur:.38,attack:.015,glideTo:246.94,when:t});tone(196,{vol:.022,dur:.4,attack:.02,when:t+.02});tone(155.56,{vol:.018,dur:.3,attack:.02,when:t+.12})}
+function sfxStart(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;[523.25,659.25,783.99].forEach((f,i)=>tone(f,{vol:.03,dur:.5,attack:.01,echo:true,when:t+i*.09}))}
 function sfxVictory(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,{vol:.05,dur:.9,attack:.01,harm:true,when:t+i*.13}));tone(1318.5,{vol:.022,dur:1.4,attack:.05,when:t+.52})}
 function sfxReward(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;[880,1174.66,1567.98].forEach((f,i)=>tone(f,{vol:.042,dur:.7,attack:.008,harm:true,when:t+i*.08}))}
 function sfxAlert(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;tone(783.99,{vol:.04,dur:.5,attack:.01,harm:true,when:t});tone(987.77,{vol:.035,dur:.65,attack:.01,harm:true,when:t+.14})}
@@ -592,17 +598,27 @@ function melody(){sfxVictory()}
 function tickSound(){if(!DB.settings.sound)return;tone(620,{vol:.011,dur:.06,attack:.004})}
 /* ---- Generative calm music engine ---- */
 const CHORDS=[{root:130.81,tones:[130.81,196,246.94,293.66,329.63]},{root:110,tones:[110,164.81,220,261.63,329.63]},{root:174.61,tones:[174.61,220,261.63,293.66,349.23]},{root:98,tones:[98,196,246.94,293.66,392]}];
+/* كل مهمة بتبدل ترتيب الكوردات والمفتاح ونمط النغمات عشان الموسيقى ما تبقاش مكررة */
+const MUSIC_THEMES=[
+ {shift:0,order:[0,1,2,3],pat:[0,3,6,10,12]},
+ {shift:-3,order:[1,3,0,2],pat:[0,4,7,10,14]},
+ {shift:4,order:[2,0,3,1],pat:[0,2,5,8,11,14]},
+ {shift:-5,order:[3,2,1,0],pat:[0,3,7,11,14]}
+];
 const STEP_DUR=60/72/2; /* 8th notes @72bpm */
-let musicTimer=null,musicStep=0,nextStepTime=0,melodyIdx=2;
+let musicTimer=null,musicStep=0,nextStepTime=0,melodyIdx=2,musicTheme=0,musicTranspose=1;
+function setMusicTheme(i,unit){musicTheme=Math.abs(Math.round(i||0))%MUSIC_THEMES.length;musicTranspose=Math.pow(2,(((unit===2)?-2:0)+(MUSIC_THEMES[musicTheme].shift||0))/12);musicStep=0}
 function moodFactor(){return currentMood==="exam"?.38:currentMood==="focus"?.55:1}
 function applyMusicVolume(){if(!audioCtx||!musicBus)return;const v=((DB.settings.musicVol==null?55:DB.settings.musicVol)/100);const target=DB.settings.music?v*.5*moodFactor():0;musicBus.gain.setTargetAtTime(target,audioCtx.currentTime,.25)}
 function setMood(m){const changed=m!==currentMood;currentMood=m;if(changed)applyMusicVolume()}
-function schedulePad(chord,t){chord.tones.forEach((f,i)=>{tone(f,{bus:"music",type:i<2?"sine":"triangle",vol:i<2?.020:.012,dur:STEP_DUR*16+1.2,attack:1.4,when:t})});
- tone(chord.root/2,{bus:"music",type:"sine",vol:.045,dur:STEP_DUR*16,attack:.25,when:t})}
-function schedulePluck(freq,t,vol){tone(freq,{bus:"music",type:"sine",vol:vol,dur:1.3,attack:.006,when:t,harm:true,echo:true})}
+function schedulePad(chord,t){chord.tones.forEach((f,i)=>{tone(f*musicTranspose,{bus:"music",type:i<2?"sine":"triangle",vol:i<2?.020:.012,dur:STEP_DUR*16+1.2,attack:1.4,when:t})});
+ tone(chord.root/2*musicTranspose,{bus:"music",type:"sine",vol:.045,dur:STEP_DUR*16,attack:.25,when:t})}
+function schedulePluck(freq,t,vol){tone(freq*musicTranspose,{bus:"music",type:"sine",vol:vol,dur:1.3,attack:.006,when:t,harm:true,echo:true})}
 function scheduleStep(s,t){
- const bar=Math.floor(s/16)%4,chord=CHORDS[bar],inBar=s%16;
+ const th=MUSIC_THEMES[musicTheme];
+ const bar=th.order[Math.floor(s/16)%4],chord=CHORDS[bar],inBar=s%16;
  if(inBar===0)schedulePad(chord,t);
+ if(inBar===0||inBar===8)tone(chord.root/2*musicTranspose,{bus:"music",type:"sine",vol:.026,dur:.55,attack:.02,when:t});
  const tones2=chord.tones.map(f=>f*2);
  if(currentMood==="focus"){
    if(inBar%4===0)schedulePluck(tones2[inBar===0?0:inBar===4?2:1],t,.020);
@@ -610,7 +626,7 @@ function scheduleStep(s,t){
  }else if(currentMood==="exam"){
    if(inBar===0||inBar===10)schedulePluck(tones2[melodyIdx],t,.024);
  }else{
-   const pat=[0,3,6,10,12];
+   const pat=th.pat;
    if(pat.indexOf(inBar)>=0){const stepMove=Math.random()<.42?(Math.random()<.5?-1:1):0;melodyIdx=Math.max(0,Math.min(tones2.length-1,melodyIdx+stepMove));schedulePluck(tones2[melodyIdx]*(Math.random()<.18?2:1),t,.042)}
  }
 }
@@ -628,6 +644,8 @@ resize();window.addEventListener("resize",resize);
 const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function frame(t){g2.clearRect(0,0,W,H);for(const p of parts){g2.globalAlpha=Math.max(.08,.4+.3*Math.sin(t/900+p.tw));g2.fillStyle=p.c;g2.beginPath();g2.arc(p.x,p.y,p.r,0,7);g2.fill();if(!reduce&&!document.hidden){p.y-=p.s;if(p.y<-6){p.y=H+6;p.x=Math.random()*W}}}g2.globalAlpha=1;if(!reduce)requestAnimationFrame(frame)}
 if(reduce)frame(0);else requestAnimationFrame(frame)}
+/* ---- small friendly characters drifting in the background ---- */
+function initCritters(){const box=$("critters");if(!box)return;const emo=["🧠","👾","🦊","🐼","⭐","💾","🤖","🚀"];const n=window.innerWidth<640?4:7;box.innerHTML="";for(let i=0;i<n;i++){const s=document.createElement("span");s.className="critter";s.textContent=emo[i%emo.length];s.style.top=(8+Math.random()*78)+"%";s.style[Math.random()<.5?"left":"right"]=(2+Math.random()*9)+"%";s.style.fontSize=(16+Math.random()*20)+"px";s.style.setProperty("--dur",(14+Math.random()*12).toFixed(1)+"s");s.style.setProperty("--delay",(-Math.random()*12).toFixed(1)+"s");box.appendChild(s)}}
 function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#62e9ed","#ffd166","#ff75a8","#78e6a7","#a18cff"];for(let i=0;i<(n||36);i++){const el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%5];el.style.animationDuration=(1.6+Math.random()*1.4)+"s";el.style.animationDelay=(Math.random()*.4)+"s";el.style.transform="rotate("+Math.random()*180+"deg)";document.body.appendChild(el);setTimeout(()=>el.remove(),3800)}}
 /* ================= Storage & Profile ================= */
 const DB_KEY="digitalHeroes_v3";
@@ -669,7 +687,7 @@ function allQuestionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach(
 function tagOrigins(items){return items.map(x=>{if(x&&x.q){const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c}return x})}
 function nextMissionIdx(p){for(let i=0;i<MISSIONS.length;i++)if(!p.missions[i])return i;return MISSIONS.length-1}
 /* ================= Home ================= */
-function renderHome(){const p=prof();if(!p)return;renderHeader();
+function renderHome(){const p=prof();if(!p)return;renderHeader();setMusicTheme(0,1);
 $("heroTitle").textContent="أهلاً يا "+p.name+"! مستعد تكمل؟ 🚀";
 const done=doneCount(p),pct=Math.round(done/MISSIONS.length*100);
 $("overallBar").style.width=pct+"%";$("overallPct").textContent=pct+"%";
@@ -732,7 +750,7 @@ $("learnCard").innerHTML=`
 <div class="gloss">${m.terms.map(t=>`<span class="glosschip"><b dir="ltr">${esc(t[0])}</b> = ${esc(t[1])}</span>`).join("")}</div>
 <div class="summary" style="margin:14px 0 0">🎯 المهمة دي فيها <b>${m.qs.length} تحديات</b> من نوع أسئلة اختيار من متعدد، صح/خطأ، رتّب الخطوات، وطابِق المصطلحات. كل إجابة صحيحة بتديلك XP وبتزود الكومبو 🔥.</div>
 <div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap"><button class="btn" data-action="play" data-i="${i}" style="flex:1">يلا نلعب! ⚡</button><button class="btn secondary" data-action="home">رجوع للخريطة</button></div>`;
-show("learn")}
+setMusicTheme(i,m.unit);show("learn")}
 /* ================= Quiz Engine ================= */
 let Q=null;
 function prepareQuestions(list,seedRng){return list.map(q=>{const c=clone(q);
@@ -743,6 +761,10 @@ return c})}
 function correctTextOf(q){if(q.t==="match")return q.pairs.map(p=>p[0]+" ← "+p[1]).join("؛ ");if(q.t==="order")return q.steps.join(" ← ");return q.opts[q.a]}
 function questionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach((q,qi)=>{if(q.t==="mcq"||q.t==="tf")pool.push({q,mi,qi})})});return pool}
 function startQuiz(cfg){const p=prof();if(!p)return;stopTimer();
+if(cfg.kind==="mission")setMusicTheme(cfg.missionIdx,MISSIONS[cfg.missionIdx].unit);
+else if(cfg.kind==="exam"||cfg.kind==="final")setMusicTheme(3,1);
+else setMusicTheme(1,1);
+if(cfg.kind==="exam"||cfg.kind==="final")sfxAlert();else sfxStart();
 let rng=null;
 if(cfg.kind==="daily")rng=mulberry32(hashSeed("daily-"+todayStr()));
 let questions;
@@ -1153,7 +1175,7 @@ const _origStart=startQuiz;
 startQuiz=function(cfg){QQmission=cfg.missionIdx!=null?cfg.missionIdx:null;QmetaKind=cfg.kind==="exam"?"exam":cfg.kind==="daily"?"daily":cfg.kind==="final"?"final":cfg.kind==="review"?"review":null;_origStart(cfg)};
 /* Expose for inline action handler scope (same script) */
 window.addEventListener("load",()=>{
-loadDB();initBg();ensureMusicGesture();
+loadDB();initBg();initCritters();ensureMusicGesture();
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
 if(prof()){renderHome();show("home")}
