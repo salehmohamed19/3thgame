@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1026">
+<meta name="author" content="Eng. Saleh Mohamed Saleh">
+<meta name="copyright" content="© 2026 Eng. Saleh Mohamed Saleh — All rights reserved">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -374,7 +376,7 @@ pre.code{max-width:100%}
 <section class="view" id="view-cert"><div id="certWrap"></div>
 <div style="display:flex;gap:9px;justify-content:center;margin-top:16px;flex-wrap:wrap"><button class="btn" data-action="print-cert">🖨️ طباعة الشهادة</button><button class="btn secondary" data-action="profile">رجوع للبروفايل</button></div></section>
 
-<div class="footer">لعبة تعليمية مبنية على كتاب ICT للصف الثالث الإعدادي (الترم الأول 2026/2027) — الوحدة الأولى: الذكاء الاصطناعي ولغات البرمجة · الوحدة الثانية: الذكاء الاصطناعي والأمن السيبراني.<br>النقاط والملفات محفوظة على نفس الجهاز والمتصفح فقط.</div>
+<div class="footer">لعبة تعليمية مبنية على كتاب ICT للصف الثالث الإعدادي (الترم الأول 2026/2027) — الوحدة الأولى: الذكاء الاصطناعي ولغات البرمجة · الوحدة الثانية: الذكاء الاصطناعي والأمن السيبراني.<br>النقاط والملفات محفوظة على نفس الجهاز والمتصفح فقط.<br>© 2026 المهندس صالح محمد صالح — جميع حقوق النشر والملكية محفوظة.</div>
 </div>
 <div id="certPrint"></div>
 
@@ -1038,7 +1040,7 @@ const html=`<div class="cert"><div class="seal">🏆</div>
 <p>تشهد اللعبة بأن البطل / البطلة</p><div class="cname">${esc(p.name)} ${esc(p.avatar)}</div>
 <div class="cline"></div>
 <p>قد أتمّ بنجاح جميع مهمات منهج الكمبيوتر وتكنولوجيا المعلومات والاتصالات للصف الثالث الإعدادي (الترم الأول)، وجمع <b>${p.xp} XP</b> و<b>${totalStars(p)} نجمة</b> ووصل إلى مستوى <b>${esc(lv.title)}</b>${p.finalBest?("، وحقق في <b>الامتحان النهائي الشامل</b> نتيجة <b>"+p.finalBest+"%</b>"):""}.</p>
-<p style="font-size:13.5px;color:#7c671f">الوحدة الأولى: الذكاء الاصطناعي ولغات البرمجة · الوحدة الثانية: الذكاء الاصطناعي والأمن السيبراني<br>تاريخ الإصدار: ${todayStr()}</p>
+<p style="font-size:13.5px;color:#7c671f">الوحدة الأولى: الذكاء الاصطناعي ولغات البرمجة · الوحدة الثانية: الذكاء الاصطناعي والأمن السيبراني<br>تاريخ الإصدار: ${todayStr()} · © 2026 المهندس صالح محمد صالح</p>
 <div style="font-size:34px;margin-top:8px">🤖 🧠 👑</div></div>`;
 $("certWrap").innerHTML=html;$("certPrint").innerHTML=html;show("cert")}
 /* ================= Actions ================= */
