@@ -516,7 +516,7 @@ function fallbackCopy(txt,done){try{const ta=document.createElement("textarea");
 /* ---- Optional cloud database (Supabase) for central results.
    To enable: create a free Supabase project, run the SQL in README,
    then fill url + anonKey below. Leave disabled to run 100% locally. ---- */
-let CLOUD_CONFIG={enabled:false,url:"",anonKey:"",table:"exam_attempts"};
+let CLOUD_CONFIG={enabled:true,url:"https://szdvabjeivahaahilvti.supabase.co",anonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6ZHZhYmplaXZhaGFhaGlsdnRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NDM3NDYsImV4cCI6MjExMzExOTc0Nn0.6851VBfvl0CaEp7K6K3kAIu32bAfSUTgFBnHW_E0rJg",table:"exam_attempts"};
 function cloudHeaders(){return{"apikey":CLOUD_CONFIG.anonKey,"Authorization":"Bearer "+CLOUD_CONFIG.anonKey,"Content-Type":"application/json"}}
 function attemptToRow(att){return{student_name:att.name,avatar:att.avatar,grade:att.grade,school:att.school,kind:att.kind,exam_type:att.examType,score:att.score,total:att.total,pct:att.pct,xp:att.xp,duration_sec:att.durationSec,exam_date:att.date,reviewed:!!att.reviewed,admin_score:att.adminScore,admin_note:att.adminNote||"",answers:att.answers||[]}}
 function rowToAttempt(r){return{id:"cloud-"+r.id,profileId:"cloud-"+r.id,name:r.student_name||"طالب",avatar:r.avatar||"🤖",grade:r.grade||"",school:r.school||"",kind:r.kind,examType:r.exam_type||"",date:r.exam_date||"",time:"",score:r.score,total:r.total,pct:r.pct,xp:r.xp||0,durationSec:r.duration_sec||0,reviewed:!!r.reviewed,adminScore:r.admin_score,adminNote:r.admin_note||"",cloud:true,answers:r.answers||[]}}
