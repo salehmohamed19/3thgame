@@ -310,6 +310,12 @@ pre.code{max-width:100%}
  .statcard b{font-size:16px}
  .rankrow{gap:8px;padding:9px 10px}
 }
+/* ---- extra motion ---- */
+.missions .mission{animation:cardIn .45s ease backwards}
+.missions .mission:nth-child(2){animation-delay:.05s}.missions .mission:nth-child(3){animation-delay:.1s}.missions .mission:nth-child(4){animation-delay:.15s}.missions .mission:nth-child(5){animation-delay:.2s}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.option.correct{animation:optPop .45s ease}
+@keyframes optPop{40%{transform:scale(1.035)}}
 @media print{body>*{display:none!important}#certPrint{display:block!important}}
 </style>
 </head>
@@ -665,6 +671,32 @@ qs:[
 ]}
 ];
 let MISSIONS=MISSIONS_AR;
+/* ---- extra "type the answer" questions (one per lesson) ---- */
+const TYPING_EXTRA={
+ar:[
+ {mi:0,code:"print(10 % 3)",a:["1"],why:"باقي قسمة 10 على 3 يساوي 1، والرمز % هو باقي القسمة."},
+ {mi:1,code:"print(list(range(1, 4)))",a:["[1, 2, 3]"],why:"range(1, 4) بتدي 1 و2 و3 (الحد الأخير مش داخل)، وlist بتحولها لقائمة."},
+ {mi:2,code:"text = \"Python\"\nprint(text[-1])",a:["n"],why:"الفهرس -1 بيشير لآخر حرف في النص، وآخر حرف في Python هو n."},
+ {mi:3,code:"def add(a, b):\n    return a + b\nprint(add(2, 3))",a:["5"],why:"الدالة add بترجع مجموع المعاملين: 2 + 3 = 5."},
+ {mi:4,code:"try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"Error\")",a:["Error"],why:"القسمة على صفر بترفع ZeroDivisionError، فيتنفذ except ويطبع Error."},
+ {mi:5,code:"w = 4\nb = 2\nx = 3\nprint(w * x + b)",a:["14"],why:"نعوض في y = w×x + b: 4×3 + 2 = 14."},
+ {mi:6,q:"اكتب اختصار البيانات التعريفية الشخصية اللي ماينفعش نشاركها مع أدوات الذكاء الاصطناعي (3 حروف إنجليزي).",a:["PII"],why:"PII = Personally Identifiable Information زي الاسم والعنوان والتليفون والمدرسة."},
+ {mi:7,q:"اكتب اختصار «الخوف من فوات الفرصة» اللي بتستخدمه شركات الألعاب (بالإنجليزي).",a:["FOMO"],why:"FOMO = Fear of Missing Out، وهي من الحيل النفسية اللي بتستنزف وقت وفلوس الطفل."},
+ {mi:8,q:"أي جزء في شبكات GANs هو المسؤول عن إنشاء البيانات المزيفة؟ (كلمة واحدة بالإنجليزي)",a:["Generator","المولد"],why:"المولد (Generator) بيصنع البيانات المزيفة ويحاول تبقى واقعية، والمميز (Discriminator) بيحاول يكشفها."}
+],
+en:[
+ {mi:0,code:"print(7 % 2)",a:["1"],why:"The remainder of 7 ÷ 2 is 1. The symbol % gives the remainder."},
+ {mi:1,code:"print(len(\"hello\"))",a:["5"],why:"len() returns the number of characters, and hello has 5 letters."},
+ {mi:2,code:"text = \"Python\"\nprint(text[0])",a:["P"],why:"Index 0 is the first character, and the first character of Python is P."},
+ {mi:3,code:"def mul(a, b):\n    return a * b\nprint(mul(4, 5))",a:["20"],why:"The function returns 4 × 5 = 20."},
+ {mi:4,code:"try:\n    num = int(\"abc\")\nexcept ValueError:\n    print(\"Wrong\")",a:["Wrong"],why:"int(\"abc\") raises ValueError, so except runs and prints Wrong."},
+ {mi:5,code:"w = 5\nb = 10\nx = 2\nprint(w * x + b)",a:["20"],why:"Substitute in y = w×x + b: 5×2 + 10 = 20."},
+ {mi:6,q:"What does PII stand for? (write it in full)",a:["Personally Identifiable Information"],why:"PII = Personally Identifiable Information such as your name, address, phone and school."},
+ {mi:7,q:"What does FOMO stand for? (write it in full)",a:["Fear of Missing Out"],why:"FOMO = Fear of Missing Out, a psychological trick used by game companies."},
+ {mi:8,q:"Which part of GANs creates fake data? (one word)",a:["Generator"],why:"The Generator creates fake data, while the Discriminator tries to detect it."}
+]};
+function injectTyping(list,extras){extras.forEach(ex=>{const m=list[ex.mi];if(!m)return;m.qs.push({t:"input",story:"سؤال كتابة: اكتب إجابتك بنفسك بدل ما تختار من الاختيارات.",code:ex.code,q:ex.q||"Type the expected output of the code:",a:ex.a,why:ex.why})})}
+injectTyping(MISSIONS_AR,TYPING_EXTRA.ar);injectTyping(MISSIONS_EN,TYPING_EXTRA.en);
 /* ================= Helpers ================= */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -890,6 +922,7 @@ function allQuestionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach(
 function tagOrigins(items){return items.map(x=>{if(x&&x.q){const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c}return x})}
 function nextMissionIdx(p){for(let i=0;i<MISSIONS.length;i++)if(!p.missions[i])return i;return MISSIONS.length-1}
 /* ================= Home ================= */
+let zeroTipTimer=null;
 function renderHome(){const p=prof();if(!p)return;renderHeader();setMusicTheme(0,1);syncCurriculum();
 $("heroTitle").textContent="أهلاً يا "+p.name+"! مستعد تكمل؟ 🚀";
 const langs=isLangsProfile(p);
@@ -925,6 +958,7 @@ $("leaderWrap").innerHTML=sorted.map((pr,ix)=>{const medal=ix===0?"🥇":ix===1?
 return `<div class="rankrow ${me?"me":""}"><span class="rk">${medal}</span><span class="av ${frameClass(pr)}">${esc(pr.avatar)}</span><div style="flex:1;min-width:150px"><b>${esc(pr.name)}${me?' <span class="tag gold" style="font-size:11px">ده أنت!</span>':""}</b><div class="muted" style="font-size:12px">${esc(levelOf(pr.xp).title)} · 🗺️ ${doneCount(pr)}/9 · 🏆 نهائي ${(pr.finalBest||0)}%</div></div><b style="color:var(--gold)">${pr.xp} XP</b><span style="color:var(--gold)">⭐ ${totalStars(pr)}</span></div>`}).join("")+(DB.profiles.length<2?`<div class="muted" style="margin-top:8px;font-size:12.5px">اعمل ملف تاني لأخوك أو زميلك من البروفايل ونافسوا بعض على الصدارة! 👥</div>`:"");
 if(CLOUD_CONFIG.enabled&&CLOUD_CONFIG.url)loadCloudLeaderboard();
 const t=todayStr(),dailyDone=p.dailyDone&&p.dailyDone[t];
+clearInterval(zeroTipTimer);zeroTipTimer=setInterval(()=>{if(document.hidden)return;const tip=$("zeroTip");const hv=$("view-home");if(tip&&hv&&hv.classList.contains("active"))tip.textContent=TIPS[Math.floor(Math.random()*TIPS.length)]},9000);
 $("dailyBtn").textContent=dailyDone?("أنجزت تحدي اليوم ✓ ("+p.dailyScore+"/5)"):("العب تحدي اليوم ⚡");
 $("dailyBtn").disabled=false;
 const mc=(p.mistakes||[]).length;const mb=$("mistakesBtn");if(mb){mb.disabled=mc===0;mb.textContent=mc?("افتح الدفتر 📓 ("+mc+")"):"الدفتر فاضي ✓"}
@@ -976,10 +1010,12 @@ let Q=null;
 function prepareQuestions(list,seedRng){return list.map(q=>{const c=clone(q);
 if(c.t==="match"){c.lefts=shuffle(c.pairs.map(p=>p[0]),seedRng);c.rights=shuffle(c.pairs.map(p=>p[1]),seedRng);c.matched={};c.mistakes=0}
 else if(c.t==="order"){c.pool=shuffle(c.steps,seedRng);c.selected=[]}
-else{c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
+else if(c.t!=="input"){c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 return c})}
-function correctTextOf(q){if(q.t==="match")return q.pairs.map(p=>p[0]+" ← "+p[1]).join("؛ ");if(q.t==="order")return q.steps.join(" ← ");return q.opts[q.a]}
-function questionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach((q,qi)=>{if(q.t==="mcq"||q.t==="tf")pool.push({q,mi,qi})})});return pool}
+function correctTextOf(q){if(q.t==="match")return q.pairs.map(p=>p[0]+" ← "+p[1]).join("؛ ");if(q.t==="order")return q.steps.join(" ← ");if(q.t==="input")return Array.isArray(q.a)?q.a.join(" / "):String(q.a);return q.opts[q.a]}
+function normAns(v){return String(v==null?"":v).trim().toLowerCase().replace(/[“”"'‘’]/g,"").replace(/\s+/g," ")}
+function checkTyped(q,val){const arr=Array.isArray(q.a)?q.a:[q.a];return arr.some(x=>normAns(x)===normAns(val))}
+function questionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach((q,qi)=>{if(q.t==="mcq"||q.t==="tf"||q.t==="input")pool.push({q,mi,qi})})});return pool}
 function startQuiz(cfg){const p=prof();if(!p)return;stopTimer();syncCurriculum();
 if(cfg.kind==="mission")setMusicTheme(cfg.missionIdx,MISSIONS[cfg.missionIdx].unit);
 else if(cfg.kind==="exam"||cfg.kind==="final")setMusicTheme(3,1);
@@ -1026,6 +1062,9 @@ else if(q.t==="match"){
 body+=`<div class="muted" style="margin-bottom:9px">اضغط مصطلح من الشمال وبعدين معناه الصحيح من اليمين. أي غلطة هتقلل فرصة العلامة الكاملة:</div>
 <div class="matchcols"><div class="matchcol">${q.lefts.map((l,j)=>{const done=q.matched[l];return `<button class="matchbtn ${done?"matched":""} ${Q.matchSelLeft===l?"sel":""}" data-action="match-left" data-v="${esc(l)}" ${done||Q.locked?"disabled":""}>${esc(l)}</button>`}).join("")}</div>
 <div class="matchcol">${q.rights.map((r,j)=>{const done=Object.values(q.matched).includes(r);return `<button class="matchbtn ${done?"matched":""} ${Q.matchSelRight===r?"sel":""}" data-action="match-right" data-v="${esc(r)}" ${done||Q.locked?"disabled":""}>${esc(r)}</button>`}).join("")}</div></div>`}
+else if(q.t==="input"){
+ body+=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="typeAnswer" class="inputname" style="flex:1;min-width:200px" placeholder="اكتب إجابتك هنا…" autocomplete="off" dir="ltr"><button class="btn" id="typeCheck" data-action="type-check">تحقق ✓</button></div>`;
+}
 $("gameCard").innerHTML=`
 <div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
 <div class="timerwrap" id="timerWrap"><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
@@ -1048,6 +1087,7 @@ Q.attempts.push({q,correct:isCorrect,chosen:chosenText||"—",correctText:correc
 if(q._mi!=null&&q._qi!=null&&p){if(!Array.isArray(p.mistakes))p.mistakes=[];const ix=p.mistakes.findIndex(x=>x.mi===q._mi&&x.qi===q._qi);if(isCorrect&&(Q.kind==="review"||Q.kind==="custom")&&ix>=0)p.mistakes.splice(ix,1);else if(!isCorrect&&Q.kind!=="review"&&ix<0)p.mistakes.push({mi:q._mi,qi:q._qi})}
 document.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;const correct=q.displayOpts&&q.displayOpts[j]&&q.displayOpts[j].correct;if(correct)b.classList.add("correct");else if(b.dataset.chosen==="1")b.classList.add("wrong")});
 document.querySelectorAll(".chip,.matchbtn").forEach(b=>{b.disabled=true});
+const ti=$("typeAnswer");if(ti)ti.disabled=true;const tc=$("typeCheck");if(tc)tc.disabled=true;
 const fb=$("feedback");fb.className="feedback show "+(isCorrect?"good":"bad");
 fb.innerHTML=(isCorrect?("🎉 إجابة مظبوطة! برافو يا "+esc(p?p.name:"بطل")+". كسبت <b>+"+pts+" XP</b>"+(Q.combo>=2?" وكومبوك وصل ×"+Q.combo+" 🔥":"")):(timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح:":"💡 مش دي المرة دي! ولا يهمك، دي إجابة الصح:"))+"<br><b>الإجابة الصحيحة:</b> "+esc(correctTextOf(q))+"<br><b>ليه؟</b> "+esc(q.why);
 const ml=$("mascotLine");if(ml)ml.innerHTML=`<div class="story"><span class="who">${isCorrect?"🤖 كودي فرحان بيك 😄":"🤖 كودي بيطمن عليك 🤔"}</span> ${isCorrect?"إجابة مظبوطة! كمل على كده يا بطل.":"ولا يهمك، الغلط هنا بيعلمك. ركز في «ليه؟» اللي تحت."}</div>`;
@@ -1307,7 +1347,8 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="adminSearch"){
 if(e.target&&e.target.id==="adminStudSearch"){adminStudSearch=e.target.value;renderStudentsList()}
 if(e.target&&e.target.id==="glossarySearch"){glossarySearch=e.target.value;renderGlossaryList()}
 if(e.target&&e.target.id==="musicVol"){DB.settings.musicVol=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0));saveDB();const lab=$("musicVolVal");if(lab)lab.textContent=DB.settings.musicVol+"%";applyMusicVolume()}});
-document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="adminPinInput"&&e.key==="Enter"){const b=document.querySelector('[data-action="admin-enter"]');if(b)b.click()}});
+document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="adminPinInput"&&e.key==="Enter"){const b=document.querySelector('[data-action="admin-enter"]');if(b)b.click()}
+if(e.target&&e.target.id==="typeAnswer"&&e.key==="Enter"){e.preventDefault();const b=document.getElementById("typeCheck");if(b)b.click()}});
 /* ================= Student report (admin print) ================= */
 function renderReportHTML(pr){if(!pr)return;MISSIONS=isLangsProfile(pr)?MISSIONS_EN:MISSIONS_AR;const atts=(DB.attempts||[]).filter(a=>a.profileId===pr.id);const fins=atts.filter(a=>a.kind==="final");
 const rows=MISSIONS.map((m,i)=>{const r=pr.missions[i];return `<tr><td style="border:1px solid #c9a94e;padding:6px 10px;text-align:right">${m.icon} ${esc(m.title)}</td><td style="border:1px solid #c9a94e;padding:6px 10px;text-align:center">${r?("⭐".repeat(r.stars)+"☆".repeat(3-r.stars)+" · "+r.correct+"/"+r.total+" ("+r.pct+"%)"):"— لم تبدأ"}</td></tr>`}).join("");
@@ -1370,10 +1411,12 @@ else if(a==="delete-profile"){const id=el.dataset.id;const target=DB.profiles.fi
 confirmModal("حذف الملف","هل أنت متأكد من حذف ملف «"+target.name+"» بكل تقدمه؟ لا يمكن التراجع.","حذف نهائي",()=>{DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.activeId===id)DB.activeId=DB.profiles[0].id;saveDB();renderProfile();toast("تم حذف الملف")})}
 else if(a==="reset-progress"){confirmModal("إعادة تعيين التقدم","سيتم تصفير نقاط XP والمهام المكتملة والشارات لهذا الملف فقط، مع الاحتفاظ بالاسم والأفاتار والصف.","إعادة تعيين",()=>{const keep={name:p.name,avatar:p.avatar,grade:p.grade,school:p.school,freePlay:p.freePlay};const fresh=blankProfile(keep.name,keep.avatar,keep.grade,keep.school);fresh.freePlay=keep.freePlay;fresh.id=p.id;fresh.createdAt=p.createdAt;const idx=DB.profiles.findIndex(x=>x.id===p.id);DB.profiles[idx]=fresh;saveDB();renderProfile();toast("تم تصفير التقدم.. ابدأ من جديد يا بطل 💪")})}
 else if(a==="opt"){if(!Q||Q.locked)return;const j=Number(el.dataset.j);const q=Q.list[Q.idx];el.dataset.chosen="1";const o=q.displayOpts[j];submitAnswer(!!o.correct,o.txt,false)}
+else if(a==="type-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="input")return;const inp=$("typeAnswer");const val=inp?inp.value:"";if(!String(val).trim()){toast("اكتب إجابتك الأول ✍️");return}submitAnswer(checkTyped(q,val),val,false)}
 else if(a==="hint"){if(!Q||Q.locked||Q.hintUsed)return;const q=Q.list[Q.idx];Q.hintUsed=true;el.disabled=true;
 if(q.t==="mcq"||q.t==="tf"){let doneEliminate=false;document.querySelectorAll(".option").forEach((b,j)=>{if(!doneEliminate&&q.displayOpts[j]&&!q.displayOpts[j].correct){b.classList.add("eliminated");b.disabled=true;doneEliminate=true}});toast("💡 اتشال اختيار غلط واحد.. ركز!")}
 else if(q.t==="order"){const nxt=q.steps[q.selected.length];const k=q.pool.indexOf(nxt);if(k>=0){q.pool.splice(k,1);q.selected.push(nxt)}renderQuestionKeepHint()}
 else if(q.t==="match"){const pair=q.pairs.find(pr=>!q.matched[pr[0]]);if(pair){q.matched[pair[0]]=pair[1];if(Object.keys(q.matched).length===q.pairs.length){finishMatch()}else renderQuestionKeepHint()}else renderQuestionKeepHint()}
+else if(q.t==="input"){const inp=$("typeAnswer");const ans=Array.isArray(q.a)?String(q.a[0]):String(q.a);if(inp){inp.value=ans.slice(0,1);inp.focus()}toast("💡 بداية الإجابة ظهرت.. كمّلها")}
 toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص")}
 else if(a==="order-add"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.pool[k];q.pool.splice(k,1);q.selected.push(val);refreshOrder()}
 else if(a==="order-remove"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.selected[k];q.selected.splice(k,1);q.pool.push(val);refreshOrder()}
