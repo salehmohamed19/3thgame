@@ -975,6 +975,7 @@ const size=et==="practical"?15:20;questions=tagOrigins(shuffle(pool).slice(0,siz
 else if(cfg.kind==="final"){const all=allQuestionPool();const theory=shuffle(all.filter(x=>!x.q.code)).slice(0,18);const practical=shuffle(all.filter(x=>!!x.q.code)).slice(0,12);let picked=theory.concat(practical);if(picked.length<30){const rest=shuffle(all.filter(x=>!picked.includes(x))).slice(0,30-picked.length);picked=picked.concat(rest)}questions=tagOrigins(shuffle(picked))}
 else if(cfg.kind==="daily"){const pool=shuffle(questionPool(),rng).slice(0,5);questions=tagOrigins(pool)}
 else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi]&&MISSIONS[mk.mi].qs[mk.qi]);questions=shuffle(ms).slice(0,20).map(mk=>{const c=clone(MISSIONS[mk.mi].qs[mk.qi]);c._mi=mk.mi;c._qi=mk.qi;return c});if(!questions.length){toast("📓 دفتر الأخطاء فاضي دلوقتي.. اغلط في أي مهمة وارجع راجعها هنا");return}}
+ else if(cfg.kind==="custom"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
 Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1,firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:0,timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null};
 setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":cfg.kind==="review"?"focus":"focus");show("game");renderQuestion()}
 function qTimeLimit(q){return(q.t==="order"||q.t==="match")?70:45}
@@ -1014,7 +1015,7 @@ ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
 <div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">خروج ✕</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
 startTimerIfNeeded();const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
-function startTimerIfNeeded(){if(Q.kind!=="exam"||true)startTimer()}
+function startTimerIfNeeded(){startTimer()}
 function calcPoints(isCorrect){if(!isCorrect)return 0;const isTimed=Q.kind==="exam"||Q.kind==="final";const base=isTimed?60:100;const remainFrac=(isTimed||!Q.deadline)?0:Math.max(0,Math.min(1,(Q.deadline-Date.now())/(qTimeLimit(Q.list[Q.idx])*1000)));let pts=base+Math.round(remainFrac*50);if(Q.combo>=2)pts+=Math.min(40,(Q.combo-1)*10);if(Q.hintUsed)pts=Math.round(pts/2);pts=Math.round(pts*Q.replayFactor);return Math.max(10,pts)}
 function flyXP(txt,x,y){const el=document.createElement("div");el.className="xpfly";el.textContent=txt;el.style.left=(x||window.innerWidth/2-30)+"px";el.style.top=(y||window.innerHeight/2)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}
 function submitAnswer(isCorrect,chosenText,timedOut){if(!Q||Q.locked)return;Q.locked=true;stopTimer();const q=Q.list[Q.idx];const p=prof();
@@ -1024,7 +1025,7 @@ else{Q.combo=0;sfxWrong()}
 zeroReact(isCorrect);
 if(p){p.stats.answered++;if(isCorrect)p.stats.correct++;p.stats.bestCombo=Math.max(p.stats.bestCombo||0,Q.bestCombo)}
 Q.attempts.push({q,correct:isCorrect,chosen:chosenText||"—",correctText:correctTextOf(q),why:q.why,timedOut:!!timedOut,hint:Q.hintUsed});
-if(q._mi!=null&&q._qi!=null&&p){if(!Array.isArray(p.mistakes))p.mistakes=[];const ix=p.mistakes.findIndex(x=>x.mi===q._mi&&x.qi===q._qi);if(isCorrect&&Q.kind==="review"&&ix>=0)p.mistakes.splice(ix,1);else if(!isCorrect&&Q.kind!=="review"&&ix<0)p.mistakes.push({mi:q._mi,qi:q._qi})}
+if(q._mi!=null&&q._qi!=null&&p){if(!Array.isArray(p.mistakes))p.mistakes=[];const ix=p.mistakes.findIndex(x=>x.mi===q._mi&&x.qi===q._qi);if(isCorrect&&(Q.kind==="review"||Q.kind==="custom")&&ix>=0)p.mistakes.splice(ix,1);else if(!isCorrect&&Q.kind!=="review"&&ix<0)p.mistakes.push({mi:q._mi,qi:q._qi})}
 document.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;const correct=q.displayOpts&&q.displayOpts[j]&&q.displayOpts[j].correct;if(correct)b.classList.add("correct");else if(b.dataset.chosen==="1")b.classList.add("wrong")});
 document.querySelectorAll(".chip,.matchbtn").forEach(b=>{b.disabled=true});
 const fb=$("feedback");fb.className="feedback show "+(isCorrect?"good":"bad");
@@ -1063,12 +1064,13 @@ else if(Q.kind==="review"){const before=Q.mistakesBefore||0;const remain=(p.mist
 icon=remain===0?"🏆":"📓";title=remain===0?"الدفتر بقى فاضي! أتقنت كل أخطاءك 🎉":"برافو! كمل تصفية الدفتر";
 extraLine="📓 أتقنت <b>"+mastered+"</b> سؤالاً في الجولة دي · المتبقي في الدفتر: <b>"+remain+"</b>"+(remain?"<br>ارجع العبهم تاني لحد ما يتصفروا خالص!":"");
 gradeLine="مراجعة دفتر الأخطاء"}
-else{const t=todayStr();const firstToday=!p.dailyDone[t];p.dailyDone[t]=60;const isFirst=firstToday;const dayCount=Object.keys(p.dailyDone).length;
+else if(Q.kind==="custom"){icon=pct>=70?"🎖️":"📓";title=pct===100?"راجعت كل أخطائك بنجاح! 🎉":"مراجعة الأخطاء.. كمّل لحد ما تتقنهم";extraLine="🔁 دي مراجعة سريعة لأسئلتك اللي غلطت فيها. أي سؤال تجاوبه صح هنا بيتشال من دفتر الأخطاء.";gradeLine="مراجعة أخطاء المهمة"}
+else{const t=todayStr();const firstToday=!p.dailyDone[t];p.dailyDone[t]=60;p.dailyScore=Q.correct;const isFirst=firstToday;const dayCount=Object.keys(p.dailyDone).length;
 if(isFirst){p.xp+=200;Q.earned+=200}
 icon=pct===100?"🏆":"🌟";title=pct>=80?"تحدي اليوم اتكسر! 🌟":"أحسنت! بكره تحدي جديد";
 extraLine=firstToday?"🎁 مكافأة إكمال تحدي اليوم: <b>+200 XP</b> · أيام التحدي المكتملة: <b>"+dayCount+"</b>":"أنجزت تحدي اليوم قبل كده النهاردة، المكافأة بتتاخد مرة واحدة في اليوم.";
 gradeLine="تحدي اليوم"}
-const wrongs=Q.attempts.filter(a=>!a.correct);
+const wrongs=Q.attempts.filter(a=>!a.correct);lastWrong=wrongs.map(a=>a.q);lastWrongCount=lastWrong.length;
 const reviewHtml=wrongs.length?`<div style="text-align:right;max-width:640px;margin:16px auto 0"><h3 style="text-align:right">🔍 راجع أخطاءك وتعلم منها</h3>${wrongs.map(a=>`<div class="reviewitem"><b>${esc(a.q.q)}</b><br><span class="yours">إجابتك: ${esc(a.chosen)}</span><br><span class="corr">الصح: ${esc(a.correctText)}</span><br><span class="muted">${esc(a.why)}</span></div>`).join("")}</div>`:`<div class="summary" style="max-width:640px;margin:16px auto 0;text-align:center">🎉 مفيش أخطاء! إجاباتك كلها صحيحة.</div>`;
 lastRewardCtx={available:!!Q.firstCompletion,claimed:false,missionIdx:Q.missionIdx};
 if(Q.kind==="exam"||Q.kind==="final"){const att={id:"a"+Date.now()+"_"+Math.random().toString(36).slice(2,6),profileId:p.id,name:p.name,avatar:p.avatar,grade:p.grade,school:p.school,kind:Q.kind,examType:Q.kind==="final"?"نهائي شامل (60% نظري)":({mixed:"مختلط",theory:"نظري",practical:"عملي"}[DB.settings.examType]||"مختلط"),date:todayStr(),time:new Date().toLocaleTimeString("ar-EG"),score:Q.correct,total:total,pct:pct,xp:Q.earned,durationSec:Math.round((Date.now()-Q.started)/1000),reviewed:false,adminScore:null,adminNote:"",answers:Q.attempts.map(a=>({q:a.q.q,code:a.q.code||"",category:qCategory(a.q),chosen:a.chosen,correctText:a.correctText,correct:!!a.correct,why:a.why}))};
@@ -1084,8 +1086,8 @@ $("gameCard").innerHTML=`<div class="result">
 ${reviewHtml}
 <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px">
 <button class="btn" data-action="home">العودة لخريطة المهمات</button>
-${Q.kind==="mission"?`${Q.firstCompletion?`<button class="btn pink rewardbtn" data-action="reward">🎁 افتح صندوق المكافأة</button>`:""}<button class="btn secondary" data-action="replay">↻ إعادة المهمة</button><button class="btn pink" data-action="next-mission" ${Q.missionIdx<MISSIONS.length-1&&unlocked(p,Q.missionIdx+1)?"":"disabled"}>المهمة التالية ←</button>`:""}
-${Q.kind!=="mission"?`<button class="btn secondary" data-action="again">العب تاني</button>`:""}
+${Q.kind==="mission"?`${Q.firstCompletion?`<button class="btn pink rewardbtn" data-action="reward">🎁 افتح صندوق المكافأة</button>`:""}<button class="btn secondary" data-action="replay">↻ إعادة المهمة</button><button class="btn secondary" data-action="retry-wrong" ${lastWrongCount?"":"disabled"}>🔁 راجع أخطاءك${lastWrongCount?" ("+lastWrongCount+")":""}</button><button class="btn pink" data-action="next-mission" ${Q.missionIdx<MISSIONS.length-1&&unlocked(p,Q.missionIdx+1)?"":"disabled"}>المهمة التالية ←</button>`:""}
+${Q.kind!=="mission"&&Q.kind!=="custom"?`<button class="btn secondary" data-action="again">العب تاني</button>`:""}
 ${(Q.kind==="exam"||Q.kind==="final")?`<button class="btn pink" data-action="share-result">📤 انسخ كود نتيجتي وابته للمعلم</button>`:""}
 ${doneCount(p)>=9?`<button class="btn pink" data-action="cert">🎓 اطبع شهادتي</button>`:""}
 </div></div>`;
@@ -1288,6 +1290,7 @@ else if(a==="learn"){renderLearn(Number(el.dataset.i))}
 else if(a==="play"){const i=Number(el.dataset.i);if(!unlocked(p,i)){toast("🔒 أكّمل المهمة اللي قبلها أولاً أو شغّل «العب بحرية»");return}startQuiz({kind:"mission",missionIdx:i})}
 else if(a==="replay"){if(QQmission!=null)startQuiz({kind:"mission",missionIdx:QQmission})}
 else if(a==="next-mission"){if(QQmission!=null&&QQmission<MISSIONS.length-1)renderLearn(QQmission+1)}
+else if(a==="retry-wrong"){if(!lastWrong.length){toast("مفيش أخطاء في آخر جولة.. برافو!");return}startQuiz({kind:"custom",questions:lastWrong})}
 else if(a==="exam"){startQuiz({kind:"exam"})}
 else if(a==="daily"){startQuiz({kind:"daily"})}
 else if(a==="again"){startQuiz({kind:QmetaKind||"exam"})}
@@ -1359,7 +1362,15 @@ else if(a==="profile-export"){if(!p)return;copyText(encodeShare({t:"profile",v:1
 else if(a==="profile-import-toggle"){const b=$("profImportBox");if(b)b.style.display=b.style.display==="none"?"block":"none"}
 else if(a==="profile-import"){const obj=decodeShare((($("profImportText")||{}).value||""));const src=obj&&obj.t==="profile"?obj.p:null;
 if(!src||!src.name){toast("⚠️ كود التقدم مش سليم.. انسخه كامل من زر «نسخ كود تقدمي»");return}
-const np=clone(src);np.id="p"+Date.now()+"_"+Math.random().toString(36).slice(2,7);if(!Array.isArray(np.mistakes))np.mistakes=[];if(!np.frame||np.frame==="rainbow")np.frame=np.frame==="rainbow"?"turquoise":(np.frame||"none");
+const np=clone(src);np.id="p"+Date.now()+"_"+Math.random().toString(36).slice(2,7);
+if(!Array.isArray(np.mistakes))np.mistakes=[];
+if(np.frame==="rainbow")np.frame="turquoise";if(!FRAMES.some(f=>f.id===np.frame))np.frame="none";
+np.xp=Math.max(0,Number(np.xp)||0);
+if(!np.missions||typeof np.missions!=="object")np.missions={};
+Object.keys(np.missions).forEach(k=>{const m=np.missions[k];if(!m||typeof m!=="object"){delete np.missions[k];return}m.pct=Math.max(0,Math.min(100,Number(m.pct)||0));m.stars=Math.max(0,Math.min(3,Number(m.stars)||0));m.correct=Math.max(0,Number(m.correct)||0);m.total=Math.max(0,Number(m.total)||0);m.ts=String(m.ts||"")});
+if(!np.stats||typeof np.stats!=="object")np.stats={answered:0,correct:0,bestCombo:0};
+np.stats.answered=Math.max(0,Number(np.stats.answered)||0);np.stats.correct=Math.max(0,Number(np.stats.correct)||0);np.stats.bestCombo=Math.max(0,Number(np.stats.bestCombo)||0);
+if(!np.dailyDone||typeof np.dailyDone!=="object")np.dailyDone={};
 if(DB.profiles.some(x=>x.name===np.name))np.name=np.name+" (مستورد)";
 DB.profiles.push(np);DB.activeId=np.id;saveDB();renderProfile();renderHeader();toast("🎉 اتستورد تقدم «"+np.name+"» بنجاح.. كمل من حيث وقفت!")}
 else if(a==="final"){if(!p)return;if(!finalUnlocked(p)){toast("🔒 الامتحان النهائي بيتفتح لما تكمل المهمات التسع كلهم");return}startQuiz({kind:"final"})}
@@ -1381,7 +1392,7 @@ document.querySelectorAll(".matchbtn").forEach(b=>{if(b.dataset.v===l||b.dataset
 setTimeout(()=>{if(Q&&!Q.locked){document.querySelectorAll(".matchbtn").forEach(b=>b.classList.remove("shake"));refreshMatch()}},380)}}
 function finishMatch(){const q=Q.list[Q.idx];const ok=(q.mistakes||0)===0;submitAnswer(ok,ok?"كل المطابقات صح من أول مرة":"أكملت المطابقات مع أخطاء",false)}
 /* Track last mission for replay buttons */
-let QQmission=null,QmetaKind=null,lastRewardCtx={available:false,claimed:false,missionIdx:null},lastAttemptRef=null;
+let QQmission=null,QmetaKind=null,lastRewardCtx={available:false,claimed:false,missionIdx:null},lastAttemptRef=null,lastWrong=[],lastWrongCount=0;
 const _origStart=startQuiz;
 /* Wrap startQuiz to remember context for result buttons */
 startQuiz=function(cfg){QQmission=cfg.missionIdx!=null?cfg.missionIdx:null;QmetaKind=cfg.kind==="exam"?"exam":cfg.kind==="daily"?"daily":cfg.kind==="final"?"final":cfg.kind==="review"?"review":null;_origStart(cfg)};
