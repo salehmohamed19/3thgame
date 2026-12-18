@@ -294,6 +294,7 @@ pre.code{max-width:100%}
  .cert{padding:26px 16px}.cert .cname{font-size:23px}.cert h2{font-size:24px}
  .modal{max-height:92vh;overflow:auto}
  #attemptsPane>div:first-of-type{grid-template-columns:1fr!important}
+ #studentsPane>div:first-of-type{grid-template-columns:1fr!important}
  .mission{min-height:0}
  .option{font-size:15px}
  pre.code{font-size:13px;padding:11px 12px}
@@ -1156,7 +1157,7 @@ const ob=$("obAvatars");if(ob)ob.innerHTML=AVATARS.map(a=>`<button type="button"
 const ed=$("edAvatars");if(ed)ed.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===editAvatar?"sel":""}" data-action="pick-avatar" data-role="ed" data-av="${a}">${a}</button>`).join("")}
 let obAvatarSel="🤖";
 /* ================= Admin ================= */
-let adminUnlocked=false,adminTab="attempts",adminSearch="",adminKindF="all",adminReviewF="all";
+let adminUnlocked=false,adminTab="attempts",adminSearch="",adminKindF="all",adminReviewF="all",adminStudSearch="",adminStudSort="xp";
 function pendingCount(){return (DB.attempts||[]).filter(a=>!a.reviewed).length}
 function renderAdminGate(){$("adminCard").innerHTML=`
 <div class="backrow"><button class="btn secondary small" data-action="admin-home">← رجوع</button><span class="tag gold">🔐 لوحة الأدمن / المعلم</span></div>
@@ -1202,9 +1203,23 @@ ${a.adminNote?`<div class="summary" style="margin:10px 0 0">📝 ملحوظة ا
 <div><label style="font-size:12.5px;font-weight:800">ملحوظة للطالب</label><input id="ovrNote-${a.id}" class="inputname" maxlength="120" value="${esc(a.adminNote||"")}" placeholder="مثال: راجع درس الدوال وركز على return"></div>
 <button class="btn small" data-action="att-save" data-id="${a.id}">حفظ التصحيح ✓</button></div></div>
 </details>`}).join("")}
+function studentDetails(pr){const curr=isLangsProfile(pr)?MISSIONS_EN:MISSIONS_AR;const atts=(DB.attempts||[]).filter(a=>a.profileId===pr.id);const badgesAll=badgesOf(pr);const badges=badgesAll.filter(b=>b.got);
+const acc=pr.stats&&pr.stats.answered?Math.round(pr.stats.correct/pr.stats.answered*100):0;
+const missionsHtml=curr.map((m,i)=>{const r=pr.missions[i];return `<div class="ansitem" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${m.icon} ${esc(m.title)}</span><span>${r?`${[1,2,3].map(s=>s<=r.stars?"★":"☆").join("")} · ${r.correct}/${r.total} (${r.pct}%)`:"لم تبدأ"}</span></div>`}).join("");
+const attsHtml=atts.length?atts.slice(0,5).map(a=>`<div class="ansitem">${a.kind==="final"?"🏆 نهائي":"📝 تدريبي"} · ${esc(a.date)} ${esc(a.time||"")} · <b>${a.score}/${a.total} (${a.pct}%)</b> ${a.reviewed?"✓ اتراجعت":"🔔 بانتظار المراجعة"}</div>`).join("")+(atts.length>5?`<div class="muted" style="font-size:12px">و${atts.length-5} محاولات تانية…</div>`:""):`<div class="muted" style="font-size:12.5px">مفيش محاولات امتحانات لسه.</div>`;
+return `<div class="attempt" style="background:#ffffff05">
+<div class="adminstat" style="margin-bottom:10px">${[["⭐",pr.xp,"XP"],["🗺️",doneCount(pr)+"/9","مهمات"],["⭐",totalStars(pr)+"/27","نجوم"],["🎯",acc+"%","دقة"],["🔥",(pr.streakDays||0)+" يوم","سلسلة"],["🏆",(pr.finalBest||0)+"%","أفضل نهائي"]].map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}</div>
+<b style="font-size:13.5px">🗺️ إنجازات المهمات</b><div style="display:grid;gap:6px;margin:8px 0 12px">${missionsHtml}</div>
+<b style="font-size:13.5px">📬 آخر المحاولات (${atts.length})</b><div style="display:grid;gap:6px;margin:8px 0 12px">${attsHtml}</div>
+<b style="font-size:13.5px">🏅 الشارات (${badges.length}/${badgesAll.length})</b><div class="muted" style="font-size:12.5px;margin:6px 0 12px">${badges.length?badges.map(b=>b.icon+" "+esc(b.name)).join(" · "):"لسه مفيش شارات"}</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small secondary" data-action="att-student" data-name="${esc(pr.name)}">📬 كل محاولاته</button><button class="btn small secondary" data-action="att-report" data-id="${pr.id}">🖨️ تقرير الطالب</button><button class="btn small secondary" data-action="stud-reset" data-id="${pr.id}">↺ تصفير تقدمه</button></div></div>`}
 function renderStudentsList(){const el=$("adminStudentsList");if(!el)return;
-el.innerHTML=DB.profiles.length?DB.profiles.map(pr=>{const atts=(DB.attempts||[]).filter(a=>a.profileId===pr.id);const fin=atts.filter(a=>a.kind==="final");
-return `<div class="studrow"><span class="${frameClass(pr)}" style="font-size:26px;border-radius:12px;padding:4px 9px;background:#ffffff12">${esc(pr.avatar)}</span><div style="flex:1;min-width:170px"><b>${esc(pr.name)}</b> <span class="tag" style="font-size:11px">${esc(levelOf(pr.xp).title)}</span><div class="muted" style="font-size:12.5px">🎒 ${esc(pr.grade)}${pr.school?" · 🏫 "+esc(pr.school):""}<br>⭐ ${pr.xp} XP · 🗺️ ${doneCount(pr)}/9 مهمات · 🏆 نهائي: ${(pr.finalBest||0)}% (${pr.finalAttempts||0} محاولة) · 📝 تدريبي: ${pr.examBest||0}% · آخر لعب: ${pr.lastPlayed||"—"}</div></div><button class="btn small secondary" data-action="att-student" data-name="${esc(pr.name)}">عرض محاولاته (${atts.length})</button><button class="btn small secondary" data-action="att-report" data-id="${pr.id}">🖨️ تقرير الطالب</button><button class="btn small pink" data-action="stud-del" data-id="${pr.id}">🗑 حذف الطالب</button></div>`}).join(""):`<div class="attempt">لسه مفيش ملفات طلاب على الجهاز ده.</div>`}
+let list=DB.profiles.slice();const q=(adminStudSearch||"").trim().toLowerCase();if(q)list=list.filter(pr=>(pr.name+" "+(pr.school||"")+" "+(pr.grade||"")).toLowerCase().includes(q));
+if(adminStudSort==="progress")list.sort((a,b)=>doneCount(b)-doneCount(a)||b.xp-a.xp);else if(adminStudSort==="recent")list.sort((a,b)=>String(b.lastPlayed||"").localeCompare(String(a.lastPlayed||"")));else if(adminStudSort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"ar"));else list.sort((a,b)=>b.xp-a.xp);
+const avg=DB.profiles.length?Math.round(DB.profiles.reduce((s,x)=>s+doneCount(x)/9*100,0)/DB.profiles.length):0;const sumStars=DB.profiles.reduce((s,x)=>s+totalStars(x),0);
+const summary=`<div class="attempt" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between"><span>👥 <b>${DB.profiles.length}</b> طالب</span><span>📊 متوسط التقدم <b>${avg}%</b></span><span>⭐ <b>${sumStars}</b> نجمة</span><span>📬 <b>${(DB.attempts||[]).length}</b> محاولة امتحان</span></div>`;
+el.innerHTML=summary+(list.length?list.map(pr=>{const atts=(DB.attempts||[]).filter(a=>a.profileId===pr.id);
+return `<div class="studrow"><span class="${frameClass(pr)}" style="font-size:26px;border-radius:12px;padding:4px 9px;background:#ffffff12">${esc(pr.avatar)}</span><div style="flex:1;min-width:170px"><b>${esc(pr.name)}</b> <span class="tag" style="font-size:11px">${esc(levelOf(pr.xp).title)}</span><div class="muted" style="font-size:12.5px">🎒 ${esc(pr.grade)}${pr.school?" · 🏫 "+esc(pr.school):""}<br>⭐ ${pr.xp} XP · 🗺️ ${doneCount(pr)}/9 مهمات · 🏆 نهائي: ${(pr.finalBest||0)}% (${pr.finalAttempts||0} محاولة) · 📝 تدريبي: ${pr.examBest||0}% · آخر لعب: ${pr.lastPlayed||"—"}</div></div><button class="btn small secondary" data-action="att-student" data-name="${esc(pr.name)}">عرض محاولاته (${atts.length})</button><button class="btn small secondary" data-action="stud-details" data-id="${pr.id}">👁️ التفاصيل</button><button class="btn small pink" data-action="stud-del" data-id="${pr.id}">🗑 حذف الطالب</button></div><div class="studdetails" id="studdet-${pr.id}" style="display:none;margin-top:-4px">${studentDetails(pr)}</div>`}).join(""):`<div class="attempt">مفيش طلاب مطابقين للبحث.</div>`)}
 function renderCloudStudentsList(){const el=$("adminCloudStudents");if(!el)return;if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url){el.innerHTML="";return}
 el.innerHTML=`<div class="muted" style="margin-top:14px;font-size:13px">☁️ بحب طلاب السحابة…</div>`;
 fetchStudents().then(rows=>{if(!el)return;
@@ -1229,7 +1244,10 @@ $("adminCard").innerHTML=`
 <select id="adminKindSel" class="inputname"><option value="all" ${adminKindF==="all"?"selected":""}>كل الامتحانات</option><option value="final" ${adminKindF==="final"?"selected":""}>🏆 الامتحان النهائي فقط</option><option value="exam" ${adminKindF==="exam"?"selected":""}>📝 الامتحانات التدريبية</option></select>
 <select id="adminReviewSel" class="inputname"><option value="all" ${adminReviewF==="all"?"selected":""}>كل الحالات</option><option value="pending" ${adminReviewF==="pending"?"selected":""}>🔔 بانتظار المراجعة</option><option value="reviewed" ${adminReviewF==="reviewed"?"selected":""}>✓ اتراجعت</option></select></div>
 <div id="adminList"></div></div>
-<div id="studentsPane" style="display:none"><div id="adminStudentsList"></div><div id="adminCloudStudents"></div></div>
+<div id="studentsPane" style="display:none"><div style="display:grid;grid-template-columns:1.4fr 1fr;gap:9px;margin-bottom:10px">
+<input id="adminStudSearch" class="inputname" placeholder="🔍 دور باسم الطالب أو المدرسة أو الصف…" value="${esc(adminStudSearch)}">
+<select id="adminStudSort" class="inputname"><option value="xp" ${adminStudSort==="xp"?"selected":""}>الأعلى XP</option><option value="progress" ${adminStudSort==="progress"?"selected":""}>الأكثر تقدماً</option><option value="recent" ${adminStudSort==="recent"?"selected":""}>آخر لعب</option><option value="name" ${adminStudSort==="name"?"selected":""}>الاسم أ–ي</option></select></div>
+<div id="adminStudentsList"></div><div id="adminCloudStudents"></div></div>
 <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;border-top:1px solid var(--line);padding-top:16px">
 <button class="btn small" data-action="admin-export-csv">⬇️ تنزيل النتائج CSV (Excel)</button>
 <button class="btn small secondary" data-action="admin-export-json">⬇️ تنزيل كامل JSON</button>
@@ -1252,6 +1270,7 @@ const rows=A.map(a=>{const eff=a.adminScore!=null?a.adminScore:a.score;const pct
 return [a.name,a.avatar,a.grade,a.school,a.kind==="final"?"امتحان نهائي شامل":("تدريبي "+a.examType),a.date,a.time,a.score,a.total,a.pct,a.adminScore==null?"":a.adminScore,a.adminScore==null?"":pct,gradeWord(pct),a.xp,a.durationSec,a.reviewed?"تمت المراجعة":"بانتظار المراجعة",a.adminNote||""].map(q).join(",")});
 downloadFile("نتائج_الامتحانات.csv","\ufeff"+head.map(q).join(",")+"\n"+rows.join("\n"),"text/csv;charset=utf-8");toast("⬇️ تم تنزيل ملف النتائج CSV")}
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="adminSearch"){adminSearch=e.target.value;renderAttemptList()}
+if(e.target&&e.target.id==="adminStudSearch"){adminStudSearch=e.target.value;renderStudentsList()}
 if(e.target&&e.target.id==="musicVol"){DB.settings.musicVol=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0));saveDB();const lab=$("musicVolVal");if(lab)lab.textContent=DB.settings.musicVol+"%";applyMusicVolume()}});
 document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="adminPinInput"&&e.key==="Enter"){const b=document.querySelector('[data-action="admin-enter"]');if(b)b.click()}});
 /* ================= Student report (admin print) ================= */
@@ -1339,6 +1358,9 @@ else if(a==="att-del"){const att=(DB.attempts||[]).find(x=>x.id===el.dataset.id)
 else if(a==="att-student"){adminSearch=el.dataset.name||"";adminTab="attempts";renderAdmin()}
 else if(a==="stud-del"){const id=el.dataset.id;const target=DB.profiles.find(x=>x.id===id);if(!target)return;if(DB.profiles.length<=1){toast("لازم يكون في ملف واحد على الأقل على الجهاز");return}
 confirmModal("حذف الطالب","حذف «"+target.name+"» نهائياً من الجهاز ومن لوحة الشرف السحابية؟ محاولات الامتحانات المسجلة هتفضل في سجل الأدمن.","حذف نهائي",()=>{DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.activeId===id)DB.activeId=DB.profiles[0].id;saveDB();renderHeader();renderStudentsList();deleteCloudStudent(id).finally(()=>renderCloudStudentsList());toast("تم حذف الطالب")})}
+else if(a==="stud-details"){const box=$("studdet-"+el.dataset.id);if(box)box.style.display=box.style.display==="none"?"block":"none"}
+else if(a==="stud-reset"){const id=el.dataset.id;const target=DB.profiles.find(x=>x.id===id);if(!target)return;
+confirmModal("إعادة تعيين تقدم الطالب","تصفير XP والمهام والشارات لملف «"+target.name+"»؟ الاسم والأفاتار والصف هيفضلوا زي ما هم.","إعادة تعيين",()=>{const keep={name:target.name,avatar:target.avatar,grade:target.grade,school:target.school,freePlay:target.freePlay};const fresh=blankProfile(keep.name,keep.avatar,keep.grade,keep.school);fresh.freePlay=keep.freePlay;fresh.id=target.id;fresh.createdAt=target.createdAt;const idx=DB.profiles.findIndex(x=>x.id===target.id);DB.profiles[idx]=fresh;saveDB();syncStudent(fresh);renderStudentsList();renderHeader();toast("تم تصفير تقدم الطالب")})}
 else if(a==="cloud-stud-del"){const pid=el.dataset.pid,nm=el.dataset.name||"الطالب";
 confirmModal("حذف من لوحة الشرف","حذف «"+nm+"» من لوحة الشرف السحابية؟ هيختفي من الترتيب على كل الأجهزة، لكن محاولاته هتفضل في سجل الأدمن.","حذف",()=>{el.disabled=true;deleteCloudStudent(pid).then(ok=>{toast(ok?"✓ اتشال من لوحة الشرف":"⚠️ تعذر الحذف.. جرّب تاني");renderCloudStudentsList()})})}
 else if(a==="att-pending-filter"){adminReviewF="pending";const s=$("adminReviewSel");if(s)s.value="pending";renderAttemptList();toast("🔔 دي المحاولات اللي لسه متراجعتش")}
@@ -1378,6 +1400,7 @@ else if(a==="final"){if(!p)return;if(!finalUnlocked(p)){toast("🔒 الامتح
 document.addEventListener("change",e=>{const fp=e.target.closest&&e.target.closest("[data-action-change='freeplay']");
 if(fp){const p=prof();if(!p)return;p.freePlay=fp.checked;saveDB();touchStreak(p);saveDB();renderHome();toast(fp.checked?"🔓 وضع الحرية شغال: كل المهمات مفتوحة":"🗺️ وضع المغامرة: افتح المهمة اللي بعدها بإكمال اللي قبلها");return}
 if(e.target&&e.target.id==="adminKindSel"){adminKindF=e.target.value;renderAttemptList()}
+if(e.target&&e.target.id==="adminStudSort"){adminStudSort=e.target.value;renderStudentsList()}
 if(e.target&&e.target.id==="adminReviewSel"){adminReviewF=e.target.value;renderAttemptList()}});
 function refreshOrder(){const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="order")return;const ans=$("orderAns");if(ans)ans.innerHTML=q.selected.length?q.selected.map((s,k)=>`<button class="chip inans" data-action="order-remove" data-k="${k}"><span class="num">${k+1}</span>${esc(s)}</button>`).join(""):`<span class="muted">لسه مخترتش حاجة…</span>`;const pool=ans&&ans.nextElementSibling;if(pool)pool.innerHTML=q.pool.map((s,k)=>`<button class="chip" data-action="order-add" data-k="${k}">${esc(s)}</button>`).join("");const chk=$("orderCheck");if(chk)chk.disabled=q.selected.length!==q.steps.length}
 function refreshMatch(){if(!Q)return;const q=Q.list[Q.idx];const matchedRights=Object.values(q.matched||{});
