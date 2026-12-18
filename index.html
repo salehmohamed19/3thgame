@@ -26,6 +26,25 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 .makerdot{color:#ffd16688}
 .makerbar:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff26 50%,transparent 65%);transform:translateX(120%);animation:makershine 6s ease-in-out infinite;pointer-events:none}
 @keyframes makershine{0%,55%{transform:translateX(120%)}85%,100%{transform:translateX(-120%)}}
+/* ---- Zero the robot assistant ---- */
+.zerohero{width:clamp(128px,17vw,190px);height:auto}
+.zerohero .zero-svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 26px #0009)}
+.zero-eye{transform-box:fill-box;transform-origin:center;animation:zeroBlink 4.6s infinite}
+@keyframes zeroBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.zero-antenna{transform-box:fill-box;transform-origin:center;animation:zeroAnt 1.7s ease-in-out infinite}
+@keyframes zeroAnt{50%{opacity:.45;transform:scale(.75)}}
+.zero-jet{transform-box:fill-box;transform-origin:center;animation:zeroJet .9s ease-in-out infinite}
+.zero-jet:nth-of-type(2){animation-delay:.45s}
+@keyframes zeroJet{50%{opacity:.15;transform:scaleY(.55)}}
+.zeroBuddy{position:fixed;inset-inline-end:16px;bottom:16px;width:74px;height:74px;z-index:45;border:0;background:none;padding:0;cursor:pointer;opacity:0;transform:translateY(26px);transition:opacity .4s,transform .4s;pointer-events:none;touch-action:manipulation}
+.zeroBuddy.show{opacity:1;transform:none;pointer-events:auto}
+.zeroBuddy .zero-svg{width:100%;height:100%;overflow:visible;animation:zeroFly 15s ease-in-out infinite;filter:drop-shadow(0 12px 18px #000a)}
+@keyframes zeroFly{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-16px,-14px) rotate(-4deg)}35%{transform:translate(10px,-26px) rotate(3deg)}55%{transform:translate(-8px,-6px) rotate(-2deg)}75%{transform:translate(14px,-18px) rotate(4deg)}}
+.zeroBuddy.cheer .zero-svg{animation:zeroCheer .75s ease}
+@keyframes zeroCheer{30%{transform:translateY(-16px) scale(1.14) rotate(-6deg)}60%{transform:translateY(-4px) scale(1.05) rotate(5deg)}}
+.zeroBuddy.oops .zero-svg{animation:zeroOops .55s ease}
+@keyframes zeroOops{20%,60%{transform:translateX(-7px) rotate(-4deg)}40%,80%{transform:translateX(7px) rotate(4deg)}}
+@media(max-width:640px){.zeroBuddy{width:56px;height:56px;bottom:10px;inset-inline-end:10px}}
 button,input,select{font:inherit}button{cursor:pointer}
 .wrap{position:relative;z-index:1;max-width:1120px;margin:auto;padding:16px 18px 8px}
 .view{display:none}.view.active{display:block;animation:appear .35s ease}
@@ -346,7 +365,7 @@ pre.code{max-width:100%}
 </div>
 <div style="margin-top:16px;max-width:520px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>تقدمك في المنهج كله</b><span class="muted" id="overallPct">0%</span></div><div class="progressline"><i id="overallBar"></i></div><div class="muted" id="overallText" style="margin-top:6px;font-size:12.5px"></div></div>
 </div>
-<div class="mascotbox"><span class="mascotwrap"><span class="mascotring"></span><span class="orbitc c1">🧠</span><span class="orbitc c2">💻</span><span class="orbitc c3">⭐</span><span class="mascot" aria-hidden="true">🤖</span></span><div class="speech" id="zeroTip" aria-live="polite">أنا زيرو! كل مهمة فيها شرح سريع من الكتاب قبل الأسئلة. يلا بينا! 🚀</div></div>
+<div class="mascotbox"><span class="mascotwrap"><span class="mascotring"></span><span class="orbitc c1">🧠</span><span class="orbitc c2">💻</span><span class="orbitc c3">⭐</span><span class="mascot zerohero" id="zeroHero" aria-hidden="true"></span></span><div class="speech" id="zeroTip" aria-live="polite">أنا زيرو! كل مهمة فيها شرح سريع من الكتاب قبل الأسئلة. يلا بينا! 🚀</div></div>
 </div>
 
 <div class="statgrid" id="homeStats"></div>
@@ -392,6 +411,7 @@ pre.code{max-width:100%}
 <div class="footer">لعبة تعليمية مبنية على كتاب ICT للصف الثالث الإعدادي (الترم الأول 2026/2027) — الوحدة الأولى: الذكاء الاصطناعي ولغات البرمجة · الوحدة الثانية: الذكاء الاصطناعي والأمن السيبراني.<br>النقاط والملفات محفوظة على نفس الجهاز والمتصفح فقط.<br>© 2026 المهندس صالح محمد صالح — جميع حقوق النشر والملكية محفوظة.</div>
 </div>
 <div id="certPrint"></div>
+<button class="zeroBuddy" id="zeroBuddy" type="button" data-action="zero-tip" aria-label="زيرو المساعد الشخصي" title="كلم زيرو"></button>
 
 <script>
 "use strict";
@@ -668,6 +688,29 @@ function frame(t){g2.clearRect(0,0,W,H);for(const p of parts){g2.globalAlpha=Mat
 if(reduce)frame(0);else requestAnimationFrame(frame)}
 /* ---- small friendly characters drifting in the background ---- */
 function initCritters(){const box=$("critters");if(!box)return;const emo=["🧠","👾","🦊","🐼","⭐","💾","🤖","🚀"];const n=window.innerWidth<640?4:7;box.innerHTML="";for(let i=0;i<n;i++){const s=document.createElement("span");s.className="critter";s.textContent=emo[i%emo.length];s.style.top=(8+Math.random()*78)+"%";s.style[Math.random()<.5?"left":"right"]=(2+Math.random()*9)+"%";s.style.fontSize=(16+Math.random()*20)+"px";s.style.setProperty("--dur",(14+Math.random()*12).toFixed(1)+"s");s.style.setProperty("--delay",(-Math.random()*12).toFixed(1)+"s");box.appendChild(s)}}
+/* ---- Zero the flying robot assistant ---- */
+function zeroRobotSVG(uid){const u=uid||"z";return `<svg class="zero-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="zg-${u}-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62e9ed"/><stop offset="1" stop-color="#a18cff"/></linearGradient><linearGradient id="zg-${u}-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22315f"/><stop offset="1" stop-color="#0b1430"/></linearGradient></defs>
+<ellipse cx="100" cy="184" rx="46" ry="9" fill="#62e9ed" opacity=".18"/>
+<line x1="100" y1="36" x2="100" y2="17" stroke="#62e9ed" stroke-width="5" stroke-linecap="round"/>
+<circle class="zero-antenna" cx="100" cy="14" r="7.5" fill="#ffd166"/>
+<rect x="26" y="64" width="13" height="26" rx="6.5" fill="#a18cff"/>
+<rect x="161" y="64" width="13" height="26" rx="6.5" fill="#a18cff"/>
+<rect x="38" y="32" width="124" height="88" rx="32" fill="url(#zg-${u}-a)"/>
+<rect x="50" y="46" width="100" height="62" rx="21" fill="url(#zg-${u}-b)"/>
+<g class="zero-eye"><rect x="67" y="60" width="19" height="27" rx="9.5" fill="#62e9ed"/><rect x="71" y="64" width="6" height="8" rx="3" fill="#eaffff" opacity=".85"/></g>
+<g class="zero-eye"><rect x="114" y="60" width="19" height="27" rx="9.5" fill="#62e9ed"/><rect x="118" y="64" width="6" height="8" rx="3" fill="#eaffff" opacity=".85"/></g>
+<path d="M86 94 Q100 105 114 94" stroke="#ff75a8" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="61" cy="96" r="5" fill="#ff75a8" opacity=".5"/><circle cx="139" cy="96" r="5" fill="#ff75a8" opacity=".5"/>
+<rect x="66" y="124" width="68" height="44" rx="19" fill="url(#zg-${u}-a)"/>
+<circle cx="100" cy="145" r="10" fill="#ffd166"/><circle cx="100" cy="145" r="4.5" fill="#fff6da"/>
+<rect x="43" y="130" width="15" height="34" rx="7.5" fill="#a18cff" transform="rotate(18 50 147)"/>
+<rect x="142" y="130" width="15" height="34" rx="7.5" fill="#a18cff" transform="rotate(-18 150 147)"/>
+<ellipse class="zero-jet" cx="84" cy="176" rx="7" ry="10" fill="#62e9ed" opacity=".55"/>
+<ellipse class="zero-jet" cx="116" cy="176" rx="7" ry="10" fill="#62e9ed" opacity=".55"/>
+</svg>`}
+function initZero(){const hero=$("zeroHero");if(hero)hero.innerHTML=zeroRobotSVG("hero");const b=$("zeroBuddy");if(b){b.innerHTML=zeroRobotSVG("buddy");window.addEventListener("scroll",updateZeroBuddy,{passive:true});updateZeroBuddy()}}
+function updateZeroBuddy(){const b=$("zeroBuddy");if(!b)return;const v=document.querySelector(".view.active");const onHome=!v||v.id==="view-home";b.classList.toggle("show",window.scrollY>80||!onHome)}
+function zeroReact(ok){const b=$("zeroBuddy");if(!b)return;b.classList.remove("cheer","oops");void b.offsetWidth;b.classList.add(ok?"cheer":"oops");clearTimeout(b._rt);b._rt=setTimeout(()=>b.classList.remove("cheer","oops"),950)}
 function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#62e9ed","#ffd166","#ff75a8","#78e6a7","#a18cff"];for(let i=0;i<(n||36);i++){const el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%5];el.style.animationDuration=(1.6+Math.random()*1.4)+"s";el.style.animationDelay=(Math.random()*.4)+"s";el.style.transform="rotate("+Math.random()*180+"deg)";document.body.appendChild(el);setTimeout(()=>el.remove(),3800)}}
 /* ================= Storage & Profile ================= */
 const DB_KEY="digitalHeroes_v3";
@@ -700,7 +743,7 @@ return[
 {id:"champ",icon:"👑",name:"بطل العالم الرقمي",desc:"أكمل مهمات المنهج التسع كلها",got:done>=9},
 {id:"final",icon:"🏆",name:"خريج الامتحان النهائي",desc:"اجتز الامتحان النهائي الشامل (60%+)",got:(p.finalBest||0)>=60}]}
 /* ================= Navigation ================= */
-function show(view){if(view!=="game")setMood("hype");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const el=$("view-"+view);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function show(view){if(view!=="game")setMood("hype");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const el=$("view-"+view);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});updateZeroBuddy()}
 function renderHeader(){const p=prof();$("topbar").style.display=p?"flex":"none";if(!p)return;const lv=levelOf(p.xp);$("hXp").textContent=p.xp;$("hStars").textContent=totalStars(p);$("hStreak").textContent=p.streakDays||0;$("hAvatar").textContent=p.avatar;$("hAvatar").className="av "+frameClass(p);$("hName").textContent=p.name;$("hLevel").textContent=lv.title;$("soundBtn").textContent=DB.settings.sound?"🔊":"🔇";const mb=$("musicBtn");if(mb){mb.textContent=DB.settings.music?"🎵":"🔇";mb.classList.toggle("off",!DB.settings.music)}const pending=(DB.attempts||[]).filter(a=>!a.reviewed).length;const ab=$("adminBadge");if(ab){ab.textContent=pending;ab.style.display=pending?"grid":"none"}const ft=$("freeToggle");if(ft)ft.checked=!!p.freePlay}
 function unlocked(p,i){if(i===0)return true;if(p.freePlay)return true;return !!p.missions[i-1]}
 function finalUnlocked(p){return !!(p&&(p.freePlay||doneCount(p)>=9))}
@@ -843,6 +886,7 @@ function submitAnswer(isCorrect,chosenText,timedOut){if(!Q||Q.locked)return;Q.lo
 let pts=0;
 if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();confetti(12);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;flyXP("+"+pts+" XP",rc?rc.left:innerWidth/2,rc?rc.top-10:innerHeight/2)}
 else{Q.combo=0;sfxWrong()}
+zeroReact(isCorrect);
 if(p){p.stats.answered++;if(isCorrect)p.stats.correct++;p.stats.bestCombo=Math.max(p.stats.bestCombo||0,Q.bestCombo)}
 Q.attempts.push({q,correct:isCorrect,chosen:chosenText||"—",correctText:correctTextOf(q),why:q.why,timedOut:!!timedOut,hint:Q.hintUsed});
 if(q._mi!=null&&q._qi!=null&&p){if(!Array.isArray(p.mistakes))p.mistakes=[];const ix=p.mistakes.findIndex(x=>x.mi===q._mi&&x.qi===q._qi);if(isCorrect&&Q.kind==="review"&&ix>=0)p.mistakes.splice(ix,1);else if(!isCorrect&&Q.kind!=="review"&&ix<0)p.mistakes.push({mi:q._mi,qi:q._qi})}
@@ -1102,6 +1146,7 @@ if(a==="home"){if(!p)fillOnboard(false);else home()}
 else if(a==="profile"){renderAvatarPickers();renderProfile()}
 else if(a==="sound"){DB.settings.sound=!DB.settings.sound;saveDB();renderHeader();if(DB.settings.sound){beep(660,.12);toast("🔊 المؤثرات الصوتية شغالة")}else toast("🔇 تم إيقاف الصوت");if($("view-profile").classList.contains("active"))renderProfile()}
 else if(a==="tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];$("zeroTip").textContent=t;beep(700,.08)}
+else if(a==="zero-tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];toast("🤖 زيرو: "+t);beep(720,.08);zeroReact(true)}
 else if(a==="continue"){if(!p)return;const i=nextMissionIdx(p);if(doneCount(p)>=9){toast("🎉 خلصت المنهج كله! اطبع شهادتك من بروفايلك");renderProfile()}else renderLearn(i)}
 else if(a==="learn-next"){if(!p)return;renderLearn(nextMissionIdx(p))}
 else if(a==="learn"){renderLearn(Number(el.dataset.i))}
@@ -1207,7 +1252,7 @@ const _origStart=startQuiz;
 startQuiz=function(cfg){QQmission=cfg.missionIdx!=null?cfg.missionIdx:null;QmetaKind=cfg.kind==="exam"?"exam":cfg.kind==="daily"?"daily":cfg.kind==="final"?"final":cfg.kind==="review"?"review":null;_origStart(cfg)};
 /* Expose for inline action handler scope (same script) */
 window.addEventListener("load",()=>{
-loadDB();initBg();initCritters();ensureMusicGesture();
+loadDB();initBg();initCritters();initZero();ensureMusicGesture();
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
 if(prof()){renderHome();show("home")}
