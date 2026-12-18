@@ -27,7 +27,9 @@ self.addEventListener("fetch", (e) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => { try { c.put(req, copy); } catch (_) {} });
         }
-        return res;
+        if (res && res.ok) return res;
+        // Server error (5xx) while offline: prefer the cached copy if we have one.
+        return caches.match(req, { ignoreSearch: true }).then((hit) => hit || res);
       })
       .catch(() => caches.match(req, { ignoreSearch: true }))
   );
