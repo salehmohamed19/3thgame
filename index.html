@@ -356,17 +356,17 @@ pre.code{max-width:100%}
 <!-- HOME -->
 <section class="view" id="view-home">
 <div class="hero"><div>
-<div class="eyebrow">🤖 رفيقك زيرو بيقولك أهلاً!</div>
+<div class="eyebrow">🤖 رفيقك كودي بيقولك أهلاً!</div>
 <h2 id="heroTitle">مستعد تنقذ العالم الرقمي؟</h2>
 <p id="heroText">9 مهمات من منهج الكمبيوتر للصف الثالث الإعدادي: تفكير حاسوبي، خوارزميات، Python، ذكاء اصطناعي وأمن سيبراني. اتعلم الأول، بعدين العب واجمع النجوم والشارات!</p>
 <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
 <button class="btn" data-action="continue">▶ أكمل المغامرة</button>
 <button class="btn secondary" data-action="learn-next">📘 اتعلم قبل ما تلعب</button>
-<button class="btn secondary" data-action="tip">💬 نصيحة زيرو</button>
+<button class="btn secondary" data-action="tip">💬 نصيحة كودي</button>
 </div>
 <div style="margin-top:16px;max-width:520px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>تقدمك في المنهج كله</b><span class="muted" id="overallPct">0%</span></div><div class="progressline"><i id="overallBar"></i></div><div class="muted" id="overallText" style="margin-top:6px;font-size:12.5px"></div></div>
 </div>
-<div class="mascotbox"><span class="mascotwrap"><span class="mascotring"></span><span class="orbitc c1">🧠</span><span class="orbitc c2">💻</span><span class="orbitc c3">⭐</span><span class="mascot zerohero" id="zeroHero" aria-hidden="true"></span></span><div class="speech" id="zeroTip" aria-live="polite">أنا زيرو! كل مهمة فيها شرح سريع من الكتاب قبل الأسئلة. يلا بينا! 🚀</div></div>
+<div class="mascotbox"><span class="mascotwrap"><span class="mascotring"></span><span class="orbitc c1">🧠</span><span class="orbitc c2">💻</span><span class="orbitc c3">⭐</span><span class="mascot zerohero" id="zeroHero" aria-hidden="true"></span></span><div class="speech" id="zeroTip" aria-live="polite">أنا كودي! كل مهمة فيها شرح سريع من الكتاب قبل الأسئلة. يلا بينا! 🚀</div></div>
 </div>
 
 <div class="statgrid" id="homeStats"></div>
@@ -414,7 +414,7 @@ pre.code{max-width:100%}
 <div class="footer">لعبة تعليمية مبنية على كتاب ICT للصف الثالث الإعدادي (الترم الأول 2026/2027) — الوحدة الأولى: الذكاء الاصطناعي ولغات البرمجة · الوحدة الثانية: الذكاء الاصطناعي والأمن السيبراني.<br>النقاط والملفات محفوظة على نفس الجهاز والمتصفح فقط.<br>© 2026 المهندس صالح محمد صالح — جميع حقوق النشر والملكية محفوظة.</div>
 </div>
 <div id="certPrint"></div>
-<button class="zeroBuddy" id="zeroBuddy" type="button" data-action="zero-tip" aria-label="زيرو المساعد الشخصي" title="كلم زيرو"></button>
+<button class="zeroBuddy" id="zeroBuddy" type="button" data-action="zero-tip" aria-label="كودي المساعد الشخصي" title="كلم كودي"></button>
 
 <script>
 "use strict";
@@ -424,7 +424,7 @@ const AVATARS=["🤖","🦊","🐱","🦸","🧑‍💻","👾","🚀","🐼"];
 const FRAMES=[{id:"none",name:"بدون إطار",icon:"○"},{id:"gold",name:"ذهبي",icon:"🥇",xp:1000,reqText:"1000 XP"},{id:"turquoise",name:"فيروزي ملكي",icon:"🔷",xp:2200,reqText:"2200 XP"},{id:"diamond",name:"ماسي",icon:"💎",xp:3500,reqText:"3500 XP + إكمال المنهج"}];
 function frameUnlocked(p,id){const f=FRAMES.find(x=>x.id===id);if(!f||id==="none")return true;if((p.xp||0)<(f.xp||0))return false;if(id==="diamond"&&doneCount(p)<9)return false;return true}
 function frameClass(p){return p&&p.frame&&p.frame!=="none"?"frame-"+p.frame:""}
-const TIPS=["اقرأ شرح زيرو قبل كل مهمة.. المعلومة اللي هتتعلمها هنا هي نفسها اللي في الامتحان! 📘","ركز على كلمة «ليه؟» بعد كل إجابة.. دي أهم من الإجابة نفسها. 💡","الترتيب مهم في الخوارزمية زي الترتيب في الطبخ.. خطوة مكانها بيغير النتيجة! 👨‍🍳","في Python الفهرس بيبدأ من صفر.. text[0] هو أول حرف دايماً! 🔤","لما تغلط متقفلش اللعبة.. راجع التوضيح وجرب تاني، الغلط هنا بيعلمك. 🌱","الذكاء الاصطناعي بيتعلم من البيانات.. البرنامج التقليدية بتنفذ خطوات ثابتة. 🤖","سلسلة صحيحة ورا بعضها بتكبر الكومبو 🔥 وبتزود نقاطك!"];
+const TIPS=["اقرأ شرح كودي قبل كل مهمة.. المعلومة اللي هتتعلمها هنا هي نفسها اللي في الامتحان! 📘","ركز على كلمة «ليه؟» بعد كل إجابة.. دي أهم من الإجابة نفسها. 💡","الترتيب مهم في الخوارزمية زي الترتيب في الطبخ.. خطوة مكانها بيغير النتيجة! 👨‍🍳","في Python الفهرس بيبدأ من صفر.. text[0] هو أول حرف دايماً! 🔤","لما تغلط متقفلش اللعبة.. راجع التوضيح وجرب تاني، الغلط هنا بيعلمك. 🌱","الذكاء الاصطناعي بيتعلم من البيانات.. البرنامج التقليدية بتنفذ خطوات ثابتة. 🤖","سلسلة صحيحة ورا بعضها بتكبر الكومبو 🔥 وبتزود نقاطك!"];
 const MISSIONS_AR=[
 {id:1,unit:1,icon:"🧩",color:"#62e9ed",title:"شفرة الإنقاذ: التفكير الحاسوبي",en:"Computational Thinking & Problem Solving",desc:"اتعلم تفكر زي الكمبيوتر: قسّم المشكلة، لاحظ الأنماط، ركز على المهم، واكتب خطوات الحل.",
 learn:["التفكير الحاسوبي (Computational Thinking): طريقة منظمة للتفكير تساعدنا نحل المشكلات زي ما الكمبيوتر بيحلها، وتقدر تستخدمها في حياتك اليومية مش في البرمجة بس.","أربع خطوات أساسية: (1) تقسيم المشكلة Decomposition يعني نجزّأ المشكلة الكبيرة لأجزاء صغيرة. (2) التعرف على الأنماط Pattern Recognition يعني نلاحظ أوجه التشابه بين المشكلات. (3) التجريد Abstraction يعني نركز على المعلومات المهمة ونسيب التفاصيل غير الضرورية. (4) تصميم الخوارزمية Algorithm Design يعني نكتب خطوات واضحة ومرتبة للحل.","خطوات حل أي مشكلة بالترتيب: فهم المشكلة ← تحديد المدخلات والمخرجات ← وضع خطوات الحل (الخوارزمية) ← تحويل الحل إلى كود ← اختبار الحل. والتفكير الحاسوبي هو الأساس النظري، وخطوات الحل هي تطبيقه العملي.","أمثلة الكتاب: العدد الزوجي باقي قسمته على 2 يساوي صفر (num % 2 == 0). متوسط 3 أعداد = (a+b+c)/3 ونستخدم float عشان الناتج ممكن يكون عشري زي 85.5. مساحة المستطيل = الطول × العرض.","تنبيهات امتحانية: الدالة int() لا تحول كلمة مثل «five» أو «ten» لرقم، بل تعطي ValueError. والدالة range(1, 6) تعطي الأعداد 1 إلى 5 فقط (الحد الأخير غير داخل). والرمز % يعني باقي القسمة."],
@@ -432,7 +432,7 @@ terms:[["Decomposition","تقسيم المشكلة الكبيرة لأجزاء �
 qs:[
 {t:"mcq",story:"نظام المدرسة مش عارف يطلع تقرير الحضور. أول خطوة ذكية إننا نقسم المشكلة لأجزاء أصغر: إدخال البيانات، الحساب، ثم العرض.",q:"ما اسم خطوة التفكير الحاسوبي التي تعني تقسيم المشكلة الكبيرة إلى أجزاء صغيرة؟",opts:["التجريد","تقسيم المشكلة إلى أجزاء صغيرة (Decomposition)","التعرف على الأنماط","اختبار الحل"],a:1,why:"تقسيم المشكلة (Decomposition) يعني تجزئة المشكلة الكبيرة إلى أجزاء صغيرة يسهل حل كل جزء منها."},
 {t:"mcq",story:"لاحظت إن طريقة حل مسألة المتوسط الرياضي تشبه طريقة حل مسائل حسابية كثيرة أخرى: نجمع ثم نقسم.",q:"ملاحظة أوجه التشابه بين المشكلات وحلولها تسمى:",opts:["التعرف على الأنماط (Pattern Recognition)","التجريد","تصميم الواجهة","إدخال البيانات"],a:0,why:"التعرف على الأنماط هو ملاحظة التشابه، ويساعدنا نستخدم نفس طريقة الحل في مشكلات مشابهة."},
-{t:"tf",story:"سمع زيرو طالب بيقول: «أنا هركز بس على البيانات المهمة وهتجاهل لون نافذة البرنامج ونوع الخط».",q:"هل هذا التصرف يُسمى التجريد (Abstraction)؟",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. التجريد يعني التركيز على المعلومات المهمة (الأعداد والنتيجة) وترك التفاصيل غير الضرورية مثل لون النافذة والخط."},
+{t:"tf",story:"سمع كودي طالب بيقول: «أنا هركز بس على البيانات المهمة وهتجاهل لون نافذة البرنامج ونوع الخط».",q:"هل هذا التصرف يُسمى التجريد (Abstraction)؟",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. التجريد يعني التركيز على المعلومات المهمة (الأعداد والنتيجة) وترك التفاصيل غير الضرورية مثل لون النافذة والخط."},
 {t:"mcq",code:"num = 7\nif num % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",story:"اتفرج على الكود ده كويس قبل ما تختار.",q:"ما الناتج المتوقع عند تشغيل الكود؟",opts:["Even","Odd","True","يحدث خطأ"],a:1,why:"باقي قسمة 7 على 2 يساوي 1 وليس صفراً، إذن الشرط خطأ وسيتنفذ فرع else ويطبع Odd."},
 {t:"mcq",story:"عايزين نحسب المتوسط الحسابي لثلاث درجات، والناتج ممكن يكون 85.5.",q:"لماذا يُفضّل استخدام float بدلاً من int عند حساب المتوسط الحسابي؟",opts:["لأنه أسرع في التنفيذ","للحفاظ على الجزء العشري وعدم فقدان الدقة في الناتج","لأن int لا تعمل مع print","لأنه يستهلك مساحة أكبر"],a:1,why:"المتوسط قد يكون عدداً عشرياً، واستخدام int يفقد الجزء العشري، لذلك نستخدم float للحفاظ على الدقة."},
 {t:"order",story:"رتّب خطوات حل المشكلة كما جاءت في الدرس. اضغط الخطوات بالترتيب الصحيح.",q:"ما الترتيب الصحيح لخطوات حل المشكلة؟",steps:["فهم المشكلة","تحديد المدخلات والمخرجات","وضع خطوات الحل (الخوارزمية)","تحويل الحل إلى كود","اختبار الحل"],why:"الترتيب من الكتاب: فهم المشكلة، تحديد المدخلات والمخرجات، وضع خطوات الحل، تحويل الحل إلى كود، ثم اختبار الحل."},
@@ -443,7 +443,7 @@ learn:["الخوارزمية: مجموعة خطوات مرتبة ومنطقية 
 terms:[["Oval","البداية والنهاية في المخطط الانسيابي"],["Diamond","القرار أو الشرط (if)"],["Parallelogram","الإدخال والإخراج"],["Deep Learning","تعلم عميق بشبكات عصبية"]],
 qs:[
 {t:"mcq",story:"بترسم مخططاً انسيابياً لبرنامج يقرر هل العدد موجب أم سالب، وعايز ترسم شكل سؤال القرار.",q:"أي شكل يُستخدم لتمثيل القرار (الشرط) في المخطط الانسيابي؟",opts:["البيضاوي (Oval)","المستطيل (Rectangle)","المعين (Diamond)","متوازي الأضلاع (Parallelogram)"],a:2,why:"المعين يُستخدم للقرارات والشروط مثل «هل num > 0؟»، والإجابة بنعم أو لا تحدد المسار التالي."},
-{t:"mcq",story:"زيرو بيقارن الخوارزمية المتسلسلة بعادة يومية بسيطة ومنظمة.",q:"أي تشبيه من الكتاب يصف الخوارزمية المتسلسلة؟",opts:["اختيار طريقين حسب شرط","قراءة كتاب من الصفحة الأولى إلى الأخيرة","تكرار نفس الصفحة خمس مرات","ترتيب الصفحات من الأصغر للأكبر"],a:1,why:"في الخوارزمية المتسلسلة تُنفذ الخطوات واحدة بعد الأخرى بترتيب ثابت، مثل قراءة الكتاب من أوله لآخره."},
+{t:"mcq",story:"كودي بيقارن الخوارزمية المتسلسلة بعادة يومية بسيطة ومنظمة.",q:"أي تشبيه من الكتاب يصف الخوارزمية المتسلسلة؟",opts:["اختيار طريقين حسب شرط","قراءة كتاب من الصفحة الأولى إلى الأخيرة","تكرار نفس الصفحة خمس مرات","ترتيب الصفحات من الأصغر للأكبر"],a:1,why:"في الخوارزمية المتسلسلة تُنفذ الخطوات واحدة بعد الأخرى بترتيب ثابت، مثل قراءة الكتاب من أوله لآخره."},
 {t:"mcq",code:"for i in range(3):\n    print(\"Hello\")",story:"الكود بيكرر سطر الطباعة باستخدام حلقة تكرار.",q:"ما الناتج المتوقع؟",opts:["تُطبع Hello مرة واحدة","تُطبع Hello ثلاث مرات","تُطبع Hello خمس مرات","يحدث خطأ في البرنامج"],a:1,why:"الدالة range(3) تعطي القيم 0 و1 و2، فيتكرر سطر print ثلاث مرات."},
 {t:"mcq",code:"numbers = [5, 2, 9, 1]\nnumbers.sort()\nprint(numbers)",story:"عندك قائمة أعداد غير مرتبة وعايز تنظمها من الأصغر للأكبر.",q:"ما الدالة المستخدمة وما ناتجها هنا؟",opts:["reverse() وتعكس ترتيب القائمة [1, 9, 2, 5]","sort() وترتب القائمة لتصبح [1, 2, 5, 9]","find() وتبحث عن الرقم 9","لا توجد دالة للترتيب في Python"],a:1,why:"الدالة sort() ترتب عناصر القائمة تصاعدياً من الأصغر إلى الأكبر، فيصبح الناتج [1, 2, 5, 9]."},
 {t:"tf",code:"score = int(input(\"Enter score: \"))\nif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",story:"طالب بيقول إن البرنامج ده ذكاء اصطناعي لأنه «بيتوقع» نجاح الطالب.",q:"هل هذا البرنامج مثال على خوارزمية ذكاء اصطناعي؟",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. هذا برنامج تقليدي شرطي ينفذ قاعدة ثابتة (50) كتبها المبرمج بيديه، ولا يتعلم من أي بيانات."},
@@ -554,7 +554,7 @@ learn:["<b>Algorithm</b>: a set of ordered and logical steps for solving a speci
 terms:[["Algorithm","A set of ordered and logical steps for solving a specific problem"],["Sequential Algorithm","Executes steps one after another in a fixed order"],["Machine Learning","AI that enables computers to learn from data and make decisions"],["Deep Learning","Advanced machine learning that uses neural networks"]],
 qs:[
  {t:"mcq",story:"بترسم مخططاً انسيابياً لبرنامج يقرر هل العدد موجب أم سالب.",q:"Which shape represents a decision (condition) in a flowchart?",opts:["Oval","Rectangle","Diamond","Parallelogram"],a:2,why:"المعين (Diamond) للقرارات والشروط، والإجابة بنعم أو لا تحدد المسار التالي."},
- {t:"mcq",story:"زيرو بيقارن الخوارزمية المتسلسلة بعادة يومية منظمة.",q:"Which type of algorithm is like reading a book from the first page to the last?",opts:["Conditional","Sequential","Iterative","Search"],a:1,why:"الخوارزمية المتسلسلة بتنفذ الخطوات واحدة ورا التانية بترتيب ثابت زي قراءة الكتاب."},
+ {t:"mcq",story:"كودي بيقارن الخوارزمية المتسلسلة بعادة يومية منظمة.",q:"Which type of algorithm is like reading a book from the first page to the last?",opts:["Conditional","Sequential","Iterative","Search"],a:1,why:"الخوارزمية المتسلسلة بتنفذ الخطوات واحدة ورا التانية بترتيب ثابت زي قراءة الكتاب."},
  {t:"mcq",code:"for i in range(3):\n    print(\"Hello\")",story:"الكود بيكرر سطر الطباعة بحلقة تكرار.",q:"What is the expected output?",opts:["Hello is printed once","Hello is printed three times","Hello is printed five times","An error occurs"],a:1,why:"range(3) بتدي 0 و1 و2، فيتكرر print ثلاث مرات."},
  {t:"mcq",code:"numbers = [5, 2, 9, 1]\nnumbers.sort()\nprint(numbers)",story:"عندك قائمة أعداد غير مرتبة وعايز تنظمها تصاعدياً.",q:"What is the expected output?",opts:["[5, 2, 9, 1]","[1, 2, 5, 9]","[9, 5, 2, 1]","An error occurs"],a:1,why:"الدالة sort() بترتب القائمة من الأصغر للأكبر فتصبح [1, 2, 5, 9]."},
  {t:"tf",code:"score = int(input(\"Enter score: \"))\nif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",story:"طالب بيقول إن البرنامج ذكاء اصطناعي لأنه «بيتوقع» نجاح الطالب.",q:"Is this program an example of artificial intelligence?",opts:["True ✓","False ✗"],a:1,why:"خطأ. ده برنامج تقليدي شرطي بتنفذ قاعدة ثابتة (50) كتبها المبرمج، ومش بيتعلم من بيانات."},
@@ -1030,7 +1030,7 @@ $("gameCard").innerHTML=`
 <div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
 <div class="timerwrap" id="timerWrap"><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 <div class="stepdots">${dots}</div>
-<div id="mascotLine"><div class="story"><span class="who">🤖 زيرو:</span> ${q.story||""}</div></div>
+<div id="mascotLine"><div class="story"><span class="who">🤖 كودي:</span> ${q.story||""}</div></div>
 ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
 <div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">خروج ✕</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
@@ -1050,7 +1050,7 @@ document.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;const corre
 document.querySelectorAll(".chip,.matchbtn").forEach(b=>{b.disabled=true});
 const fb=$("feedback");fb.className="feedback show "+(isCorrect?"good":"bad");
 fb.innerHTML=(isCorrect?("🎉 إجابة مظبوطة! برافو يا "+esc(p?p.name:"بطل")+". كسبت <b>+"+pts+" XP</b>"+(Q.combo>=2?" وكومبوك وصل ×"+Q.combo+" 🔥":"")):(timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح:":"💡 مش دي المرة دي! ولا يهمك، دي إجابة الصح:"))+"<br><b>الإجابة الصحيحة:</b> "+esc(correctTextOf(q))+"<br><b>ليه؟</b> "+esc(q.why);
-const ml=$("mascotLine");if(ml)ml.innerHTML=`<div class="story"><span class="who">${isCorrect?"🤖 زيرو فرحان بيك 😄":"🤖 زيرو بيطمن عليك 🤔"}</span> ${isCorrect?"إجابة مظبوطة! كمل على كده يا بطل.":"ولا يهمك، الغلط هنا بيعلمك. ركز في «ليه؟» اللي تحت."}</div>`;
+const ml=$("mascotLine");if(ml)ml.innerHTML=`<div class="story"><span class="who">${isCorrect?"🤖 كودي فرحان بيك 😄":"🤖 كودي بيطمن عليك 🤔"}</span> ${isCorrect?"إجابة مظبوطة! كمل على كده يا بطل.":"ولا يهمك، الغلط هنا بيعلمك. ركز في «ليه؟» اللي تحت."}</div>`;
 const ct=$("comboTxt");if(ct)ct.textContent=Q.combo>=2?"🔥 كومبو ×"+Q.combo:"";
 const hb=$("hintBtn");if(hb)hb.disabled=true;
 const nb=$("nextBtn");if(nb){nb.style.display="inline-block";nb.focus({preventScroll:true})}
@@ -1337,7 +1337,7 @@ if(a==="home"){if(!p)fillOnboard(false);else home()}
 else if(a==="profile"){renderAvatarPickers();renderProfile()}
 else if(a==="sound"){DB.settings.sound=!DB.settings.sound;saveDB();renderHeader();if(DB.settings.sound){beep(660,.12);toast("🔊 المؤثرات الصوتية شغالة")}else toast("🔇 تم إيقاف الصوت");if($("view-profile").classList.contains("active"))renderProfile()}
 else if(a==="tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];$("zeroTip").textContent=t;beep(700,.08)}
-else if(a==="zero-tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];toast("🤖 زيرو: "+t);beep(720,.08);zeroReact(true)}
+else if(a==="zero-tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];toast("🤖 كودي: "+t);beep(720,.08);zeroReact(true)}
 else if(a==="glossary"){renderGlossary()}
 else if(a==="glossary-quiz"){syncCurriculum();const terms=glossaryItems();if(terms.length<4){toast("محتاج 4 مصطلحات على الأقل");return}
 const picked=shuffle(terms).slice(0,8);
@@ -1361,7 +1361,7 @@ document.querySelectorAll(`[data-role="${role}"]`).forEach(b=>b.classList.toggle
 if(role==="ob")obAvatarSel=av;else editAvatar=av;beep(600,.07)}
 else if(a==="create-profile"){let name=$("obName").value.trim().slice(0,20);if(!name)name="بطل رقمي";
 const np=blankProfile(name,obAvatarSel||"🤖",$("obGrade").value,$("obSchool").value.trim());
-DB.profiles.push(np);DB.activeId=np.id;saveDB();Q=null;renderHome();show("home");toast("أهلاً يا "+np.name+"! زيرو مستنيك في أول مهمة 🚀");confetti(30);melody()}
+DB.profiles.push(np);DB.activeId=np.id;saveDB();Q=null;renderHome();show("home");toast("أهلاً يا "+np.name+"! كودي مستنيك في أول مهمة 🚀");confetti(30);melody()}
 else if(a==="new-profile"){onboardingReturn=true;fillOnboard(true)}
 else if(a==="toggle-edit"){const b=$("editBox");const open=b.style.display!=="none";b.style.display=open?"none":"block";if(!open)renderAvatarPickers();if(!open)$("edName").focus()}
 else if(a==="save-edit"){if(!p)return;let name=$("edName").value.trim().slice(0,20);if(name)p.name=name;p.avatar=editAvatar||p.avatar;if(editFrame&&frameUnlocked(p,editFrame))p.frame=editFrame;p.grade=$("edGrade").value;p.school=$("edSchool").value.trim();saveDB();renderProfile();toast("✓ تم حفظ تعديلات البروفايل")}
