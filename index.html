@@ -967,7 +967,8 @@ $("glossaryCard").innerHTML=`
 <div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag">📖 قاموس المصطلحات</span></div>
 <h2 style="margin:4px 0 8px;font-size:24px">📖 قاموس المصطلحات</h2>
 <p class="muted" style="line-height:1.9">كل المصطلحات المهمة في المنهج (${count} مصطلح) من الدروس التسع${isLangsProfile(p)?" — English terms with their definitions":""}. ابحث عن أي كلمة وشوف معناها.</p>
-<input id="glossarySearch" class="inputname" placeholder="🔍 ابحث عن مصطلح أو معنى…" value="${esc(glossarySearch)}" style="margin:6px 0 14px">
+<input id="glossarySearch" class="inputname" placeholder="🔍 ابحث عن مصطلح أو معنى…" value="${esc(glossarySearch)}" style="margin:6px 0 12px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" data-action="glossary-quiz">🎯 درّبني على المصطلحات</button></div>
 <div id="glossaryList" style="display:grid;gap:8px"></div>`;
 show("glossary");renderGlossaryList()}
 /* ================= Quiz Engine ================= */
@@ -995,7 +996,7 @@ else if(cfg.kind==="final"){const all=allQuestionPool();const theory=shuffle(all
 else if(cfg.kind==="daily"){const pool=shuffle(questionPool(),rng).slice(0,5);questions=tagOrigins(pool)}
 else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi]&&MISSIONS[mk.mi].qs[mk.qi]);questions=shuffle(ms).slice(0,20).map(mk=>{const c=clone(MISSIONS[mk.mi].qs[mk.qi]);c._mi=mk.mi;c._qi=mk.qi;return c});if(!questions.length){toast("📓 دفتر الأخطاء فاضي دلوقتي.. اغلط في أي مهمة وارجع راجعها هنا");return}}
  else if(cfg.kind==="custom"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
-Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1,firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:0,timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null};
+Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:0,timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null};
 setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":cfg.kind==="review"?"focus":"focus");show("game");renderQuestion()}
 function qTimeLimit(q){return(q.t==="order"||q.t==="match")?70:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;const isExam=Q.kind==="exam"||Q.kind==="final";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
@@ -1083,7 +1084,7 @@ else if(Q.kind==="review"){const before=Q.mistakesBefore||0;const remain=(p.mist
 icon=remain===0?"🏆":"📓";title=remain===0?"الدفتر بقى فاضي! أتقنت كل أخطاءك 🎉":"برافو! كمل تصفية الدفتر";
 extraLine="📓 أتقنت <b>"+mastered+"</b> سؤالاً في الجولة دي · المتبقي في الدفتر: <b>"+remain+"</b>"+(remain?"<br>ارجع العبهم تاني لحد ما يتصفروا خالص!":"");
 gradeLine="مراجعة دفتر الأخطاء"}
-else if(Q.kind==="custom"){icon=pct>=70?"🎖️":"📓";title=pct===100?"راجعت كل أخطائك بنجاح! 🎉":"مراجعة الأخطاء.. كمّل لحد ما تتقنهم";extraLine="🔁 دي مراجعة سريعة لأسئلتك اللي غلطت فيها. أي سؤال تجاوبه صح هنا بيتشال من دفتر الأخطاء.";gradeLine="مراجعة أخطاء المهمة"}
+else if(Q.kind==="custom"){const lab=Q.label||"مراجعة أخطاء المهمة";icon=pct>=70?"🎖️":"📓";title=pct>=70?"شغل حلو! كمل على كده":"محاولة كويسة.. ذاكر وجرب تاني";extraLine=Q.label?"🎯 تدرّبت على "+esc(lab)+" — كررها لحد ما كل التعريفات تثبت.":"🔁 أي سؤال تجاوبه صح هنا بيتشال من دفتر الأخطاء.";gradeLine=lab}
 else{const t=todayStr();const firstToday=!p.dailyDone[t];p.dailyDone[t]=60;p.dailyScore=Q.correct;const isFirst=firstToday;const dayCount=Object.keys(p.dailyDone).length;
 if(isFirst){p.xp+=200;Q.earned+=200}
 icon=pct===100?"🏆":"🌟";title=pct>=80?"تحدي اليوم اتكسر! 🌟":"أحسنت! بكره تحدي جديد";
@@ -1244,8 +1245,21 @@ fetchStudents().then(rows=>{if(!el)return;
  if(!rows){el.innerHTML=`<div class="attempt" style="margin-top:10px">⚠️ تعذر جلب الطلاب من السحابة.. اتأكد من الاتصال وإعدادات Supabase.</div>`;return}
  const others=rows.filter(st=>!DB.profiles.some(pr=>pr.id===st.profileId));
  el.innerHTML=`<div class="sectionhead" style="margin:16px 0 6px"><h3 style="font-size:16px">☁️ طلاب السحابة (${others.length})</h3><span class="muted">بياناتهم من أجهزة تانية</span></div>`+(others.length?others.map(st=>`<div class="studrow"><span class="av ${frameClass(st)}">${esc(st.avatar||"🤖")}</span><div style="flex:1;min-width:150px"><b>${esc(st.name||"طالب")}</b><div class="muted" style="font-size:12px">🎒 ${esc(st.grade||"")} · ⭐ ${st.xp||0} XP · 🗺️ ${st._done||0}/9 · ${esc(levelOf(st.xp||0).title)}</div></div><button class="btn small pink" data-action="cloud-stud-del" data-pid="${esc(st.profileId)}" data-name="${esc(st.name||"طالب")}" data-school="${esc(st.school||"")}">🗑 حذف من لوحة الشرف</button></div>`).join(""):`<div class="muted" style="font-size:12.5px">مفيش طلاب تانيين على السحابة.</div>`)})}
+function renderAnalytics(){const el=$("adminAnalytics");if(!el)return;const A=DB.attempts||[];
+if(!A.length){el.innerHTML=`<div class="attempt" style="text-align:center;color:var(--muted)">لسه مفيش محاولات امتحانات. لما الطلبة يحلوا امتحان تدريبي أو نهائي هتلاقي هنا تحليلاً كاملاً.</div>`;return}
+const avg=Math.round(A.reduce((s,a)=>s+(a.pct||0),0)/A.length);
+const finals=A.filter(a=>a.kind==="final");const passRate=finals.length?Math.round(finals.filter(a=>a.pct>=60).length/finals.length*100):0;
+const best=A.reduce((m,a)=>Math.max(m,a.pct||0),0);
+const dist=[["ممتاز (85%+)","#78e6a7",a=>a.pct>=85],["جيد جداً (70–84)","#62e9ed",a=>a.pct>=70&&a.pct<85],["جيد (50–69)","#ffd166",a=>a.pct>=50&&a.pct<70],["يحتاج مراجعة (<50)","#ff75a8",a=>a.pct<50]];
+const map=new Map();A.forEach(a=>(a.answers||[]).forEach(ans=>{const k=(ans.q||"").trim();if(!k)return;if(!map.has(k))map.set(k,{q:ans.q,cat:ans.category||"",wrong:0,total:0});const o=map.get(k);o.total++;if(!ans.correct)o.wrong++}));
+const hard=[...map.values()].filter(x=>x.wrong>0).sort((a,b)=>(b.wrong/b.total)-(a.wrong/a.total)||b.wrong-a.wrong).slice(0,8);
+el.innerHTML=`
+<div class="adminstat">${[["📬",A.length,"محاولة"],["📊",avg+"%","متوسط الدرجات"],["🎓",passRate+"%","نسبة النجاح (نهائي)"],["🏆",best+"%","أعلى نتيجة"],["🏁",finals.length,"امتحان نهائي"],["👥",new Set(A.map(a=>a.profileId)).size,"طالب"]].map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}</div>
+<div class="attempt" style="margin-top:12px"><b>📈 توزيع التقديرات</b><div style="display:grid;gap:8px;margin-top:9px">${dist.map(([label,col,f])=>{const n=A.filter(f).length;const pc=Math.round(n/A.length*100);return `<div><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${label}</span><b>${n} (${pc}%)</b></div><div class="progressline"><i style="width:${pc}%;background:${col}"></i></div></div>`}).join("")}</div></div>
+<div class="attempt" style="margin-top:12px"><b>🎯 أصعب الأسئلة (الأكثر خطأً)</b>${hard.length?`<div style="display:grid;gap:7px;margin-top:9px">${hard.map((x,ix)=>`<div class="ansitem"><b>${ix+1}.</b> ${esc(x.q)}<div class="muted" style="font-size:12px;margin-top:3px">${esc(x.cat)} · خطأ ${x.wrong} من ${x.total} إجابة (${Math.round(x.wrong/x.total*100)}%)</div></div>`).join("")}</div>`:`<div class="muted" style="margin-top:8px;font-size:12.5px">مفيش أخطاء مسجلة لحد الآن.</div>`}</div>
+<div class="muted" style="margin-top:10px;font-size:12px">التحليلات مبنية على محاولات الامتحانات (تدريبي + نهائي) المسجلة على الجهاز أو المستوردة من السحابة.</div>`}
 function applyAdminTab(){document.querySelectorAll(".admintab").forEach(b=>b.classList.toggle("sel",b.dataset.tab===adminTab));
-const ap=$("attemptsPane"),sp=$("studentsPane");if(ap)ap.style.display=adminTab==="attempts"?"block":"none";if(sp)sp.style.display=adminTab==="students"?"block":"none"}
+const ap=$("attemptsPane"),sp=$("studentsPane"),anp=$("analyticsPane");if(ap)ap.style.display=adminTab==="attempts"?"block":"none";if(sp)sp.style.display=adminTab==="students"?"block":"none";if(anp)anp.style.display=adminTab==="analytics"?"block":"none";if(adminTab==="analytics")renderAnalytics()}
 function renderAdmin(){if(!adminUnlocked){renderAdminGate();return}
 $("adminCard").innerHTML=`
 <div class="backrow"><button class="btn secondary small" data-action="admin-home">← رجوع للعبة</button><span class="tag gold">🔐 لوحة الأدمن / المعلم${pendingCount()?" · 🔔 "+pendingCount()+" بانتظار المراجعة":""}</span></div>
@@ -1255,7 +1269,8 @@ $("adminCard").innerHTML=`
 <div id="adminPending" style="margin-top:14px"></div>
 <div class="admintabs">
 <button type="button" class="admintab" data-action="admin-tab" data-tab="attempts">📝 المحاولات والتصحيح</button>
-<button type="button" class="admintab" data-action="admin-tab" data-tab="students">👥 الطلاب والتقدم</button></div>
+<button type="button" class="admintab" data-action="admin-tab" data-tab="students">👥 الطلاب والتقدم</button>
+<button type="button" class="admintab" data-action="admin-tab" data-tab="analytics">📊 التحليلات</button></div>
 <div id="attemptsPane">
 <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:9px;margin-bottom:4px">
 <input id="adminSearch" class="inputname" placeholder="🔍 دور باسم الطالب أو المدرسة أو الصف…" value="${esc(adminSearch)}">
@@ -1266,6 +1281,7 @@ $("adminCard").innerHTML=`
 <input id="adminStudSearch" class="inputname" placeholder="🔍 دور باسم الطالب أو المدرسة أو الصف…" value="${esc(adminStudSearch)}">
 <select id="adminStudSort" class="inputname"><option value="xp" ${adminStudSort==="xp"?"selected":""}>الأعلى XP</option><option value="progress" ${adminStudSort==="progress"?"selected":""}>الأكثر تقدماً</option><option value="recent" ${adminStudSort==="recent"?"selected":""}>آخر لعب</option><option value="name" ${adminStudSort==="name"?"selected":""}>الاسم أ–ي</option></select></div>
 <div id="adminStudentsList"></div><div id="adminCloudStudents"></div></div>
+<div id="analyticsPane" style="display:none"><div id="adminAnalytics"></div></div>
 <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;border-top:1px solid var(--line);padding-top:16px">
 <button class="btn small" data-action="admin-export-csv">⬇️ تنزيل النتائج CSV (Excel)</button>
 <button class="btn small secondary" data-action="admin-export-json">⬇️ تنزيل كامل JSON</button>
@@ -1323,6 +1339,10 @@ else if(a==="sound"){DB.settings.sound=!DB.settings.sound;saveDB();renderHeader(
 else if(a==="tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];$("zeroTip").textContent=t;beep(700,.08)}
 else if(a==="zero-tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];toast("🤖 زيرو: "+t);beep(720,.08);zeroReact(true)}
 else if(a==="glossary"){renderGlossary()}
+else if(a==="glossary-quiz"){syncCurriculum();const terms=glossaryItems();if(terms.length<4){toast("محتاج 4 مصطلحات على الأقل");return}
+const picked=shuffle(terms).slice(0,8);
+const qs=picked.map(x=>{const pool=[...new Set(terms.filter(y=>y.def!==x.def).map(y=>y.def))];const wrong=shuffle(pool).slice(0,3);const opts=shuffle([x.def].concat(wrong));return{t:"mcq",story:"اختر المعنى الصحيح للمصطلح الإنجليزي.",q:'What does "'+x.term+'" mean?',opts,a:opts.indexOf(x.def),why:"التعريف من الكتاب: "+x.def}});
+startQuiz({kind:"custom",questions:qs,label:"تدريب المصطلحات",replayFactor:.5})}
 else if(a==="continue"){if(!p)return;const i=nextMissionIdx(p);if(doneCount(p)>=9){toast("🎉 خلصت المنهج كله! اطبع شهادتك من بروفايلك");renderProfile()}else renderLearn(i)}
 else if(a==="learn-next"){if(!p)return;renderLearn(nextMissionIdx(p))}
 else if(a==="learn"){renderLearn(Number(el.dataset.i))}
