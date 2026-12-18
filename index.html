@@ -1298,7 +1298,7 @@ function isLangsProfile(p){return !!(p&&/لغات/.test(p.grade||""))}
 function isPrep1Profile(p){return !!(p&&/أولى|اولى/.test(p.grade||""))}
 function isPrep2Profile(p){return !!(p&&/ثانية/.test(p.grade||""))}
 function curriculumFor(p){return isPrep1Profile(p)?MISSIONS_PREP1:isPrep2Profile(p)?MISSIONS_PREP2:isLangsProfile(p)?MISSIONS_EN:MISSIONS_AR}
-function gradeGroupOf(p){return isPrep2Profile(p)?"prep2":isLangsProfile(p)?"langs":"prep3"}
+function gradeGroupOf(p){return isPrep1Profile(p)?"prep1":isPrep2Profile(p)?"prep2":isLangsProfile(p)?"langs":"prep3"}
 function syncCurriculum(){MISSIONS=curriculumFor(prof())}
 function levelOf(xp){let i=0;for(let k=0;k<LEVELS.length;k++)if(xp>=LEVELS[k].xp)i=k;const cur=LEVELS[i],next=LEVELS[i+1]||null;const pct=next?Math.min(100,Math.round((xp-cur.xp)/(next.xp-cur.xp)*100)):100;return{idx:i,title:cur.title,next:next?next.xp:null,pct:next?pct:100}}
 function totalStars(p){return Object.values(p.missions||{}).reduce((s,m)=>s+(m.stars||0),0)}
