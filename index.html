@@ -738,6 +738,15 @@ return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/students?profile_id=e
 function deleteCloudAttempts(name,school){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CLOUD_CONFIG.anonKey||!name)return Promise.resolve(false);
 let qs="?student_name=eq."+encodeURIComponent(name);if(school)qs+="&school=eq."+encodeURIComponent(school);
 return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/"+CLOUD_CONFIG.table+qs,{method:"DELETE",headers:cloudHeaders()}).then(r=>r.ok).catch(()=>false)}
+/* ---- Admin PIN: a hash is stored in the cloud so a change applies everywhere ---- */
+function pinHash(v){return "h"+hashSeed("DH3|"+(v==null?"":String(v))).toString(16)}
+function fetchAdminPinHash(){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CLOUD_CONFIG.anonKey)return Promise.resolve(null);
+return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/settings?key=eq.admin_pin_hash&select=value",{headers:cloudHeaders()})
+.then(r=>{if(!r.ok)throw new Error("http "+r.status);return r.json()})
+.then(rows=>rows&&rows[0]?rows[0].value:null).catch(()=>null)}
+function saveAdminPinHash(hash){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CLOUD_CONFIG.anonKey)return Promise.resolve(false);
+return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/settings?on_conflict=key",{method:"POST",headers:Object.assign({},cloudHeaders(),{"Prefer":"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({key:"admin_pin_hash",value:hash,updated_at:new Date().toISOString()})}).then(r=>r.ok).catch(()=>false)}
+function checkAdminPin(v){const local=DB.settings.adminPinHash||pinHash("1234");return fetchAdminPinHash().then(cloud=>{const target=cloud||local;return pinHash(v)===target})}
 function studentLocalPseudo(p){return Object.assign({},p,{profileId:p.id,_done:typeof doneCount==="function"?doneCount(p):0,_stars:typeof totalStars==="function"?totalStars(p):0})}
 function renderLeaderboard(list,isCloud){const cur=typeof prof==="function"?prof():null;
 const hint=$("leaderHint");if(hint)hint.textContent=isCloud?"☁️ مباشر: كل اللي بيلعبوا اللعبة مرتبين حسب XP — بتتحدث من السحابة":"على جهازك فقط حالياً — فعّل قاعدة البيانات (README) عشان كل زمايلك يظهروا لبعض";
@@ -885,7 +894,7 @@ const DB_KEY="digitalHeroes_v3";
 function blankProfile(name,avatar,grade,school){return{id:"p"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name:name||"بطل",avatar:avatar||"🤖",grade:grade||"ثالثة إعدادي",school:school||"",createdAt:todayStr(),xp:0,missions:{},examBest:0,examsTaken:0,finalBest:0,finalAttempts:0,dailyDone:{},dailyDate:"",dailyScore:0,stats:{answered:0,correct:0,bestCombo:0},streakDays:0,lastPlayed:"",freePlay:false,mistakes:[],frame:"none"}}
 let DB={profiles:[],activeId:null,attempts:[],settings:{sound:true,music:true,musicVol:55,examType:"mixed",adminPin:"1234"}};
 function loadDB(){try{const raw=localStorage.getItem(DB_KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.profiles)){DB=d}}}catch(e){}
-if(!DB.settings)DB.settings={};if(DB.settings.sound===undefined)DB.settings.sound=true;if(DB.settings.music===undefined)DB.settings.music=true;if(!DB.settings.examType)DB.settings.examType="mixed";if(!DB.settings.adminPin)DB.settings.adminPin="1234";if(DB.settings.musicVol==null)DB.settings.musicVol=55;
+if(!DB.settings)DB.settings={};if(DB.settings.sound===undefined)DB.settings.sound=true;if(DB.settings.music===undefined)DB.settings.music=true;if(!DB.settings.examType)DB.settings.examType="mixed";if(!DB.settings.adminPinHash)DB.settings.adminPinHash=pinHash(DB.settings.adminPin||"1234");if(DB.settings.adminPin!==undefined)delete DB.settings.adminPin;if(DB.settings.musicVol==null)DB.settings.musicVol=55;
 if(!Array.isArray(DB.attempts))DB.attempts=[];
 DB.profiles.forEach(p=>{if(p.finalBest===undefined)p.finalBest=0;if(p.finalAttempts===undefined)p.finalAttempts=0;if(!Array.isArray(p.mistakes))p.mistakes=[];if(!p.frame)p.frame="none";if(p.frame==="rainbow")p.frame="turquoise"})}
 let saveWarned=false;
@@ -1226,7 +1235,7 @@ function renderAdminGate(){$("adminCard").innerHTML=`
 <div style="max-width:340px;margin:16px auto 0"><label for="adminPinInput" style="font-weight:800;display:block;margin-bottom:7px;text-align:right">الرقم السري</label>
 <input id="adminPinInput" type="password" inputmode="numeric" class="inputname" placeholder="••••" style="text-align:center;font-size:20px;letter-spacing:4px">
 <button class="btn" data-action="admin-enter" style="width:100%;margin-top:11px">فتح لوحة الأدمن ✓</button>
-<div class="muted" style="font-size:12.5px;margin-top:10px">الرقم الافتراضي: <b>1234</b> — غيّره من جوه اللوحة بعد أول دخول.</div></div></div>`;
+<div class="muted" style="font-size:12.5px;margin-top:10px">أول مرة فقط: <b>1234</b> — غيّره من جوه اللوحة بعد أول دخول (وبيتزامن مع السحابة لو مفعّلة).</div></div></div>`;
 show("admin");const pi=$("adminPinInput");if(pi)pi.focus()}
 function gradeWord(pct){return pct>=85?"ممتاز":pct>=70?"جيد جداً":pct>=60?"ناجح":pct>=50?"مقبول":"يحتاج مراجعة"}
 function renderAdminStats(){const el=$("adminStats");if(!el)return;const A=DB.attempts||[];const finals=A.filter(a=>a.kind==="final");
@@ -1427,11 +1436,13 @@ else if(a==="next"){nextQuestion()}
 else if(a==="test-sound"){ensureAudio();sfxCorrect();setTimeout(sfxVictory,450);toast("🔊 كده الصوت السليم بيشتغل في اللعبة")}
 else if(a==="music"){DB.settings.music=!DB.settings.music;saveDB();if(DB.settings.music){startMusic();beep(700,.1);toast("🎵 الموسيقى شغالة")}else{stopMusic();toast("🔇 الموسيقى واقفة")}renderHeader()}
 else if(a==="admin"){if(adminUnlocked)renderAdmin();else renderAdminGate()}
-else if(a==="admin-enter"){const v=($("adminPinInput")||{}).value||"";if(v===(DB.settings.adminPin||"1234")){adminUnlocked=true;renderAdmin();sfxAlert();toast("🔓 أهلاً يا أدمن! عندك "+pendingCount()+" محاولة بانتظار المراجعة")}else{sfxWrong();toast("❌ الرقم السري غلط.. حاول تاني")}}
+else if(a==="admin-enter"){const btn=el;const v=($("adminPinInput")||{}).value||"";if(btn)btn.disabled=true;
+checkAdminPin(v).then(ok=>{if(btn)btn.disabled=false;if(ok){adminUnlocked=true;renderAdmin();sfxAlert();toast("🔓 أهلاً يا أدمن! عندك "+pendingCount()+" محاولة بانتظار المراجعة")}else{sfxWrong();toast("❌ الرقم السري غلط.. حاول تاني")}})}
 else if(a==="admin-home"){stopTimer();Q=null;if(prof()){renderHome();show("home")}else fillOnboard(false)}
 else if(a==="admin-lock"){adminUnlocked=false;renderAdminGate();toast("🔒 اتقفلت لوحة الأدمن")}
 else if(a==="admin-tab"){adminTab=el.dataset.tab;applyAdminTab();if(adminTab==="students")renderStudentsList()}
-else if(a==="admin-pin-save"){const v=(($("newPin")||{}).value||"").trim();if(v.length<4){toast("الرقم السري لازم يكون 4 حروف/أرقام على الأقل");return}DB.settings.adminPin=v;saveDB();$("newPin").value="";toast("✓ تم حفظ الرقم السري الجديد")}
+else if(a==="admin-pin-save"){const v=(($("newPin")||{}).value||"").trim();if(v.length<4){toast("الرقم السري لازم يكون 4 حروف/أرقام على الأقل");return}const h=pinHash(v);DB.settings.adminPinHash=h;saveDB();$("newPin").value="";
+saveAdminPinHash(h).then(ok=>{toast(CLOUD_CONFIG.enabled?(ok?"✓ اتحفظ الرقم السري واتزامن مع السحابة — هيتطبق على كل الأجهزة":"⚠️ اتحفظ على الجهاز بس.. تعذر التزامن مع السحابة"):"✓ تم حفظ الرقم السري الجديد")})}
 else if(a==="admin-export-csv"){exportCSV()}
 else if(a==="admin-export-json"){if(!(DB.attempts||[]).length){toast("مفيش محاولات لسه");return}downloadFile("نتائج_الامتحانات.json",JSON.stringify(DB.attempts,null,2),"application/json");toast("⬇️ تم تنزيل كل المحاولات JSON")}
 else if(a==="att-review"){const att=(DB.attempts||[]).find(x=>x.id===el.dataset.id);if(att){att.reviewed=!att.reviewed;saveDB();renderAdminStats();renderPending();renderAttemptList();renderHeader();toast(att.reviewed?"✓ تم تأكيد مراجعة محاولة "+att.name:"↩ اتلغت مراجعة محاولة "+att.name)}}

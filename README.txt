@@ -24,7 +24,7 @@
 - الامتحان التدريبي السريع بأنواعه: مختلط (20 سؤالاً) / نظري فقط (20) / عملي كود فقط (15)، في 15 دقيقة.
 
 لوحة الأدمن / المعلم (تشمل زر «🖨️ تقرير الطالب» القابل للطباعة لكل طالب من تبويب الطلاب):
-- زر القفل 🔐 في الشريط العلوي ثم الرقم السري الافتراضي: 1234 (يُغيَّر من داخل اللوحة).
+- زر القفل 🔐 في الشريط العلوي ثم الرقم السري الافتراضي: 1234 (يُغيَّر من داخل اللوحة، ولو السحابة مفعّلة بيتزامن معاها فيتغيّر على كل الأجهزة).
 - تعرض كل محاولات الامتحان النهائي والتدريبي: اسم الطالب وصفه ومدرسته ودرجته وإجاباته سؤالاً بسؤال، مع تنبيهات 🔔 للمحاولات الجديدة غير المراجعة وشارة عدّاد في الأعلى.
 - يمكن تأكيد المراجعة، تعديل الدرجة يدوياً مع ملحوظة للطالب، حذف محاولة، البحث والفلترة، وتصدير النتائج CSV/JSON.
 - تبويب الطلاب: بحث وترتيب (XP / التقدم / آخر لعب / الاسم)، وتفاصيل كل طالب (المهام والنجوم والشارات وآخر المحاولات)، مع إمكانية تصفير تقدمه أو حذفه، وقسم لطلاب السحابة من الأجهزة التانية.
@@ -64,6 +64,8 @@
    alter table public.exam_attempts disable row level security;
    create table if not exists public.students (profile_id text primary key, name text, avatar text, frame text, grade text, school text, xp int default 0, stars int default 0, missions_done int default 0, final_best int default 0, exam_best int default 0, accuracy int default 0, answered int default 0, correct int default 0, streak_days int default 0, last_played text, visible boolean default true, updated_at timestamptz default now());
    alter table public.students disable row level security;
+   create table if not exists public.settings (key text primary key, value text, updated_at timestamptz default now());
+   alter table public.settings disable row level security;
 2) من Settings ← API انسخ Project URL و anon key.
 3) في index.html ابحث عن CLOUD_CONFIG واملأ enabled:true و url و anonKey ثم ارفع الملف من جديد.
 4) بعدها كل امتحان نهائي/تدريبي بيتبعت للسحابة تلقائياً، ومن لوحة الأدمن زر «جلب نتائج السحابة» بيجيب نتائج كل الطلبة.
