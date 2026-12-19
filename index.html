@@ -354,6 +354,26 @@ pre.code{max-width:100%}
 .buddyBubble.show{opacity:1;transform:none}
 .buddyBubble:after{content:"";position:absolute;inset-inline-end:26px;bottom:-6px;width:12px;height:12px;background:#16264e;border-right:1px solid var(--cyan);border-bottom:1px solid var(--cyan);transform:rotate(45deg)}
 @media(max-width:640px){.buddyBubble{inset-inline-end:72px;bottom:74px}.codyrow{gap:9px;padding:9px 10px}}
+/* ---- 🧪 معمل بايثون: محرر كود حقيقي + تنفيذ داخل المتصفح ---- */
+.labgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:880px){.labgrid{grid-template-columns:1fr 1fr}}
+.labeditor{width:100%;min-height:230px;height:296px;resize:vertical;background:#0b142c;border:1px solid #39507e;border-left:4px solid var(--cyan);border-radius:13px;color:#d7f6ff;font-family:Consolas,'Courier New',monospace;font-size:15px;line-height:1.8;padding:12px 14px;direction:ltr;text-align:left;outline:none;tab-size:4;caret-color:var(--cyan);white-space:pre;overflow:auto}
+.labeditor:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #62e9ed33}
+.labout{background:#080f22;border:1px solid #2c3d66;border-radius:13px;min-height:230px;height:296px;overflow:auto;padding:12px 14px;direction:ltr;text-align:left;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word;color:#9ff7c6}
+.labout:empty:before{content:"الناتج هيظهر هنا… اضغط ▶ تشغيل";color:#5f6f9c;font-family:'Cairo',Tahoma,sans-serif;white-space:normal}
+.labprompt{display:flex;gap:8px;align-items:center;margin-top:9px;white-space:normal;direction:ltr}
+.labprompt input{flex:1;min-width:0;background:#101a39;border:1px solid #53658e;border-radius:10px;padding:9px 12px;color:#fff;font-family:Consolas,monospace;font-size:14px;outline:none}
+.labprompt input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #62e9ed33}
+.labprompt .btn{flex:none}
+.labout .lerr{color:#ff9db8;font-weight:800}
+.labout .lsys{color:#8ea3d6}
+.labstatus{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.labtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:11px}
+.labselect{flex:1;min-width:210px}
+.labhint{font-size:12.5px;color:var(--muted);line-height:2;background:#ffffff09;border:1px dashed #53658e;border-radius:12px;padding:9px 13px;margin-top:11px}
+kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-family:Consolas,monospace;font-size:12px;color:#aef3ff}
+.labcolhead{margin-bottom:6px}
+@media(max-width:640px){.labeditor,.labout{height:240px;min-height:200px;font-size:14px}.labselect{min-width:100%}}
 @media print{body>*{display:none!important}#certPrint{display:block!important}}
 </style>
 </head>
@@ -435,6 +455,7 @@ pre.code{max-width:100%}
 <div class="bigcard alt"><div><div class="eyebrow">🌟 تحدي اليوم</div><h3 id="dailyTitle">تحدي اليوم: 5 أسئلة + مكافأة 200 XP</h3><p id="dailyDesc">كل يوم أسئلة جديدة على حسب تاريخ النهاردة. كملها مرة واحدة وخد المكافأة!</p></div><button class="btn" data-action="daily" id="dailyBtn">العب تحدي اليوم ⚡</button></div>
 <div class="bigcard"><div><div class="eyebrow" style="color:#ffa8c8">📓 دفتر الأخطاء</div><h3 id="mistakesTitle">راجع أسئلتك اللي غلطت فيها</h3><p id="mistakesDesc">كل سؤال تغلط فيه بيتحفظ هنا. العبهم تاني لحد ما تجاوبهم صح ويتشالوا من الدفتر — دي أسرع طريقة تقفل بيها المنهج قبل الامتحان!</p></div><button class="btn pink" data-action="review-start" id="mistakesBtn">افتح الدفتر 📓</button></div>
 <div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">📖 قاموس المصطلحات</div><h3>كل المصطلحات في مكان واحد</h3><p>ابحث عن أي مصطلح إنجليزي من دروس المنهج واعرف معناه في ثانية.</p></div><button class="btn" data-action="glossary">افتح القاموس 📖</button></div>
+<div class="bigcard"><div><div class="eyebrow" style="color:var(--green)">🧪 معمل بايثون</div><h3>اكتب كود بايثون وشغّله بنفسك فعلاً</h3><p>محرر كود حقيقي جوّه اللعبة: اكتب، اضغط تشغيل، وشوف الناتج الحي — مع أمثلة جاهزة وكمان كود من دروس منهجك، ورسائل خطأ بالعربي بتقولك غلطتك فين بالظبط.</p></div><button class="btn" data-action="lab">افتح المعمل 🧪</button></div>
 </div>
 </section>
 
@@ -443,6 +464,9 @@ pre.code{max-width:100%}
 
 <!-- GAME -->
 <section class="view" id="view-game"><div class="panel gamecard" id="gameCard"></div></section>
+
+<!-- LAB -->
+<section class="view" id="view-lab"><div class="panel gamecard" id="labCard" style="max-width:980px"></div></section>
 
 <!-- PROFILE -->
 <section class="view" id="view-profile"><div class="panel" id="profileCard"></div></section>
@@ -2056,6 +2080,8 @@ if(e.target&&e.target.id==="glossarySearch"){glossarySearch=e.target.value;rende
 if(e.target&&e.target.id==="musicVol"){DB.settings.musicVol=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0));saveDB();const lab=$("musicVolVal");if(lab)lab.textContent=DB.settings.musicVol+"%";applyMusicVolume()}});
 document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="adminPinInput"&&e.key==="Enter"){const b=document.querySelector('[data-action="admin-enter"]');if(b)b.click()}
 if(e.target&&e.target.id==="typeAnswer"&&e.key==="Enter"){e.preventDefault();const b=document.getElementById("typeCheck");if(b)b.click()}
+/* اختصار معمل بايثون: Ctrl+Enter لتشغيل الكود من داخل المحرر */
+if(e.target&&e.target.id==="labEditor"&&(e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();labRun();return}
 /* اختصارات اللعبة: 1-4 لاختيار الإجابة · Enter للمتابعة · H للتلميح */
 const tg=(e.target&&e.target.tagName||"").toLowerCase();if(tg==="input"||tg==="textarea"||tg==="select")return;
 if(!Q)return;const gv=document.getElementById("view-game");if(!gv||!gv.classList.contains("active"))return;
@@ -2083,6 +2109,334 @@ const html=`<div class="cert"><div class="seal">🏆</div>
 <p style="font-size:13.5px;color:#7c671f">الوحدة الأولى: ${esc(um[0].name)} · الوحدة الثانية: ${esc(um[1].name)}<br>تاريخ الإصدار: ${todayStr()} · © 2026 المهندس صالح محمد صالح</p>
 <div style="font-size:34px;margin-top:8px">🤖 🧠 👑</div></div>`;
 $("certWrap").innerHTML=html;$("certPrint").innerHTML=html;show("cert")}
+/* ================= 🧪 معمل بايثون: محرر كود حقيقي + تنفيذ داخل المتصفح ================= */
+const LAB_MS=4000,LAB_MAXOUT=20000;
+const LAB_DEFAULT='# اكتب كودك هنا واضغط ▶ تشغيل (أو Ctrl+Enter)\nprint("Hello, World!")\nname = "بطل رقمي"\nprint("أهلاً يا", name, "👋")';
+const LAB_DEMO=[
+{name:"👋 أول برنامج: اطبع رسالة",code:'print("Hello, World!")\nprint("أهلاً بك في معمل بايثون 🧪")'},
+{name:"🔢 متغيرات وحسابات",code:'name = "سارة"\nage = 13\nprint(name, "عندها", age, "سنة")\nprint("بعد سنتين:", age + 2)'},
+{name:"❓ شرط if / else",code:'score = 85\nif score >= 50:\n    print("ناجح ✅")\nelse:\n    print("راسب ❌")'},
+{name:"🔁 حلقة for",code:'for i in range(1, 6):\n    print("الرقم", i)'},
+{name:"⏱️ حلقة while",code:'n = 1\nwhile n <= 5:\n    print(n)\n    n = n + 1'},
+{name:"📚 القوائم وترتيبها",code:'numbers = [5, 2, 9, 1]\nnumbers.sort()\nprint(numbers)\nprint("أول رقم:", numbers[0])\nprint("آخر رقم:", numbers[-1])'},
+{name:"📥 إدخال المستخدم input()",code:'name = input("اكتب اسمك: ")\nprint("أهلاً يا", name + "!")'},
+{name:"🧮 دالة def",code:'def area(w, h):\n    return w * h\n\nprint("المساحة =", area(5, 3))'},
+{name:"🔤 النصوص وطولها",code:'text = "Python"\nprint("الطول:", len(text))\nprint("الحرف الأخير:", text[-1])\nprint("يوجد حرف y؟", "y" in text)'},
+{name:"🎲 عشوائية random",code:'import random\nfor i in range(3):\n    print("رمية", i + 1, "=", random.randint(1, 6))'},
+{name:"⚠️ شوف شكل الخطأ (ValueError)",code:'score = int(input("اكتب درجتك: "))\nprint("الدرجة + 5 =", score + 5)'},
+{name:"🛑 لوب مفتوح — شوف الحماية",code:'n = 1\nwhile n > 0:\n    print("ده لوب من غير توقف!")'}
+];
+const LAB_OK=["كود اشتغل تمام! كودي مبسوط 🎉","ناتج سليم — كمل كده يا بطل 🚀","شغّل صح! جرّب تعدّل فيه وشوف الناتج بيتغير 🧪","برافو! دلوقتي انت فاهم الكود مش بتقراه بس 💡","نضيف! جرّب تغيّر الأرقام وشغّله تاني 🔬"];
+const LAB_HINTS=["جرّب تغيّر الأرقام أو النصوص في الكود وشغّله تاني — ده أسرع طريقة تفهمه 🔬","لو عايز تدخل بيانات من المستخدم، استخدم input() زي ما في مثال «إدخال المستخدم» 📥","حط print() بعد كل خطوة مهمة عشان تشوف القيم أثناء التنفيذ 👀","خد كود من دروس منهجك من القائمة، وعدّله وشوف إيه اللي بيتغيّر — كده هتفهمه أحسن 🔁"];
+let _skPromise=null,_labSaveT=null,labTypeTimer=null,labMoodTimer=null,labPauseTimer=null,labPauseAt=null;
+const PY={running:false,cancelled:false,stopped:false,outLen:0,pending:null,runs:0,ms:null,pausedMs:0};
+const labNow=()=>(window.performance&&performance.now)?performance.now():Date.now();
+/* عدّاد الـ 4 ثواني لازم يتوقف والكود مستني إجابة input() من الطالب،
+   وإلا الطالب اللي بيفكر في سؤاله هيتحط عليه مهلة غلط. */
+function labPauseClock(){
+ if(labPauseTimer)return;
+ labPauseAt=labNow();
+ labPauseTimer=setInterval(()=>{try{Sk.execStart=Date.now()}catch(_){}},250);
+}
+function labResumeClock(){
+ if(labPauseTimer){clearInterval(labPauseTimer);labPauseTimer=null}
+ if(labPauseAt!=null){PY.pausedMs+=labNow()-labPauseAt;labPauseAt=null}
+ try{if(typeof Sk!=="undefined")Sk.execStart=Date.now()}catch(_){}
+}
+function loadScriptTag(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=()=>res(src);s.onerror=()=>{try{s.remove()}catch(_){}rej(new Error("تعذر تحميل "+src))};document.head.appendChild(s)})}
+function ensureSkulpt(){
+ if(window.Sk&&typeof Sk.builtinFiles!=="undefined")return Promise.resolve(Sk);
+ if(_skPromise)return _skPromise;
+ const CDN="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/";
+ _skPromise=(async()=>{
+  if(!window.Sk)await loadScriptTag("./skulpt.min.js").catch(()=>loadScriptTag(CDN+"skulpt.min.js"));
+  if(!window.Sk)throw new Error("no-engine");
+  if(typeof Sk.builtinFiles==="undefined")await loadScriptTag("./skulpt-stdlib.js").catch(()=>loadScriptTag(CDN+"skulpt-stdlib.js"));
+  if(typeof Sk.builtinFiles==="undefined")throw new Error("no-stdlib");
+  return Sk;
+ })().catch(e=>{_skPromise=null;throw e});
+ return _skPromise;
+}
+function labOut(txt){
+ const box=$("labOut");if(!box)return;
+ if(PY.stopped)return;
+ const s=String(txt==null?"":txt);
+ if(PY.outLen+s.length>LAB_MAXOUT){
+  PY.stopped=true;
+  box.appendChild(document.createTextNode("\n… ⛔ المخرجات وصلت للحد الأقصى (20000 حرف) وتوقف العرض"));
+  try{Sk.execLimit=-1}catch(_){}
+  box.scrollTop=box.scrollHeight;return;
+ }
+ PY.outLen+=s.length;
+ box.appendChild(document.createTextNode(s));
+ box.scrollTop=box.scrollHeight;
+}
+function labSys(txt){const box=$("labOut");if(!box)return;const d=document.createElement("div");d.className="lsys";d.textContent=txt;box.appendChild(d);box.scrollTop=box.scrollHeight}
+function labInput(promptText){
+ const box=$("labOut");
+ if(!box)return Promise.resolve("");
+ if(promptText)labOut(promptText);
+ return new Promise((resolve,reject)=>{
+  const row=document.createElement("div");row.className="labprompt";
+  const inp=document.createElement("input");inp.type="text";inp.setAttribute("autocomplete","off");inp.setAttribute("spellcheck","false");inp.placeholder="اكتب إجابتك واضغط Enter…";
+  const ok=document.createElement("button");ok.type="button";ok.className="btn small";ok.textContent="إرسال ✓";
+  row.appendChild(inp);row.appendChild(ok);box.appendChild(row);box.scrollTop=box.scrollHeight;
+  let done=false;
+  labPauseClock();
+  const finish=val=>{if(done)return;done=true;PY.pending=null;labResumeClock();labOut(String(val)+"\n");try{row.remove()}catch(_){}resolve(String(val))};
+  const cancel=()=>{if(done)return;done=true;PY.pending=null;labResumeClock();try{row.remove()}catch(_){}reject({labCancel:true})};
+  PY.pending={reject:cancel};
+  ok.addEventListener("click",()=>finish(inp.value));
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish(inp.value)}else if(e.key==="Escape"){e.preventDefault();cancel()}});
+  setTimeout(()=>{if(!done&&document.body.contains(inp))inp.focus()},40);
+ });
+}
+function pyExplain(err){
+ if(err&&err.labCancel)return{kind:"cancel"};
+ let raw="";
+ try{raw=err&&typeof err.toString==="function"?err.toString():String(err)}catch(_){raw="Unknown error"}
+ if(/no-engine|no-stdlib|تعذر تحميل/.test(raw))return{head:"⚠️ محرك بايثون مش متاح دلوقتي",tip:"محتاج إنترنت أول مرة عشان يتحمل محرك التنفيذ — أو حط ملفي skulpt.min.js و skulpt-stdlib.js جنب ملف index.html.",cody:"المحرك مش محمّل دلوقتي.. اتأكد من النت وجرّب تاني 🔌",raw:raw};
+ if(/Program exceeded run time limit|TimeLimitError/.test(raw)){
+  if(PY.stopped)return{kind:"overflow",head:"",tip:"",cody:"",raw:raw};
+  return{head:"⏰ الكود فضل شغّال أكتر من 4 ثواني واتوقف تلقائياً",tip:"غالباً عندك لوب while من غير شرط توقف (لوب مفتوح) — اتأكد إن المتغير جوّه اللوب بيتغير وفيه شرط يوقّفه، أو استخدم for.",cody:"شكلها لوب مفتوح! خلي في شرط توقف للـ while ⏱️",raw:raw};
+ }
+ const m=raw.match(/([A-Za-z]+Error|[A-Za-z]+Exception)/);
+ const name=m?m[1]:"";
+ let line=(raw.match(/on line (\d+)/)||[])[1];
+ if(!line&&err&&err.traceback&&err.traceback.length){const tb=err.traceback[err.traceback.length-1];if(tb&&tb.lineno!=null)line=String(tb.lineno)}
+ const at=line?" (السطر "+line+")":"";
+ let srcLine="",prevLine="";
+ try{const arr=String(PY.code||"").split("\n");const n=Number(line);
+  if(n>=1)srcLine=(arr[n-1]||"").trim();
+  if(n>=2)prevLine=(arr[n-2]||"").trim();
+ }catch(_){}
+ const indentTip="كل سطر جوّه بلوك (if / else / for / while / def) لازم يبدأ بمسافات ثابتة (4 مسافات) عن السطر اللي قبله، وكل الأسطر في نفس البلوك بنفس عدد المسافات بالظبط.";
+ let head=raw,tip="",cody="";
+ switch(name){
+  case "IndentationError":
+   head="❌ غلط في المسافة البادئة (Indentation)"+at;
+   tip=indentTip;
+   cody="المسافة البادئة في بايثون ليها معنى! سطر واحد ناقص مسافة يقلب البرنامج كله 😅";break;
+  case "SyntaxError":
+   head="❌ خطأ في كتابة الكود (SyntaxError)"+at;
+   if(/unindent|indent/i.test(raw)){tip=indentTip;cody="المسافة البادئة في بايثون ليها معنى! سطر واحد ناقص مسافة يقلب البرنامج كله 😅"}
+   else if(/EOF|unexpected end|multi-line statement/i.test(raw)){tip="الكود ناقص في الآخر — غالباً فيه قوس ) أو : أو علامة اقتباس مش مسكّرة، أو جملة مش مكتملة.";cody="نهاية الكود ناقصة.. راجع القوس والأقواس آخر سطر 🔚"}
+   else if(prevLine&&/:\s*$/.test(prevLine)){tip=indentTip+" (السطر اللي قبله بينتهي بـ : يعني المفروض بعده بلوك مسافات)";cody="بعد السطر اللي فيه : لازم سطر جديد مسافات 4 — من غير كده بايثون مش هيفهم 💭"}
+   else{tip="راجع السطر"+(line?" "+line:"")+" — غالبًا ناقص : بعد if / else / for / while / def، أو ناقص/زائد قوس، أو مسافة ناقصة بين اسم المتغير وعلامته.";cody="أخطاء الكتابة بتتسوى بقراءة السطر المكتوب فيه الخطأ زي ما هو، سطر سطر 👀"}
+   break;
+  case "NameError":
+   head="❌ متغير أو دالة مش معرّفة (NameError)"+at;
+   tip="بايثون مش لاقي الاسم ده — اتأكد إنك كتبته بنفس الإملاء ونفس الحروف الكبيرة/الصغيرة، وإنك عرّفته قبل ما تستخدمه.";
+   cody="اسم مش موجود… اتأكد من الإملاء، بايثون حساس لحالة الحروف 🔤";break;
+  case "TypeError":
+   head="❌ نوع البيانات مش مناسب (TypeError)"+at;
+   tip="غالباً بتجمع نص برقم من غير تحويل — استخدم int() أو str() عشان توحّد النوعين قبل العملية.";
+   cody="نص + رقم مش هيشتغلوا مع بعض.. حوّلهم لنوع واحد الأول 🔗";break;
+  case "ValueError":
+   head="❌ قيمة مش مناسبة (ValueError)"+at;
+   tip="الدالة استلمت قيمة مش من نوعها — أشهر حالة: int() مينفعش تحوّل نص زي «ten» لرقم، لازم يكون أرقام بس زي «10».";
+   cody="int() بتاخد أرقام بس.. لو النص فيه حروف هيعطيك خطأ ⚠️";break;
+  case "ZeroDivisionError":
+   head="❌ قسمة على صفر (ZeroDivisionError)"+at;
+   tip="قبل ما تقسم، اتأكد إن المقسوم عليه مش صفر — ممكن تكتب شرط يمنع القسمة لو القيمة صفر.";
+   cody="القسمة على صفر ممنوعة في بايثون — راقب قيمتك قبل القسمة ➗";break;
+  case "IndexError":
+   head="❌ الفهرس خارج القائمة (IndexError)"+at;
+   tip="الفهرس يبدأ من صفر وبيوصل لعدد العناصر − 1. تذكر إن الفهرس السالب يرجع من الآخر: -1 هو آخر عنصر.";
+   cody="الفهرس بيبدأ من صفر مش من 1 🔢";break;
+  case "KeyError":
+   head="❌ المفتاح مش موجود في القاموس (KeyError)"+at;
+   tip="اتأكد إنك كتبت اسم المفتاح بنفس الإملاء، أو استخدم dict.get(\"المفتاح\") عشان يرجّع صفر بدل الخطأ.";
+   cody="القاموس بيبحث بالمفتاح بالظبط.. راجع الإملاء 🔑";break;
+  case "AttributeError":
+   head="❌ الخاصية أو الدالة دي مش موجودة (AttributeError)"+at;
+   tip="نفّذت دالة على نوع بيانات ما بيدعمها — مثلاً .append() تشتغل على القوائم بس، مش على النصوص.";
+   cody="كل نوع بيانات عنده دواله الخاصة.. راجع نوع المتغير 🧩";break;
+  case "UnboundLocalError":
+   head="❌ المتغير ما اتحددش قبل الاستخدام (UnboundLocalError)"+at;
+   tip="عرّف المتغير وحطّه قيمة قبل ما تقرأه، وتأكد إنك مش بتقراه جوّه بلوك قبل ما تكتبه فيه.";
+   cody="قراية متغير قبل ما تديله قيمة = مشكلة.. رتّب الأسطر 🧱";break;
+  case "ImportError":case "ModuleNotFoundError":
+   head="❌ الوحدة (Module) مش متاحة"+at;
+   tip="بعض وحدات بايثون مش موجودة في المعمل — جرّب تكتب المنطق من غير import، أو استخدم الوحدات الشائعة زي random و math.";
+   cody="مش كل الوحدات متاحة في المعمل.. جرّب طريقة تانية 🧰";break;
+  default:
+   head="❌ "+raw;
+   tip="اقرا رسالة الخطأ كويس — أول سطر بيقول نوع الخطأ والسطر، وده أسرع طريقة تعرف الغلط فين.";
+   cody="ما تزعلش من الخطأ، ده معلّمك.. اقراه وهتعرف الصح 💙";
+ }
+ return{kind:"error",head:head,tip:tip,cody:cody,raw:raw,line:line};
+}
+function labShowError(err){
+ const info=pyExplain(err);
+ if(info.kind==="overflow"){
+  const st=$("labStatus");if(st)st.textContent="⛔ المخرجات كتير جداً وتوقفت";
+  labCodySay("المخرجات كتير جداً! اطبع أقل أو وقّف اللوب 🔢","sad",6000);
+  return;
+ }
+ const box=$("labOut");
+ if(box){
+  const d=document.createElement("div");d.className="lerr";d.textContent=info.head||"❌ خطأ في التشغيل";box.appendChild(d);
+  if(info.tip){const t=document.createElement("div");t.className="lsys";t.textContent="💡 "+info.tip;box.appendChild(t)}
+  box.scrollTop=box.scrollHeight;
+ }
+ const st=$("labStatus");if(st)st.textContent="❌ في خطأ في الكود";
+ if(DB.settings.sound)beep(300,.16,"triangle");
+ labCodySay(info.cody||"اقرا رسالة الخطأ تحت وهيتبين لك الصح — كودي واثق إنك تقدر تصلّحه 💙","sad",7000);
+}
+function labSetRunning(on){
+ PY.running=on;
+ const r=$("labRunBtn"),s=$("labStopBtn"),sel=$("labExamples");
+ if(r)r.disabled=on;
+ if(s)s.disabled=!on;
+ if(sel)sel.disabled=on;
+}
+function labRun(){
+ if(PY.running)return;
+ const ta=$("labEditor");
+ const code=ta?ta.value:"";
+ if(!String(code).trim()){toast("اكتب كود بايثون الأول ✍️");return}
+ const out=$("labOut");if(out)out.innerHTML="";
+ PY.outLen=0;PY.stopped=false;PY.cancelled=false;PY.ms=null;PY.code=code;PY.pausedMs=0;
+ labResumeClock();
+ labSetRunning(true);
+ const st=$("labStatus");if(st)st.textContent="⏳ جاري التشغيل…";
+ labCodySay("كودي شغّال الكود دلوقتي… اصبر شوية ⚙️","think",0);
+ if(DB.settings.sound)beep(560,.09);
+ ensureSkulpt().then(()=>{
+  Sk.configure({output:labOut,inputfun:labInput,inputfunTakesPrompt:true,__future__:Sk.python3,execLimit:LAB_MS,yieldLimit:60});
+  Sk.execStart=Date.now();Sk.lastYield=Date.now();
+  const now=()=>(window.performance&&performance.now)?performance.now():Date.now();
+  const t0=now();
+  return Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,code,true)).then(()=>{PY.ms=Math.max(0,Math.round(now()-t0-PY.pausedMs))});
+ }).then(()=>{
+  labResumeClock();
+  labSetRunning(false);
+  if(PY.cancelled){labSys("\n⏹ تم إيقاف التشغيل");labCodySay("وقفنا الكود عندك 👌","think",4000);return}
+  PY.runs++;
+  labSys("\n✓ انتهى التشغيل بنجاح"+(PY.ms!=null?" · "+PY.ms+" مللي ثانية":""));
+  const s2=$("labStatus");if(s2)s2.textContent="✓ انتهى بنجاح في "+(PY.ms!=null?PY.ms+"ms":"قليل");
+  if(DB.settings.sound)beep(880,.1);
+  labCodySay(pickCody(LAB_OK),"happy",4600);
+  zeroReact(true);
+ }).catch(err=>{
+  labResumeClock();
+  labSetRunning(false);
+  if(PY.cancelled||(err&&err.labCancel)){labSys("\n⏹ تم إيقاف التشغيل");const st2=$("labStatus");if(st2)st2.textContent="⏹ تم الإيقاف";labCodySay("وقفنا الكود عندك 👌","think",4000);return}
+  labShowError(err);
+ });
+}
+function labStop(){
+ if(!PY.running)return;
+ PY.cancelled=true;
+ if(PY.pending){const pend=PY.pending;PY.pending=null;pend.reject()}
+ else{labResumeClock();try{Sk.execLimit=-1}catch(_){}}
+ const st=$("labStatus");if(st)st.textContent="⏹ بيتوقف…";
+}
+function labSaveSoon(){clearTimeout(_labSaveT);_labSaveT=setTimeout(()=>{const ta=$("labEditor");if(!ta)return;DB.settings.labCode=ta.value;saveDB()},600)}
+function labLoadExample(v){
+ if(!v)return;
+ let code=null;
+ if(v.charAt(0)==="d"){const d=LAB_DEMO[Number(v.slice(1))];if(d)code=d.code}
+ else if(v.charAt(0)==="m"){const parts=v.slice(1).split("_");const mm=MISSIONS[Number(parts[0])];if(mm&&mm.qs[Number(parts[1])])code=mm.qs[Number(parts[1])].code}
+ if(code==null)return;
+ const ta=$("labEditor");if(ta){ta.value=code;ta.focus()}
+ DB.settings.labCode=code;saveDB();
+ const out=$("labOut");if(out)out.innerHTML="";
+ PY.outLen=0;PY.stopped=false;
+ const st=$("labStatus");if(st)st.textContent="✓ مثال محمّل — اضغط ▶ تشغيل";
+ labCodySay("حمّلتلك المثال — اضغط ▶ تشغيل وشوف الناتج، وبعدين تعدّله زي ما انت عايز 🧪","ask",5400);
+ if(DB.settings.sound)beep(700,.08);
+}
+function labClear(){
+ const ta=$("labEditor");if(ta){ta.value=LAB_DEFAULT;ta.focus()}
+ DB.settings.labCode=LAB_DEFAULT;saveDB();
+ const out=$("labOut");if(out)out.innerHTML="";
+ PY.outLen=0;PY.stopped=false;
+ const st=$("labStatus");if(st)st.textContent="✓ اتفضّي — اكتب كودك الجديد";
+ labCodySay("فضّينا المحرر — اكتب كودك الجديد وشغّله! 🆕","ask",4200);
+}
+function labCodySay(text,mood,holdMs){
+ const box=$("labMascotLine");if(!box)return;
+ const s=String(text==null?"":text);
+ box.innerHTML="";
+ const inner=document.createElement("div");inner.className="story";
+ const w=document.createElement("span");w.className="who";
+ w.textContent=mood==="happy"?"🤖 كودي فرحان 😄":mood==="sad"?"🤖 كودي بيطمن عليك 🤔":mood==="think"?"🤖 كودي بيفكر معاك 🤔":"🤖 كودي:";
+ const t=document.createElement("span");
+ inner.appendChild(w);inner.appendChild(document.createTextNode(" "));inner.appendChild(t);box.appendChild(inner);
+ clearInterval(labTypeTimer);
+ let i=0;t.textContent="";
+ if(!s)return;
+ labTypeTimer=setInterval(()=>{i++;t.textContent=s.slice(0,i);if(i>=s.length)clearInterval(labTypeTimer)},16);
+ const st=$("labCodyStage");
+ if(st){st.setAttribute("data-mood",mood||"ask");clearTimeout(labMoodTimer);
+  if(holdMs)labMoodTimer=setTimeout(()=>{const s2=$("labCodyStage");if(s2)s2.setAttribute("data-mood","ask")},holdMs)}
+}
+function renderLab(){
+ const p=prof();if(!p){fillOnboard(false);return}
+ if(PY.running&&$("labCard")&&$("labCard").innerHTML){show("lab");return}
+ syncCurriculum();
+ const el=$("labCard");if(!el)return;
+ const basic=LAB_DEMO.map((d,i)=>`<option value="d${i}">${esc(d.name)}</option>`).join("");
+ let fromBook="";
+ MISSIONS.forEach((m,mi)=>{m.qs.forEach((q,qi)=>{if(q&&q.code)fromBook+=`<option value="m${mi}_${qi}">${m.icon} ${esc(m.title)} — ${esc(String(q.story||q.q||"كود").slice(0,46))}</option>`})});
+ if(!fromBook)fromBook=`<option value="" disabled>مفيش كود جاهز في منهجك</option>`;
+ const code=(typeof DB.settings.labCode==="string"&&DB.settings.labCode)?DB.settings.labCode:LAB_DEFAULT;
+ el.innerHTML=`
+<div class="backrow"><span class="tag">🧪 معمل بايثون</span><span class="muted">محرر كود حقيقي — الكود بيشتغل فعلاً جوّه المتصفح</span><button class="btn secondary small" data-action="home">← الرئيسية</button></div>
+<div class="codyrow" style="margin:0 0 13px"><div class="codyStage" id="labCodyStage" data-mood="ask" data-action="lab-cody-tip" title="اضغط على كودي وهيدّيك نصيحة"><span class="codyHero">${zeroRobotSVG("lab")}</span></div><div class="story codybubble" id="labMascotLine"><span class="who">🤖 كودي:</span> <span id="labCodyText"></span></div></div>
+<div class="labtools" style="margin-top:0">
+ <select id="labExamples" class="inputname labselect" aria-label="اختار مثال جاهز">
+  <optgroup label="🚀 أمثلة جاهزة">${basic}</optgroup>
+  <optgroup label="📘 كود من دروس منهجك">${fromBook}</optgroup>
+ </select>
+ <span class="labstatus" id="labStatus">…</span>
+</div>
+<div class="labgrid" style="margin-top:11px">
+ <div><div class="muted labcolhead">✍️ المحرر — اكتب بايثون هنا</div><textarea id="labEditor" class="labeditor" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="محرر كود بايثون">${esc(code)}</textarea></div>
+ <div><div class="muted labcolhead">🖥️ الناتج (stdout)</div><div class="labout" id="labOut" aria-live="polite"></div></div>
+</div>
+<div class="labtools">
+ <button class="btn" id="labRunBtn" data-action="lab-run">▶ تشغيل</button>
+ <button class="btn secondary" id="labStopBtn" data-action="lab-stop" disabled>⏹ إيقاف</button>
+ <button class="btn secondary" data-action="lab-clear">🗑️ مسح</button>
+ <button class="btn secondary" data-action="lab-copy">📋 نسخ الكود</button>
+</div>
+<div class="labhint">⌨️ اختصارات: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> تشغيل · <kbd>Tab</kbd> مسافة بادئة · <kbd>Enter</kbd> بيعمل سطر جديد بنفس المسافة · إجابات <code class="inl">input()</code> بتتكتب في مربع بيظهر داخل الناتج. (وقت الكتابة والتفكير في input() مش بيتحسب في المهلة). الحماية: الكود بيوقف تلقائياً بعد <b>4 ثواني</b> أو <b>20000 حرف</b> مخرجات عشان المتصفح ما يتوقفش.</div>`;
+ show("lab");
+ if(!DB.settings.labSeen){DB.settings.labSeen=true;saveDB()}
+ const sel=$("labExamples");if(sel)sel.addEventListener("change",()=>labLoadExample(sel.value));
+ const ta=$("labEditor");
+ if(ta){
+  ta.addEventListener("input",labSaveSoon);
+  ta.addEventListener("keydown",e=>{
+   if(e.key==="Tab"){e.preventDefault();const s=ta.selectionStart,en=ta.selectionEnd;ta.value=ta.value.slice(0,s)+"    "+ta.value.slice(en);ta.selectionStart=ta.selectionEnd=s+4;labSaveSoon()}
+   else if(e.key==="Enter"){
+    e.preventDefault();
+    const s=ta.selectionStart,before=ta.value.slice(0,s);
+    const ind=(before.match(/[ \t]*$/)||[""])[0];
+    const prevLine=before.slice(0,before.length-ind.length).split("\n").pop()||"";
+    const add=/:\s*$/.test(prevLine)?ind+"    ":ind;
+    ta.value=before+add+ta.value.slice(ta.selectionEnd);
+    const pos=before.length+add.length;ta.selectionStart=ta.selectionEnd=pos;labSaveSoon();
+   }
+  });
+ }
+ const st=$("labStatus");
+ if(window.Sk&&typeof Sk.builtinFiles!=="undefined"){if(st)st.textContent="✓ محرك بايثون جاهز";labCodySay("أهلاً في معمل بايثون! اختار مثال أو اكتب كودك واضغط ▶ تشغيل 🧪","ask",6500)}
+ else{
+  if(st)st.textContent="⏳ جاري تحميل محرك بايثون…";
+  labCodySay("أهلاً في معمل بايثون! اختار مثال أو اكتب كودك واضغط ▶ تشغيل 🧪","ask",6500);
+  ensureSkulpt().then(()=>{
+   if(PY.running)return;const s2=$("labStatus");if(s2)s2.textContent="✓ محرك بايثون جاهز";
+   if($("labCard")&&$("labCard").innerHTML)labCodySay("محرك بايثون جاهز! اضغط ▶ تشغيل وشوف الناتج 🚀","happy",4500);
+  }).catch(()=>{
+   if(PY.running)return;const s2=$("labStatus");if(s2)s2.textContent="⚠️ تعذر تحميل محرك بايثون — اتأكد من النت";
+   if($("labCard")&&$("labCard").innerHTML)labCodySay("مش قدرت أحمّل محرك بايثون.. اتأكد إن عندك نت وجرب تاني 🔌","sad",7000);
+  });
+ }
+}
 /* ================= Actions ================= */
 let onboardingReturn=false;
 function fillOnboard(fromProfile){obAvatarSel="🤖";const ob=$("obAvatars");if(ob)ob.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===obAvatarSel?"sel":""}" data-action="pick-avatar" data-role="ob" data-av="${a}">${a}</button>`).join("");$("obName").value="";$("obSchool").value="";$("obGrade").value="ثالثة إعدادي";$("obCancel").style.display=fromProfile?"inline-block":"none";$("onboardTitle").textContent=fromProfile?"أنشئ ملف بطل جديد":"أنشئ ملف البطل بتاعك";$("topbar").style.display="none";show("onboard")}
@@ -2096,6 +2450,13 @@ else if(a==="zero-tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];budd
 else if(a==="cody-tip"){codyPeek(TIPS[Math.floor(Math.random()*TIPS.length)]);beep(760,.09);
  const cs=$("codyStage");if(cs){cs.classList.remove("cheer");void cs.offsetWidth;cs.classList.add("cheer");setTimeout(()=>cs.classList.remove("cheer"),1300)}setBuddyMood("happy",1500)}
 else if(a==="glossary"){renderGlossary()}
+else if(a==="lab"){renderLab()}
+else if(a==="lab-run"){labRun()}
+else if(a==="lab-stop"){labStop()}
+else if(a==="lab-clear"){labClear()}
+else if(a==="lab-copy"){const lta=$("labEditor");if(lta&&String(lta.value).trim())copyText(lta.value,"📋 اتنسخ الكود — الصقه في أي مكان تاني");else toast("المحرر فاضي.. اكتب كود الأول ✍️")}
+else if(a==="lab-cody-tip"){labCodySay(pickCody(LAB_HINTS),"think",6500);beep(760,.09);
+ const lcs=$("labCodyStage");if(lcs){lcs.classList.remove("cheer");void lcs.offsetWidth;lcs.classList.add("cheer");setTimeout(()=>lcs.classList.remove("cheer"),1300)}}
 else if(a==="glossary-quiz"){syncCurriculum();const terms=glossaryItems();if(terms.length<4){toast("محتاج 4 مصطلحات على الأقل");return}
 const picked=shuffle(terms).slice(0,8);
 const qs=picked.map(x=>{const pool=[...new Set(terms.filter(y=>y.def!==x.def).map(y=>y.def))];const wrong=shuffle(pool).slice(0,3);const opts=shuffle([x.def].concat(wrong));return{t:"mcq",story:"اختر المعنى الصحيح للمصطلح الإنجليزي.",q:'What does "'+x.term+'" mean?',opts,a:opts.indexOf(x.def),why:"التعريف من الكتاب: "+x.def}});
@@ -2229,6 +2590,8 @@ if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").c
 document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
 if(prof()){renderHome();show("home")}
 else fillOnboard(false);
+/* مسبقاً: لو الطالب فتح المعمل قبل كده، نحمّل محرك بايثون في وقت الفراغ عشان أول تشغيل يكون فوري */
+setTimeout(()=>{try{if(DB.settings&&DB.settings.labSeen)ensureSkulpt().catch(()=>{})}catch(_){}},4000);
 });
 </script>
 </body>
