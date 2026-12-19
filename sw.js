@@ -1,11 +1,14 @@
 /* Digital Heroes service worker — network-first so game updates always show,
    with offline fallback to the last cached copy. Bump CACHE version on big releases. */
-const CACHE = "digital-heroes-v3";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "digital-heroes-v4";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./skulpt.min.js", "./skulpt-stdlib.js"];
 
 self.addEventListener("install", (e) => {
+  // تحميل متسامح: لو ملف ناقص (مثل نسخة index.html فقط) التثبيت ما يفشلش
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((c) => Promise.all(ASSETS.map((a) => c.add(a).catch(() => null))))
+      .then(() => self.skipWaiting())
   );
 });
 
