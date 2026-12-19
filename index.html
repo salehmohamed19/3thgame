@@ -130,6 +130,7 @@ code.inl{direction:ltr;display:inline-block;background:#0b142c;border:1px solid 
 .timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:100%}
 .timerbar.low i{background:linear-gradient(90deg,#ff5f7e,var(--pink));animation:pulseRed .5s infinite}
 .comboflame{font-weight:900;color:var(--gold)}
+.comboflame.bump{animation:pop .5s ease;display:inline-block}
 .story{padding:12px 15px;border-right:4px solid var(--gold);border-radius:13px;background:#ffffff0c;line-height:1.9;color:#e2e9ff;margin:15px 0;font-size:14.5px}
 .story .who{font-weight:900;color:var(--gold)}
 .question{font-weight:900;font-size:clamp(17px,2.6vw,20px);line-height:1.9;margin:14px 0 12px}
@@ -316,6 +317,43 @@ pre.code{max-width:100%}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .option.correct{animation:optPop .45s ease}
 @keyframes optPop{40%{transform:scale(1.035)}}
+/* ---- كودي داخل اللعبة: مرحلة حية + مزاجه بيتغير مع كل سؤال ---- */
+.codyrow{display:flex;gap:12px;align-items:center;background:linear-gradient(115deg,#62e9ed12,#a18cff16);border:1px solid #62e9ed44;border-radius:18px;padding:11px 13px;margin:15px 0 4px;position:relative;overflow:hidden}
+.codyrow:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff10 50%,transparent 65%);transform:translateX(120%);animation:codySweep 7s ease-in-out infinite;pointer-events:none}
+@keyframes codySweep{0%,60%{transform:translateX(120%)}90%,100%{transform:translateX(-120%)}}
+.codyStage{position:relative;flex:none;width:clamp(84px,13vw,112px);aspect-ratio:1;display:grid;place-items:center}
+.codyStage:before{content:"";position:absolute;inset:2px;border-radius:50%;border:2px dashed #62e9ed55;animation:ringspin 14s linear infinite;pointer-events:none}
+.codyStage.big{width:clamp(112px,20vw,158px)}
+.codyHero{position:relative;width:100%;display:block;transform-origin:50% 88%;animation:codyBob 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 16px #0008)}
+@keyframes codyBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.codyStage[data-mood="ask"] .codyHero{animation:codyAsk .95s ease-in-out infinite}
+@keyframes codyAsk{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.codyStage[data-mood="think"] .codyHero{animation:codyThink 2.6s ease-in-out infinite}
+@keyframes codyThink{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-7deg) translateY(-5px)}}
+.codyStage[data-mood="happy"] .codyHero,.codyStage[data-mood="wow"] .codyHero{animation:codyJump .62s ease-in-out infinite}
+@keyframes codyJump{0%,100%{transform:translateY(0) scale(1) rotate(-3deg)}45%{transform:translateY(-16px) scale(1.07) rotate(4deg)}}
+.codyStage[data-mood="sad"] .codyHero{animation:codySad .5s ease-in-out infinite}
+.codyStage.cheer .codyHero{animation:codyJump .55s ease-in-out 2}
+@keyframes codySad{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px) rotate(-3deg)}75%{transform:translateX(6px) rotate(3deg)}}
+.codyStage[data-mood="happy"]:after,.codyStage[data-mood="wow"]:after{content:"✨";position:absolute;inset-inline-end:-4px;top:-8px;font-size:19px;animation:orbitfloat 1.1s ease-in-out infinite;pointer-events:none}
+.codybubble{flex:1;min-width:0;margin:0!important;position:relative}
+.codybubble .who{color:var(--cyan)}
+/* وجوه كودي: كل مزاج بيرسم فم وعيون مختلفة */
+.zm{display:none}
+.zm-idle{display:block}
+[data-mood="ask"] .zm-idle,[data-mood="wow"] .zm-idle,[data-mood="happy"] .zm-idle,[data-mood="sad"] .zm-idle{display:none}
+[data-mood="ask"] .zm-o,[data-mood="wow"] .zm-o{display:block;transform-box:fill-box;transform-origin:center;animation:codyTalk .42s ease-in-out infinite alternate}
+[data-mood="happy"] .zm-happy{display:block;transform-box:fill-box;transform-origin:center;animation:codyTalk .5s ease-in-out infinite alternate}
+[data-mood="sad"] .zm-sad{display:block}
+@keyframes codyTalk{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+[data-mood="think"] .zero-eye{animation:codyThinkEye 1.9s ease-in-out infinite}
+@keyframes codyThinkEye{0%,100%{transform:translateY(-2px) scaleY(.8)}50%{transform:translateY(-3px) scaleY(.45)}}
+[data-mood="think"] .zero-antenna{animation:none;opacity:1;filter:drop-shadow(0 0 7px #ffd166)}
+/* فقاعة كودي الطائرة فوق الزر */
+.buddyBubble{position:fixed;inset-inline-end:100px;bottom:86px;max-width:min(272px,74vw);background:#16264e;border:1px solid var(--cyan);color:var(--text);border-radius:15px;padding:10px 13px;font-size:13px;line-height:1.85;z-index:47;opacity:0;transform:translateY(10px) scale(.94);transition:opacity .3s,transform .3s;pointer-events:none;box-shadow:0 14px 30px #0009;font-weight:700}
+.buddyBubble.show{opacity:1;transform:none}
+.buddyBubble:after{content:"";position:absolute;inset-inline-end:26px;bottom:-6px;width:12px;height:12px;background:#16264e;border-right:1px solid var(--cyan);border-bottom:1px solid var(--cyan);transform:rotate(45deg)}
+@media(max-width:640px){.buddyBubble{inset-inline-end:72px;bottom:74px}.codyrow{gap:9px;padding:9px 10px}}
 @media print{body>*{display:none!important}#certPrint{display:block!important}}
 </style>
 </head>
@@ -352,7 +390,7 @@ pre.code{max-width:100%}
 <div class="field"><label for="obName">اسم البطل</label><input id="obName" class="inputname" maxlength="20" placeholder="مثال: عمر، سارة، أحمد..." autocomplete="name"></div>
 <div class="field"><label>اختار الأفاتار</label><div class="avatargrid" id="obAvatars"></div></div>
 <div class="field"><label for="obGrade">الصف الدراسي</label><select id="obGrade" class="inputname">
-<option>أولى إعدادي</option><option>ثانية إعدادي</option><option selected>ثالثة إعدادي</option><option>ثالثة إعدادي لغات</option>
+<option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثانية إعدادي لغات</option><option selected>ثالثة إعدادي</option><option>ثالثة إعدادي لغات</option>
 </select></div>
 <div class="field"><label for="obSchool">المدرسة (اختياري)</label><input id="obSchool" class="inputname" maxlength="40" placeholder="اسم مدرستك"></div>
 <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" data-action="create-profile" style="flex:1">ابدأ المغامرة ⚡</button><button class="btn secondary" data-action="home" id="obCancel" style="display:none">رجوع</button></div>
@@ -372,7 +410,7 @@ pre.code{max-width:100%}
 </div>
 <div style="margin-top:16px;max-width:520px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>تقدمك في المنهج كله</b><span class="muted" id="overallPct">0%</span></div><div class="progressline"><i id="overallBar"></i></div><div class="muted" id="overallText" style="margin-top:6px;font-size:12.5px"></div></div>
 </div>
-<div class="mascotbox"><span class="mascotwrap"><span class="mascotring"></span><span class="orbitc c1">🧠</span><span class="orbitc c2">💻</span><span class="orbitc c3">⭐</span><span class="mascot zerohero" id="zeroHero" aria-hidden="true"></span></span><div class="speech" id="zeroTip" aria-live="polite">أنا كودي! كل مهمة فيها شرح سريع من الكتاب قبل الأسئلة. يلا بينا! 🚀</div></div>
+<div class="mascotbox"><span class="mascotwrap"><span class="mascotring"></span><span class="orbitc c1">🧠</span><span class="orbitc c2">💻</span><span class="orbitc c3">⭐</span><span class="mascot zerohero" id="zeroHero" aria-hidden="true" data-action="tip" title="اضغط على كودي وهيدّيك نصيحة" style="cursor:pointer"></span></span><div class="speech" id="zeroTip" aria-live="polite">أنا كودي! كل مهمة فيها شرح سريع من الكتاب قبل الأسئلة. يلا بينا! 🚀</div></div>
 </div>
 
 <div class="statgrid" id="homeStats"></div>
@@ -421,6 +459,7 @@ pre.code{max-width:100%}
 </div>
 <div id="certPrint"></div>
 <button class="zeroBuddy" id="zeroBuddy" type="button" data-action="zero-tip" aria-label="كودي المساعد الشخصي" title="كلم كودي"></button>
+<div class="buddyBubble" id="buddyBubble" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
@@ -832,6 +871,168 @@ qs:[
 {t:"order",story:"رتّب خطوات إنشاء موقع بالذكاء الاصطناعي.",q:"ما الترتيب المنطقي للخطوات؟",steps:["حدد موضوع الموقع واسمه","اختر التصميم والألوان","أضف الصفحات الأساسية","أضف المحتوى والصور","عدّل النصوص وانشر الموقع"],why:"نبدأ بالفكرة والاسم، ثم الشكل، ثم الصفحات، ثم المحتوى، وأخيراً التعديل والنشر."}
 ]}
 ];
+/* ---- منهج الصف الثاني الإعدادي لغات: نفس دروس الصف الثاني الإعدادي بالإنجليزي (من كتاب ICT_EN) والواجهة والشرح بالعربي ---- */
+const MISSIONS_PREP2_EN=[
+{id:1,unit:1,icon:"🌍",color:"#78e6a7",title:"الأنظمة الذكية وتأثيرها على التغير المناخي",en:"Intelligent Systems and Their Impact on Climate Change",desc:"اعرف إيه هي الأنظمة الذكية المترابطة، وإزاي إنترنت الأشياء والذكاء الاصطناعي والروبوتات بيشتغلوا مع بعض لحماية كوكبنا.",
+learn:[
+"<b>IoT</b> = the senses, <b>AI</b> = the brain, <b>Robotics</b> = the hands. When they work together we get <b>smart connected systems</b>. — يعني: إنترنت الأشياء بيجمع البيانات، والذكاء الاصطناعي بيحللها ويقرر، والروبوتات بتنفذ.",
+"<b>IoT (Internet of Things)</b> connects devices to the internet so they exchange data. Example: sensors in a smart home measure temperature, and a smart watch measures your heart rate. — الحساسات بتقيس الحرارة والرطوبة ونسبة التلوث.",
+"<b>AI (Artificial Intelligence)</b> analyses the data and takes a decision. Example: it knows you come back from school at 2 p.m., so it turns on the air conditioner before you arrive. — الذكاء الاصطناعي هو العقل اللي بياخد القرار.",
+"<b>Robotics</b> performs the physical task: a robot waters the plants, cleans the floor or repairs a small car fault. — الروبوت هو اليد اللي بتنفذ المهمة في الحقيقة.",
+"<b>Climate change</b> causes global warming, air pollution, drought, floods and melting ice. The main cause is harmful gases such as <b>carbon dioxide</b> from factories and cars. — التغير المناخي جاي من غازات ضارة زي ثاني أكسيد الكربون.",
+"Smart systems protect the planet: sensors measure pollution → AI analyses the data and sends warnings → robots plant trees, purify the air, drain flood water or monitor melting ice. Smart farming irrigates only when the soil is dry, so it saves a lot of water."
+],
+terms:[["IoT","Connecting devices to the internet to exchange data"],["AI","Analysing data and making decisions like a human"],["Robotics","Machines that move and do physical tasks"],["Sensor","A device that measures temperature, moisture or pollution"]],
+qs:[
+{t:"mcq",story:"المنزل الذكي حس إن البيت حرّ فشغّل التكييف لوحده.",q:"Which part analyses the data and takes the decision?",opts:["IoT","AI","Robotics","Sensors"],a:1,why:"الذكاء الاصطناعي هو العقل اللي بيحلل البيانات وياخد القرار، أما IoT فبيجمع البيانات وينقلها، والروبوتات بتنفذ."},
+{t:"mcq",story:"العربية وقفت في الطريق بسبب مشكلة في المحرك، فبعتت رسالة فيها مكانها بالظبط.",q:"Which technology sends the car's location and engine data to the maintenance centre?",opts:["IoT","AI","Robotics","Virtual reality"],a:0,why:"إنترنت الأشياء مربوط بالحساسات والـ GPS، فبينقل البيانات والمكان للمركز في نفس اللحظة."},
+{t:"match",story:"وصّل كل مكوّن بوظيفته جوه النظام الذكي.",q:"Match each component with its function:",pairs:[["IoT","Transmits information and determines location"],["AI","Analyses the problem and makes decisions"],["Robotics","Performs repairs or field assistance"],["Sensor","Measures temperature and pollution"]],why:"IoT بينقل البيانات، وAI بيحلل ويقرر، والروبوتات بتنفذ، والحساسات بتجمع القراءات من البيئة."},
+{t:"mcq",story:"ارتفع مستوى تلوث الهواء في المدينة.",q:"How can smart systems help with air pollution?",opts:["By increasing factory smoke","By measuring pollution with sensors, analysing the data and sending warnings","By ignoring the problem","By deleting the data"],a:1,why:"الحساسات بتقيس التلوث، وAI بيحلل ويبعت تحذيرات ويقترح حلول، والروبوتات بتشغل الفلاتر وتزرع أشجار."},
+{t:"order",story:"كل نظام ذكي مترابط بيشتغل بنفس التسلسل المنطقي.",q:"How does a smart connected system work?",steps:["Sensors collect data from the environment","IoT sends the data over the internet","AI analyses the data and decides","Robots perform the decision"],why:"الترتيب: جمع البيانات ← نقلها (IoT) ← تحليلها واتخاذ القرار (AI) ← تنفيذ القرار (Robotics)."},
+{t:"mcq",story:"في المزرعة الذكية، حساس قاس رطوبة التربة ولقاها جافة.",q:"What happens next?",opts:["The sensor waters the soil by itself","AI decides that the soil needs water and the robot irrigates it","Nothing happens","The robot waters even when the soil is wet"],a:1,why:"AI بيحلل بيانات الرطوبة ويقرر هل الأرض محتاجة مياه، والروبوت هو اللي ينفذ الري فعلياً."},
+{t:"tf",story:"قرأت إن المصانع والسيارات بتخرج غازات ضارة.",q:"Global warming is caused by extra harmful gases such as carbon dioxide.",opts:["True ✓","False ✗"],a:0,why:"صح. تراكم الغازات الضارة من المصانع والسيارات بيحتفظ بالحرارة ويرفع درجة حرارة الأرض."},
+{t:"mcq",story:"مطر شديد في وقت قصير والشارع اتغرق.",q:"How can smart systems help in floods?",opts:["By increasing the water level","By closing roads for no reason","By measuring rain and water, sending warnings and draining the water with robots","By ignoring warnings"],a:2,why:"IoT بيقيس كمية المطر وسرعة المياه، وAI بيحذر ويقترح طرق آمنة، والروبوتات بتساعد في تصريف المياه والإنقاذ."}
+]},
+{id:2,unit:1,icon:"🛡️",color:"#ff75a8",title:"التهديدات السيبرانية المتقدمة",en:"Advanced Cyber Threats",desc:"اعرف أعداءك في العالم الرقمي: برامج الفدية، الهندسة الاجتماعية، وهجمات الحرمان من الخدمة.. وإزاي تحمي نفسك.",
+learn:[
+"<b>Advanced cyber threats</b> are carefully planned attacks by skilled hackers. They exploit a weakness in a system, a device or even in our behaviour as users. — التهديدات المتقدمة مش فيروسات بسيطة، دي هجمات مخطط لها بعناية.",
+"<b>Ransomware</b> is malware that encrypts your files (makes them unreadable) or locks your device, then asks for money (a ransom) to give them back. It spreads through suspicious emails, malicious links or downloads from untrusted sites. Never pay, tell an adult, and restore from a <b>backup</b>.",
+"<b>Social engineering</b> is not hacking software; it is hacking minds! It tricks people into revealing secret information or doing something that threatens their security.",
+"Advanced social engineering methods: <b>Spear phishing</b> (a personal, convincing message for a specific person), <b>Pretexting</b> (a fake story, e.g. “I am from the bank”), and <b>Baiting</b> (an attractive trap such as a free USB flash drive with malware).",
+"A <b>DDoS</b> (Distributed Denial of Service) attack uses many infected devices, called a <b>Botnet</b>, to send a huge number of requests to a server at the same time. The website slows down or stops for real users. It is like a street blocked by too many cars.",
+"Protection: do not open strange links or attachments, keep your software updated (<b>security updates</b> close vulnerabilities), download only from trusted sites, keep a backup, use strong passwords and never share personal data."
+],
+terms:[["Ransomware","Malware that encrypts your files and asks for money"],["Social Engineering","Tricking people into revealing secret information"],["Spear Phishing","A targeted phishing message for a specific person"],["DDoS","A flood of fake requests that disables a website"],["Botnet","A network of hijacked devices controlled by an attacker"]],
+qs:[
+{t:"mcq",story:"ظهرت رسالة على الشاشة: «ملفاتك اتشفّرت! ادفع مبلغ لتستعيدها».",q:"What is the best action if your device gets ransomware?",opts:["Pay the ransom quickly and quietly","Disconnect from the network, tell an adult and restore from a clean backup","Open the locked files and try again","Continue your work as if nothing happened"],a:1,why:"فصل الجهاز يمنع انتشار التشفير، والنسخة الاحتياطية هي أفضل استرجاع مضمون، والدفع مش مضمون إن الملفات ترجع."},
+{t:"mcq",story:"لقيت فلاشة USB مرمية في الفصل ومكتوب عليها «هدية مجانية».",q:"What is the risk of plugging it into your computer?",opts:["It will not work at all","It may contain malware: this is the Baiting trick","It only stores files","There is no risk because it is free"],a:1,why:"الاستدراج Baiting بيستغل فضولك بطعم جذاب، والفلاشة ممكن تكون محملة ببرنامج ضار. متوصلهاش من غير إذن معلمك أو أهلك."},
+{t:"tf",story:"شرح زميلك إن هجوم DDoS بيستهدف جهاز طالب واحد بس.",q:"A DDoS attack targets only one device.",opts:["True ✓","False ✗"],a:1,why:"خطأ. DDoS بيستخدم شبكة أجهزة مخترقة (Botnet) عشان يغرق خادم الموقع بطلبات وهمية، فالخدمة تتعطل عن كل المستخدمين."},
+{t:"match",story:"وصّل كل تهديد بوصفه.",q:"Match each threat with its description:",pairs:[["Spear phishing","A convincing message for a specific person"],["Pretexting","A fake story, e.g. a bank employee asking for your data"],["Baiting","An attractive trap such as a free USB drive"],["Ransomware","Encrypts your files and asks for money"]],why:"كل تهديد له أسلوبه: رسالة مخصصة، قصة مزيفة، طعم مغري، أو تشفير الملفات وطلب فدية."},
+{t:"mcq",story:"وصلك إيميل من «البنك»: حسابك هيتقفل خلال ساعة.. ابعث رقم الكارت وكلمة السر.",q:"What type of attack is this?",opts:["Social engineering (phishing)","DDoS","Ransomware","A screen failure"],a:0,why:"البنك الحقيقي عمره ما بيطلب كلمة السر في رسالة. ده خداع بشري (هندسة اجتماعية) لسرقة بياناتك، مش اختراق تقني."},
+{t:"order",story:"افهم إزاي بتتحول الأجهزة المخترقة لسلاح ضد موقع.",q:"Order the steps of a DDoS attack:",steps:["The attacker infects many devices (phones, cameras, computers)","He links them into a Botnet","The devices send a huge number of requests to the website server","The website slows down or stops for real users"],why:"بعد تكوين الـ Botnet، كل الأجهزة بتهجم على الخادم في نفس اللحظة، فمش بيقدر يخدم الزوار الحقيقيين."},
+{t:"mcq",story:"صاحبك بيقول إنه مش خايف من الفدية لأن كل ملفاته على نفس الجهاز.",q:"Which habit best protects your files from ransomware?",opts:["Keeping everything on one device","A backup of your files in a separate safe place","Sharing your password with friends","Never updating your programs"],a:1,why:"لو الملفات الأصلية اتشفّرت، النسخة الاحتياطية على مكان منفصل هي اللي ترجعك من غير ما تدفع."},
+{t:"tf",story:"برنامجك قال: «إصدار جديد متاح — يحتوي على تحديثات أمنية».",q:"Security updates close the vulnerabilities that hackers exploit.",opts:["True ✓","False ✗"],a:0,why:"صح. الثغرات هي نقاط الضعف في البرامج، والتحديثات بتسدها قبل ما حد يستغلها في هجمات متقدمة."}
+]},
+{id:3,unit:1,icon:"📊",color:"#a18cff",title:"البيانات الضخمة",en:"Big Data",desc:"اكتشف عالم البيانات الضخمة: من فين بتيجي، إيه خصائصها الخمسة، وإيه أنواعها.",
+learn:[
+"<b>Big Data</b> is a huge, fast and varied amount of data that normal tools such as Excel cannot process efficiently. Analysing it helps analysts, researchers and companies make better and faster decisions. — البيانات الضخمة كميات هائلة وسريعة ومتنوعة.",
+"Sources: <b>IoT devices</b> (smart watches, fridges), <b>social media</b> (posts, likes), <b>financial data</b> (payments, bank transactions), <b>smart devices</b> (phones, cameras), <b>digital content</b> (videos, images), <b>government data</b> (census, taxes) and <b>geographic data</b> (GPS, maps).",
+"Social media data may be unreliable, so always check it before you use it. — مش كل اللي على السوشيال ميديا صح.",
+"The <b>5 Vs</b>: <b>Volume</b> (how much data), <b>Velocity</b> (how fast it is produced and processed), <b>Variety</b> (text, images, video), <b>Veracity</b> (how reliable and correct it is) and <b>Value</b> (what we gain from it).",
+"Types: <b>Structured</b> data (tables and databases, e.g. customer data), <b>Unstructured</b> data (text, images, videos, e.g. a Facebook post) and <b>Semi-structured</b> data (a mix, e.g. an email: message text + sender, subject and date).",
+"Always record data accurately and cite the source, because that makes the information more reliable and easy to check."
+],
+terms:[["Big Data","Very large, fast and varied data"],["Volume","How much data there is"],["Velocity","How fast data is produced and processed"],["Variety","Different types of data: text, images, video"],["Veracity","How reliable and correct the data is"],["Value","The benefit we get from the data"]],
+qs:[
+{t:"mcq",story:"سألت نفسك: إيه مصادر البيانات الضخمة؟",q:"Which of these is a source of big data?",opts:["A smart watch","A paper notebook","A calculator","A single photo saved once"],a:0,why:"الساعة الذكية بتجمع بيانات باستمرار (دقات القلب، النشاط، الحرارة) وده مثال على أجهزة IoT أحد مصادر البيانات الضخمة."},
+{t:"mcq",story:"قال لك مدرسك إن حجم البيانات في العالم بيكبر بسرعة رهيبة.",q:"What does Volume mean in big data?",opts:["The speed of producing data","The huge amount of data","The reliability of data","The benefit of data"],a:1,why:"Volume = الحجم، أي الكمية الهائلة اللي بتتجمع وتتخزن من مصادر كتيرة."},
+{t:"tf",story:"زميلك بيقول إنه هيحلل كل بيانات العالم على Excel.",q:"Big Data can be easily processed using Excel.",opts:["True ✓","False ✗"],a:1,why:"خطأ. Excel بيتعامل مع كميات محدودة، أما البيانات الضخمة فمحتاجة أدوات متخصصة للحجم والسرعة والتنوع."},
+{t:"match",story:"وصّل كل خاصية بمعناها.",q:"Match each V with its meaning:",pairs:[["Volume","The huge amount of data"],["Velocity","The speed of producing and processing data"],["Variety","Different forms of data: text, images, video"],["Veracity","How reliable and correct the data is"]],why:"الخصائص الخمسة بتوصف البيانات الضخمة: كمية كبيرة، بسرعة، بأشكال مختلفة، بدرجات مختلفة من الموثوقية، وليها فائدة."},
+{t:"mcq",story:"افتح إيميلك: نص الرسالة في النص، وفوقه بيانات منظمة: المرسل، الموضوع، والتاريخ.",q:"Which type of data is an email?",opts:["Structured","Unstructured","Semi-structured","Financial data"],a:2,why:"الإيميل خليط: نص غير منظم + بيانات منظمة (المرسل والتاريخ)، فبيتصنف شبه هيكلي."},
+{t:"mcq",story:"منشور على فيسبوك فيه نص وصورة وفيديو وتعليقات.",q:"Which type of data is a Facebook post?",opts:["Structured","Unstructured","Semi-structured","A database table"],a:1,why:"محتوى السوشيال ميديا نصوص وصور وفيديو مش في جداول منظمة، فدي بيانات غير هيكلية."},
+{t:"tf",story:"صاحبك بيقول: «كل حاجة بتنزل على السوشيال ميديا أكيد صح».",q:"All data collected from social media is reliable.",opts:["True ✓","False ✗"],a:1,why:"خطأ. الكتاب نفسه بينبه إن مصادر السوشيال ميديا ممكن تكون غير موثوقة، وده بيرتبط بخاصية الصحة Veracity."},
+{t:"mcq",story:"عايز تستخدم بيانات في بحثك المدرسي.",q:"Why should you cite the sources of your data?",opts:["To make the file bigger","To make the information reliable and easy to verify","To hide the data","To delete the errors"],a:1,why:"توثيق المصادر بيزود المصداقية ويسهل التحقق من صحة المعلومات، وده من نصايح الدرس."}
+]},
+{id:4,unit:1,icon:"🧠",color:"#62e9ed",title:"البيانات الضخمة وعلاقتها بالذكاء الاصطناعي",en:"Big Data and Its Relationship to Artificial Intelligence",desc:"افهم إزاي البيانات الضخمة بقت وقود الذكاء الاصطناعي، وإيه مراحل معالجتها واستخداماتها.",
+learn:[
+"Big data is the <b>raw material</b> (the fuel) and AI is the engine that analyses it. AI needs data to learn, and the more data it gets, the better and more accurate it becomes. — البيانات الضخمة وقود الذكاء الاصطناعي.",
+"<b>Stages of big data processing</b>: 1) collection 2) storage (servers or cloud) 3) cleaning (remove errors and duplicates) 4) analysis (with AI and machine learning) 5) information extraction (for decisions).",
+"<b>AI</b> is a branch of information systems science that designs algorithms imitating human intelligence: pattern recognition, speech, hearing, movement and logical reasoning.",
+"<b>Machine learning and deep learning</b> use big data to train models. Good, large and varied data means better learning. Example: predicting the weather or customer behaviour.",
+"Uses of big data: AI, machine learning, <b>network monitoring and cybersecurity</b>, and <b>e-commerce</b> (understanding customers, better recommendations, better prices).",
+"The role of big data in AI: improving accuracy and reducing <b>overfitting</b>, enabling <b>NLP</b> (understanding human language), <b>computer vision</b> (faces and objects), <b>predictive analytics</b>, discovering hidden patterns, continuous learning, and personalising content and automating tasks."
+],
+terms:[["Machine Learning","Models that learn from data and improve"],["NLP","Natural Language Processing: understanding text and speech"],["Computer Vision","Understanding images and videos"],["Overfitting","Memorising the examples instead of learning the pattern"]],
+qs:[
+{t:"mcq",story:"قبل ما تحلل بيانات، لازم تجمعها الأول من مصادرها.",q:"What is the first stage of big data processing?",opts:["Analysis","Collection","Cleaning","Information extraction"],a:1,why:"الترتيب بيبدأ بالتجميع من المصادر، وبعدها التخزين والتنظيف والتحليل وأخيراً الاستخلاص."},
+{t:"order",story:"رتّب المراحل زي ما شرحها الدرس.",q:"Order the stages of big data processing:",steps:["Collection","Storage","Cleaning","Analysis","Information extraction"],why:"التجميع ← التخزين ← التنظيف ← التحليل ← الاستخلاص."},
+{t:"mcq",story:"لقيت في البيانات أرقام مكررة وأسطر فيها أخطاء.",q:"Why do we clean data before analysing it?",opts:["To delete all the data","To remove errors and duplicates and check correctness","To make it harder to read","To add new data"],a:1,why:"التنظيف بيشيل التكرار والأخطاء، فالتحليل بعدها بيطلع نتائج دقيقة."},
+{t:"mcq",story:"تطبيق فتح الكاميرا وحدد وشك في الصورة.",q:"Which AI application recognises faces and objects in images?",opts:["NLP","Computer Vision","Cloud storage","IoT"],a:1,why:"الرؤية الحاسوبية بتتدرب على صور وفيديوهات ضخمة عشان تتعرف على الوجوه والأشياء."},
+{t:"mcq",story:"متجر إلكتروني بيقترح عليك منتجات بناءً على اللي شريته قبل كده.",q:"Which use of big data is this?",opts:["Network monitoring","E-commerce","Smart farming","Website design"],a:1,why:"التجارة الإلكترونية بتستخدم البيانات لفهم سلوك العملاء وتحسين التوصيات وضبط الأسعار."},
+{t:"tf",story:"الدرس بيقول إن العلاقة بين البيانات والذكاء الاصطناعي قوية.",q:"Big data is the raw material that feeds artificial intelligence.",opts:["True ✓","False ✗"],a:0,why:"صح. من غير بيانات، الذكاء الاصطناعي يبقى مجرد خوارزميات نظرية مش قادرة تتعلم أو تقدم قيمة."},
+{t:"match",story:"وصّل المصطلح بوصفه.",q:"Match each term with its meaning:",pairs:[["NLP","Understanding and generating human language"],["Computer Vision","Understanding images and videos"],["Machine Learning","Training models on data to improve them"],["Predictive Analytics","Using data to predict future events"]],why:"NLP للغة، والرؤية للصور، والتعلم الآلي للتدريب، والتحليلات التنبؤية للتنبؤ بالمستقبل."},
+{t:"mcq",story:"نموذج بقى أدق بعد ما دربناه على بيانات أكتر وأجود.",q:"How does more good data improve an AI model?",opts:["It makes it slower","It trains it on more situations, so accuracy increases and overfitting decreases","It makes training unnecessary","It cancels the algorithms"],a:1,why:"البيانات الأوسع والأجود بتدرب النموذج على سيناريوهات أكتر، فيتحسن تعميمه ويقل حفظه الحرفي للأمثلة (Overfitting)."}
+]},
+{id:5,unit:2,icon:"🎨",color:"#ffd166",title:"مبادئ تصميم واجهات المواقع الاحترافية",en:"Principles of Designing Professional and Attractive Website Interfaces",desc:"افرق بين تجربة المستخدم UX وواجهة المستخدم UI، واعرف مبادئ التصميم اللي بتخلي الموقع سهل وجميل.",
+learn:[
+"<b>UX (User Experience)</b> design means thinking about how people use the website: can they easily find what they need? do they feel happy while using it? It is about <b>usability and effectiveness</b>. — تجربة المستخدم = سهولة ومتعة الاستخدام.",
+"<b>UI (User Interface)</b> design is how the website looks: colours, buttons, fonts and layout. It is about <b>visual appeal</b>. — واجهة المستخدم = الشكل والألوان والجمال.",
+"Restaurant example: the decoration and colours are the <b>UI</b>, while the quality of the food and service is the <b>UX</b>. A beautiful restaurant with bad food loses its customers!",
+"UX principles: <b>easy navigation</b> (find things quickly), <b>clarity</b> (simple, understandable information) and <b>consistency</b> (the same style everywhere).",
+"UI principles: harmonious colours (only 2-3 main colours), clear readable fonts, an organised <b>layout</b>, and visual appeal that gives a good first impression.",
+"Why it matters: if a website is easy to use, the user is satisfied and comes back. If it is difficult, they may leave it forever."
+],
+terms:[["UX","User Experience: how easy and enjoyable the site is to use"],["UI","User Interface: how the site looks"],["Navigation","Moving between pages easily"],["Consistency","Keeping the same style for elements everywhere"],["Layout","Organising the elements of the page"]],
+qs:[
+{t:"mcq",story:"طالب بيسأل: إيه أهم حاجة في تصميم تجربة المستخدم؟",q:"What is the primary focus of UX design?",opts:["The visual appeal of the design","The usability and effectiveness of the product","The colours and fonts used","The loading speed of the site"],a:1,why:"UX بيهتم إن استخدام المنتج يكون سهل ومريح ومفيد، أما الجمال والألوان فده شغل UI."},
+{t:"mcq",story:"بص على واجهة تطبيق فيها أزرار ملوّنة وخطوط جميلة.",q:"What is the primary focus of UI design?",opts:["Ease of navigation","The visual appearance of the product","User satisfaction with the service","Internet speed"],a:1,why:"UI هو الشكل اللي بيظهر للمستخدم: الألوان والأزرار والخطوط والتخطيط."},
+{t:"mcq",story:"دخلت موقع، ولقيت زر «تسجيل الدخول» لونه وشكله بيتغير في كل صفحة!",q:"Which design principle is broken here?",opts:["Navigation","Clarity","Consistency","Visual appeal"],a:2,why:"التناسق معناه نفس الأسلوب للعناصر في كل الموقع، فالأزرار لازم تكون بنفس الشكل واللون."},
+{t:"tf",story:"شفت في الدرس قائمة رئيسية فيها أزرار واضحة زي: الرئيسية، الكتب، اتصل بنا.",q:"A clear main menu is an example of good navigation design.",opts:["True ✓","False ✗"],a:0,why:"صح. سهولة التنقل بتظهر في قوائم واضحة ومباشرة توصلك للي محتاجه بسرعة."},
+{t:"tf",story:"شفت تصميم مليان خطوط مزخرفة صعبة القراءة.",q:"Using many decorative fonts improves the readability of the text.",opts:["True ✓","False ✗"],a:1,why:"خطأ. الخطوط المزخرفة الكتير بتصعب القراءة وبتتعب العين، ووضوح النص أساسي في الواجهة."},
+{t:"match",story:"وصّل كل مصطلح بمعناه.",q:"Match each term with its meaning:",pairs:[["UX","Easy and enjoyable to use"],["UI","The look, colours and beauty"],["Navigation","Finding what you need easily"],["Consistency","The same style on every page"]],why:"UX للتجربة، UI للمظهر، Navigation للتنقل، وConsistency لتوحيد العناصر."},
+{t:"mcq",story:"فتحت موقعاً ورحت أدور على صفحة الاتصال عشر دقائق ومش لاقيها.",q:"What is the expected result for the user?",opts:["He will like it more","He will feel frustrated and may leave the site for good","He will use it every day","It will not matter to him"],a:1,why:"زي ما قال الدرس: لو الموقع سهل الاستخدام المستخدم هيرجع، ولو صعب هيتساب للأبد."},
+{t:"mcq",story:"بتصمم موقع تعليمي لأطفال في سنك وعايز تختار الألوان.",q:"Which colour choice is best for the interface?",opts:["All the bright colours together","2-3 harmonious, eye-friendly colours","A different random colour for every button","Very pale colours close to the background"],a:1,why:"الكتاب بينصح بألوان متناسقة وقليلة (٢-٣) مريحة للعين، لأن الألوان الصارخة العشوائية بتربك المستخدم."}
+]},
+{id:6,unit:2,icon:"💅",color:"#ff9f68",title:"تنسيق صفحات الويب بلغة CSS",en:"Web Page Format",desc:"اتعلم لغة CSS: الصيغة، طرق الإضافة، وإزاي تربط ملف خارجي يظبط شكل موقعك كله.",
+learn:[
+"<b>CSS</b> means Cascading Style Sheets. It formats web pages: font colour and size, background colour and the look of elements. The <b>W3C</b> created it to separate the content (HTML) from the formatting.",
+"Before CSS, formatting was written inside HTML with tags such as &lt;font&gt;, and it was repeated on every page. Large websites became slow and expensive to update.",
+"Syntax: <b>selector { property: value; }</b> Example: <b>h1 { color: brown; font-size: 24px; }</b> The selector is the element, the property is what you change, and the value is the new setting.",
+"Three ways to add CSS: <b>Inline</b> (inside one element), <b>Internal</b> (inside a &lt;style&gt; block in one page) and <b>External</b> (a separate .css file). External CSS is best for large websites.",
+"Linking an external file: put <b>&lt;link rel=“stylesheet” href=“style.css”&gt;</b> inside &lt;head&gt;. The href is the file path and rel tells the browser it is a stylesheet.",
+"Benefits: saves time, faster loading (the browser caches the file once), easy modification (one file changes every page), attractive and readable pages, separation of design from content, and <b>responsive</b> pages for phones, tablets and computers."
+],
+terms:[["CSS","The language used to format web pages"],["Selector","The element that will be formatted"],["Property","What you change, such as colour or size"],["CSS Value","The new setting of the property"],["Responsive","A design that fits different screen sizes"]],
+qs:[
+{t:"mcq",story:"بتكتب أول قاعدة CSS في حياتك.",q:"What is the correct syntax of a CSS rule?",opts:["selector { property: value; }","selector ( property = value )","property { selector: value; }","selector [ property: value ]"],a:0,why:"القاعدة بتتكون من المحدد ثم أقواس فيها الخاصية والقيمة مفصولة بنقطتين، وكل تصريح ينتهي بفاصلة منقوطة."},
+{t:"mcq",code:"h1 { color: blue; font-size: 24px; }",story:"قاعدة CSS بسيطة على عنوان رئيسي.",q:"What changes in the h1 headings after this rule?",opts:["Their text becomes blue and 24 pixels","Their background becomes blue and 24 pixels","The text disappears","They become an image"],a:0,why:"color بتحدد لون النص (أزرق)، وfont-size بتحدد حجم الخط (24 بكسل)."},
+{t:"mcq",code:"<head>\n  <link rel=\"stylesheet\" href=\"mystyle.css\">\n</head>",story:"سطرين من صفحة HTML.",q:"What does this code do?",opts:["It displays the page title","It links the HTML page to an external CSS file called mystyle.css","It creates a data table","It deletes the CSS file"],a:1,why:"وسم link جوه head بيربط الصفحة بالملف الخارجي عبر href، وrel=stylesheet بتوضح إنه ملف تنسيق."},
+{t:"tf",story:"زميلك بيقول إن أسهل طريقة تنسق بيها الموقع كله هي الكتابة جوه كل عنصر.",q:"Inline CSS is the best way to format all the pages of a website at once.",opts:["True ✓","False ✗"],a:1,why:"خطأ. الـ Inline بينسق عنصراً واحداً فقط، أما الملف الخارجي External CSS فهو اللي ينسق كل الصفحات مرة واحدة."},
+{t:"mcq",story:"موقع كبير فيه 50 صفحة، وفجأة المدير عايز يغير لون العناوين في كل الصفحات.",q:"Why is external CSS better for large websites?",opts:["Because changing one file changes every linked page","Because it is faster than every other language","Because it works without the internet","Because it prevents all programming errors"],a:0,why:"الفصل بين التنسيق والمحتوى معناه إن تعديل ملف CSS واحد بيطبق على كل الصفحات المرتبطة."},
+{t:"match",story:"وصّل كل مصطلح بمعناه في CSS.",q:"Match each term with its meaning:",pairs:[["CSS","The language used to format web pages"],["Selector","The element that will be formatted"],["Property","What you change, such as colour and size"],["Value","The new setting of the property"]],why:"CSS هي اللغة، والمحدد هو العنصر، والخاصية هي اللي بتتغير، والقيمة هي الشكل الجديد."},
+{t:"tf",story:"قرأت إن الفصل بين التنسيق والمحتوى من أهم مميزات CSS.",q:"Separating formatting from content makes editing pages easier.",opts:["True ✓","False ✗"],a:0,why:"صح. المحتوى في HTML والتنسيق في CSS، فتعدل التنسيق من غير ما تلمس المحتوى."},
+{t:"mcq",story:"بتفتح موقعك من الموبايل ومن الكمبيوتر ولاحظت إن شكله بيتظبط على الشاشتين.",q:"What does responsive design mean?",opts:["The design looks right on different screen sizes","The site opens only on the internet","The page prints faster","The colours change every day"],a:0,why:"التصميم المتجاوب بيتأقلم مع الكمبيوتر والموبايل والتابلت عشان يظهر بشكل مناسب على كل شاشة."}
+]},
+{id:7,unit:2,icon:"🌐",color:"#7fd1ff",title:"مشروعي الرقمي لمدرستي",en:"My Digital Project for My School",desc:"اطبق كل اللي اتعلمته: صفحة المدرسة وصفحة الطالب بملف CSS واحد ينسقهم.",
+learn:[
+"Our project is a small website in one folder with three files: <b>School.html</b> (school data page), <b>Student.html</b> (student data page) and <b>Style.css</b> (the shared formatting file).",
+"HTML structure: <b>&lt;html&gt;</b> contains everything → <b>&lt;head&gt;</b> has information for the browser that is not shown on the page, such as &lt;title&gt; (the tab title) and &lt;link&gt; (the CSS file) → <b>&lt;body&gt;</b> has the content the user sees.",
+"Inside the body: <b>&lt;div class=“container”&gt;</b> groups the page, <b>&lt;header&gt;</b> is the top with &lt;h1&gt;, <b>&lt;section&gt;</b> is a content part with &lt;h2&gt;, and <b>&lt;footer&gt;</b> is the bottom with the copyright.",
+"The CSS formats both pages: <b>body</b> (general style), <b>.container</b> (width 80%, margin auto, background colour), <b>header</b> (top bar), <b>section</b> (padding), <b>h2</b> (subheadings) and <b>footer</b> (bottom bar).",
+"The smart part: one CSS file formats both pages. When you change it, both pages change together."
+],
+terms:[["<head>","Information for the browser that is not shown on the page"],["<link>","Links an HTML page to a CSS file"],["<div>","A container that groups page elements"],["class (.container)","A CSS name used to format a group of elements"],["<footer>","The bottom part of the page"]],
+qs:[
+{t:"mcq",story:"بتكتب صفحة HTML وعايز العنوان يظهر في تبويب المتصفح.",q:"Where do you write the title shown in the browser tab?",opts:["Inside &lt;body&gt;","Inside &lt;title&gt; in &lt;head&gt;","Inside &lt;footer&gt;","Inside the CSS file"],a:1,why:"العنوان اللي يظهر في تبويب المتصفح بيتكتب جوه وسم title الموجود في منطقة head."},
+{t:"mcq",code:"<link rel=\"stylesheet\" href=\"style.css\">",story:"سطر بيربط ملف التنسيق.",q:"What is the function of this line?",opts:["It shows an image","It links the HTML page to a CSS file called style.css","It creates a button","It stores data"],a:1,why:"href بيحدد مسار الملف وrel=stylesheet بيقول إنه ملف تنسيق، فيطبق التنسيق على الصفحة."},
+{t:"tf",story:"صاحبك قال إن كل حاجة مكتوبة في ملف HTML بتظهر للمستخدم.",q:"The content of &lt;head&gt; is shown to the user inside the page.",opts:["True ✓","False ✗"],a:1,why:"خطأ. head فيه معلومات للمتصفح (العنوان، ربط الملفات) وما بتظهرش جوه الصفحة؛ اللي يظهر هو محتوى body."},
+{t:"match",story:"وصّل كل وسم بدوره.",q:"Match each tag with its role:",pairs:[["<header>","The top part of the page"],["<section>","A part of the content"],["<footer>","The bottom part and copyright"],["<div>","A container that groups elements"]],why:"header أعلى الصفحة، section قسم، footer أسفلها، وdiv حاوية عامة لتنظيم المحتوى."},
+{t:"mcq",code:".container {\n    width: 80%;\n    margin: auto;\n    background-color: lightcyan;\n}",story:"عايز الحاوية تبقى بعرض معظم الشاشة وفي نص الصفحة.",q:"What is the result of this code?",opts:["80% of the page width, centred, with a light cyan background","80 pixels wide and dark blue","It disappears from the page","It makes the background white"],a:0,why:"width: 80% بتخلي العرض 80% من الصفحة، وmargin: auto بتوسطها أفقياً، وbackground-color بتغير الخلفية."},
+{t:"order",story:"رتّب خطوات تنفيذ المشروع زي الدرس.",q:"What is the correct order of the project steps?",steps:["Create the project folder","Write the school page School.html","Write the student page Student.html","Write the formatting file Style.css","Open the two pages in the browser and test"],why:"نجهز المجلد، نكتب الصفحتين، ننسقهم بملف CSS واحد، وبعدين نختبر الناتج في المتصفح."},
+{t:"tf",story:"فتحت Style.css وغيرت لون الشريط العلوي.",q:"If you change Style.css, both linked pages change together.",opts:["True ✓","False ✗"],a:0,why:"صح. ده بالظبط سبب استخدام CSS خارجي واحد بدل تكرار التنسيق في كل صفحة."},
+{t:"mcq",code:"header {\n    background-color: darkblue;\n    color: white;\n}",story:"كود تنسيق للجزء العلوي من الصفحة.",q:"How does the top bar look after this code?",opts:["Dark blue background with white text","White background with black text","Red background with yellow text","No background and transparent text"],a:0,why:"background-color بتغير لون الخلفية (أزرق غامق) وcolor بتغير لون النص (أبيض)."}
+]},
+{id:8,unit:2,icon:"🪄",color:"#b78cff",title:"إنشاء موقعك الإلكتروني بمساعدة الذكاء الاصطناعي",en:"Create Your Website with the Help of Artificial Intelligence",desc:"اكتشف إزاي أدوات الذكاء الاصطناعي بتحول كلامك لموقع كامل.. وخطوات إنشاء موقعك الأول.",
+learn:[
+"Why a website? It is a platform for self-expression, a way to share your hobbies with the world, a chance to learn digital skills, and a place to show your school projects.",
+"AI tools can build a website from a simple description without writing a single line of code. Examples: <b>Wegic.ai</b> and <b>Jimdo Dolphin</b>.",
+"A <b>prompt</b> is the text command you give the AI. The clearer and more specific it is, the better the result: say the type of site, its name, the audience and the colours you like.",
+"Steps: sign up → describe your site → choose the design and colours → add pages (Home, About Us, Activities, Contact Us) → add content and images → add a contact form → edit and improve.",
+"Tips for a good website: keep it simple and organised, make it <b>mobile-friendly</b>, use 2-3 harmonious colours with good contrast, choose readable fonts, and respect <b>privacy and security</b>.",
+"Safety first: never publish your real address or phone number, and ask your teacher and parents before adding any personal information. Use a contact form instead. Update your website regularly."
+],
+terms:[["Prompt","The text command given to the AI"],["AI Website Builder","A tool that builds a website from a simple description"],["Mobile-friendly","Looks good on phone screens"],["Privacy","Not publishing your personal information"]],
+qs:[
+{t:"mcq",story:"فتحت أداة ذكاء اصطناعي وكتبت فيها وصف الموقع اللي عايزه.",q:"What is a prompt?",opts:["The name of the company","The text command you write for the AI to execute","The image file you upload","The final link of the website"],a:1,why:"الـ Prompt هو وصفك النصي للأداة، وهو اللي بيحدد شكل ومحتوى الموقع اللي هيتولد."},
+{t:"mcq",story:"عايز تعمل موقع لنادي رياضي.",q:"Which is the most suitable first prompt?",opts:["“Choose a blue design”","“Add a contact page”","“Create a website for a sports club”","“Add pictures of books”"],a:2,why:"الخطوة الأولى هي تحديد نوع الموقع، فالأمر الأنسب هو طلب إنشاء موقع لنادي رياضي، وبعدها تطلب التفاصيل."},
+{t:"tf",story:"صاحبك قال: «أنا صغير ومش مبرمج، فأنا مش هقدر أعمل موقع».",q:"You must be an expert programmer to create a website with an AI tool.",opts:["True ✓","False ✗"],a:1,why:"خطأ. الأدوات الذكية بتحول أوامرك البسيطة لتصميم من غير كتابة كود، وأنت اللي بتوجهها وتعدل."},
+{t:"mcq",story:"طلبت من أداة AI تضيف قسم يعرض صور فعاليات النادي.",q:"What does an image gallery add to the website?",opts:["Long introductory texts","Attractive visual elements","Phone numbers","Audio clips"],a:1,why:"معرض الصور بيضيف حيوية وجاذبية بصرية، خاصة لو الصور مرتبة في شبكة أو معرض قابل للتكبير."},
+{t:"match",story:"وصّل كل صفحة بوظيفتها.",q:"Match each page with its function:",pairs:[["Home","An overview and a welcome to the visitor"],["About Us","Information about you and your project"],["Contact Us","Ways to communicate and a contact form"],["Image Gallery","Photos of events and interests"]],why:"كل صفحة ليها دور: ترحيب، تعريف، تواصل، وصور."},
+{t:"mcq",story:"خلصت الموقع وفاضل تنشره على الإنترنت.",q:"What is the most important safety advice before publishing?",opts:["Put your address and phone number so people can reach you","Do not share real personal information without your parents' and teacher's permission","Publish your password so you remember it","Post photos of all your classmates without permission"],a:1,why:"الخصوصية أولاً: البيانات الشخصية خطر، والأفضل تستخدم نموذج تواصل بدل رقمك وعنوانك الحقيقي."},
+{t:"tf",story:"شفت تصميم فيه خمسة ألوان صارخة فوق بعض.",q:"Using many bright colours (more than 5) improves the look and clarity of a website.",opts:["True ✓","False ✗"],a:1,why:"خطأ. الأنسب ٢-٣ ألوان أساسية متناسقة، لأن الألوان المتضاربة بتتعب العين وتصعب القراءة."},
+{t:"order",story:"رتّب خطوات إنشاء موقع بالذكاء الاصطناعي.",q:"What is the logical order of the steps?",steps:["Choose the topic and the name of the website","Choose the design and the colours","Add the basic pages","Add the content and the images","Edit the texts and publish the website"],why:"نبدأ بالفكرة والاسم، ثم الشكل، ثم الصفحات، ثم المحتوى، وأخيراً التعديل والنشر."}
+]}
+];
 /* ---- منهج الصف الأول الإعدادي (من كتاب الكمبيوتر وتكنولوجيا المعلومات والاتصالات — الترم الأول) ---- */
 const MISSIONS_PREP1=[
 {id:1,unit:1,icon:"🌱",color:"#78e6a7",title:"التكنولوجيا الخضراء",en:"Green Technology",desc:"اتعلم يعني إيه تكنولوجيا صديقة للبيئة، وإزاي الشمس والرياح والحساسات بتساعدنا نحافظ على كوكبنا وموارده.",
@@ -1055,15 +1256,27 @@ const TYPING_EXTRA_PREP2=[
 {mi:7,q:"اكتب الكلمة الإنجليزية اللي معناها «الأمر النصي اللي بنوجهه للذكاء الاصطناعي».",a:["prompt"],why:"الـ prompt هو وصفك النصي اللي الأداة بتحوله لموقع أو تصميم."}
 ];
 
+const TYPING_EXTRA_PREP2_EN=[
+{mi:0,q:"Write the abbreviation of Internet of Things (3 letters).",a:["IoT"],why:"IoT = Internet of Things: الأجهزة المتصلة بالإنترنت اللي بتتبادل البيانات."},
+{mi:1,q:"Write the name of the network of infected devices used in DDoS attacks (one word).",a:["Botnet","botnet"],why:"Botnet = شبكة أجهزة مخترقة بيتحكم فيها المهاجم ويستخدمها في إرسال طلبات وهمية كتير."},
+{mi:2,q:"Which V of big data means the huge amount of data? (one word)",a:["Volume"],why:"Volume هي خاصية الحجم: الكمية الهائلة من البيانات ضمن خصائص 5Vs."},
+{mi:3,q:"Write the abbreviation of Natural Language Processing (3 letters).",a:["NLP"],why:"NLP = Natural Language Processing، وبتخلي الذكاء الاصطناعي يفهم النصوص والكلام."},
+{mi:4,q:"Write the abbreviation of User Interface (2 letters).",a:["UI"],why:"UI = User Interface: الشكل والألوان والتنظيم اللي بيظهر للمستخدم."},
+{mi:5,q:"Write the extension of a CSS file (3 letters, without the dot).",a:["css","CSS"],why:"ملفات التنسيق بتحفظ بامتداد .css وبتتربط بصفحة HTML بوسم link."},
+{mi:6,q:"Write the HTML tag that links a page to a CSS file (one word, without < >).",a:["link"],why:"بوسم link جوه head بنربط صفحة HTML بملف CSS خارجي."},
+{mi:7,q:"Write the word that means the text command we give to an AI tool (one word).",a:["prompt","Prompt"],why:"الـ prompt هو وصفك النصي اللي الأداة بتحوله لموقع أو تصميم."}
+];
+
 let MISSIONS=MISSIONS_AR;
 const UNITS_META=new Map([
  [MISSIONS_AR,[{icon:"🤖",name:"الذكاء الاصطناعي ولغات البرمجة"},{icon:"🛡️",name:"الذكاء الاصطناعي والأمن السيبراني"}]],
  [MISSIONS_EN,[{icon:"🤖",name:"الذكاء الاصطناعي ولغات البرمجة"},{icon:"🛡️",name:"الذكاء الاصطناعي والأمن السيبراني"}]],
  [MISSIONS_PREP2,[{icon:"🤖",name:"الذكاء الاصطناعي وحماية بياناتنا الرقمية"},{icon:"🌐",name:"تصميم وإنشاء مواقع الويب"}]],
+ [MISSIONS_PREP2_EN,[{icon:"🤖",name:"الذكاء الاصطناعي وحماية بياناتنا الرقمية"},{icon:"🌐",name:"تصميم وإنشاء مواقع الويب"}]],
  [MISSIONS_PREP1,[{icon:"💻",name:"البرامج والتطبيقات الرقمية"},{icon:"☁️",name:"الحوسبة والمشروعات الرقمية"}]]
 ]);
 function unitMeta(u){const arr=UNITS_META.get(MISSIONS)||UNITS_META.get(MISSIONS_AR);return arr[u-1]||arr[0]}
-function gradeLabelOf(p){return isPrep1Profile(p)?"للصف الأول الإعدادي":isPrep2Profile(p)?"للصف الثاني الإعدادي":isLangsProfile(p)?"للصف الثالث الإعدادي لغات":"للصف الثالث الإعدادي"}
+function gradeLabelOf(p){return isPrep1Profile(p)?"للصف الأول الإعدادي":isPrep2LangsProfile(p)?"للصف الثاني الإعدادي لغات":isPrep2Profile(p)?"للصف الثاني الإعدادي":isLangsProfile(p)?"للصف الثالث الإعدادي لغات":"للصف الثالث الإعدادي"}
 /* ---- extra "type the answer" questions (one per lesson) ---- */
 const TYPING_EXTRA={
 ar:[
@@ -1088,9 +1301,9 @@ en:[
  {mi:7,q:"What does FOMO stand for? (write it in full)",a:["Fear of Missing Out"],why:"FOMO = Fear of Missing Out, a psychological trick used by game companies."},
  {mi:8,q:"Which part of GANs creates fake data? (one word)",a:["Generator"],why:"The Generator creates fake data, while the Discriminator tries to detect it."}
 ],
-prep2:TYPING_EXTRA_PREP2,prep1:TYPING_EXTRA_PREP1};
+prep2:TYPING_EXTRA_PREP2,prep2en:TYPING_EXTRA_PREP2_EN,prep1:TYPING_EXTRA_PREP1};
 function injectTyping(list,extras){extras.forEach(ex=>{const m=list[ex.mi];if(!m)return;m.qs.push({t:"input",story:"سؤال كتابة: اكتب إجابتك بنفسك بدل ما تختار من الاختيارات.",code:ex.code,q:ex.q||"Type the expected output of the code:",a:ex.a,why:ex.why})})}
-injectTyping(MISSIONS_AR,TYPING_EXTRA.ar);injectTyping(MISSIONS_EN,TYPING_EXTRA.en);injectTyping(MISSIONS_PREP2,TYPING_EXTRA.prep2);injectTyping(MISSIONS_PREP1,TYPING_EXTRA.prep1);
+injectTyping(MISSIONS_AR,TYPING_EXTRA.ar);injectTyping(MISSIONS_EN,TYPING_EXTRA.en);injectTyping(MISSIONS_PREP2,TYPING_EXTRA.prep2);injectTyping(MISSIONS_PREP2_EN,TYPING_EXTRA.prep2en);injectTyping(MISSIONS_PREP1,TYPING_EXTRA.prep1);
 /* ================= Helpers ================= */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -1169,11 +1382,11 @@ let audioCtx=null,sfxBus=null,musicBus=null,echoSend=null,masterGain=null;
 let currentMood="hype"; /* hype | focus | exam */
 function ensureAudio(){try{
  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;audioCtx=new AC();
-  masterGain=audioCtx.createGain();masterGain.gain.value=.9;
+  masterGain=audioCtx.createGain();masterGain.gain.value=1;
   const comp=audioCtx.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=6;comp.attack.value=.01;comp.release.value=.25;
   masterGain.connect(comp);comp.connect(audioCtx.destination);
   const lp=audioCtx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=6500;lp.Q.value=.4;lp.connect(masterGain);
-  sfxBus=audioCtx.createGain();sfxBus.gain.value=.9;sfxBus.connect(lp);
+  sfxBus=audioCtx.createGain();sfxBus.gain.value=1;sfxBus.connect(lp);
   musicBus=audioCtx.createGain();musicBus.connect(lp);
   const dl=audioCtx.createDelay(1);dl.delayTime.value=.38;const fb=audioCtx.createGain();fb.gain.value=.34;const wet=audioCtx.createGain();wet.gain.value=.18;
   echoSend=audioCtx.createGain();echoSend.gain.value=1;echoSend.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(musicBus);
@@ -1189,13 +1402,27 @@ function tone(freq,o){o=o||{};if(!ensureAudio())return;const t=o.when!=null?o.wh
  if(o.harm){const h=audioCtx.createOscillator();h.type="sine";h.frequency.value=freq*2;const hg=audioCtx.createGain();hg.gain.setValueAtTime(0,t);hg.gain.linearRampToValueAtTime(vol*.32,t+atk);hg.gain.exponentialRampToValueAtTime(.0001,t+dur*.7);h.connect(hg);hg.connect(dest);h.start(t);h.stop(t+dur+.05)}
  osc.start(t);osc.stop(t+dur+.05)}catch(e){}}
 function beep(freq,dur,type){if(!DB.settings.sound)return;tone(freq*(1+(Math.random()-.5)*.006),{type:type==="square"?"sine":(type||"sine"),dur:Math.max(.08,dur||.15),vol:.045})}
-function sfxCorrect(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;const v=1+(Math.random()-.5)*.008;tone(659.25*v,{vol:.055,dur:.5,attack:.008,harm:true,when:t});tone(783.99*v,{vol:.05,dur:.65,attack:.008,harm:true,when:t+.1});tone(1046.5*v,{vol:.026,dur:.45,attack:.006,harm:true,when:t+.2})}
+function sfxCorrect(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;
+ const combo=(typeof Q!=="undefined"&&Q)?Q.combo:0; /* كل كومبو بيرفع نغمة الإجابة الصح شوية = تحفيز */
+ const shift=Math.pow(2,Math.min(7,combo)*0.017);const v=shift*(1+(Math.random()-.5)*.008);
+ tone(659.25*v,{vol:.055,dur:.5,attack:.008,harm:true,when:t});tone(783.99*v,{vol:.05,dur:.65,attack:.008,harm:true,when:t+.1});tone(1046.5*v,{vol:.026,dur:.45,attack:.006,harm:true,when:t+.2});
+ if(combo>=3)tone(1318.5*v,{vol:.022,dur:.5,attack:.006,echo:true,when:t+.3})}
 function sfxWrong(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;tone(329.63,{vol:.04,dur:.38,attack:.015,glideTo:246.94,when:t});tone(196,{vol:.022,dur:.4,attack:.02,when:t+.02});tone(155.56,{vol:.018,dur:.3,attack:.02,when:t+.12})}
 function sfxStart(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;[523.25,659.25,783.99].forEach((f,i)=>tone(f,{vol:.03,dur:.5,attack:.01,echo:true,when:t+i*.09}))}
 function sfxVictory(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,{vol:.05,dur:.9,attack:.01,harm:true,when:t+i*.13}));tone(1318.5,{vol:.022,dur:1.4,attack:.05,when:t+.52})}
 function sfxReward(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;[880,1174.66,1567.98].forEach((f,i)=>tone(f,{vol:.042,dur:.7,attack:.008,harm:true,when:t+i*.08}))}
 function sfxAlert(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;tone(783.99,{vol:.04,dur:.5,attack:.01,harm:true,when:t});tone(987.77,{vol:.035,dur:.65,attack:.01,harm:true,when:t+.14})}
 function melody(){sfxVictory()}
+/* ---- أصوات تحفيزية إضافية: دقّة إيقاعية + فانفار ---- */
+function kick(t){tone(165,{glideTo:52,dur:.17,vol:.075,attack:.002,when:t,bus:"music"})}
+function hat(t,v){tone(5200,{type:"sine",dur:.05,vol:v||.01,attack:.002,when:t,bus:"music"});tone(7400,{type:"sine",dur:.04,vol:(v||.01)*.6,attack:.002,when:t,bus:"music"})}
+function sfxCombo(n){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;
+ const roots=[659.25,739.99,783.99,880,987.77,1046.5,1174.66];const r=roots[Math.min(roots.length-1,Math.max(0,(n||1)-1))];
+ [0,4,7,12].forEach((s,i)=>tone(r*Math.pow(2,s/12),{vol:.03,dur:.5,attack:.006,harm:true,echo:true,when:t+i*.07}))}
+function sfxFanfare(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;
+ [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,{vol:.045,dur:.85,attack:.008,harm:true,when:t+i*.1}));
+ tone(196,{vol:.05,dur:1.7,attack:.02,when:t});tone(98,{vol:.038,dur:1.7,attack:.02,when:t});
+ setTimeout(()=>{if(!DB.settings.sound||!audioCtx)return;const t2=audioCtx.currentTime;[783.99,1046.5,1318.5,1567.98].forEach((f,i)=>tone(f,{vol:.034,dur:.9,attack:.008,harm:true,echo:true,when:t2+i*.11}))},540)}
 function tickSound(){if(!DB.settings.sound)return;tone(620,{vol:.011,dur:.06,attack:.004})}
 /* ---- Generative calm music engine ---- */
 const CHORDS=[{root:130.81,tones:[130.81,196,246.94,293.66,329.63]},{root:110,tones:[110,164.81,220,261.63,329.63]},{root:174.61,tones:[174.61,220,261.63,293.66,349.23]},{root:98,tones:[98,196,246.94,293.66,392]}];
@@ -1210,9 +1437,12 @@ const STEP_DUR=60/72/2; /* base 8th notes @72bpm */
 let stepDur=STEP_DUR;
 let musicTimer=null,musicStep=0,nextStepTime=0,melodyIdx=2,musicTheme=0,musicTranspose=1;
 function setMusicTheme(i,unit){musicTheme=Math.abs(Math.round(i||0))%MUSIC_THEMES.length;musicTranspose=Math.pow(2,(((unit===2)?-2:0)+(MUSIC_THEMES[musicTheme].shift||0))/12);musicStep=0}
-function moodFactor(){return currentMood==="exam"?.32:currentMood==="focus"?.5:1.15}
-function applyMusicVolume(){if(!audioCtx||!musicBus)return;const v=((DB.settings.musicVol==null?55:DB.settings.musicVol)/100);const target=DB.settings.music?v*.5*moodFactor():0;musicBus.gain.setTargetAtTime(target,audioCtx.currentTime,.25)}
-function moodTempo(){return currentMood==="hype"?60/96/2:currentMood==="exam"?60/60/2:60/72/2}
+/* كومبو لاعب قوي = الموسيقى بتبقى أسرع وأقوى (تحفيز مباشر) */
+let comboBoost=0;
+function setComboBoost(n){const v=Math.max(0,Math.min(7,n||0));if(v===comboBoost)return;comboBoost=v;applyMusicVolume();applyMusicTempo()}
+function moodFactor(){const b=1+Math.min(.5,comboBoost*.075);return (currentMood==="exam"?.34:currentMood==="focus"?.52:1.15)*b}
+function applyMusicVolume(){if(!audioCtx||!musicBus)return;const v=((DB.settings.musicVol==null?55:DB.settings.musicVol)/100);const target=DB.settings.music?v*.7*moodFactor():0;musicBus.gain.setTargetAtTime(target,audioCtx.currentTime,.25)}
+function moodTempo(){return currentMood==="hype"?60/(96+comboBoost*3)/2:currentMood==="exam"?60/60/2:60/(72+comboBoost*5)/2}
 function applyMusicTempo(){const nd=moodTempo();if(nd===stepDur)return;stepDur=nd;if(musicTimer){clearInterval(musicTimer);musicTimer=setInterval(schedulerTick,Math.round(stepDur*1000))}}
 function setMood(m){const changed=m!==currentMood;currentMood=m;if(changed){applyMusicVolume();applyMusicTempo()}}
 function schedulePad(chord,t){chord.tones.forEach((f,i)=>{tone(f*musicTranspose,{bus:"music",type:i<2?"sine":"triangle",vol:i<2?.020:.012,dur:stepDur*20+1.2,attack:1.4,when:t})});
@@ -1224,10 +1454,13 @@ function scheduleStep(s,t){
  if(inBar===0)schedulePad(chord,t);
  const root=chord.root*musicTranspose;
  if(currentMood==="hype"){
-  if(inBar%4===0)tone(root/2,{bus:"music",type:"triangle",vol:.05,dur:.3,attack:.008,when:t});
-  if(inBar%4===2)tone(root/4,{bus:"music",type:"sine",vol:.032,dur:.24,attack:.008,when:t});
-  if(inBar%2===0)tone(3600,{bus:"music",type:"sine",vol:.005,dur:.045,attack:.002,when:t});
-  if(inBar%8===6)tone(5200,{bus:"music",type:"sine",vol:.004,dur:.06,attack:.002,when:t});
+  if(inBar%4===0){kick(t);tone(root/2,{bus:"music",type:"triangle",vol:.035,dur:.3,attack:.008,when:t})}
+  if(inBar%4===2)tone(root/4,{bus:"music",type:"sine",vol:.034,dur:.26,attack:.008,when:t});
+  if(inBar%2===1)hat(t,.009);
+  if(inBar%8===6)hat(t,.014);
+  if(inBar===14)hat(t,.018);
+ }else if(currentMood==="focus"){
+   if(inBar===0||inBar===8){kick(t);tone(root/2,{bus:"music",type:"sine",vol:.026,dur:.55,attack:.02,when:t})}
  }else if(inBar===0||inBar===8)tone(root/2,{bus:"music",type:"sine",vol:.026,dur:.55,attack:.02,when:t});
  const tones2=chord.tones.map(f=>f*2);
  if(currentMood==="hype"){
@@ -1236,6 +1469,11 @@ function scheduleStep(s,t){
  }else if(currentMood==="focus"){
    if(inBar%4===0)schedulePluck(tones2[inBar===0?0:inBar===4?2:1],t,.020);
    if(inBar===8){melodyIdx=Math.max(0,Math.min(tones2.length-1,melodyIdx+(Math.random()<.5?-1:1)));schedulePluck(tones2[melodyIdx],t,.030)}
+   /* نهاية كل بار: سلم صاعد صغير = شعور بالتحفيز والاستمرار */
+   if(inBar===14){const r=chord.root*musicTranspose*2;[0,4,7].forEach((sc,i)=>tone(r*Math.pow(2,sc/12),{bus:"music",type:"sine",vol:.022,dur:.5,attack:.01,echo:true,when:t+i*.075}))}
+   /* الكومبو الكبير بيزود طاقة الموسيقى: نغمات لمعة فوق الإيقاع */
+   if(comboBoost>=3&&inBar%4===2)tone(tones2[(melodyIdx+2)%tones2.length]*2,{bus:"music",type:"sine",vol:.016,dur:.4,attack:.006,echo:true,when:t});
+   if(comboBoost>=5&&inBar%2===1)hat(t,.012);
  }else if(currentMood==="exam"){
    if(inBar===0||inBar===10)schedulePluck(tones2[melodyIdx],t,.024);
  }else{
@@ -1270,7 +1508,10 @@ function zeroRobotSVG(uid){const u=uid||"z";return `<svg class="zero-svg" viewBo
 <rect x="50" y="46" width="100" height="62" rx="21" fill="url(#zg-${u}-b)"/>
 <g class="zero-eye"><rect x="67" y="60" width="19" height="27" rx="9.5" fill="#62e9ed"/><rect x="71" y="64" width="6" height="8" rx="3" fill="#eaffff" opacity=".85"/></g>
 <g class="zero-eye"><rect x="114" y="60" width="19" height="27" rx="9.5" fill="#62e9ed"/><rect x="118" y="64" width="6" height="8" rx="3" fill="#eaffff" opacity=".85"/></g>
-<path d="M86 94 Q100 105 114 94" stroke="#ff75a8" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path class="zm zm-idle" d="M86 94 Q100 105 114 94" stroke="#ff75a8" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path class="zm zm-happy" d="M78 90 Q100 124 122 90 Z" fill="#ff75a8" stroke="#ff75a8" stroke-width="4" stroke-linejoin="round"/>
+<ellipse class="zm zm-o" cx="100" cy="101" rx="9.5" ry="11.5" fill="#ff75a8"/>
+<path class="zm zm-sad" d="M86 104 Q100 94 114 104" stroke="#ff75a8" stroke-width="5" fill="none" stroke-linecap="round"/>
 <circle cx="61" cy="96" r="5" fill="#ff75a8" opacity=".5"/><circle cx="139" cy="96" r="5" fill="#ff75a8" opacity=".5"/>
 <rect x="66" y="124" width="68" height="44" rx="19" fill="url(#zg-${u}-a)"/>
 <circle cx="100" cy="145" r="10" fill="#ffd166"/><circle cx="100" cy="145" r="4.5" fill="#fff6da"/>
@@ -1280,8 +1521,46 @@ function zeroRobotSVG(uid){const u=uid||"z";return `<svg class="zero-svg" viewBo
 <ellipse class="zero-jet" cx="116" cy="176" rx="7" ry="10" fill="#62e9ed" opacity=".55"/>
 </svg>`}
 function initZero(){const hero=$("zeroHero");if(hero)hero.innerHTML=zeroRobotSVG("hero");const b=$("zeroBuddy");if(b){b.innerHTML=zeroRobotSVG("buddy");window.addEventListener("scroll",updateZeroBuddy,{passive:true});updateZeroBuddy()}}
-function updateZeroBuddy(){const b=$("zeroBuddy");if(!b)return;const v=document.querySelector(".view.active");const onHome=!v||v.id==="view-home";b.classList.toggle("show",window.scrollY>80||!onHome)}
-function zeroReact(ok){const b=$("zeroBuddy");if(!b)return;b.classList.remove("cheer","oops");void b.offsetWidth;b.classList.add(ok?"cheer":"oops");clearTimeout(b._rt);b._rt=setTimeout(()=>b.classList.remove("cheer","oops"),950)}
+function updateZeroBuddy(){const b=$("zeroBuddy");if(!b)return;const v=document.querySelector(".view.active");const onHome=!v||v.id==="view-home";b.classList.toggle("show",window.scrollY>80||!onHome);
+ const bb=$("buddyBubble");if(bb&&!b.classList.contains("show"))bb.classList.remove("show")}
+function zeroReact(ok){const b=$("zeroBuddy");if(!b)return;b.classList.remove("cheer","oops");void b.offsetWidth;b.classList.add(ok?"cheer":"oops");clearTimeout(b._rt);b._rt=setTimeout(()=>b.classList.remove("cheer","oops"),950);setBuddyMood(ok?"happy":"sad",1600)}
+/* ================= كودي حي: كلام + مزاج + حركة ================= */
+const CODY_RIGHT=["إجابة مظبوطة يا بطل! 🎉","برافو! كودي فخور بيك 🔥","جامد جداً! خلّي الكومبو يكبر 💪","أحسنت! المعلومة دي هتفيدك في الامتحان ✨","ممتاز! كمل على كده 🚀","صح! يلا بينا للتحدي اللي بعده 🎯"];
+const CODY_WRONG=["ولا يهمك، الغلط هنا بيعلمك 🌱","ركّز في «ليه؟» اللي تحت وهيتبين الصح 💡","معلش، دي فرصة تعلّم مش فشل 🤗","كودي واثق فيك — راجع التوضيح وكمّل 💙","خلاص، عدّيناها.. الجاي أكيد صح 💪"];
+const CODY_SLOW=["لسه بفكر؟ خد وقتك بس خلي بالك من المؤقت ⏳","ممكن تضغط «💡 تلميح» لو احتجت مساعدة","اقرأ السؤال تاني بهدوء.. الإجابة قربت 🧠"];
+const CODY_COMBO=["كومبو ×{n}! كودي متحمس 🔥","×{n} صح ورا بعض! الموسيقى زادت طاقة ⚡","سلسلة {n}! كمل كده يا بطل 🚀"];
+const CODY_HINT=["أهوه! التلميح سلاح مشروع 💡","التلميح بينزّل نقاطك شوية.. بيكشف اختيار غلط واحد بس","ركز على الكلمات المفتاحية في السؤال 🔑"];
+let codyTypeTimer=null,codyMoodTimer=null,codyBase="",codyBaseMood="ask";
+function pickCody(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function codySetMood(mood,holdMs){const st=$("codyStage");clearTimeout(codyMoodTimer);if(!st)return;
+ st.setAttribute("data-mood",mood||"ask");
+ if(holdMs)codyMoodTimer=setTimeout(()=>{const s=$("codyStage");if(s)s.setAttribute("data-mood",codyContextMood())},holdMs)}
+function codyContextMood(){if(!Q)return"idle";if(Q.locked)return"ask";
+ const isExam=Q.kind==="exam"||Q.kind==="final";const remain=Q.deadline-Date.now();
+ if(!isExam&&remain>0&&remain<9000)return"think";
+ if(Q.combo>=5)return"wow";if(Q.combo>=3)return"happy";return"ask"}
+function codySyncMood(){const st=$("codyStage");if(!st||!Q)return;const want=codyContextMood();if(st.getAttribute("data-mood")!==want)st.setAttribute("data-mood",want)}
+function codySay(text,mood,holdMs,isPeek){const box=$("mascotLine");if(!box)return;
+ const s=String(text==null?"":text);
+ if(!isPeek){codyBase=s;codyBaseMood=mood||"ask";codyGen++}
+ box.innerHTML="";
+ const inner=document.createElement("div");inner.className="story";
+ const w=document.createElement("span");w.className="who";w.textContent=(mood==="happy"?"🤖 كودي فرحان بيك 😄":mood==="sad"?"🤖 كودي بيطمن عليك 🤔":mood==="think"?"🤖 كودي بيفكر معاك 🤔":"🤖 كودي:");
+ const t=document.createElement("span");inner.appendChild(w);inner.appendChild(document.createTextNode(" "));inner.appendChild(t);box.appendChild(inner);
+ clearInterval(codyTypeTimer);let i=0;t.textContent="";
+ if(!s){return}
+ codyTypeTimer=setInterval(()=>{i++;t.textContent=s.slice(0,i);if(i>=s.length)clearInterval(codyTypeTimer)},16);
+ codySetMood(mood||"ask",holdMs)}
+/* كودي بيقفز ويديك نصيحة سريعة لما تضغط عليه، وبعدين يرجع لسؤاله تاني */
+let codyGen=0;
+function codyPeek(text){const g=codyGen;codySay(text,"think",0,true);
+ setTimeout(()=>{if(g===codyGen&&codyBase)codySay(codyBase,codyBaseMood,0,true)},5200)}
+function setBuddyMood(mood,holdMs){const b=$("zeroBuddy");if(!b)return;clearTimeout(b._bm);b.setAttribute("data-mood",mood||"idle");
+ if(holdMs)b._bm=setTimeout(()=>b.setAttribute("data-mood","idle"),holdMs)}
+function buddySay(txt,ms){const el=$("buddyBubble");const b=$("zeroBuddy");if(!el||!txt)return;
+ if(!b||!b.classList.contains("show")){toast(txt);return}
+ el.textContent=txt;el.classList.add("show");clearTimeout(el._h);
+ el._h=setTimeout(()=>el.classList.remove("show"),ms||6500)}
 function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#62e9ed","#ffd166","#ff75a8","#78e6a7","#a18cff"];for(let i=0;i<(n||36);i++){const el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%5];el.style.animationDuration=(1.6+Math.random()*1.4)+"s";el.style.animationDelay=(Math.random()*.4)+"s";el.style.transform="rotate("+Math.random()*180+"deg)";document.body.appendChild(el);setTimeout(()=>el.remove(),3800)}}
 /* ================= Storage & Profile ================= */
 const DB_KEY="digitalHeroes_v3";
@@ -1297,8 +1576,9 @@ function prof(){return DB.profiles.find(p=>p.id===DB.activeId)||DB.profiles[0]||
 function isLangsProfile(p){return !!(p&&/لغات/.test(p.grade||""))}
 function isPrep1Profile(p){return !!(p&&/أولى|اولى/.test(p.grade||""))}
 function isPrep2Profile(p){return !!(p&&/ثانية/.test(p.grade||""))}
-function curriculumFor(p){return isPrep1Profile(p)?MISSIONS_PREP1:isPrep2Profile(p)?MISSIONS_PREP2:isLangsProfile(p)?MISSIONS_EN:MISSIONS_AR}
-function gradeGroupOf(p){return isPrep1Profile(p)?"prep1":isPrep2Profile(p)?"prep2":isLangsProfile(p)?"langs":"prep3"}
+function isPrep2LangsProfile(p){return !!(p&&/ثانية/.test(p.grade||"")&&/لغات/.test(p.grade||""))}
+function curriculumFor(p){return isPrep1Profile(p)?MISSIONS_PREP1:isPrep2LangsProfile(p)?MISSIONS_PREP2_EN:isPrep2Profile(p)?MISSIONS_PREP2:isLangsProfile(p)?MISSIONS_EN:MISSIONS_AR}
+function gradeGroupOf(p){return isPrep1Profile(p)?"prep1":isPrep2LangsProfile(p)?"prep2langs":isPrep2Profile(p)?"prep2":isLangsProfile(p)?"langs":"prep3"}
 function syncCurriculum(){MISSIONS=curriculumFor(prof())}
 function levelOf(xp){let i=0;for(let k=0;k<LEVELS.length;k++)if(xp>=LEVELS[k].xp)i=k;const cur=LEVELS[i],next=LEVELS[i+1]||null;const pct=next?Math.min(100,Math.round((xp-cur.xp)/(next.xp-cur.xp)*100)):100;return{idx:i,title:cur.title,next:next?next.xp:null,pct:next?pct:100}}
 function totalStars(p){return Object.values(p.missions||{}).reduce((s,m)=>s+(m.stars||0),0)}
@@ -1333,8 +1613,8 @@ function nextMissionIdx(p){for(let i=0;i<MISSIONS.length;i++)if(!p.missions[i])r
 let zeroTipTimer=null;
 function renderHome(){const p=prof();if(!p)return;renderHeader();setMusicTheme(0,1);syncCurriculum();
 $("heroTitle").textContent="أهلاً يا "+p.name+"! مستعد تكمل؟ 🚀";
- const langs=isLangsProfile(p),prep2=isPrep2Profile(p),prep1=isPrep1Profile(p);
-$("heroText").textContent=prep1?"10 مهمات من منهج الكمبيوتر للصف الأول الإعدادي: التكنولوجيا الخضراء، التحول الرقمي، أنظمة التشغيل، البريد الإلكتروني، الحوسبة السحابية، قواعد البيانات، ومشروعك الرقمي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2?"8 مهمات من منهج الكمبيوتر للصف الثاني الإعدادي: أنظمة ذكية وتغيرات مناخية، تهديدات سيبرانية، بيانات ضخمة وذكاء اصطناعي، وتصميم مواقع إنترنت. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":langs?"9 مهمات من منهج ICT للصف الثالث الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":"9 مهمات من منهج الكمبيوتر للصف الثالث الإعدادي: تفكير حاسوبي، خوارزميات، Python، ذكاء اصطناعي وأمن سيبراني. اتعلم الأول، بعدين العب واجمع النجوم والشارات!";
+ const langs=isLangsProfile(p),prep2=isPrep2Profile(p),prep2langs=isPrep2LangsProfile(p),prep1=isPrep1Profile(p);
+$("heroText").textContent=prep1?"10 مهمات من منهج الكمبيوتر للصف الأول الإعدادي: التكنولوجيا الخضراء، التحول الرقمي، أنظمة التشغيل، البريد الإلكتروني، الحوسبة السحابية، قواعد البيانات، ومشروعك الرقمي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2langs?"8 مهمات من منهج ICT للصف الثاني الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2?"8 مهمات من منهج الكمبيوتر للصف الثاني الإعدادي: أنظمة ذكية وتغيرات مناخية، تهديدات سيبرانية، بيانات ضخمة وذكاء اصطناعي، وتصميم مواقع إنترنت. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":langs?"9 مهمات من منهج ICT للصف الثالث الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":"9 مهمات من منهج الكمبيوتر للصف الثالث الإعدادي: تفكير حاسوبي، خوارزميات، Python، ذكاء اصطناعي وأمن سيبراني. اتعلم الأول، بعدين العب واجمع النجوم والشارات!";
 const lnBtn=document.querySelector('[data-action="learn-next"]');if(lnBtn)lnBtn.textContent=langs?"📘 مصطلحات قبل ما تلعب":"📘 اتعلم قبل ما تلعب";
 const done=doneCount(p),pct=Math.round(done/MISSIONS.length*100);
 $("overallBar").style.width=pct+"%";$("overallPct").textContent=pct+"%";
@@ -1389,6 +1669,7 @@ ${rec?`<div class="progressline" style="margin-top:8px"><i style="width:${rec.pc
 function renderLearn(i){const p=prof();syncCurriculum();const m=MISSIONS[i];if(!p||!m)return;if(!unlocked(p,i)){toast("🔒 دي مهمة مقفولة: أكّمل المهمة اللي قبلها أو شغّل «العب بحرية»");return}
 $("learnCard").innerHTML=`
 <div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag" style="border-color:${m.color}66;color:${m.color}">${m.icon} الدرس ${m.id} · ${m.unit===1?"الوحدة الأولى":"الوحدة الثانية"}</span></div>
+<div class="codyrow"><div class="codyStage" data-mood="ask"><span class="codyHero">${zeroRobotSVG("learn")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> ${isLangsProfile(p)?"اقرأ المصطلحات الإنجليزي الأول وبعدين ابدأ التحديات 💪":"اقرأ الملخص ده كله الأول — المعلومة اللي هتتعلمها هنا هي نفسها اللي هتظهر في الامتحان 📖"}</div></div>
 <div style="font-size:44px">${m.icon}</div>
 <h2 style="margin:4px 0 2px;font-size:clamp(21px,4vw,28px)">${esc(m.title)}</h2>
 <div class="muted" dir="ltr" style="text-align:right;font-size:13px">${esc(m.en)}</div>
@@ -1441,11 +1722,16 @@ else if(cfg.kind==="daily"){const pool=shuffle(questionPool(),rng).slice(0,5);qu
 else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi]&&MISSIONS[mk.mi].qs[mk.qi]);questions=shuffle(ms).slice(0,20).map(mk=>{const c=clone(MISSIONS[mk.mi].qs[mk.qi]);c._mi=mk.mi;c._qi=mk.qi;return c});if(!questions.length){toast("📓 دفتر الأخطاء فاضي دلوقتي.. اغلط في أي مهمة وارجع راجعها هنا");return}}
  else if(cfg.kind==="custom"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
 Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:0,timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null};
-setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":cfg.kind==="review"?"focus":"focus");show("game");renderQuestion()}
+setComboBoost(0);
+setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":cfg.kind==="review"?"focus":"focus");show("game");
+if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])buddySay("🚀 بدأت مهمة «"+MISSIONS[cfg.missionIdx].title+"» — كودي معاك في كل سؤال!",6500);
+renderQuestion()}
 function qTimeLimit(q){return(q.t==="order"||q.t==="match")?70:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;const isExam=Q.kind==="exam"||Q.kind==="final";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
 const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
 Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound()}const wrap=$("timerWrap");
+codySyncMood();
+if(!Q._nagged&&remain>0&&remain<(qTimeLimit(q)-12)*1000){Q._nagged=true;codySay(pickCody(CODY_SLOW),"think",3400)}
 if(isExam){const s=Math.ceil(remain/1000);if(txt)txt.textContent="⏱️ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(remain<=0){stopTimer();submitAnswer(false,"انتهى وقت الامتحان",true)}return}
 const total=qTimeLimit(q)*1000;const pct=Math.round(remain/total*100);bar.style.width=pct+"%";if(txt)txt.textContent="⏱️ "+Math.ceil(remain/1000)+" ث";
 if(wrap)wrap.classList.toggle("low",remain<10000);
@@ -1477,18 +1763,18 @@ $("gameCard").innerHTML=`
 <div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
 <div class="timerwrap" id="timerWrap"><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 <div class="stepdots">${dots}</div>
-<div id="mascotLine"><div class="story"><span class="who">🤖 كودي:</span> ${q.story||""}</div></div>
+<div class="codyrow"><div class="codyStage" id="codyStage" data-mood="ask" data-action="cody-tip" title="اضغط على كودي وهيدّيك نصيحة"><span class="codyHero">${zeroRobotSVG("game")}</span></div><div class="story codybubble" id="mascotLine"><span class="who">🤖 كودي:</span> <span id="codyText"></span></div></div>
 ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
-<div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">خروج ✕</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
-startTimerIfNeeded();const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
+<div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 للاختيار · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">خروج ✕</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
+startTimerIfNeeded();Q._nagged=false;codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
 function startTimerIfNeeded(){startTimer()}
 function calcPoints(isCorrect){if(!isCorrect)return 0;const isTimed=Q.kind==="exam"||Q.kind==="final";const base=isTimed?60:100;const remainFrac=(isTimed||!Q.deadline)?0:Math.max(0,Math.min(1,(Q.deadline-Date.now())/(qTimeLimit(Q.list[Q.idx])*1000)));let pts=base+Math.round(remainFrac*50);if(Q.combo>=2)pts+=Math.min(40,(Q.combo-1)*10);if(Q.hintUsed)pts=Math.round(pts/2);pts=Math.round(pts*Q.replayFactor);return Math.max(10,pts)}
 function flyXP(txt,x,y){const el=document.createElement("div");el.className="xpfly";el.textContent=txt;el.style.left=(x||window.innerWidth/2-30)+"px";el.style.top=(y||window.innerHeight/2)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}
 function submitAnswer(isCorrect,chosenText,timedOut){if(!Q||Q.locked)return;Q.locked=true;stopTimer();const q=Q.list[Q.idx];const p=prof();
 let pts=0;
-if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();confetti(12);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;flyXP("+"+pts+" XP",rc?rc.left:innerWidth/2,rc?rc.top-10:innerHeight/2)}
-else{Q.combo=0;sfxWrong()}
+if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();setComboBoost(Q.combo);if(Q.combo===3||Q.combo===5||Q.combo===8||Q.combo===12)sfxCombo(Q.combo);confetti(Q.combo>=3?18:12);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;flyXP("+"+pts+" XP",rc?rc.left:innerWidth/2,rc?rc.top-10:innerHeight/2)}
+else{Q.combo=0;sfxWrong();setComboBoost(0)}
 zeroReact(isCorrect);
 if(p){p.stats.answered++;if(isCorrect)p.stats.correct++;p.stats.bestCombo=Math.max(p.stats.bestCombo||0,Q.bestCombo)}
 Q.attempts.push({q,correct:isCorrect,chosen:chosenText||"—",correctText:correctTextOf(q),why:q.why,timedOut:!!timedOut,hint:Q.hintUsed});
@@ -1498,8 +1784,11 @@ document.querySelectorAll(".chip,.matchbtn").forEach(b=>{b.disabled=true});
 const ti=$("typeAnswer");if(ti)ti.disabled=true;const tc=$("typeCheck");if(tc)tc.disabled=true;
 const fb=$("feedback");fb.className="feedback show "+(isCorrect?"good":"bad");
 fb.innerHTML=(isCorrect?("🎉 إجابة مظبوطة! برافو يا "+esc(p?p.name:"بطل")+". كسبت <b>+"+pts+" XP</b>"+(Q.combo>=2?" وكومبوك وصل ×"+Q.combo+" 🔥":"")):(timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح:":"💡 مش دي المرة دي! ولا يهمك، دي إجابة الصح:"))+"<br><b>الإجابة الصحيحة:</b> "+esc(correctTextOf(q))+"<br><b>ليه؟</b> "+esc(q.why);
-const ml=$("mascotLine");if(ml)ml.innerHTML=`<div class="story"><span class="who">${isCorrect?"🤖 كودي فرحان بيك 😄":"🤖 كودي بيطمن عليك 🤔"}</span> ${isCorrect?"إجابة مظبوطة! كمل على كده يا بطل.":"ولا يهمك، الغلط هنا بيعلمك. ركز في «ليه؟» اللي تحت."}</div>`;
-const ct=$("comboTxt");if(ct)ct.textContent=Q.combo>=2?"🔥 كومبو ×"+Q.combo:"";
+const ml=$("mascotLine");if(ml){let line,mood;
+ if(isCorrect){mood="happy";line=Q.combo>=3?pickCody(CODY_COMBO).replace("{n}",Q.combo):pickCody(CODY_RIGHT)}
+ else{mood="sad";line=timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح تحت 👇":pickCody(CODY_WRONG)}
+ codySay(line,mood,4600)}
+const ct=$("comboTxt");if(ct){ct.textContent=Q.combo>=2?"🔥 كومبو ×"+Q.combo:"";ct.classList.remove("bump");void ct.offsetWidth;ct.classList.add("bump")}
 const hb=$("hintBtn");if(hb)hb.disabled=true;
 const nb=$("nextBtn");if(nb){nb.style.display="inline-block";nb.focus({preventScroll:true})}
 if(p){touchStreak(p);saveDB();renderHeader();const pill=$("hXp");if(pill&&pill.parentElement){pill.parentElement.classList.remove("bump");void pill.parentElement.offsetWidth;pill.parentElement.classList.add("bump")}}}
@@ -1548,6 +1837,7 @@ $("gameCard").innerHTML=`<div class="result">
 <div class="trophy">${icon}</div>
 <div class="eyebrow">${Q.kind==="mission"?"اكتملت المهمة":"انتهى التحدي"}</div>
 <h2 style="font-size:clamp(22px,4vw,30px);margin:6px 0">${esc(title)}</h2>
+<div class="codyrow" style="max-width:620px;margin:6px auto 0"><div class="codyStage big" data-mood="${pct>=70?"happy":pct>=50?"think":"sad"}"><span class="codyHero">${zeroRobotSVG("result")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> ${esc(pct===100?"علامة كاملة! كودي هيولع الاحتفال 🔥":pct>=85?"نتيجة رهيبة يا بطل! كمل على كده 🏆":pct>=70?"شغل ممتاز يا "+p.name+"! كودي مبسوط منك 🎉":pct>=50?"كويس جداً! راجع أخطاءك وهتتقفلها في الجولة الجاية 💪":"ولا يهمك — دي أول محطة في طريق النجاح، وراجع الأخطاء وهتقفلها 🌱")}</div></div>
 <div class="resultstars">${[1,2,3].map(s=>`<span class="${s<= (Q.kind==="mission"?(p.missions[Q.missionIdx]?p.missions[Q.missionIdx].stars:stars):stars)?"":"off"}">★</span>`).join("")}</div>
 <p>«${esc(gradeLine)}» · جاوبت صح على <b>${Q.correct}</b> من <b>${total}</b> تحديات (<b>${pct}%</b>)<br>🔥 أفضل كومبو في الجولة: ×${Q.bestCombo}</p>
 <div class="summary">⭐ نقاط الجولة: <b>${Q.earned} XP</b><br>${extraLine}<br>🏅 مجموع XP الكلي: <b>${p.xp} XP</b> · المستوى: <b>${esc(levelOf(p.xp).title)}</b>${lvAfter.idx>lvBefore.idx?"<br>🚀 <b>مبروك! وصلت لمستوى جديد!</b>":""}</div>
@@ -1559,13 +1849,15 @@ ${Q.kind!=="mission"&&Q.kind!=="custom"?`<button class="btn secondary" data-acti
 ${(Q.kind==="exam"||Q.kind==="final")?`<button class="btn pink" data-action="share-result">📤 انسخ كود نتيجتي وابته للمعلم</button>`:""}
 ${doneCount(p)>=curriculumFor(p).length?`<button class="btn pink" data-action="cert">🎓 اطبع شهادتي</button>`:""}
 </div></div>`;
-Q=null;setMood("hype");renderHeader();confetti(pct>=70?55:28);melody();
-if(lvAfter.idx>lvBefore.idx)setTimeout(()=>toast("🎉 مستوى جديد: "+levelOf(p.xp).title+"!"),650)}
+Q=null;setMood("hype");setComboBoost(0);renderHeader();confetti(pct>=70?55:28);if(pct>=70)sfxFanfare();else melody();
+buddySay((pct>=70?"🏆 ":"💪 ")+title,7000);
+if(lvAfter.idx>lvBefore.idx)setTimeout(()=>{toast("🎉 مستوى جديد: "+levelOf(p.xp).title+"!");buddySay("🚀 مبروك! وصلت لمستوى "+levelOf(p.xp).title+" يا بطل!",8000);sfxFanfare()},650)}
 /* ================= Profile ================= */
 function renderProfile(){const p=prof();if(!p)return;renderHeader();syncCurriculum();
 const lv=levelOf(p.xp);const acc=p.stats.answered?Math.round(p.stats.correct/p.stats.answered*100):0;
 const badges=badgesOf(p);const got=badges.filter(b=>b.got).length;
 const dailyDays=Object.keys(p.dailyDone||{}).length;
+const profLine=doneCount(p)>=curriculumFor(p).length?"خلّصت المنهج كله يا "+p.name+"! 🎓 اطبع شهادتك وادخل الامتحان النهائي، كودي واثق فيك":(p.streakDays>=3?"سلسلة "+p.streakDays+" أيام متتالية يا "+p.name+"! 🔥 كودي شايفك شغّال على طول":(p.xp>=1000?"جبت "+p.xp+" XP — قربت تفتح الإطار الذهبي 🥇":"كمّل مهماتك واجمع النجوم.. كودي معاك في كل خطوة 💪"));
 const missionsRows=MISSIONS.map((m,i)=>{const r=p.missions[i];const un=unlocked(p,i);
 return `<div class="profrow"><span class="av">${m.icon}</span><div style="flex:1;min-width:150px"><b style="font-size:14px">${esc(m.title)}</b><div class="muted" style="font-size:12px">${un?(r?("أفضل نتيجة "+r.correct+"/"+r.total+" · "+r.pct+"% · آخر مرة "+r.ts):"لسه ملعبتش"):"🔒 مقفولة"}</div></div><span class="stars">${r?[1,2,3].map(s=>`<span class="${s<=r.stars?"":"off"}">★</span>`).join(""):""}</span></div>`}).join("");
 $("profileCard").innerHTML=`
@@ -1574,6 +1866,7 @@ $("profileCard").innerHTML=`
 <div style="flex:1;min-width:230px"><h2 style="margin:0 0 2px;font-size:26px">${esc(p.name)}</h2>
 <div class="muted">🎒 ${esc(p.grade)}${p.school?" · 🏫 "+esc(p.school):""}<br>عضو منذ ${esc(p.createdAt)} · آخر لعب: ${p.lastPlayed||"لسه"}</div>
 <div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>${esc(lv.title)}</b><span class="muted">${lv.next?("المستوى الجاي عند "+lv.next+" XP"):("أعلى مستوى!")}</span></div><div class="levelbar" style="margin-top:5px"><i style="width:${lv.pct}%"></i></div></div></div></div>
+<div class="codyrow"><div class="codyStage" data-mood="happy"><span class="codyHero">${zeroRobotSVG("prof")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> ${esc(profLine)}</div></div>
 <div class="statgrid2">
 ${[["⭐",p.xp,"نقطة خبرة"],["🏆",lv.title.replace(/^[^\s]+\s/,''),"المستوى"],["🎯",acc+"%","الدقة"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",doneCount(p)+"/"+curriculumFor(p).length,"مهمات مكتملة"],["⭐",totalStars(p)+"/"+(curriculumFor(p).length*3),"نجوم مجمعة"],["🔥",(p.streakDays||0)+" يوم","سلسلة الالتزام"],["📝",p.examBest+"%","أفضل امتحان"],["🏆",(p.finalBest||0)+"%","أفضل امتحان نهائي"]].map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}
 </div>
@@ -1586,7 +1879,7 @@ ${missionsRows}
 <div class="field"><label>الأفاتار</label><div class="avatargrid" id="edAvatars"></div></div>
 <div class="field"><label>إطار الأفاتار (يُفتح بنقاطك ومستواك)</label><div class="typechips" id="edFrames" style="margin-top:2px"></div></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="field"><label for="edGrade">الصف الدراسي</label><select id="edGrade" class="inputname">${["أولى إعدادي","ثانية إعدادي","ثالثة إعدادي","ثالثة إعدادي لغات"].map(g=>`<option ${g===p.grade?"selected":""}>${g}</option>`).join("")}</select></div>
+<div class="field"><label for="edGrade">الصف الدراسي</label><select id="edGrade" class="inputname">${["أولى إعدادي","ثانية إعدادي","ثانية إعدادي لغات","ثالثة إعدادي","ثالثة إعدادي لغات"].map(g=>`<option ${g===p.grade?"selected":""}>${g}</option>`).join("")}</select></div>
 <div class="field"><label for="edSchool">المدرسة (اختياري)</label><input id="edSchool" class="inputname" maxlength="40" value="${esc(p.school)}"></div></div>
 <button class="btn" data-action="save-edit">حفظ التعديلات ✓</button>
 </div>
@@ -1756,7 +2049,14 @@ if(e.target&&e.target.id==="adminStudSearch"){adminStudSearch=e.target.value;ren
 if(e.target&&e.target.id==="glossarySearch"){glossarySearch=e.target.value;renderGlossaryList()}
 if(e.target&&e.target.id==="musicVol"){DB.settings.musicVol=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0));saveDB();const lab=$("musicVolVal");if(lab)lab.textContent=DB.settings.musicVol+"%";applyMusicVolume()}});
 document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="adminPinInput"&&e.key==="Enter"){const b=document.querySelector('[data-action="admin-enter"]');if(b)b.click()}
-if(e.target&&e.target.id==="typeAnswer"&&e.key==="Enter"){e.preventDefault();const b=document.getElementById("typeCheck");if(b)b.click()}});
+if(e.target&&e.target.id==="typeAnswer"&&e.key==="Enter"){e.preventDefault();const b=document.getElementById("typeCheck");if(b)b.click()}
+/* اختصارات اللعبة: 1-4 لاختيار الإجابة · Enter للمتابعة · H للتلميح */
+const tg=(e.target&&e.target.tagName||"").toLowerCase();if(tg==="input"||tg==="textarea"||tg==="select")return;
+if(!Q||Q.locked)return;const gv=document.getElementById("view-game");if(!gv||!gv.classList.contains("active"))return;
+const qk=Q.list[Q.idx];if(!qk)return;
+if((qk.t==="mcq"||qk.t==="tf")&&/^[1-4]$/.test(e.key)){const bo=document.querySelectorAll(".option")[Number(e.key)-1];if(bo&&!bo.disabled){e.preventDefault();bo.click();return}}
+if(e.key==="Enter"){const nbk=$("nextBtn");if(nbk&&nbk.style.display!=="none"){e.preventDefault();nbk.click()}return}
+if((e.key==="h"||e.key==="H")&&!Q.hintUsed){const hbk=$("hintBtn");if(hbk&&!hbk.disabled){e.preventDefault();hbk.click()}}});
 /* ================= Student report (admin print) ================= */
 function renderReportHTML(pr){if(!pr)return;MISSIONS=curriculumFor(pr);const atts=(DB.attempts||[]).filter(a=>a.profileId===pr.id);const fins=atts.filter(a=>a.kind==="final");
 const rows=MISSIONS.map((m,i)=>{const r=pr.missions[i];return `<tr><td style="border:1px solid #c9a94e;padding:6px 10px;text-align:right">${m.icon} ${esc(m.title)}</td><td style="border:1px solid #c9a94e;padding:6px 10px;text-align:center">${r?("⭐".repeat(r.stars)+"☆".repeat(3-r.stars)+" · "+r.correct+"/"+r.total+" ("+r.pct+"%)"):"— لم تبدأ"}</td></tr>`}).join("");
@@ -1785,8 +2085,10 @@ function home(){stopTimer();Q=null;renderHome();show("home")}
 if(a==="home"){if(!p)fillOnboard(false);else home()}
 else if(a==="profile"){renderAvatarPickers();renderProfile()}
 else if(a==="sound"){DB.settings.sound=!DB.settings.sound;saveDB();renderHeader();if(DB.settings.sound){beep(660,.12);toast("🔊 المؤثرات الصوتية شغالة")}else toast("🔇 تم إيقاف الصوت");if($("view-profile").classList.contains("active"))renderProfile()}
-else if(a==="tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];$("zeroTip").textContent=t;beep(700,.08)}
-else if(a==="zero-tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];toast("🤖 كودي: "+t);beep(720,.08);zeroReact(true)}
+else if(a==="tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];const zt=$("zeroTip");if(zt)zt.textContent=t;beep(700,.08);setBuddyMood("happy",1800)}
+else if(a==="zero-tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];buddySay("🤖 كودي: "+t,7500);beep(720,.08);zeroReact(true)}
+else if(a==="cody-tip"){codyPeek(TIPS[Math.floor(Math.random()*TIPS.length)]);beep(760,.09);
+ const cs=$("codyStage");if(cs){cs.classList.remove("cheer");void cs.offsetWidth;cs.classList.add("cheer");setTimeout(()=>cs.classList.remove("cheer"),1300)}setBuddyMood("happy",1500)}
 else if(a==="glossary"){renderGlossary()}
 else if(a==="glossary-quiz"){syncCurriculum();const terms=glossaryItems();if(terms.length<4){toast("محتاج 4 مصطلحات على الأقل");return}
 const picked=shuffle(terms).slice(0,8);
@@ -1825,7 +2127,7 @@ if(q.t==="mcq"||q.t==="tf"){let doneEliminate=false;document.querySelectorAll(".
 else if(q.t==="order"){const nxt=q.steps[q.selected.length];const k=q.pool.indexOf(nxt);if(k>=0){q.pool.splice(k,1);q.selected.push(nxt)}renderQuestionKeepHint()}
 else if(q.t==="match"){const pair=q.pairs.find(pr=>!q.matched[pr[0]]);if(pair){q.matched[pair[0]]=pair[1];if(Object.keys(q.matched).length===q.pairs.length){finishMatch()}else renderQuestionKeepHint()}else renderQuestionKeepHint()}
 else if(q.t==="input"){const inp=$("typeAnswer");const ans=Array.isArray(q.a)?String(q.a[0]):String(q.a);if(inp){inp.value=ans.slice(0,1);inp.focus()}toast("💡 بداية الإجابة ظهرت.. كمّلها")}
-toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص")}
+toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص");codySay(pickCody(CODY_HINT),"think",3600)}
 else if(a==="order-add"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.pool[k];q.pool.splice(k,1);q.selected.push(val);refreshOrder()}
 else if(a==="order-remove"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.selected[k];q.selected.splice(k,1);q.pool.push(val);refreshOrder()}
 else if(a==="order-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const ok=q.selected.join("|")===q.steps.join("|");submitAnswer(ok,q.selected.join(" ← "),false)}
@@ -1864,7 +2166,9 @@ const pool=[{kind:"xp",amt:100,label:"🎁 +100 XP"},{kind:"xp",amt:150,label:"�
 FRAMES.forEach(f=>{if(f.id!=="none"&&frameUnlocked(p,f.id)&&p.frame!==f.id)pool.push({kind:"frame",id:f.id,label:"🎁 فتحت إطار «"+f.name+"» "+f.icon})});
 const rw=pool[Math.floor(Math.random()*pool.length)];
 if(rw.kind==="xp")p.xp+=rw.amt;else p.frame=rw.id;
-touchStreak(p);saveDB();renderHeader();el.disabled=true;el.classList.remove("rewardbtn");el.textContent=rw.label+" ✓";confetti(45);sfxReward();toast(rw.label+(rw.kind==="frame"?" — البسه من ✏️ تعديل البروفايل":""))}
+touchStreak(p);saveDB();renderHeader();el.disabled=true;el.classList.remove("rewardbtn");el.textContent=rw.label+" ✓";confetti(45);sfxReward();
+const csw=document.querySelector("#codyStage");if(csw)csw.setAttribute("data-mood","wow");buddySay("🎁 "+rw.label+" — كودي مبسوط بيك!",6500);
+toast(rw.label+(rw.kind==="frame"?" — البسه من ✏️ تعديل البروفايل":""))}
 else if(a==="pick-frame"){const fid=el.dataset.frame;if(!p)return;if(!frameUnlocked(p,fid)){const f=FRAMES.find(x=>x.id===fid);toast("🔒 الإطار ده لسه مقفول: محتاج "+(f?f.reqText:""));return}editFrame=fid;document.querySelectorAll("#edFrames .typechip").forEach(b=>b.classList.toggle("sel",b.dataset.frame===fid));beep(700,.08);toast("✓ اخترت الإطار — احفظ التعديلات")}
 else if(a==="att-report"){const target=DB.profiles.find(x=>x.id===el.dataset.id);if(target)renderReportHTML(target)}
 else if(a==="share-result"){if(!lastAttemptRef){toast("لسه مفيش نتيجة تتشارك");return}copyText(encodeShare({t:"attempt",v:1,att:lastAttemptRef}),"📤 اتنسخ كود نتيجتك! ابعته لمعلمك واتساب أو تليجرام وهيظهر عنده في لوحة الأدمن")}
