@@ -469,7 +469,7 @@ const AVATARS=["🤖","🦊","🐱","🦸","🧑‍💻","👾","🚀","🐼"];
 const FRAMES=[{id:"none",name:"بدون إطار",icon:"○"},{id:"gold",name:"ذهبي",icon:"🥇",xp:1000,reqText:"1000 XP"},{id:"turquoise",name:"فيروزي ملكي",icon:"🔷",xp:2200,reqText:"2200 XP"},{id:"diamond",name:"ماسي",icon:"💎",xp:3500,reqText:"3500 XP + إكمال المنهج"}];
 function frameUnlocked(p,id){const f=FRAMES.find(x=>x.id===id);if(!f||id==="none")return true;if((p.xp||0)<(f.xp||0))return false;if(id==="diamond"&&doneCount(p)<curriculumFor(p).length)return false;return true}
 function frameClass(p){return p&&p.frame&&p.frame!=="none"?"frame-"+p.frame:""}
-const TIPS=["اقرأ شرح كودي قبل كل مهمة.. المعلومة اللي هتتعلمها هنا هي نفسها اللي في الامتحان! 📘","ركز على كلمة «ليه؟» بعد كل إجابة.. دي أهم من الإجابة نفسها. 💡","الترتيب مهم في الخوارزمية زي الترتيب في الطبخ.. خطوة مكانها بيغير النتيجة! 👨‍🍳","في Python الفهرس بيبدأ من صفر.. text[0] هو أول حرف دايماً! 🔤","لما تغلط متقفلش اللعبة.. راجع التوضيح وجرب تاني، الغلط هنا بيعلمك. 🌱","الذكاء الاصطناعي بيتعلم من البيانات.. البرنامج التقليدية بتنفذ خطوات ثابتة. 🤖","سلسلة صحيحة ورا بعضها بتكبر الكومبو 🔥 وبتزود نقاطك!"];
+const TIPS=["اقرأ شرح كودي قبل كل مهمة.. المعلومة اللي هتتعلمها هنا هي نفسها اللي في الامتحان! 📘","ركز على كلمة «ليه؟» بعد كل إجابة.. دي أهم من الإجابة نفسها. 💡","الترتيب مهم في الخوارزمية زي الترتيب في الطبخ.. خطوة مكانها بيغير النتيجة! 👨‍🍳","في Python الفهرس بيبدأ من صفر.. text[0] هو أول حرف دايماً! 🔤","لما تغلط متقفلش اللعبة.. راجع التوضيح وجرب تاني، الغلط هنا بيعلمك. 🌱","الذكاء الاصطناعي بيتعلم من البيانات.. البرنامج التقليدية بتنفذ خطوات ثابتة. 🤖","سلسلة صحيحة ورا بعضها بتكبر الكومبو 🔥 وبتزود نقاطك!","الدقّة أهم من السرعة.. بس السرعة في المؤقت بتديلك نقاط أكتر ⚡","لو السؤال فيه «الأدق» أو «الأصح».. اقرأ كل الاختيارات الأول قبل ما تختار 👀","في سؤال الكود: شغّل الكود ذهنياً سطر بسطر من فوق لتحت 🖥️","الدقة في الإجابة بتيجي من قراءة السؤال مرتين، مش من الحفظ 🧠","لو واقف في سؤال صعب، اضغط «💡 تلميح» وكمّل — مش لازم تسيبه 💙"];
 const MISSIONS_AR=[
 {id:1,unit:1,icon:"🧩",color:"#62e9ed",title:"شفرة الإنقاذ: التفكير الحاسوبي",en:"Computational Thinking & Problem Solving",desc:"اتعلم تفكر زي الكمبيوتر: قسّم المشكلة، لاحظ الأنماط، ركز على المهم، واكتب خطوات الحل.",
 learn:["التفكير الحاسوبي (Computational Thinking): طريقة منظمة للتفكير تساعدنا نحل المشكلات زي ما الكمبيوتر بيحلها، وتقدر تستخدمها في حياتك اليومية مش في البرمجة بس.","أربع خطوات أساسية: (1) تقسيم المشكلة Decomposition يعني نجزّأ المشكلة الكبيرة لأجزاء صغيرة. (2) التعرف على الأنماط Pattern Recognition يعني نلاحظ أوجه التشابه بين المشكلات. (3) التجريد Abstraction يعني نركز على المعلومات المهمة ونسيب التفاصيل غير الضرورية. (4) تصميم الخوارزمية Algorithm Design يعني نكتب خطوات واضحة ومرتبة للحل.","خطوات حل أي مشكلة بالترتيب: فهم المشكلة ← تحديد المدخلات والمخرجات ← وضع خطوات الحل (الخوارزمية) ← تحويل الحل إلى كود ← اختبار الحل. والتفكير الحاسوبي هو الأساس النظري، وخطوات الحل هي تطبيقه العملي.","أمثلة الكتاب: العدد الزوجي باقي قسمته على 2 يساوي صفر (num % 2 == 0). متوسط 3 أعداد = (a+b+c)/3 ونستخدم float عشان الناتج ممكن يكون عشري زي 85.5. مساحة المستطيل = الطول × العرض.","تنبيهات امتحانية: الدالة int() لا تحول كلمة مثل «five» أو «ten» لرقم، بل تعطي ValueError. والدالة range(1, 6) تعطي الأعداد 1 إلى 5 فقط (الحد الأخير غير داخل). والرمز % يعني باقي القسمة."],
@@ -1441,7 +1441,7 @@ function setMusicTheme(i,unit){musicTheme=Math.abs(Math.round(i||0))%MUSIC_THEME
 let comboBoost=0;
 function setComboBoost(n){const v=Math.max(0,Math.min(7,n||0));if(v===comboBoost)return;comboBoost=v;applyMusicVolume();applyMusicTempo()}
 function moodFactor(){const b=1+Math.min(.5,comboBoost*.075);return (currentMood==="exam"?.34:currentMood==="focus"?.52:1.15)*b}
-function applyMusicVolume(){if(!audioCtx||!musicBus)return;const v=((DB.settings.musicVol==null?55:DB.settings.musicVol)/100);const target=DB.settings.music?v*.7*moodFactor():0;musicBus.gain.setTargetAtTime(target,audioCtx.currentTime,.25)}
+function applyMusicVolume(){if(!audioCtx||!musicBus)return;const v=((DB.settings.musicVol==null?55:DB.settings.musicVol)/100);const target=DB.settings.music?v*moodFactor():0;musicBus.gain.setTargetAtTime(target,audioCtx.currentTime,.25)}
 function moodTempo(){return currentMood==="hype"?60/(96+comboBoost*3)/2:currentMood==="exam"?60/60/2:60/(72+comboBoost*5)/2}
 function applyMusicTempo(){const nd=moodTempo();if(nd===stepDur)return;stepDur=nd;if(musicTimer){clearInterval(musicTimer);musicTimer=setInterval(schedulerTick,Math.round(stepDur*1000))}}
 function setMood(m){const changed=m!==currentMood;currentMood=m;if(changed){applyMusicVolume();applyMusicTempo()}}
@@ -1725,6 +1725,9 @@ Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.l
 setComboBoost(0);
 setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":cfg.kind==="review"?"focus":"focus");show("game");
 if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])buddySay("🚀 بدأت مهمة «"+MISSIONS[cfg.missionIdx].title+"» — كودي معاك في كل سؤال!",6500);
+else if(cfg.kind==="final")buddySay("🏆 الامتحان النهائي: 30 سؤالاً في 20 دقيقة — ركّز يا بطل، النتيجة بتتسجل للمعلم!",7000);
+else if(cfg.kind==="exam")buddySay("⏱️ امتحان السرعة ابدأ — خد وقتك وركز، أحسن نتيجة ليك هي اللي بتتسجل 📝",6500);
+else if(cfg.kind==="daily")buddySay("🌟 تحدي اليوم: 5 أسئلة وبس — كملها وخد مكافأة 200 XP 🎁",6500);
 renderQuestion()}
 function qTimeLimit(q){return(q.t==="order"||q.t==="match")?70:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;const isExam=Q.kind==="exam"||Q.kind==="final";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
@@ -1785,8 +1788,11 @@ const ti=$("typeAnswer");if(ti)ti.disabled=true;const tc=$("typeCheck");if(tc)tc
 const fb=$("feedback");fb.className="feedback show "+(isCorrect?"good":"bad");
 fb.innerHTML=(isCorrect?("🎉 إجابة مظبوطة! برافو يا "+esc(p?p.name:"بطل")+". كسبت <b>+"+pts+" XP</b>"+(Q.combo>=2?" وكومبوك وصل ×"+Q.combo+" 🔥":"")):(timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح:":"💡 مش دي المرة دي! ولا يهمك، دي إجابة الصح:"))+"<br><b>الإجابة الصحيحة:</b> "+esc(correctTextOf(q))+"<br><b>ليه؟</b> "+esc(q.why);
 const ml=$("mascotLine");if(ml){let line,mood;
+ const prevAtt=Q.attempts[Q.attempts.length-2];
  if(isCorrect){mood="happy";line=Q.combo>=3?pickCody(CODY_COMBO).replace("{n}",Q.combo):pickCody(CODY_RIGHT)}
- else{mood="sad";line=timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح تحت 👇":pickCody(CODY_WRONG)}
+ else{mood="sad";
+  if(prevAtt&&!prevAtt.correct)line="غلطتين ورا بعض.. متقلقش يا بطل، اهدأ واقرا «ليه؟» اللي تحت وهيتبين لك الصح 🧘";
+  else line=timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح تحت 👇":pickCody(CODY_WRONG)}
  codySay(line,mood,4600)}
 const ct=$("comboTxt");if(ct){ct.textContent=Q.combo>=2?"🔥 كومبو ×"+Q.combo:"";ct.classList.remove("bump");void ct.offsetWidth;ct.classList.add("bump")}
 const hb=$("hintBtn");if(hb)hb.disabled=true;
@@ -2052,10 +2058,10 @@ document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="adminPinInpu
 if(e.target&&e.target.id==="typeAnswer"&&e.key==="Enter"){e.preventDefault();const b=document.getElementById("typeCheck");if(b)b.click()}
 /* اختصارات اللعبة: 1-4 لاختيار الإجابة · Enter للمتابعة · H للتلميح */
 const tg=(e.target&&e.target.tagName||"").toLowerCase();if(tg==="input"||tg==="textarea"||tg==="select")return;
-if(!Q||Q.locked)return;const gv=document.getElementById("view-game");if(!gv||!gv.classList.contains("active"))return;
-const qk=Q.list[Q.idx];if(!qk)return;
-if((qk.t==="mcq"||qk.t==="tf")&&/^[1-4]$/.test(e.key)){const bo=document.querySelectorAll(".option")[Number(e.key)-1];if(bo&&!bo.disabled){e.preventDefault();bo.click();return}}
+if(!Q)return;const gv=document.getElementById("view-game");if(!gv||!gv.classList.contains("active"))return;
 if(e.key==="Enter"){const nbk=$("nextBtn");if(nbk&&nbk.style.display!=="none"){e.preventDefault();nbk.click()}return}
+if(Q.locked)return;const qk=Q.list[Q.idx];if(!qk)return;
+if((qk.t==="mcq"||qk.t==="tf")&&/^[1-4]$/.test(e.key)){const bo=document.querySelectorAll(".option")[Number(e.key)-1];if(bo&&!bo.disabled){e.preventDefault();bo.click();return}}
 if((e.key==="h"||e.key==="H")&&!Q.hintUsed){const hbk=$("hintBtn");if(hbk&&!hbk.disabled){e.preventDefault();hbk.click()}}});
 /* ================= Student report (admin print) ================= */
 function renderReportHTML(pr){if(!pr)return;MISSIONS=curriculumFor(pr);const atts=(DB.attempts||[]).filter(a=>a.profileId===pr.id);const fins=atts.filter(a=>a.kind==="final");
