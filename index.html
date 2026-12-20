@@ -373,6 +373,17 @@ pre.code{max-width:100%}
 .labhint{font-size:12.5px;color:var(--muted);line-height:2;background:#ffffff09;border:1px dashed #53658e;border-radius:12px;padding:9px 13px;margin-top:11px}
 kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-family:Consolas,monospace;font-size:12px;color:#aef3ff}
 .labcolhead{margin-bottom:6px}
+/* ---- 🧠 اختبر بنفسك: محرر فاضي + اقتراح تنبؤي بعد 7 ثواني ---- */
+.labeditwrap{position:relative}
+.labghost{position:absolute;z-index:2;pointer-events:none;display:none;white-space:pre;overflow:hidden;max-width:calc(100% - 26px);color:#8be9fd;opacity:.62;font-family:Consolas,'Courier New',monospace;padding:0;margin:0;direction:ltr;text-align:left;text-shadow:0 0 9px #62e9ed66}
+.labghost.show{display:block}
+.labpred{min-height:19px;font-size:12.5px;color:var(--muted);margin-top:5px}
+.labpred.ready{color:#aef3ff}
+.labselfbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:linear-gradient(120deg,#122b4a,#153a3f);border:1px solid #2f6f8e;border-radius:12px;padding:9px 12px;margin-top:11px}
+.labchallenge{flex:1;min-width:220px;font-size:13.5px;line-height:1.9}
+.labchallenge b{color:var(--cyan)}
+.labchallenge .muted{font-size:12.5px;margin-top:3px}
+.labselfbadge{background:#62e9ed22;border:1px solid #62e9ed66;color:#aef3ff;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700}
 @media(max-width:640px){.labeditor,.labout{height:240px;min-height:200px;font-size:14px}.labselect{min-width:100%}}
 /* ---- تفاعلية أكتر: حركة السؤال · اهتزاز · ضغط · سحب وإفلات ---- */
 .gamecard.qin{animation:qIn .34s cubic-bezier(.2,.85,.3,1)}
@@ -499,7 +510,7 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 <div class="bigcard alt"><div><div class="eyebrow">🌟 تحدي اليوم</div><h3 id="dailyTitle">تحدي اليوم: 5 أسئلة + مكافأة 200 XP</h3><p id="dailyDesc">كل يوم أسئلة جديدة على حسب تاريخ النهاردة. كملها مرة واحدة وخد المكافأة!</p></div><button class="btn" data-action="daily" id="dailyBtn">العب تحدي اليوم ⚡</button></div>
 <div class="bigcard"><div><div class="eyebrow" style="color:#ffa8c8">📓 دفتر الأخطاء</div><h3 id="mistakesTitle">راجع أسئلتك اللي غلطت فيها</h3><p id="mistakesDesc">كل سؤال تغلط فيه بيتحفظ هنا. العبهم تاني لحد ما تجاوبهم صح ويتشالوا من الدفتر — دي أسرع طريقة تقفل بيها المنهج قبل الامتحان!</p></div><button class="btn pink" data-action="review-start" id="mistakesBtn">افتح الدفتر 📓</button></div>
 <div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">📖 قاموس المصطلحات</div><h3>كل المصطلحات في مكان واحد</h3><p>ابحث عن أي مصطلح إنجليزي من دروس المنهج واعرف معناه في ثانية.</p></div><button class="btn" data-action="glossary">افتح القاموس 📖</button></div>
-<div class="bigcard"><div><div class="eyebrow" style="color:var(--green)">🧪 معمل بايثون</div><h3>اكتب كود بايثون وشغّله بنفسك فعلاً</h3><p>محرر كود حقيقي جوّه اللعبة: اكتب، اضغط تشغيل، وشوف الناتج الحي — مع أمثلة جاهزة وكمان كود من دروس منهجك، ورسائل خطأ بالعربي بتقولك غلطتك فين بالظبط.</p></div><button class="btn" data-action="lab">افتح المعمل 🧪</button></div>
+<div class="bigcard"><div><div class="eyebrow" style="color:var(--green)">🧪 معمل بايثون</div><h3>اكتب كود بايثون وشغّله بنفسك فعلاً</h3><p>محرر كود حقيقي جوّه اللعبة: اكتب، اضغط تشغيل، وشوف الناتج الحي — مع أمثلة جاهزة وكمان كود من دروس منهجك، ورسائل خطأ بالعربي بتقولك غلطتك فين بالظبط.</p></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn secondary" data-action="lab-selftest-home">🧠 اختبر بنفسك</button><button class="btn" data-action="lab">افتح المعمل 🧪</button></div></div>
 </div>
 </section>
 
@@ -2265,6 +2276,7 @@ function labOut(txt){
   box.scrollTop=box.scrollHeight;return;
  }
  PY.outLen+=s.length;
+ PY.outText=(PY.outText||"")+s;
  box.appendChild(document.createTextNode(s));
  box.scrollTop=box.scrollHeight;
 }
@@ -2281,7 +2293,7 @@ function labInput(promptText){
   let done=false;
   labPauseClock();
   const finish=val=>{if(done)return;done=true;PY.pending=null;labResumeClock();labOut(String(val)+"\n");try{row.remove()}catch(_){}resolve(String(val))};
-  const cancel=()=>{if(done)return;done=true;PY.pending=null;labResumeClock();try{row.remove()}catch(_){}reject({labCancel:true})};
+  const cancel=()=>{if(done)return;done=true;PY.cancelled=true;PY.pending=null;labResumeClock();try{row.remove()}catch(_){}reject({labCancel:true})};
   PY.pending={reject:cancel};
   ok.addEventListener("click",()=>finish(inp.value));
   inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();finish(inp.value)}else if(e.key==="Escape"){e.preventDefault();cancel()}});
@@ -2394,7 +2406,7 @@ function labRun(){
  const code=ta?ta.value:"";
  if(!String(code).trim()){toast("اكتب كود بايثون الأول ✍️");return}
  const out=$("labOut");if(out)out.innerHTML="";
- PY.outLen=0;PY.stopped=false;PY.cancelled=false;PY.ms=null;PY.code=code;PY.pausedMs=0;
+ PY.outLen=0;PY.outText="";PY.stopped=false;PY.cancelled=false;PY.ms=null;PY.code=code;PY.pausedMs=0;
  labResumeClock();
  labSetRunning(true);
  const st=$("labStatus");if(st)st.textContent="⏳ جاري التشغيل…";
@@ -2416,6 +2428,8 @@ function labRun(){
   if(DB.settings.sound)beep(880,.1);
   labCodySay(pickCody(LAB_OK),"happy",4600);
   zeroReact(true);
+  labLearnCode(PY.code||code);saveDB();
+  labCheckChallenge();
  }).catch(err=>{
   labResumeClock();
   labSetRunning(false);
@@ -2430,7 +2444,7 @@ function labStop(){
  else{labResumeClock();try{Sk.execLimit=-1}catch(_){}}
  const st=$("labStatus");if(st)st.textContent="⏹ بيتوقف…";
 }
-function labSaveSoon(){clearTimeout(_labSaveT);_labSaveT=setTimeout(()=>{const ta=$("labEditor");if(!ta)return;DB.settings.labCode=ta.value;saveDB()},600)}
+function labSaveSoon(){clearTimeout(_labSaveT);_labSaveT=setTimeout(()=>{const ta=$("labEditor");if(!ta)return;DB.settings[LAB_SELF.on?"labSelfCode":"labCode"]=ta.value;saveDB()},600)}
 function labLoadExample(v){
  if(!v)return;
  let code=null;
@@ -2446,7 +2460,13 @@ function labLoadExample(v){
  if(DB.settings.sound)beep(700,.08);
 }
 function labClear(){
- const ta=$("labEditor");if(ta){ta.value=LAB_DEFAULT;ta.focus()}
+ const ta=$("labEditor");if(!ta)return;
+ if(LAB_SELF.on){
+  ta.value="";DB.settings.labSelfCode="";saveDB();ta.focus();labHideGhost();labKickIdle();
+  const stS=$("labStatus");if(stS)stS.textContent="✓ المحرر اتفضّى — اكتب بنفسك";
+  labCodySay("فضّينا المحرر — اكتب كودك بنفسك، وأنا هساعدك لو وقفت 💡","ask",4200);return;
+ }
+ ta.value=LAB_DEFAULT;ta.focus();
  DB.settings.labCode=LAB_DEFAULT;saveDB();
  const out=$("labOut");if(out)out.innerHTML="";
  PY.outLen=0;PY.stopped=false;
@@ -2512,11 +2532,11 @@ function renderLab(){
    else if(e.key==="Enter"){
     e.preventDefault();
     const s=ta.selectionStart,before=ta.value.slice(0,s);
-    const ind=(before.match(/[ \t]*$/)||[""])[0];
-    const prevLine=before.slice(0,before.length-ind.length).split("\n").pop()||"";
-    const add=/:\s*$/.test(prevLine)?ind+"    ":ind;
-    ta.value=before+add+ta.value.slice(ta.selectionEnd);
-    const pos=before.length+add.length;ta.selectionStart=ta.selectionEnd=pos;labSaveSoon();
+    const curLine=before.split("\n").pop()||"";
+    const ind=(curLine.match(/^[ \t]*/)||[""])[0];
+    const add=/:\s*$/.test(curLine)?ind+"    ":ind;
+    ta.value=before+"\n"+add+ta.value.slice(ta.selectionEnd);
+    const pos=before.length+1+add.length;ta.selectionStart=ta.selectionEnd=pos;labSaveSoon();
    }
   });
  }
