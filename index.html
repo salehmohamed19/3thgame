@@ -473,19 +473,15 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 
 <div class="statgrid" id="homeStats"></div>
 
-<!-- تثبيت اللعبة / الرابط الدائم -->
+<!-- تثبيت اللعبة -->
 <div class="bigcard installcard" id="installCard" style="margin-top:14px">
 <div>
-<div class="eyebrow" style="color:#8fe9ff">📌 خلي اللعبة معاك دايماً</div>
-<h3>ثبّت اللعبة على شاشة هاتفك (أو انسخ الرابط)</h3>
-<p id="installDesc">لما تثبّتها هتلاقي أيقونتها جنب باقي تطبيقاتك وترجع لها بضغطة واحدة من غير ما تدوّر على اللينك — وكل تقدمك بيتحفظ زي ما هو.</p>
-<div class="installlink"><code id="installLink">…</code>
-<button class="btn secondary small" data-action="copy-link">🔗 نسخ الرابط</button>
-<button class="btn secondary small" data-action="share-link">📤 مشاركة</button></div>
-<div id="installStepsWrap"></div>
+<div class="eyebrow" style="color:#8fe9ff">📌 ثبّت اللعبة</div>
+<h3>خلي اللعبة على شاشة هاتفك</h3>
+<p id="installDesc">دوس الزر وهتلاقي أيقونة اللعبة جنب تطبيقاتك — ترجع لها بضغطة واحدة، وكل تقدمك محفوظ زي ما هو.</p>
 </div>
 <div class="installbtns" style="display:flex;flex-direction:column;gap:9px;min-width:170px">
-<button class="btn" data-action="install-app" id="installBtn">📥 ثبّت اللعبة الآن</button>
+<button class="btn" data-action="install-app" id="installBtn">📥 ثبّت اللعبة</button>
 <span class="muted" id="installNote" style="font-size:12px;text-align:center">مجانية · بدون متجر · بتشتغل أوفلاين</span>
 </div>
 </div>
@@ -1656,17 +1652,13 @@ function installStepsHTML(){
  return `<ol class="installsteps"><li>افتح اللعبة في <b>Chrome</b> أو <b>Edge</b></li><li>اضغط أيقونة <b>التثبيت 📥</b> في شريط العنوان (جانب شريط البحث)</li><li>أو القائمة <b>⋮</b> ← «تثبيت أبطال العالم الرقمي» ✓</li></ol>`;
 }
 function updateInstallUI(){
- const link=gameLink();
- ["installLink","profLink"].forEach(id=>{const el=$(id);if(el)el.textContent=link});
- const standalone=isStandalone(),hasPrompt=!!deferredInstallPrompt;
- let btnText=hasPrompt?"📥 ثبّت اللعبة الآن":"📥 طريقة التثبيت",note="",steps="",desc=null;
- if(standalone){btnText="✅ اللعبة مثبتة عندك";note="افتحها من أيقونتها زي أي تطبيق";desc="اللعبة مثبتة عندك! أيقونتها على شاشة جهازك — اضغط عليها وهتفتح على طول، وكل تقدمك محفوظ زي ما هو 😊"}
- else if(hasPrompt){note="دوس الزر وهيتم التثبيت في ثانية واحدة";desc="ثبّت اللعبة وهتلاقي أيقونتها جنب باقي تطبيقاتك وترجع لها بضغطة واحدة من غير ما تدوّر على اللينك — وكل تقدمك بيتحفظ زي ما هو."}
- else{steps=installStepsHTML();note="اتبع الخطوات اللي جنبك";desc="اللعبة بتشتغل على أي جهاز من غير تطبيقات: ثبّتها على شاشة هاتفك عشان ترجع لها بسرعة، أو انسخ الرابط وابعته لزميلك."}
- const d=$("installDesc");if(d&&desc)d.textContent=desc;
- document.querySelectorAll('[data-action="install-app"]').forEach(b=>{b.textContent=btnText;b.disabled=standalone});
- const n=$("installNote");if(n)n.textContent=note;
- ["installStepsWrap","profInstallSteps"].forEach(id=>{const el=$(id);if(el)el.innerHTML=steps});
+ const standalone=isStandalone();
+ const card=$("installCard");
+ if(card)card.style.display=standalone?"none":"";
+ const btns=document.querySelectorAll('[data-action="install-app"]');
+ btns.forEach(b=>{b.textContent="📥 ثبّت اللعبة";b.disabled=false});
+ const n=$("installNote");
+ if(n)n.textContent="مجانية · بدون متجر · بتشتغل أوفلاين";
 }
 function promptInstall(){
  if(isStandalone()){toast("✅ اللعبة مثبتة عندك بالفعل");return}
@@ -1674,10 +1666,10 @@ function promptInstall(){
   try{dp.prompt()}catch(_){updateInstallUI();return}
   if(dp.userChoice&&dp.userChoice.then){dp.userChoice.then(c=>{if(c&&c.outcome==="accepted")toast("🎉 بنثبّت اللعبة.. هتلاقيها على شاشتك");updateInstallUI()}).catch(()=>updateInstallUI())}else updateInstallUI();
   return}
- toast(isIOSDevice()?"📱 iPhone/iPad: افتح اللعبة في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية»":isAndroidDevice()?"📱 Chrome: القائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»":"💻 من المتصفح: القائمة ⋮ ← «تثبيت التطبيق» أو أيقونة التثبيت في شريط العنوان");
+ toast(isIOSDevice()?"من Safari: زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية»":isAndroidDevice()?"من قائمة Chrome ⋮ اختار «تثبيت التطبيق»":"من قائمة المتصفح ⋮ اختار «تثبيت التطبيق»");
 }
-function fallbackCopy(txt,done){try{const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);const ok=document.execCommand("copy");ta.remove();if(ok)done();else toast("مقدرنش ننسخ تلقائي.. انسخ الرابط من الصندوق بنفسك")}catch(_){toast("مقدرنش ننسخ تلقائي.. انسخ الرابط من الصندوق بنفسك")}}
-function copyLink(){const txt=gameLink();const done=()=>{toast("🔗 اتنسخ الرابط! ابعته لزميلك أو احفظه عندك");haptic(20)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done))}else fallbackCopy(txt,done)}
+function fallbackCopyLink(txt,done){try{const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);const ok=document.execCommand("copy");ta.remove();if(ok)done();else toast("مقدرنش ننسخ تلقائي.. انسخ الرابط من الصندوق بنفسك")}catch(_){toast("مقدرنش ننسخ تلقائي.. انسخ الرابط من الصندوق بنفسك")}}
+function copyLink(){const txt=gameLink();const done=()=>{toast("🔗 اتنسخ الرابط! ابعته لزميلك أو احفظه عندك");haptic(20)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopyLink(txt,done))}else fallbackCopyLink(txt,done)}
 function shareLink(){const url=gameLink();const data={title:"أبطال العالم الرقمي — لعبة ICT",text:"ارجع للعبة من الرابط ده 👇",url};if(navigator.share){try{navigator.share(data).catch(()=>{});return}catch(_){}}copyLink()}
 function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#62e9ed","#ffd166","#ff75a8","#78e6a7","#a18cff"];for(let i=0;i<(n||36);i++){const el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%5];el.style.animationDuration=(1.6+Math.random()*1.4)+"s";el.style.animationDelay=(Math.random()*.4)+"s";el.style.transform="rotate("+Math.random()*180+"deg)";document.body.appendChild(el);setTimeout(()=>el.remove(),3800)}}
 /* ================= Storage & Profile ================= */
@@ -2029,17 +2021,6 @@ ${missionsRows}
 <div class="muted" style="font-size:12.5px;line-height:1.8;margin-bottom:8px">الصق كود التقدم وهيتعمل ملف جديد بنفس نقاطك وإنجازاتك على الجهاز ده:</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><textarea id="profImportText" class="inputname" rows="2" style="flex:1;min-width:220px;resize:vertical" placeholder="الصق كود التقدم هنا (يبدأ بـ DHB1:)…"></textarea>
 <button class="btn small" data-action="profile-import">استيراد التقدم ✓</button></div></div>
-<div class="sectionhead" style="margin-top:24px"><h3 style="font-size:18px">📌 رابط اللعبة (ثبّتها عشان ترجع لها بسرعة)</h3></div>
-<div class="linkbox">
-<div class="muted" style="font-size:13px;line-height:1.9">اللعبة شغالة على الرابط ده على جهازك — انسخه وابعته لزميلك، أو ثبّتها على شاشة هاتفك فتفتحها زي أي تطبيق من غير ما تفتح المتصفح وتدوّر على اللينك:</div>
-<div class="installlink"><code id="profLink">…</code></div>
-<div class="linkrow">
-<button class="btn small" data-action="install-app" id="profInstallBtn">📥 ثبّت اللعبة على الهاتف</button>
-<button class="btn small secondary" data-action="copy-link">🔗 نسخ الرابط</button>
-<button class="btn small secondary" data-action="share-link">📤 مشاركة الرابط</button>
-</div>
-<div id="profInstallSteps"></div>
-</div>
 <div class="sectionhead" style="margin-top:24px"><h3 style="font-size:18px">👥 ملفات على هذا الجهاز (${DB.profiles.length})</h3><button class="btn small" data-action="new-profile">+ ملف جديد</button></div>
 <div id="profilesList">${DB.profiles.map(pr=>`<div class="profrow"><span class="av">${esc(pr.avatar)}</span><div style="flex:1;min-width:140px"><b>${esc(pr.name)}</b> <span class="tag" style="font-size:11px">${pr.id===p.id?"الملف الحالي":""}</span><div class="muted" style="font-size:12px">${esc(pr.grade)} · ${pr.xp} XP · ${doneCount(pr)}/${curriculumFor(pr).length} مهمات</div></div>${pr.id!==p.id?`<button class="btn small secondary" data-action="switch-profile" data-id="${pr.id}">تبديل</button><button class="btn small secondary" data-action="delete-profile" data-id="${pr.id}">حذف</button>`:""}</div>`).join("")}</div>
 <div style="border-top:1px solid var(--line);margin-top:22px;padding-top:16px">
@@ -2473,6 +2454,266 @@ function labClear(){
  const st=$("labStatus");if(st)st.textContent="✓ اتفضّي — اكتب كودك الجديد";
  labCodySay("فضّينا المحرر — اكتب كودك الجديد وشغّله! 🆕","ask",4200);
 }
+/* ---- 🧠 اختبر بنفسك: محرر فاضي + اقتراح تنبؤي بيتعلم من كتابة الطالب ---- */
+const LAB_IDLE_MS=7000;
+const LAB_SELF={on:false,challenge:-1,solved:{},ghost:"",idleTimer:null};
+const LAB_BUILTINS=["print","input","len","range","int","str","float","list","dict","set","tuple","sum","min","max","abs","round","sorted","type","append","sort","reverse","pop","insert","remove","split","join","strip","upper","lower","replace","format","def","return","if","elif","else","for","while","in","not","and","or","True","False","None","import","from","random","math","randint","choice","enumerate","zip","open","read","write","pass","break","continue","try","except","finally","raise","with","as","lambda","global","is","del","assert","yield"];
+const LAB_CHALLENGES=[
+ {t:"اطبع على الشاشة: Hello, World!",hint:'استخدم print("Hello, World!")',chk:(c,o)=>/Hello, World!/.test(o)},
+ {t:"اعمل متغير score وحط فيه 10 ثم اطبعه.",hint:"score = 10 ثم print(score)",chk:(c,o)=>/score\s*=\s*10/.test(c)&&/\b10\b/.test(o)},
+ {t:"اطبع الأرقام من 1 لـ 5 باستخدام حلقة for.",hint:"for i in range(1, 6): ثم print(i) بمسافة بادئة",chk:(c,o)=>{const toks=o.split(/\s+/);return /\bfor\b/.test(c)&&["1","2","3","4","5"].every(n=>toks.includes(n))}},
+ {t:"اقرأ رقم من المستخدم واطبع ضعفه (×2).",hint:"x = int(input()) ثم print(x * 2)",chk:(c)=>{const code=String(c||"");return code.indexOf("input")>=0&&code.indexOf("int")>=0}},
+ {t:"اعمل قائمة فيها 4 أرقام، رتّبها، واطبعها.",hint:"nums = [5, 2, 9, 1] ثم nums.sort() ثم print(nums)",chk:(c)=>String(c||"").indexOf("[")>=0&&/\.sort\s*\(/.test(c)},
+ {t:"اكتب دالة add(a, b) ترجّع المجموع واطبع add(2, 3).",hint:"def add(a, b):\n    return a + b\nprint(add(2, 3))",chk:(c,o)=>/def\s+add\s*\(/.test(c)&&/\breturn\b/.test(c)&&/\b5\b/.test(o)},
+ {t:"اطبع الأرقام من 1 لـ 3 باستخدام while.",hint:"n = 1 ثم while n <= 3: اطبع n وزوّد n بواحد",chk:(c)=>/\bwhile\b/.test(c)},
+ {t:"لو الدرجة 85 اطبع «ناجح» وإلا اطبع «راسب» باستخدام if / else.",hint:"score = 85 ثم if score >= 50:",chk:(c)=>/\bif\b/.test(c)&&/\belse\b/.test(c)}
+];
+function labTokenize(code){
+ const re=/[A-Za-z_\u0600-\u06FF][\w\u0600-\u06FF]*|\d+(?:\.\d+)?|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|==|!=|<=|>=|\*\*|\/\/|[-+*/%=<>!&|^~]+|[():,\[\]{}.#]|\n/g;
+ return String(code||"").match(re)||[];
+}
+const LAB_MODEL_CACHE={};
+function labSeedModel(){
+ let key="all";try{key=gradeGroupOf(prof())}catch(_){}
+ if(LAB_MODEL_CACHE[key])return LAB_MODEL_CACHE[key];
+ const map=new Map();
+ const add=code=>{
+  const toks=labTokenize(code);
+  for(let i=1;i<toks.length;i++){
+   const ctx=toks[i-1],tok=toks[i];
+   if(!ctx||tok==="\n")continue;
+   let m=map.get(ctx);if(!m){m=new Map();map.set(ctx,m)}
+   m.set(tok,(m.get(tok)||0)+1);
+  }
+ };
+ LAB_DEMO.forEach(d=>add(d.code));
+ try{curriculumFor(prof()).forEach(m=>m.qs.forEach(q=>{if(q&&q.code)add(q.code)}))}catch(_){}
+ LAB_MODEL_CACHE[key]=map;return map;
+}
+function labUserModel(){
+ const raw=(DB.settings&&DB.settings.labLearn)||{};
+ const map=new Map();
+ Object.keys(raw).forEach(k=>{
+  if(k.indexOf("k:")!==0)return;
+  const ctx=k.slice(2),bucket=raw[k];
+  if(!bucket||typeof bucket!=="object")return;
+  const m=new Map();
+  Object.keys(bucket).forEach(t=>{
+   if(t.indexOf("t:")!==0)return;
+   const n=Number(bucket[t]);if(n>0)m.set(t.slice(2),Math.min(30,n));
+  });
+  if(m.size)map.set(ctx,m);
+ });
+ return map;
+}
+function labLearnCode(code){
+ const store=DB.settings.labLearn=DB.settings.labLearn||{};
+ const toks=labTokenize(code);
+ for(let i=1;i<toks.length;i++){
+  const tok=toks[i];if(tok==="\n")continue;
+  const key="k:"+toks[i-1];
+  const b=store[key]||(store[key]={});
+  const tk="t:"+tok;
+  b[tk]=Math.min(30,(b[tk]||0)+1);
+ }
+ const keys=Object.keys(store);
+ if(keys.length>300)keys.slice(0,keys.length-300).forEach(k=>delete store[k]);
+}
+function labLearnAccept(prefix,tok){
+ const store=DB.settings.labLearn=DB.settings.labLearn||{};
+ const toks=labTokenize(prefix);if(!toks.length||!tok)return;
+ const key="k:"+toks[toks.length-1];
+ const b=store[key]||(store[key]={});
+ const tk="t:"+tok;
+ b[tk]=Math.min(30,(b[tk]||0)+2);
+}
+function labVocab(docText){
+ const set=new Set(LAB_BUILTINS);
+ (String(docText).match(/[A-Za-z_][A-Za-z0-9_]*/g)||[]).forEach(w=>set.add(w));
+ const eat=m=>m.forEach((v,ctx)=>{if(/^[A-Za-z_][A-Za-z0-9_]*$/.test(ctx))set.add(ctx);v.forEach((n,t)=>{if(/^[A-Za-z_][A-Za-z0-9_]*$/.test(t))set.add(t)})});
+ eat(labSeedModel());eat(labUserModel());
+ return set;
+}
+function labGlue(before,tok){
+ const last=before.slice(-1);
+ if(!last||/[\s]$/.test(last))return tok;
+ if(tok==="(")return tok;
+ if(/^[)\]},:;.]$/.test(tok))return tok;
+ if(/[(\[{.]$/.test(last))return tok;
+ if(/^[A-Za-z0-9_\u0600-\u06FF"']/.test(tok))return " "+tok;
+ if(/^(=|==|\+|-|\*|\/|>=|<=|!=|>|<)$/.test(tok))return " "+tok+" ";
+ return tok;
+}
+function labPredict(){
+ const ta=$("labEditor");
+ if(!ta||document.activeElement!==ta)return "";
+ const val=ta.value,pos=ta.selectionStart;
+ if(pos!==ta.selectionEnd)return "";
+ const before=val.slice(0,pos),after=val.slice(pos);
+ if(/^[A-Za-z0-9_]/.test(after.charAt(0))&&/[A-Za-z0-9_]$/.test(before))return "";
+ const lineStart=before.lastIndexOf("\n")+1;
+ const line=before.slice(lineStart);
+ const prefix=(before.match(/[A-Za-z_\u0600-\u06FF][\w\u0600-\u06FF]*$/)||[""])[0];
+ /* 1) إكمال الكلمة اللي الطالب بدأها */
+ if(prefix.length>=2){
+  let best="";
+  labVocab(val).forEach(w=>{
+   if(w.length<=prefix.length||w.indexOf(prefix)!==0)return;
+   if(!best||w.length<best.length)best=w;
+  });
+  if(best)return best.slice(prefix.length);
+ }
+ /* 2) قواعد بايثون: قوس ناقص أو : بعد if/for/def/... */
+ const openP=(line.match(/\(/g)||[]).length-(line.match(/\)/g)||[]).length;
+ const openB=(line.match(/\[/g)||[]).length-(line.match(/\]/g)||[]).length;
+ if(openP>0&&!/[(\s]$/.test(line))return ")".repeat(openP);
+ if(openB>0&&!/[\[\s]$/.test(line))return "]".repeat(openB);
+ const trimmed=line.trim();
+ if(/^(if|elif|while|for|def|class|else|try|except|finally)\b/.test(trimmed)&&!/:\s*$/.test(trimmed)&&openP<=0&&openB<=0)return ":";
+ /* 3) توقّع الكلمة اللي عليها الدور من النموذج اللي بيتعلم */
+ const toks=labTokenize(before);
+ if(!toks.length)return labGlue(before,"print");
+ if(toks[toks.length-1]==="\n")return "";
+ const last=toks[toks.length-1];
+ const two=toks.length>1?toks[toks.length-2]+" "+last:"";
+ const seed=labSeedModel(),user=labUserModel(),merged=new Map();
+ const merge=(m,w)=>{if(!m)return;m.forEach((n,t)=>merged.set(t,(merged.get(t)||0)+n*w))};
+ if(two){merge(seed.get(two),1);merge(user.get(two),4)}
+ if(!merged.size){merge(seed.get(last),1);merge(user.get(last),4)}
+ let best="",bc=0;
+ merged.forEach((n,t)=>{
+  if(t==="\n"||t===last)return;
+  if(n>bc){bc=n;best=t}
+ });
+ if(!best)return "";
+ return labGlue(before,best);
+}
+function labPlaceGhost(){
+ const ta=$("labEditor"),g=$("labGhost");
+ if(!ta||!g||!LAB_SELF.ghost)return;
+ const cs=getComputedStyle(ta);
+ g.style.fontFamily=cs.fontFamily;g.style.fontSize=cs.fontSize;g.style.lineHeight=cs.lineHeight;g.style.letterSpacing=cs.letterSpacing;g.style.tabSize=cs.tabSize;
+ const mir=document.createElement("div");
+ mir.style.position="fixed";mir.style.left="-10000px";mir.style.top="0";
+ const padL=parseFloat(cs.paddingLeft)||0,padR=parseFloat(cs.paddingRight)||0,padT=parseFloat(cs.paddingTop)||0;
+ mir.style.width=Math.max(10,ta.clientWidth-padL-padR)+"px";mir.style.boxSizing="border-box";
+ mir.style.padding="0";mir.style.fontFamily=cs.fontFamily;mir.style.fontSize=cs.fontSize;mir.style.fontWeight=cs.fontWeight;mir.style.fontStyle=cs.fontStyle;mir.style.lineHeight=cs.lineHeight;mir.style.letterSpacing=cs.letterSpacing;
+ mir.style.whiteSpace="pre";mir.style.tabSize=cs.tabSize;mir.style.direction="ltr";mir.style.textAlign="left";
+ mir.textContent=ta.value.slice(0,ta.selectionStart);
+ const marker=document.createElement("span");marker.textContent="\u200b";mir.appendChild(marker);
+ document.body.appendChild(mir);
+ const bl=parseFloat(cs.borderLeftWidth)||0,bt=parseFloat(cs.borderTopWidth)||0;
+ const maxY=ta.clientHeight-(parseFloat(cs.lineHeight)||20);
+ if(marker.offsetTop-ta.scrollTop>maxY){g.classList.remove("show");mir.remove();return}
+ g.style.left=(ta.offsetLeft+bl+padL+marker.offsetLeft-ta.scrollLeft)+"px";
+ g.style.top=(ta.offsetTop+bt+padT+marker.offsetTop-ta.scrollTop)+"px";
+ mir.remove();
+}
+function labShowGhost(sug){
+ if(!sug)return;
+ LAB_SELF.ghost=sug;
+ const g=$("labGhost");if(g){g.textContent=sug;g.classList.add("show")}
+ labPlaceGhost();
+ const ps=$("labPredStatus");
+ if(ps){ps.innerHTML='💡 اقتراح كودي: <b style="color:#aef3ff">'+esc(sug.trim())+'</b> · <kbd>Tab</kbd> قبول · <kbd>Esc</kbd> تجاهل';ps.classList.add("ready")}
+}
+function labHideGhost(){
+ LAB_SELF.ghost="";
+ const g=$("labGhost");if(g){g.classList.remove("show");g.textContent=""}
+ const ps=$("labPredStatus");if(ps){ps.textContent="";ps.classList.remove("ready")}
+}
+function labKickIdle(){
+ clearTimeout(LAB_SELF.idleTimer);
+ labHideGhost();
+ if(!LAB_SELF.on)return;
+ const ps=$("labPredStatus");
+ if(ps&&document.activeElement===$("labEditor"))ps.textContent="⏳ لو وقفت 7 ثواني هجيبلك اقتراح للكلمة اللي عليها الدور…";
+ LAB_SELF.idleTimer=setTimeout(()=>{
+  if(!LAB_SELF.on)return;
+  const sug=labPredict();
+  if(sug)labShowGhost(sug);
+ },LAB_IDLE_MS);
+}
+function labAcceptGhost(){
+ const ta=$("labEditor");
+ if(!ta||!LAB_SELF.ghost)return false;
+ if(ta.selectionStart!==ta.selectionEnd)return false;
+ const pos=ta.selectionStart,ins=LAB_SELF.ghost,before=ta.value.slice(0,pos);
+ ta.value=before+ins+ta.value.slice(ta.selectionEnd);
+ ta.selectionStart=ta.selectionEnd=pos+ins.length;
+ const tok=labTokenize(ins);
+ if(tok.length)labLearnAccept(before,tok[0]);
+ labHideGhost();
+ labSaveSoon();
+ ta.focus();
+ return true;
+}
+function labRefreshSelfUI(){
+ const btn=$("labSelfBtn");if(btn)btn.textContent=LAB_SELF.on?"↩ رجوع للمعمل":"🧠 اختبر بنفسك";
+ const bar=$("labSelfBar");if(bar)bar.style.display=LAB_SELF.on?"flex":"none";
+ const sel=$("labExamples");if(sel)sel.style.display=LAB_SELF.on?"none":"";
+ const ta=$("labEditor");
+ if(ta)ta.placeholder=LAB_SELF.on?"اكتب كود بايثون بنفسك… لو وقفت 7 ثواني هجيبلك اقتراح للكلمة اللي عليها الدور 💡":"";
+ labRenderChallenge();
+}
+function labToggleSelf(){
+ const ta=$("labEditor");if(!ta)return;
+ clearTimeout(_labSaveT);
+ const st=$("labStatus");
+ if(!LAB_SELF.on){
+  LAB_SELF.on=true;
+  DB.settings.labCode=ta.value;
+  ta.value=typeof DB.settings.labSelfCode==="string"?DB.settings.labSelfCode:"";
+  if(st)st.textContent="🧠 وضع اختبر بنفسك — المحرر فاضي وجاهز ليك";
+  labCodySay("اختبر بنفسك! اكتب الكود لوحدك، ولو وقفت 7 ثواني هجيبلك اقتراح للكلمة اللي عليها الدور 💡 (Tab يقبل و Esc يرفض)","ask",8000);
+ }else{
+  LAB_SELF.on=false;
+  DB.settings.labSelfCode=ta.value;
+  ta.value=typeof DB.settings.labCode==="string"&&DB.settings.labCode?DB.settings.labCode:LAB_DEFAULT;
+  if(st)st.textContent="✓ رجعنا للمعمل العادي";
+  labHideGhost();
+ }
+ saveDB();
+ labRefreshSelfUI();
+ if(LAB_SELF.on){ta.focus();labKickIdle()}else clearTimeout(LAB_SELF.idleTimer);
+ if(DB.settings.sound)beep(720,.08);
+}
+function labRenderChallenge(){
+ const box=$("labChallenge");if(!box)return;
+ const c=LAB_CHALLENGES[LAB_SELF.challenge];
+ if(!c){box.innerHTML='🎯 <b>تحدي:</b> اضغط «تحدي جديد» وهيديِك تمرين تكتب حله بنفسك';return}
+ const solved=LAB_SELF.solved[LAB_SELF.challenge];
+ box.innerHTML=(solved?"✅ <b>اتحلّ:</b> ":"🎯 <b>التحدي:</b> ")+esc(c.t)+(solved?' <span class="labselfbadge">تم</span>':"");
+}
+function labNewChallenge(){
+ let idx=Math.floor(Math.random()*LAB_CHALLENGES.length);
+ if(LAB_CHALLENGES.length>1){let n=0;while(idx===LAB_SELF.challenge&&n<12){idx=Math.floor(Math.random()*LAB_CHALLENGES.length);n++}}
+ LAB_SELF.challenge=idx;
+ labRenderChallenge();
+ labCodySay("تحدي جديد! اكتب حله في المحرر وشغّله — وأنا هفحصه بعد التشغيل 🎯","ask",6000);
+ if(DB.settings.sound)beep(760,.08);
+}
+function labChallengeHint(){
+ const c=LAB_CHALLENGES[LAB_SELF.challenge];
+ if(!c){toast("اضغط 🎲 تحدي جديد الأول");return}
+ labCodySay("💡 "+c.hint,"think",8000);
+ const box=$("labChallenge");
+ if(box&&!box.querySelector(".hintline"))box.insertAdjacentHTML("beforeend",'<div class="muted hintline">💡 '+esc(c.hint).replace(/\n/g,"<br>")+"</div>");
+}
+function labCheckChallenge(){
+ if(!LAB_SELF.on)return;
+ const idx=LAB_SELF.challenge,c=LAB_CHALLENGES[idx];
+ if(!c||LAB_SELF.solved[idx])return;
+ const ta=$("labEditor");if(!ta)return;
+ let ok=false;
+ try{ok=!!c.chk(ta.value,PY.outText||"")}catch(_){ok=false}
+ if(!ok)return;
+ LAB_SELF.solved[idx]=true;
+ labRenderChallenge();
+ toast("✅ تحدي ناجح! برافو 👏");
+ labCodySay("🎉 تحدي ناجح! انت كتبته بنفسك فعلاً — جرّب تحدي جديد 🎲","happy",9000);
+ if(DB.settings.sound)beep(980,.12);
+}
 function labCodySay(text,mood,holdMs){
  const box=$("labMascotLine");if(!box)return;
  const s=String(text==null?"":text);
@@ -2499,7 +2740,8 @@ function renderLab(){
  let fromBook="";
  MISSIONS.forEach((m,mi)=>{m.qs.forEach((q,qi)=>{if(q&&q.code)fromBook+=`<option value="m${mi}_${qi}">${m.icon} ${esc(m.title)} — ${esc(String(q.story||q.q||"كود").slice(0,46))}</option>`})});
  if(!fromBook)fromBook=`<option value="" disabled>مفيش كود جاهز في منهجك</option>`;
- const code=(typeof DB.settings.labCode==="string"&&DB.settings.labCode)?DB.settings.labCode:LAB_DEFAULT;
+ const selfCode=typeof DB.settings.labSelfCode==="string"?DB.settings.labSelfCode:"";
+ const code=LAB_SELF.on?selfCode:((typeof DB.settings.labCode==="string"&&DB.settings.labCode)?DB.settings.labCode:LAB_DEFAULT);
  el.innerHTML=`
 <div class="backrow"><span class="tag">🧪 معمل بايثون</span><span class="muted">محرر كود حقيقي — الكود بيشتغل فعلاً جوّه المتصفح</span><button class="btn secondary small" data-action="home">← الرئيسية</button></div>
 <div class="codyrow" style="margin:0 0 13px"><div class="codyStage" id="labCodyStage" data-mood="ask" data-action="lab-cody-tip" title="اضغط على كودي وهيدّيك نصيحة"><span class="codyHero">${zeroRobotSVG("lab")}</span></div><div class="story codybubble" id="labMascotLine"><span class="who">🤖 كودي:</span> <span id="labCodyText"></span></div></div>
@@ -2508,10 +2750,16 @@ function renderLab(){
   <optgroup label="🚀 أمثلة جاهزة">${basic}</optgroup>
   <optgroup label="📘 كود من دروس منهجك">${fromBook}</optgroup>
  </select>
+ <button class="btn secondary small" id="labSelfBtn" data-action="lab-selftest">🧠 اختبر بنفسك</button>
  <span class="labstatus" id="labStatus">…</span>
 </div>
+<div class="labselfbar" id="labSelfBar" style="display:none">
+ <div class="labchallenge" id="labChallenge"></div>
+ <button class="btn secondary small" data-action="lab-challenge-new">🎲 تحدي جديد</button>
+ <button class="btn secondary small" data-action="lab-challenge-hint">💡 تلميح</button>
+</div>
 <div class="labgrid" style="margin-top:11px">
- <div><div class="muted labcolhead">✍️ المحرر — اكتب بايثون هنا</div><textarea id="labEditor" class="labeditor" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="محرر كود بايثون">${esc(code)}</textarea></div>
+ <div><div class="muted labcolhead">✍️ المحرر — اكتب بايثون هنا</div><div class="labeditwrap"><textarea id="labEditor" class="labeditor" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="محرر كود بايثون" placeholder="${LAB_SELF.on?"اكتب كود بايثون بنفسك… لو وقفت 7 ثواني هجيبلك اقتراح للكلمة اللي عليها الدور 💡":""}">${esc(code)}</textarea><div class="labghost" id="labGhost" aria-hidden="true"></div></div><div class="labpred" id="labPredStatus" aria-live="polite"></div></div>
  <div><div class="muted labcolhead">🖥️ الناتج (stdout)</div><div class="labout" id="labOut" aria-live="polite"></div></div>
 </div>
 <div class="labtools">
@@ -2523,11 +2771,14 @@ function renderLab(){
 <div class="labhint">⌨️ اختصارات: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> تشغيل · <kbd>Tab</kbd> مسافة بادئة · <kbd>Enter</kbd> بيعمل سطر جديد بنفس المسافة · إجابات <code class="inl">input()</code> بتتكتب في مربع بيظهر داخل الناتج. (وقت الكتابة والتفكير في input() مش بيتحسب في المهلة). الحماية: الكود بيوقف تلقائياً بعد <b>4 ثواني</b> أو <b>20000 حرف</b> مخرجات عشان المتصفح ما يتوقفش.</div>`;
  show("lab");
  if(!DB.settings.labSeen){DB.settings.labSeen=true;saveDB()}
+ labRefreshSelfUI();
  const sel=$("labExamples");if(sel)sel.addEventListener("change",()=>labLoadExample(sel.value));
  const ta=$("labEditor");
  if(ta){
-  ta.addEventListener("input",labSaveSoon);
+  ta.addEventListener("input",()=>{labSaveSoon();labKickIdle()});
   ta.addEventListener("keydown",e=>{
+   if(e.key==="Tab"&&LAB_SELF.on&&LAB_SELF.ghost){e.preventDefault();labAcceptGhost();return}
+   if(e.key==="Escape"&&LAB_SELF.ghost){e.preventDefault();labHideGhost();labKickIdle();return}
    if(e.key==="Tab"){e.preventDefault();const s=ta.selectionStart,en=ta.selectionEnd;ta.value=ta.value.slice(0,s)+"    "+ta.value.slice(en);ta.selectionStart=ta.selectionEnd=s+4;labSaveSoon()}
    else if(e.key==="Enter"){
     e.preventDefault();
@@ -2538,7 +2789,13 @@ function renderLab(){
     ta.value=before+"\n"+add+ta.value.slice(ta.selectionEnd);
     const pos=before.length+1+add.length;ta.selectionStart=ta.selectionEnd=pos;labSaveSoon();
    }
+   labKickIdle();
   });
+  ta.addEventListener("click",labKickIdle);
+  ta.addEventListener("keyup",e=>{if(/^(Arrow|Home|End)/.test(e.key))labKickIdle()});
+  ta.addEventListener("scroll",labHideGhost);
+  ta.addEventListener("blur",labHideGhost);
+  if(LAB_SELF.on)labKickIdle();
  }
  const st=$("labStatus");
  if(window.Sk&&typeof Sk.builtinFiles!=="undefined"){if(st)st.textContent="✓ محرك بايثون جاهز";labCodySay("أهلاً في معمل بايثون! اختار مثال أو اكتب كودك واضغط ▶ تشغيل 🧪","ask",6500)}
@@ -2572,6 +2829,10 @@ else if(a==="cody-tip"){codyPeek(TIPS[Math.floor(Math.random()*TIPS.length)]);be
  const cs=$("codyStage");if(cs){cs.classList.remove("cheer");void cs.offsetWidth;cs.classList.add("cheer");setTimeout(()=>cs.classList.remove("cheer"),1300)}setBuddyMood("happy",1500)}
 else if(a==="glossary"){renderGlossary()}
 else if(a==="lab"){renderLab()}
+else if(a==="lab-selftest"){labToggleSelf()}
+else if(a==="lab-selftest-home"){renderLab();if($("labEditor")&&!LAB_SELF.on)labToggleSelf()}
+else if(a==="lab-challenge-new"){labNewChallenge()}
+else if(a==="lab-challenge-hint"){labChallengeHint()}
 else if(a==="lab-run"){labRun()}
 else if(a==="lab-stop"){labStop()}
 else if(a==="lab-clear"){labClear()}
