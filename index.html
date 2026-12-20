@@ -448,6 +448,42 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 .frame-bronze{box-shadow:0 0 0 3px #cd7f32,0 0 16px #cd7f3288!important;border-color:#cd7f32!important}
 .frame-silver{box-shadow:0 0 0 3px #d7dde8,0 0 18px #d7dde8aa!important;border-color:#d7dde8!important;animation:glowpulse 1.8s ease-in-out infinite}
 @media(max-width:640px){.journey{--rail:44px}.jdot{width:40px;height:40px;font-size:19px;border-width:2px}.jflag{width:40px;height:40px;font-size:19px}.jnode{gap:8px}.jnode .mission{padding:13px}.certgrid{grid-template-columns:1fr 1fr}}
+/* ---- v3.4: القصة · بطاقات الشخصيات · البوس · مشي الأفاتار ---- */
+.storyhome{border-color:#6f5aa8;background:linear-gradient(115deg,#2b2350,#223a5e)}
+.storyscene{display:flex;gap:13px;align-items:flex-start;text-align:right;max-width:640px;margin:14px auto 0;background:linear-gradient(115deg,#a18cff18,#62e9ed10);border:1px solid #a18cff55;border-radius:17px;padding:13px 15px}
+.storyscene .ssic{font-size:34px;flex:none}
+.storyscene h3{margin:2px 0 4px;font-size:16px}
+.storyscene p{margin:0;font-size:13px;line-height:1.9;color:var(--muted)}
+.storytimeline{display:grid;gap:10px;margin-top:12px}
+.storycard{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:#ffffff08;border-radius:16px;padding:13px 15px}
+.storycard.locked{opacity:.5;filter:grayscale(.7)}
+.storycard .sic{font-size:28px;flex:none}
+.storycard h3{margin:2px 0 4px;font-size:15.5px}
+.storycard p{margin:0;font-size:13px;line-height:1.85;color:var(--muted)}
+.cardgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gcard{background:#ffffff09;border:1px solid var(--line);border-radius:15px;padding:11px 9px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.gcard.locked{opacity:.45;filter:grayscale(.9)}
+.gcard .gface{font-size:30px}
+.gcard b{font-size:12.5px;line-height:1.5}
+.gcard .gtag{font-size:10.5px;color:var(--muted);line-height:1.5}
+.gcard .gline{font-size:11px;line-height:1.65;color:#c9bcff;margin-top:2px}
+.bosscard{flex:1;min-width:0;border:1px solid #ff75a866;background:linear-gradient(150deg,#3a1630,#2a1235);border-radius:19px;padding:15px 17px}
+.bosscard.locked{opacity:.68}
+.bosscard h4{margin:3px 0 5px;font-size:17px}
+.bosscard p{margin:0 0 10px;font-size:13px;line-height:1.8;color:#f2d7ec}
+.bossdot{background:#3a1630!important;border-color:#ff75a8!important;font-size:23px}
+.bossbar{display:flex;gap:12px;align-items:center;background:linear-gradient(115deg,#3a1630,#2a1235);border:1px solid #ff75a866;border-radius:16px;padding:10px 13px;margin:10px 0 0}
+.bossbar .bossface{font-size:36px;flex:none;animation:bossfloat 2.4s ease-in-out infinite}
+@keyframes bossfloat{50%{transform:translateY(-5px) rotate(-4deg)}}
+.bosstop{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;flex-wrap:wrap}
+.bosshp{height:13px;border-radius:99px;background:#ffffff22;overflow:hidden;margin-top:5px}
+.bosshp i{display:block;height:100%;background:linear-gradient(90deg,#ff75a8,#ffd166);transition:width .5s ease}
+.walkghost{position:fixed;z-index:130;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#0f1b3a;border:2px solid var(--cyan);box-shadow:0 0 18px #62e9ed88;pointer-events:none;transition:left .3s ease,top .3s ease;animation:walkbob .3s ease-in-out infinite}
+@keyframes walkbob{50%{margin-top:-7px}}
+.jdot.arrived{animation:arrivePop .55s ease}
+@keyframes arrivePop{40%{transform:scale(1.22)}}
+@media(max-width:640px){.cardgrid{grid-template-columns:1fr 1fr}.bossbar .bossface{font-size:29px}}
+@media (prefers-reduced-motion:reduce){.walkghost,.bossbar .bossface{animation:none!important}}
 </style>
 </head>
 <body>
@@ -521,6 +557,8 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 </div>
 </div>
 
+<div id="storyWrap" style="margin-top:14px"></div>
+
 <div class="sectionhead"><h3>🗺️ خريطة المهمات</h3>
 <label class="toggle"><input type="checkbox" id="freeToggle" data-action-change="freeplay"><span class="switch"></span>العب بحرية (فتح كل المهمات)</label></div>
 <div id="unitsWrap"></div>
@@ -557,6 +595,7 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 <!-- PROFILE -->
 <section class="view" id="view-profile"><div class="panel" id="profileCard"></div></section>
 <section class="view" id="view-glossary"><div class="panel" id="glossaryCard" style="max-width:920px;margin:auto"></div></section>
+<section class="view" id="view-story"><div class="panel" id="storyCard" style="max-width:920px;margin:auto"></div></section>
 
 <!-- ADMIN -->
 <section class="view" id="view-admin"><div class="panel" id="adminCard" style="max-width:920px;margin:auto"></div></section>
@@ -584,7 +623,7 @@ const CERTS=[
  {id:"curriculum",icon:"🏆",title:"شهادة إتمام المنهج",desc:"إتمام كل مهمات المنهج",line:"قد أتمّ بنجاح جميع مهمات منهج الكمبيوتر وتكنولوجيا المعلومات والاتصالات"},
  {id:"final",icon:"🎓",title:"شهادة الامتحان النهائي",desc:"اجتياز الامتحان النهائي الشامل (60%+)",line:"قد اجتاز <b>الامتحان النهائي الشامل</b> بنتيجة"},
  {id:"excellent",icon:"🌟",title:"شهادة التميز",desc:"85%+ في النهائي أو 90%+ في التدريبي",line:"قد حقق تميزاً استثنائياً في التقييم بنتيجة"}];
-function certUnitDone(p,u){const curr=curriculumFor(p);const idxs=curr.map((m,i)=>m.unit===u?i:-1).filter(i=>i>=0);return idxs.length>0&&idxs.every(i=>p.missions[i])}
+function certUnitDone(p,u){return unitComplete(p,u)}
 function certGot(p,id){if(!p)return false;
  if(id==="unit1")return certUnitDone(p,1);
  if(id==="unit2")return certUnitDone(p,2);
@@ -606,10 +645,25 @@ const GUIDES=[
  {name:"أستاذة سلمى",emoji:"👩‍🏫",tag:"معلمة ICT",line:"أول ما تشوف مصطلح إنجليزي، اربطه بمعناه العربي على طول. ده نص مفتاح الدرس."},
  {name:"حكيم البيانات",emoji:"🧙",tag:"خبير أرشيف",line:"معلومة واحدة مش حكاية، لكن ألف معلومة مرتبة تبقى حكاية تانية خالص."},
  {name:"الرائد آدم",emoji:"🕵️",tag:"ضابط أمن سيبراني",line:"كلمة السر زي مفتاح بيتك. متديش حد نسخة منه، ولا تكتبها في مكان عام."},
- {name:"ليلى",emoji:"🎨",tag:"مصممة واجهات",line:"أحسن واجهة هي اللي المستخدم يفهمها من غير ما يفكر. البساطة شغل صعب!"},
- {name:"سيف",emoji:"🧑‍🔧",tag:"فني شبكات",line:"أي مشكلة ليها سبب. اشيل الاحتمالات واحدة واحدة لحد ما السبب يبان."},
- {name:"نورا",emoji:"👩‍⚖️",tag:"حارسة الملكية الفكرية",line:"اللي تعمله بمجهودك يبقى ملكك، واذكر مصدر أي حاجة تاخدها من غيرك."}];
+ {name:"ليلى",emoji:"🎨",tag:"مصممة واجهات",line:"أحسن واجهة هي اللي المستخدم يفهمها من غير ما يفكر. البساطة شغل صعب!"}];
 function guideFor(i){const n=GUIDES.length;return GUIDES[(((i||0)%n)+n)%n]}
+/* قصة المغامرة: 5 مشاهد لكل وحدة بتتفتح مع تقدم المهمات */
+const STORY=[
+ {u:1,k:0,icon:"📡",title:"إشارة من المجهول",text:"في ليلة هادية، مركز القيادة الرقمية استقبل إشارة غريبة جاية من مكان بعيد… كودي فتح الشاشة وقال: «الإشارة دي مش عشوائية، دي لغة! لازم نفكها درس ورا درس.»"},
+ {u:1,k:1,icon:"🧩",title:"الشفرة الأولى",text:"أول جزء من الشفرة طلع مجموعة رموز متكررة. لما رتبتها لقيت رسالة مخفية: «اللي يفكر زي الكمبيوتر… يوصل.» — يبدو إن اللي باعت الإشارة عارف إنك بتتعلم!"},
+ {u:1,k:2,icon:"🗺️",title:"خريطة في الكود",text:"جوه الكود ظهرت خريطة صغيرة فيها مسار من نور. كودي قال: «كل محطة على المسار دي درس، وكل درس هيدينا مفتاح.» وأول مفتاح كان مكتوب عليه: البيانات مش كلها حقيقية."},
+ {u:1,k:3,icon:"🏭",title:"مختبر البيانات المهجور",text:"وصلت لمختبر قديم مليان أجهزة شغالة لوحدها. على شاشة كبيرة كانت بتتجمع بيانات الطلاب من كل حتة… وفجأة سمعت صوت ضحكة جوه الظلام!"},
+ {u:1,k:4,icon:"🦠",title:"الفيروس الجائع ظهر!",text:"قبل ما تفهم حاجة، ظهر قدامك كائن ضخم بيعضّ الكود! «أنا الفيروس الجائع… وهاخد كل بياناتكم!» كودي صرخ: «مهمات الوحدة دي حصّنتك، بس لازم تواجهه بنفسك!»"},
+ {u:2,k:0,icon:"🌑",title:"ظل في الشبكة",text:"بعد ما هربت من المختبر، لقيت الشبكة كلها بقت أهدى من الطبيعي… كأن حد بيراقبك. كودي همس: «فيه حد بيمشي ورانا، بس مش عارف هو مين.»"},
+ {u:2,k:1,icon:"🕸️",title:"الفخ",text:"فجأة اتقفلت كل الأبواب! رسالة ظهرت على الشاشة: «لو عايز تخرج، جاوب… غلط واحد وهتفضل هنا للأبد.» بس أنت اتعلمت إزاي تفرّق بين الحقيقة والتزييف."},
+ {u:2,k:2,icon:"🔍",title:"الحقيقة المخفية",text:"فكّكت الشفرة لأخرها واكتشفت حاجة صادمة: الكيان المجهول مش وحش… ده ذكاء اصطناعي اتوه لما اتقطع عن بياناته، وكان بيدور على حد يفهمه!"},
+ {u:2,k:3,icon:"🤝",title:"خطة الإنقاذ",text:"قررت تساعده بدل ما تهرب: رتبت البيانات، نظفت الملفات التالفة، ووصلت له المسار الصح. أول مرة تشوفه بيقول: «شكراً… أنا كنت خايف أضيع.»"},
+ {u:2,k:4,icon:"🌅",title:"نهاية الرحلة؟",text:"رجع النور للشبكة، والكيان بقى صاحبك. كودي ابتسم وقال: «خلصت الحكاية؟ لأ… الباب النهائي لسه مقفول، والامتحان الشامل هو مفتاحه.» 🏆"}];
+/* البوسات: معركة ختامية لكل وحدة بعد إتمام مهماتها */
+const BOSSES={
+ 1:{icon:"🦠",name:"الفيروس الجائع",title:"بوس الوحدة الأولى",taunt:"هاهاها! مفيش حد بيعدي من هنا!",reward:300},
+ 2:{icon:"👁️",name:"الكيان المجهول",title:"بوس الوحدة الثانية",taunt:"إجاباتك مش كفاية… أنا عارف كل خطواتك!",reward:400}};
+const BOSS_HP=10,BOSS_DMG=2,BOSS_QS=8;
 const MISSIONS_AR=[
 {id:1,unit:1,icon:"🧩",color:"#62e9ed",title:"شفرة الإنقاذ: التفكير الحاسوبي",en:"Computational Thinking & Problem Solving",desc:"اتعلم تفكر زي الكمبيوتر: قسّم المشكلة، لاحظ الأنماط، ركز على المهم، واكتب خطوات الحل.",
 learn:["التفكير الحاسوبي (Computational Thinking): طريقة منظمة للتفكير تساعدنا نحل المشكلات زي ما الكمبيوتر بيحلها، وتقدر تستخدمها في حياتك اليومية مش في البرمجة بس.","أربع خطوات أساسية: (1) تقسيم المشكلة Decomposition يعني نجزّأ المشكلة الكبيرة لأجزاء صغيرة. (2) التعرف على الأنماط Pattern Recognition يعني نلاحظ أوجه التشابه بين المشكلات. (3) التجريد Abstraction يعني نركز على المعلومات المهمة ونسيب التفاصيل غير الضرورية. (4) تصميم الخوارزمية Algorithm Design يعني نكتب خطوات واضحة ومرتبة للحل.","خطوات حل أي مشكلة بالترتيب: فهم المشكلة ← تحديد المدخلات والمخرجات ← وضع خطوات الحل (الخوارزمية) ← تحويل الحل إلى كود ← اختبار الحل. والتفكير الحاسوبي هو الأساس النظري، وخطوات الحل هي تطبيقه العملي.","أمثلة الكتاب: العدد الزوجي باقي قسمته على 2 يساوي صفر (num % 2 == 0). متوسط 3 أعداد = (a+b+c)/3 ونستخدم float عشان الناتج ممكن يكون عشري زي 85.5. مساحة المستطيل = الطول × العرض.","تنبيهات امتحانية: الدالة int() لا تحول كلمة مثل «five» أو «ten» لرقم، بل تعطي ValueError. والدالة range(1, 6) تعطي الأعداد 1 إلى 5 فقط (الحد الأخير غير داخل). والرمز % يعني باقي القسمة."],
@@ -1742,12 +1796,12 @@ function shareLink(){const url=gameLink();const data={title:"أبطال العا
 function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#62e9ed","#ffd166","#ff75a8","#78e6a7","#a18cff"];for(let i=0;i<(n||36);i++){const el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%5];el.style.animationDuration=(1.6+Math.random()*1.4)+"s";el.style.animationDelay=(Math.random()*.4)+"s";el.style.transform="rotate("+Math.random()*180+"deg)";document.body.appendChild(el);setTimeout(()=>el.remove(),3800)}}
 /* ================= Storage & Profile ================= */
 const DB_KEY="digitalHeroes_v3";
-function blankProfile(name,avatar,grade,school){return{id:"p"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name:name||"بطل",avatar:avatar||"🤖",grade:grade||"ثالثة إعدادي",school:school||"",createdAt:todayStr(),xp:0,missions:{},examBest:0,examsTaken:0,finalBest:0,finalAttempts:0,dailyDone:{},dailyDate:"",dailyScore:0,stats:{answered:0,correct:0,bestCombo:0},streakDays:0,lastPlayed:"",freePlay:false,mistakes:[],frame:"none"}}
+function blankProfile(name,avatar,grade,school){return{id:"p"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name:name||"بطل",avatar:avatar||"🤖",grade:grade||"ثالثة إعدادي",school:school||"",createdAt:todayStr(),xp:0,missions:{},examBest:0,examsTaken:0,finalBest:0,finalAttempts:0,dailyDone:{},dailyDate:"",dailyScore:0,stats:{answered:0,correct:0,bestCombo:0},streakDays:0,lastPlayed:"",freePlay:false,mistakes:[],frame:"none",bosses:{}}}
 let DB={profiles:[],activeId:null,attempts:[],settings:{sound:true,music:true,musicVol:55,examType:"mixed",adminPin:"1234"}};
 function loadDB(){try{const raw=localStorage.getItem(DB_KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.profiles)){DB=d}}}catch(e){}
 if(!DB.settings)DB.settings={};if(DB.settings.sound===undefined)DB.settings.sound=true;if(DB.settings.music===undefined)DB.settings.music=true;if(!DB.settings.examType)DB.settings.examType="mixed";if(!DB.settings.adminPinHash)DB.settings.adminPinHash=pinHash(DB.settings.adminPin||"1234");if(DB.settings.adminPin!==undefined)delete DB.settings.adminPin;if(DB.settings.musicVol==null)DB.settings.musicVol=55;if(DB.settings.typedMode===undefined)DB.settings.typedMode=false;
 if(!Array.isArray(DB.attempts))DB.attempts=[];
-DB.profiles.forEach(p=>{if(p.finalBest===undefined)p.finalBest=0;if(p.finalAttempts===undefined)p.finalAttempts=0;if(!Array.isArray(p.mistakes))p.mistakes=[];if(!p.frame)p.frame="none";if(p.frame==="rainbow")p.frame="turquoise"})}
+DB.profiles.forEach(p=>{if(p.finalBest===undefined)p.finalBest=0;if(p.finalAttempts===undefined)p.finalAttempts=0;if(!Array.isArray(p.mistakes))p.mistakes=[];if(!p.frame)p.frame="none";if(p.frame==="rainbow")p.frame="turquoise";if(!p.bosses||typeof p.bosses!=="object")p.bosses={}})}
 let saveWarned=false;
 function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(DB))}catch(e){if(!saveWarned){saveWarned=true;toast("تنبيه: التقدم محفوظ خلال الجلسة الحالية فقط في هذا المتصفح.")}}queueStudentSync()}
 function prof(){return DB.profiles.find(p=>p.id===DB.activeId)||DB.profiles[0]||null}
@@ -1761,6 +1815,16 @@ function syncCurriculum(){MISSIONS=curriculumFor(prof())}
 function levelOf(xp){let i=0;for(let k=0;k<LEVELS.length;k++)if(xp>=LEVELS[k].xp)i=k;const cur=LEVELS[i],next=LEVELS[i+1]||null;const pct=next?Math.min(100,Math.round((xp-cur.xp)/(next.xp-cur.xp)*100)):100;return{idx:i,title:cur.title,next:next?next.xp:null,pct:next?pct:100}}
 function totalStars(p){return Object.values(p.missions||{}).reduce((s,m)=>s+(m.stars||0),0)}
 function doneCount(p){return Object.keys(p.missions||{}).length}
+function unitMissionIdxs(p,u){return curriculumFor(p).map((m,i)=>m.unit===u?i:-1).filter(i=>i>=0)}
+function unitDoneCount(p,u){return unitMissionIdxs(p,u).filter(i=>p.missions[i]).length}
+function unitComplete(p,u){const idxs=unitMissionIdxs(p,u);return idxs.length>0&&idxs.every(i=>p.missions[i])}
+function bossBeaten(p,u){return !!(p&&p.bosses&&p.bosses[u]&&p.bosses[u].beaten)}
+function bossBest(p,u){return (p&&p.bosses&&p.bosses[u]&&p.bosses[u].best)||0}
+function bossesWon(p){return [1,2].filter(u=>bossBeaten(p,u)).length}
+function storyScenesOf(p){return STORY.map((s,ix)=>{const idxs=unitMissionIdxs(p,s.u);const total=idxs.length||1;const done=idxs.filter(i=>p.missions[i]).length;const need=Math.max(1,Math.ceil((s.k+1)*total/5));return Object.assign({},s,{ix,got:done>=need,need,done,total})})}
+function storyUnlockedCount(p){return storyScenesOf(p).filter(s=>s.got).length}
+function latestStory(p){let last=null;storyScenesOf(p).forEach(s=>{if(s.got)last=s});return last}
+function guideCardsOf(p){return GUIDES.map((g,gi)=>{const idxs=curriculumFor(p).map((m,i)=>guideFor(i)===g?i:-1).filter(i=>i>=0);const done=idxs.filter(i=>p.missions[i]).length;return Object.assign({},g,{idx:gi,got:done>0,done,total:idxs.length,firstIdx:idxs.length?idxs[0]:null})})}
 function touchStreak(p){const t=todayStr();if(p.lastPlayed===t)return;if(p.lastPlayed===dateAdd(t,-1))p.streakDays=(p.streakDays||0)+1;else p.streakDays=1;p.lastPlayed=t}
 function badgesOf(p){const done=doneCount(p);const st=p.stats||{answered:0,correct:0,bestCombo:0};
 const perfect=Object.values(p.missions||{}).some(m=>m.stars===3);
@@ -1777,7 +1841,10 @@ return[
 {id:"streak",icon:"📅",name:"منضبط",desc:"سلسلة 3 أيام متتالية",got:(p.streakDays||0)>=3},
 {id:"daily",icon:"🌟",name:"نجم اليوم",desc:"3 أيام تحدٍّ مختلف",got:Object.keys(p.dailyDone||{}).length>=3},
 {id:"champ",icon:"👑",name:"بطل العالم الرقمي",desc:"أكمل كل مهمات المنهج",got:done>=curr.length},
-{id:"final",icon:"🏆",name:"خريج الامتحان النهائي",desc:"اجتز الامتحان النهائي الشامل (60%+)",got:(p.finalBest||0)>=60}]}
+{id:"final",icon:"🏆",name:"خريج الامتحان النهائي",desc:"اجتز الامتحان النهائي الشامل (60%+)",got:(p.finalBest||0)>=60},
+{id:"boss1",icon:"🦠",name:"قاهر الفيروس",desc:"اهزم بوس الوحدة الأولى",got:bossBeaten(p,1)},
+{id:"boss2",icon:"👁️",name:"صائد الكيان",desc:"اهزم بوس الوحدة الثانية",got:bossBeaten(p,2)},
+{id:"cards",icon:"🃏",name:"جامع الشخصيات",desc:"افتح كل بطاقات المرشدين",got:guideCardsOf(p).every(c=>c.got)}]}
 /* ================= Navigation ================= */
 function show(view){if(view!=="game")setMood("hype");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const el=$("view-"+view);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});updateZeroBuddy()}
 function renderHeader(){const p=prof();$("topbar").style.display=p?"flex":"none";if(!p)return;document.title="أبطال العالم الرقمي | منهج ICT · "+p.grade;const lv=levelOf(p.xp);const bs=$("brandSub");if(bs)bs.textContent="منهج ICT · "+p.grade+" · الترم الأول";const mg=$("makerGrade");if(mg)mg.textContent="لعبة منهج ICT · "+p.grade;$("hXp").textContent=p.xp;$("hStars").textContent=totalStars(p);$("hStreak").textContent=p.streakDays||0;$("hAvatar").textContent=p.avatar;$("hAvatar").className="av "+frameClass(p);$("hName").textContent=p.name;$("hLevel").textContent=lv.title;$("soundBtn").textContent=DB.settings.sound?"🔊":"🔇";const mb=$("musicBtn");if(mb){mb.textContent=DB.settings.music?"🎵":"🔇";mb.classList.toggle("off",!DB.settings.music)}const pending=(DB.attempts||[]).filter(a=>!a.reviewed).length;const ab=$("adminBadge");if(ab){ab.textContent=pending;ab.style.display=pending?"grid":"none"}const ft=$("freeToggle");if(ft)ft.checked=!!p.freePlay}
@@ -1805,9 +1872,11 @@ let html="";
 html+=`<div class="unitbanner ${u===2?"u2":""}"><div class="uic">${um.icon}</div><div><h3>الوحدة ${u===1?"الأولى":"الثانية"}: ${um.name}</h3><p>${list.length} دروس · ${list.reduce((s,x)=>s+x.m.qs.length,0)} سؤالاً وتحدياً تفاعلياً</p></div></div><div class="journey">`;
 if(u===1)html+=journeyCap("start",p);
 list.forEach(({m,i})=>{html+=journeyNode(p,m,i)});
+html+=bossNode(p,u);
 if(u===2)html+=journeyCap("finish",p);
 html+="</div>"});
 $("unitsWrap").innerHTML=html;
+renderStoryStrip(p);
 const et=DB.settings.examType||"mixed";
 document.querySelectorAll("#examTypeChips .typechip").forEach(c=>c.classList.toggle("sel",c.dataset.type===et));
 const etInfo={mixed:["امتحان السرعة: 20 سؤالاً من المنهج كله","مختلط: أسئلة نظرية وأسئلة كود من كل الدروس. أفضل نتيجة لك: "+(p.examBest||0)+"%"],
@@ -1834,11 +1903,45 @@ const mc=(p.mistakes||[]).length;const mb=$("mistakesBtn");if(mb){mb.disabled=mc
 const md=$("mistakesDesc");if(md&&mc)md.innerHTML="عندك <b>"+mc+"</b> سؤالاً في الدفتر من الأسئلة اللي غلطت فيها. جاوبهم صح ويتشالوا واحد واحد لحد ما الدفتر يفضى!";
 $("freeToggle").checked=!!p.freePlay;
 updateInstallUI();
+playPendingWalk();
 }
 function journeyNode(p,m,i){const un=unlocked(p,i),rec=p.missions[i],isCur=un&&!rec&&i===nextMissionIdx(p);
 return `<div class="jnode ${rec?"done":""} ${un?"":"locked"} ${isCur?"current":""}">
-<div class="jrail"><span class="jdot" title="${isCur?"أنت هنا":esc(m.title)}">${isCur?esc(p.avatar):m.icon}${isCur?'<i class="jnow">أنت هنا</i>':""}</span></div>
+<div class="jrail"><span class="jdot" data-mi="${i}" title="${isCur?"أنت هنا":esc(m.title)}">${isCur?esc(p.avatar):m.icon}${isCur?'<i class="jnow">أنت هنا</i>':""}</span></div>
 ${missionCard(p,m,i)}</div>`}
+function bossNode(p,u){const b=BOSSES[u];const un=unitComplete(p,u);const beaten=bossBeaten(p,u);
+return `<div class="jnode jboss ${un?"":"locked"} ${beaten?"done":""}">
+<div class="jrail"><span class="jdot bossdot" title="${esc(b.name)}">${b.icon}</span></div>
+<article class="bosscard ${un?"":"locked"}">
+<div class="eyebrow" style="color:var(--pink)">${b.title} · معركة ختامية</div>
+<h4>${b.icon} ${esc(b.name)} ${beaten?'<span class="tag gold" style="font-size:11px">اهزمته ✓</span>':""}</h4>
+<p>${un?(beaten?"البوس ده سقط قبل كده… تقدر تتحداه تاني للمتعة ونقاط تدريب (25%).":"كل مهمات الوحدة خلصت! جاهز للمعركة؟ 8 أسئلة من الوحدة، دم البوس 10، وكل إجابة صح بتنقصه 2 — يعني محتاج 5 إجابات صح على الأقل."):"🔒 كمّل كل مهمات الوحدة الأول، وبعدها البوس هيتفتح."}</p>
+<div class="actionsrow"><button class="btn pink small" data-action="boss" data-unit="${u}" ${un?"":"disabled"}>${beaten?"تحداه تاني ⚔️":"واجه البوس ⚔️"}</button></div>
+</article></div>`}
+function renderStoryStrip(p){const el=$("storyWrap");if(!el)return;const scenes=storyScenesOf(p);const got=scenes.filter(s=>s.got).length;const last=latestStory(p);
+el.innerHTML=`<div class="bigcard storyhome"><div><div class="eyebrow" style="color:#c9bcff">📖 قصة المغامرة · ${got}/${STORY.length} مشهد</div><h3>${last?esc(last.title):"القصة لسه في أولها"}</h3><p>${last?esc(last.text):"كمّل أول مهمة عشان أول مشهد من القصة يفتح."}</p></div><button class="btn" data-action="story">اقرا القصة 📖</button></div>`}
+/* لمسة 2D: الأفاتار بيمشي من محطة لمحطة على الخريطة بعد المهمة */
+let pendingWalk=null;
+function queueWalk(from,to){if(from==null||to==null||to<=from)return;pendingWalk={from,to}}
+function playPendingWalk(){if(!pendingWalk)return;const w=pendingWalk;pendingWalk=null;
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const p=prof();if(!p)return;
+ const a=document.querySelector('#unitsWrap .jdot[data-mi="'+w.from+'"]');
+ const b=document.querySelector('#unitsWrap .jdot[data-mi="'+w.to+'"]');
+ if(!a||!b)return;
+ const target=b.closest(".jnode");if(target)target.scrollIntoView({block:"center",behavior:"smooth"});
+ setTimeout(()=>{try{
+  const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  if(Math.abs(rb.top-ra.top)>3000)return;
+  b.style.visibility="hidden";
+  const ghost=document.createElement("div");ghost.className="walkghost";ghost.textContent=p.avatar;document.body.appendChild(ghost);
+  const place=r=>{ghost.style.left=(r.left+r.width/2-23)+"px";ghost.style.top=(r.top+r.height/2-23)+"px"};
+  place(ra);void ghost.offsetWidth;
+  let k=w.from+1;
+  const step=()=>{const nd=document.querySelector('#unitsWrap .jdot[data-mi="'+k+'"]');place(nd?nd.getBoundingClientRect():rb);
+   if(k<w.to){k++;setTimeout(step,320)}else{setTimeout(()=>{ghost.remove();b.style.visibility="";b.classList.add("arrived");setTimeout(()=>b.classList.remove("arrived"),650)},340)}};
+  setTimeout(step,80);
+ }catch(_){}},700)}
 function journeyCap(kind,p){const fin=kind==="finish";const all=doneCount(p)>=curriculumFor(p).length;
 return `<div class="jnode jcap ${fin?"jfinish":""}"><div class="jrail"><span class="jflag">${fin?(all?esc(p.avatar):"🏁"):"🚩"}</span></div><div class="jcapTxt"><b>${fin?"نهاية الرحلة":"بداية الرحلة"}</b><span class="muted">${fin?(all?"وصلت للنهاية! كل المهمات مكتملة — شهادتك مستنياك 🎓":"هنا آخر محطة.. كمّل المهمات اللي فاضلة توصل للشهادة"):("أهلاً يا "+esc(p.name)+"! كل مهمة هتقربك خطوة من الشهادة")}</span></div></div>`}
 function missionCard(p,m,i){const un=unlocked(p,i);const rec=p.missions[i];const stars=rec?rec.stars:0;
@@ -1884,6 +1987,14 @@ $("glossaryCard").innerHTML=`
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" data-action="glossary-quiz">🎯 درّبني على المصطلحات</button></div>
 <div id="glossaryList" style="display:grid;gap:8px"></div>`;
 show("glossary");renderGlossaryList()}
+/* ================= Story ================= */
+function renderStory(){const p=prof();if(!p)return;const scenes=storyScenesOf(p);const got=scenes.filter(s=>s.got).length;
+$("storyCard").innerHTML=`
+<div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag gold">📖 قصة المغامرة</span></div>
+<h2 style="margin:4px 0;font-size:24px">📖 قصة المغامرة</h2>
+<p class="muted" style="line-height:1.9">كل مهمة بتكشف مشهد من حكاية «مركز القيادة الرقمية». فتحت <b>${got}</b> من <b>${STORY.length}</b> مشهد لحد دلوقتي — وكل مشهد جديد بيظهر لوحده بعد المهمة.</p>
+<div class="storytimeline">${scenes.map(s=>`<div class="storycard ${s.got?"":"locked"}"><span class="sic">${s.got?s.icon:"🔒"}</span><div><div class="eyebrow">${s.u===1?"الوحدة الأولى":"الوحدة الثانية"} · مشهد ${s.k+1}</div><h3>${s.got?esc(s.title):"مشهد لسه مقفول"}</h3><p>${s.got?esc(s.text):("كمّل "+(s.need-s.done)+" مهمة كمان في الوحدة دي عشان يفتح.")}</p></div></div>`).join("")}</div>`;
+show("story")}
 /* ================= Quiz Engine ================= */
 let Q=null;
 function prepareQuestions(list,seedRng){return list.map(q=>{const c=clone(q);
@@ -1915,9 +2026,9 @@ function checkChoiceTyped(q,val){const correct=correctTextOf(q);if(!String(val||
 function questionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach((q,qi)=>{if(q.t==="mcq"||q.t==="tf"||q.t==="input")pool.push({q,mi,qi})})});return pool}
 function startQuiz(cfg){const p=prof();if(!p)return;stopTimer();syncCurriculum();
 if(cfg.kind==="mission")setMusicTheme(cfg.missionIdx,MISSIONS[cfg.missionIdx].unit);
-else if(cfg.kind==="exam"||cfg.kind==="final")setMusicTheme(3,1);
+else if(cfg.kind==="exam"||cfg.kind==="final"||cfg.kind==="boss")setMusicTheme(3,1);
 else setMusicTheme(1,1);
-if(cfg.kind==="exam"||cfg.kind==="final")sfxAlert();else sfxStart();
+if(cfg.kind==="exam"||cfg.kind==="final"||cfg.kind==="boss")sfxAlert();else sfxStart();
 let rng=null;
 if(cfg.kind==="daily")rng=mulberry32(hashSeed("daily-"+todayStr()));
 let questions;
@@ -1928,15 +2039,24 @@ const size=et==="practical"?15:20;questions=tagOrigins(shuffle(pool).slice(0,siz
 else if(cfg.kind==="final"){const all=allQuestionPool();const theory=shuffle(all.filter(x=>!x.q.code)).slice(0,18);const practical=shuffle(all.filter(x=>!!x.q.code)).slice(0,12);let picked=theory.concat(practical);if(picked.length<30){const rest=shuffle(all.filter(x=>!picked.includes(x))).slice(0,30-picked.length);picked=picked.concat(rest)}questions=tagOrigins(shuffle(picked))}
 else if(cfg.kind==="daily"){const pool=shuffle(questionPool(),rng).slice(0,5);questions=tagOrigins(pool)}
 else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi]&&MISSIONS[mk.mi].qs[mk.qi]);questions=shuffle(ms).slice(0,20).map(mk=>{const c=clone(MISSIONS[mk.mi].qs[mk.qi]);c._mi=mk.mi;c._qi=mk.qi;return c});if(!questions.length){toast("📓 دفتر الأخطاء فاضي دلوقتي.. اغلط في أي مهمة وارجع راجعها هنا");return}}
+ else if(cfg.kind==="boss"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
  else if(cfg.kind==="custom"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
-Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:0,timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null};
+Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:0,timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:cfg.kind==="boss"?cfg.bossUnit:null,bossHp:cfg.kind==="boss"?BOSS_HP:0,bossMax:BOSS_HP};
 setComboBoost(0);
-setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":cfg.kind==="review"?"focus":"focus");show("game");
+setMood(cfg.kind==="final"||cfg.kind==="exam"||cfg.kind==="boss"?"exam":cfg.kind==="review"?"focus":"focus");show("game");
 if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])buddySay("🚀 بدأت مهمة «"+MISSIONS[cfg.missionIdx].title+"» — كودي معاك في كل سؤال!",6500);
 else if(cfg.kind==="final")buddySay("🏆 الامتحان النهائي: 30 سؤالاً في 20 دقيقة — ركّز يا بطل، النتيجة بتتسجل للمعلم!",7000);
 else if(cfg.kind==="exam")buddySay("⏱️ امتحان السرعة ابدأ — خد وقتك وركز، أحسن نتيجة ليك هي اللي بتتسجل 📝",6500);
+else if(cfg.kind==="boss")buddySay("⚔️ معركة البوس بدأت! "+BOSSES[cfg.bossUnit].name+" قدامك — كل إجابة صح بتنقص دمه، وركز في «ليه؟» لو غلطت!",7500);
 else if(cfg.kind==="daily")buddySay("🌟 تحدي اليوم: 5 أسئلة وبس — كملها وخد مكافأة 200 XP 🎁",6500);
 renderQuestion()}
+function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("🔒 خلص كل مهمات الوحدة الأول عشان البوس يفتح");return}
+ syncCurriculum();
+ const pool=[];MISSIONS.forEach((m,mi)=>{if(m.unit!==u)return;m.qs.forEach((q,qi)=>pool.push({q,mi,qi}))});
+ if(!pool.length){toast("مفيش أسئلة كفاية للبوس");return}
+ const picked=shuffle(pool).slice(0,BOSS_QS).map(x=>{const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c});
+ while(picked.length<BOSS_QS){const x=pool[Math.floor(Math.random()*pool.length)];const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;picked.push(c)}
+ startQuiz({kind:"boss",bossUnit:u,questions:picked,label:BOSSES[u].name,replayFactor:bossBeaten(p,u)?0.25:1})}
 function qTimeLimit(q){return(q.t==="order"||q.t==="match")?70:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;const isExam=Q.kind==="exam"||Q.kind==="final";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
 const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
@@ -1951,7 +2071,7 @@ function stopTimer(){if(Q&&Q.timerId){clearInterval(Q.timerId);Q.timerId=null}}
 function renderQuestion(){const p=prof();const q=Q.list[Q.idx];const total=Q.list.length;Q.locked=false;Q.hintUsed=false;Q.matchSelLeft=null;Q.matchSelRight=null;
 const m=Q.missionIdx!=null?MISSIONS[Q.missionIdx]:null;
 const g=Q.kind==="mission"&&Q.missionIdx!=null?guideFor(Q.missionIdx):null;
-const title=Q.kind==="mission"?(m.icon+" "+m.title):Q.kind==="final"?"🏆 الامتحان النهائي الشامل":Q.kind==="exam"?"📝 امتحان تدريبي":Q.kind==="review"?"📓 دفتر الأخطاء":"🌟 تحدي اليوم";
+const title=Q.kind==="mission"?(m.icon+" "+m.title):Q.kind==="boss"?(BOSSES[Q.bossUnit].icon+" "+BOSSES[Q.bossUnit].name):Q.kind==="final"?"🏆 الامتحان النهائي الشامل":Q.kind==="exam"?"📝 امتحان تدريبي":Q.kind==="review"?"📓 دفتر الأخطاء":"🌟 تحدي اليوم";
 const dots=Q.list.map((_,k)=>`<i class="${k<Q.idx?"done":k===Q.idx?"now":""}"></i>`).join("");
 let body="";
 if(q.code)body+=`<pre class="code">${esc(q.code)}</pre>`;
@@ -1975,6 +2095,7 @@ else if(q.t==="input"){
 }
 $("gameCard").innerHTML=`
 <div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
+${Q.kind==="boss"?bossBarHTML():""}
 ${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${DB.settings.typedMode?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(DB.settings.typedMode?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
 <div class="timerwrap" id="timerWrap"><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 <div class="stepdots">${dots}</div>
@@ -1985,6 +2106,8 @@ ${body}
 startTimerIfNeeded();Q._nagged=false;
 if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
 function startTimerIfNeeded(){startTimer()}
+function bossBarHTML(){const b=BOSSES[Q.bossUnit];const hp=Math.max(0,Q.bossHp);const w=Math.round(hp/Q.bossMax*100);
+return `<div class="bossbar"><span class="bossface">${b.icon}</span><div style="flex:1;min-width:0"><div class="bosstop"><b>${esc(b.name)}</b><span id="bossHpTxt">${hp} / ${Q.bossMax} HP</span></div><div class="bosshp"><i id="bossHpFill" style="width:${w}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:4px">كل إجابة صح = ${BOSS_DMG} ضرر · محتاج ${Math.ceil(BOSS_HP/BOSS_DMG)} إجابات صح من ${BOSS_QS}</div></div></div>`}
 function calcPoints(isCorrect){if(!isCorrect)return 0;const isTimed=Q.kind==="exam"||Q.kind==="final";const base=isTimed?60:100;const remainFrac=(isTimed||!Q.deadline)?0:Math.max(0,Math.min(1,(Q.deadline-Date.now())/(qTimeLimit(Q.list[Q.idx])*1000)));let pts=base+Math.round(remainFrac*50);if(Q.combo>=2)pts+=Math.min(40,(Q.combo-1)*10);if(Q.hintUsed)pts=Math.round(pts/2);pts=Math.round(pts*Q.replayFactor);return Math.max(10,pts)}
 function flyXP(txt,x,y){const el=document.createElement("div");el.className="xpfly";el.textContent=txt;el.style.left=(x||window.innerWidth/2-30)+"px";el.style.top=(y||window.innerHeight/2)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}
 function submitAnswer(isCorrect,chosenText,timedOut){if(!Q||Q.locked)return;Q.locked=true;stopTimer();const q=Q.list[Q.idx];const p=prof();
@@ -1992,6 +2115,7 @@ let pts=0;
 if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();setComboBoost(Q.combo);if(Q.combo===3||Q.combo===5||Q.combo===8||Q.combo===12)sfxCombo(Q.combo);confetti(Q.combo>=3?18:12);haptic(Q.combo>=3?[25,45,25]:25);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;flyXP("+"+pts+" XP",rc?rc.left:innerWidth/2,rc?rc.top-10:innerHeight/2)}
 else{Q.combo=0;sfxWrong();setComboBoost(0);haptic([45,70,45]);shakeCard()}
 zeroReact(isCorrect);
+if(Q.kind==="boss"){if(isCorrect){Q.bossHp=Math.max(0,Q.bossHp-BOSS_DMG);const hf=$("bossHpFill");if(hf)hf.style.width=Math.round(Q.bossHp/Q.bossMax*100)+"%";const ht=$("bossHpTxt");if(ht)ht.textContent=Q.bossHp+" / "+Q.bossMax+" HP";if(Q.bossHp<=0){const nb0=$("nextBtn");if(nb0)nb0.textContent="اهزمته! شوف الجايزة 🏆"}}else{const bb=BOSSES[Q.bossUnit];if(bb)toast("😈 "+bb.taunt)}}
 if(p){p.stats.answered++;if(isCorrect)p.stats.correct++;p.stats.bestCombo=Math.max(p.stats.bestCombo||0,Q.bestCombo)}
 Q.attempts.push({q,correct:isCorrect,chosen:chosenText||"—",correctText:correctTextOf(q),why:q.why,timedOut:!!timedOut,hint:Q.hintUsed});
 if(q._mi!=null&&q._qi!=null&&p){if(!Array.isArray(p.mistakes))p.mistakes=[];const ix=p.mistakes.findIndex(x=>x.mi===q._mi&&x.qi===q._qi);if(isCorrect&&(Q.kind==="review"||Q.kind==="custom")&&ix>=0)p.mistakes.splice(ix,1);else if(!isCorrect&&Q.kind!=="review"&&ix<0)p.mistakes.push({mi:q._mi,qi:q._qi})}
@@ -2011,16 +2135,18 @@ const ct=$("comboTxt");if(ct){ct.textContent=Q.combo>=2?"🔥 كومبو ×"+Q.c
 const hb=$("hintBtn");if(hb)hb.disabled=true;
 const nb=$("nextBtn");if(nb){nb.style.display="inline-block";nb.focus({preventScroll:true})}
 if(p){touchStreak(p);saveDB();renderHeader();const pill=$("hXp");if(pill&&pill.parentElement){pill.parentElement.classList.remove("bump");void pill.parentElement.offsetWidth;pill.parentElement.classList.add("bump")}}}
-function nextQuestion(){if(!Q)return;if((Q.kind==="exam"||Q.kind==="final")&&Date.now()>Q.examDeadline){finishQuiz();return}if(Q.idx<Q.list.length-1){Q.idx++;renderQuestion()}else finishQuiz()}
+function nextQuestion(){if(!Q)return;if(Q.kind==="boss"&&Q.bossHp<=0){finishQuiz();return}if((Q.kind==="exam"||Q.kind==="final")&&Date.now()>Q.examDeadline){finishQuiz();return}if(Q.idx<Q.list.length-1){Q.idx++;renderQuestion()}else finishQuiz()}
 function finishQuiz(){stopTimer();const p=prof();if(!p)return;touchStreak(p);
 const certIdsBefore=certsOf(p).filter(c=>c.got).map(c=>c.id);
+const storyIdxBefore=storyScenesOf(p).map((s,ix)=>s.got?ix:-1).filter(ix=>ix>=0);
 const total=Q.list.length;const pct=total?Math.round(Q.correct/total*100):0;
 const stars=pct===100?3:pct>=70?2:1;
 let extraLine="",gradeLine="";
-const lvBefore=levelOf(Q.xpBefore),lvAfter=levelOf(p.xp);
+const lvBefore=levelOf(Q.xpBefore);
 let title,icon;
-if(Q.kind==="mission"){const m=MISSIONS[Q.missionIdx];const prev=p.missions[Q.missionIdx];
+if(Q.kind==="mission"){const m=MISSIONS[Q.missionIdx];const prev=p.missions[Q.missionIdx];const walkFrom=nextMissionIdx(p);
 if(!prev||pct>prev.pct)p.missions[Q.missionIdx]={correct:Q.correct,total,pct,stars:Math.max(prev?prev.stars:0,stars),ts:todayStr()};
+const walkTo=nextMissionIdx(p);if(walkTo===walkFrom+1)queueWalk(walkFrom,walkTo);
 icon=pct===100?"🏆":pct>=70?"🎖️":"🌟";
 title=pct===100?"يا سلام يا بطل! علامة كاملة!":pct>=70?"شغل ممتاز!":"محاولة حلوة.. وكل محاولة بتعلمك!";
 extraLine="⭐ نجوم المهمة: <b>"+Math.max(prev?prev.stars:0,stars)+" من 3</b>"+(Q.replayFactor<1?"<br>↻ دي إعادة لعب: النقاط 25% من الأصل عشان متتضاعفش (نقاط تدريب).":"");
@@ -2042,6 +2168,14 @@ icon=remain===0?"🏆":"📓";title=remain===0?"الدفتر بقى فاضي! أ
 extraLine="📓 أتقنت <b>"+mastered+"</b> سؤالاً في الجولة دي · المتبقي في الدفتر: <b>"+remain+"</b>"+(remain?"<br>ارجع العبهم تاني لحد ما يتصفروا خالص!":"");
 gradeLine="مراجعة دفتر الأخطاء"}
 else if(Q.kind==="custom"){const lab=Q.label||"مراجعة أخطاء المهمة";icon=pct>=70?"🎖️":"📓";title=pct>=70?"شغل حلو! كمل على كده":"محاولة كويسة.. ذاكر وجرب تاني";extraLine=Q.label?"🎯 تدرّبت على "+esc(lab)+" — كررها لحد ما كل التعريفات تثبت.":"🔁 أي سؤال تجاوبه صح هنا بيتشال من دفتر الأخطاء.";gradeLine=lab}
+else if(Q.kind==="boss"){const u=Q.bossUnit;const b=BOSSES[u];if(!p.bosses)p.bosses={};
+ const won=Q.bossHp<=0;const first=won&&!bossBeaten(p,u);
+ if(won){const prev=p.bosses[u]||{};p.bosses[u]={beaten:true,best:Math.max(prev.best||0,Q.correct),ts:todayStr()};
+  const bonus=first?b.reward:Math.round(b.reward*0.25);p.xp+=bonus;Q.earned+=bonus;
+  icon="🏆";title=first?("غلبت "+b.name+"! "+b.title+" سقط 🎉"):("غلبت البوس تاني! تدريب ممتاز ⚔️");
+  extraLine=(first?("🎁 مكافأة قهر البوس: <b>+"+b.reward+" XP</b>"):("↻ إعادة معركة: <b>+"+bonus+" XP</b> تدريبي"))+"<br>👹 دم البوس المتبقي: <b>"+Math.max(0,Q.bossHp)+"</b> من "+Q.bossMax;
+ }else{icon="👹";title="البوس لسه واقف! جرّب تاني";extraLine="💪 محتاج "+Math.ceil(BOSS_HP/BOSS_DMG)+" إجابات صح على الأقل عشان تهزمه. راجع أخطاءك وجرب تاني!"}
+ gradeLine=b.title+" · "+Q.correct+"/"+total+" صح"}
 else{const t=todayStr();const firstToday=!p.dailyDone[t];p.dailyDone[t]=60;p.dailyScore=Q.correct;const isFirst=firstToday;const dayCount=Object.keys(p.dailyDone).length;
 if(isFirst){p.xp+=200;Q.earned+=200}
 icon=pct===100?"🏆":"🌟";title=pct>=80?"تحدي اليوم اتكسر! 🌟":"أحسنت! بكره تحدي جديد";
@@ -2049,6 +2183,9 @@ extraLine=firstToday?"🎁 مكافأة إكمال تحدي اليوم: <b>+200 
 gradeLine="تحدي اليوم"}
 const newCerts=certsOf(p).filter(c=>c.got&&!certIdsBefore.includes(c.id));
 if(newCerts.length)extraLine+="<br>🎓 كسبت شهادة تكريم جديدة: <b>"+newCerts.map(c=>esc(c.title)+" "+c.icon).join(" · ")+"</b> — افتح سكن جديد من ملفك!";
+const lvAfter=levelOf(p.xp);
+const newScene=storyScenesOf(p).find((s,ix)=>s.got&&!storyIdxBefore.includes(ix))||null;
+const sceneHtml=newScene?`<div class="storyscene"><span class="ssic">${newScene.icon}</span><div><div class="eyebrow">📖 جديد من القصة · ${newScene.u===1?"الوحدة الأولى":"الوحدة الثانية"}</div><h3>${esc(newScene.title)}</h3><p>${esc(newScene.text)}</p></div></div>`:"";
 const wrongs=Q.attempts.filter(a=>!a.correct);lastWrong=wrongs.map(a=>a.q);lastWrongCount=lastWrong.length;
 const reviewHtml=wrongs.length?`<div style="text-align:right;max-width:640px;margin:16px auto 0"><h3 style="text-align:right">🔍 راجع أخطاءك وتعلم منها</h3>${wrongs.map(a=>`<div class="reviewitem"><b>${esc(a.q.q)}</b><br><span class="yours">إجابتك: ${esc(a.chosen)}</span><br><span class="corr">الصح: ${esc(a.correctText)}</span><br><span class="muted">${esc(a.why)}</span></div>`).join("")}</div>`:`<div class="summary" style="max-width:640px;margin:16px auto 0;text-align:center">🎉 مفيش أخطاء! إجاباتك كلها صحيحة.</div>`;
 lastRewardCtx={available:!!Q.firstCompletion,claimed:false,missionIdx:Q.missionIdx};
@@ -2063,11 +2200,13 @@ $("gameCard").innerHTML=`<div class="result">
 <div class="resultstars">${[1,2,3].map(s=>`<span class="${s<= (Q.kind==="mission"?(p.missions[Q.missionIdx]?p.missions[Q.missionIdx].stars:stars):stars)?"":"off"}">★</span>`).join("")}</div>
 <p>«${esc(gradeLine)}» · جاوبت صح على <b>${Q.correct}</b> من <b>${total}</b> تحديات (<b>${pct}%</b>)<br>🔥 أفضل كومبو في الجولة: ×${Q.bestCombo}</p>
 <div class="summary">⭐ نقاط الجولة: <b>${Q.earned} XP</b><br>${extraLine}<br>🏅 مجموع XP الكلي: <b>${p.xp} XP</b> · المستوى: <b>${esc(levelOf(p.xp).title)}</b>${lvAfter.idx>lvBefore.idx?"<br>🚀 <b>مبروك! وصلت لمستوى جديد!</b>":""}</div>
+${sceneHtml}
 ${reviewHtml}
 <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px">
 <button class="btn" data-action="home">العودة لخريطة المهمات</button>
 ${Q.kind==="mission"?`${Q.firstCompletion?`<button class="btn pink rewardbtn" data-action="reward">🎁 افتح صندوق المكافأة</button>`:""}<button class="btn secondary" data-action="replay">↻ إعادة المهمة</button><button class="btn secondary" data-action="retry-wrong" ${lastWrongCount?"":"disabled"}>🔁 راجع أخطاءك${lastWrongCount?" ("+lastWrongCount+")":""}</button><button class="btn pink" data-action="next-mission" ${Q.missionIdx<MISSIONS.length-1&&unlocked(p,Q.missionIdx+1)?"":"disabled"}>المهمة التالية ←</button>`:""}
-${Q.kind!=="mission"&&Q.kind!=="custom"?`<button class="btn secondary" data-action="again">العب تاني</button>`:""}
+${Q.kind!=="mission"&&Q.kind!=="custom"&&Q.kind!=="boss"?`<button class="btn secondary" data-action="again">العب تاني</button>`:""}
+${Q.kind==="boss"?`<button class="btn pink" data-action="boss" data-unit="${Q.bossUnit}">⚔️ تحدى البوس تاني</button>`:""}
 ${(Q.kind==="exam"||Q.kind==="final")?`<button class="btn pink" data-action="share-result">📤 انسخ كود نتيجتي وابته للمعلم</button>`:""}
 ${doneCount(p)>=curriculumFor(p).length?`<button class="btn pink" data-action="cert">🎓 اطبع شهادتي</button>`:""}
 </div></div>`;
@@ -2090,13 +2229,15 @@ $("profileCard").innerHTML=`
 <div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>${esc(lv.title)}</b><span class="muted">${lv.next?("المستوى الجاي عند "+lv.next+" XP"):("أعلى مستوى!")}</span></div><div class="levelbar" style="margin-top:5px"><i style="width:${lv.pct}%"></i></div></div></div></div>
 <div class="codyrow"><div class="codyStage" data-mood="happy"><span class="codyHero">${zeroRobotSVG("prof")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> ${esc(profLine)}</div></div>
 <div class="statgrid2">
-${[["⭐",p.xp,"نقطة خبرة"],["🏆",lv.title.replace(/^[^\s]+\s/,''),"المستوى"],["🎯",acc+"%","الدقة"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",doneCount(p)+"/"+curriculumFor(p).length,"مهمات مكتملة"],["⭐",totalStars(p)+"/"+(curriculumFor(p).length*3),"نجوم مجمعة"],["🔥",(p.streakDays||0)+" يوم","سلسلة الالتزام"],["📝",p.examBest+"%","أفضل امتحان"],["🏆",(p.finalBest||0)+"%","أفضل امتحان نهائي"]].map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}
+${[["⭐",p.xp,"نقطة خبرة"],["🏆",lv.title.replace(/^[^\s]+\s/,''),"المستوى"],["🎯",acc+"%","الدقة"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",doneCount(p)+"/"+curriculumFor(p).length,"مهمات مكتملة"],["⭐",totalStars(p)+"/"+(curriculumFor(p).length*3),"نجوم مجمعة"],["🔥",(p.streakDays||0)+" يوم","سلسلة الالتزام"],["📝",p.examBest+"%","أفضل امتحان"],["🏆",(p.finalBest||0)+"%","أفضل امتحان نهائي"],["👹",bossesWon(p)+"/2","بوسات مهزومة"],["🃏",guideCardsOf(p).filter(c=>c.got).length+"/"+GUIDES.length,"بطاقات شخصيات"]].map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}
 </div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🏅 الشارات (${got}/${badges.length})</h3></div>
 <div class="badges">${badges.map(b=>`<div class="badge ${b.got?"":"locked"}"><div class="bi">${b.icon}</div><b>${esc(b.name)}</b><div class="bdesc">${esc(b.desc)}</div><div style="font-size:11px;margin-top:3px;color:${b.got?"var(--green)":"var(--muted)"}">${b.got?"✓ مكتسبة":"🔒 مقفولة"}</div></div>`).join("")}</div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🎓 شهادات التكريم (${certCount(p)}/${CERTS.length})</h3><span class="muted">كل شهادة بتفتح سكن جديد للأفاتار</span></div>
 <div class="certgrid">${certsOf(p).map(c=>`<div class="certcard ${c.got?"":"locked"}"><div class="ci">${c.icon}</div><b>${esc(c.title)}</b><div class="cd">${c.got?"✓ مكتسبة":esc(c.desc)}</div>${c.got?`<button class="btn small secondary" data-action="cert-view" data-cert="${c.id}">👁️ اعرضها</button>`:""}</div>`).join("")}</div>
 <div class="muted" style="font-size:12px;margin-top:8px">السكنات بتتفتح بالشهادات: 🥉 شهادة واحدة ← 🥈 شهادتان ← 🥇 3 ← 🔷 4 ← 💎 كل الشهادات.</div>
+<div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🃏 بطاقات الشخصيات (${guideCardsOf(p).filter(c=>c.got).length}/${GUIDES.length})</h3><span class="muted">كل مرشد بتكمّل درسه بتفتح بطاقته</span></div>
+<div class="cardgrid">${guideCardsOf(p).map(c=>`<div class="gcard ${c.got?"":"locked"}"><div class="gface">${c.got?c.emoji:"❔"}</div><b>${c.got?esc(c.name):"بطاقة مقفولة"}</b><div class="gtag">${c.got?esc(c.tag):("بتفتح في الدرس رقم "+(c.firstIdx!=null?c.firstIdx+1:"؟"))}</div>${c.got?`<div class="gline">«${esc(c.line)}»</div>`:""}</div>`).join("")}</div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🗺️ إنجازات المهمات</h3></div>
 ${missionsRows}
 <div id="editBox" style="display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
@@ -2112,6 +2253,7 @@ ${missionsRows}
 <button class="btn secondary small" data-action="toggle-edit">✏️ تعديل البروفايل</button>
 <button class="btn secondary small" data-action="review-start">📓 دفتر أخطائي (${(p.mistakes||[]).length})</button>
 <button class="btn secondary small" data-action="cert" ${doneCount(p)>=curriculumFor(p).length?"":"disabled"}>🎓 شهادتي ${doneCount(p)>=curriculumFor(p).length?"":"(أكمل كل المهمات)"}</button>
+<button class="btn secondary small" data-action="story">📖 قصة المغامرة (${storyUnlockedCount(p)}/${STORY.length})</button>
 <button class="btn secondary small" data-action="haptics">${DB.settings.haptics===false?"📳 تشغيل الاهتزاز":"📳 إيقاف الاهتزاز"}</button><button class="btn secondary small" data-action="sound">${DB.settings.sound?"🔇 كتم الصوت":"🔊 تشغيل الصوت"}</button><button class="btn secondary small" data-action="typed-mode">${DB.settings.typedMode?"✍️ وضع الكتابة: شغال":"⌨️ وضع الكتابة: مقفول"}</button>
 </div>
 <div class="muted" style="font-size:12px;margin-top:8px">✍️ وضع الكتابة: في الأسئلة الاختيارية بتكتب الإجابة بنفسك بدل ما تختار — أصعب شوية، بس بيثبت المعلومة. التلميحات شغالة زي ما هي.</div>
@@ -2988,6 +3130,8 @@ else if(a==="again"){startQuiz({kind:QmetaKind||"exam"})}
 else if(a==="quit"){stopTimer();Q=null;QQmission=null;home();toast("رجعت للخريطة.. تقدم الجولة دي لم يُسجل")}
 else if(a==="cert"){renderCert("curriculum")}
 else if(a==="cert-view"){renderCert(el.dataset.cert||"curriculum")}
+else if(a==="story"){renderStory()}
+else if(a==="boss"){startBoss(Number(el.dataset.unit))}
 else if(a==="print-cert"){window.print()}
 else if(a==="pick-avatar"){const role=el.dataset.role,av=el.dataset.av;
 document.querySelectorAll(`[data-role="${role}"]`).forEach(b=>b.classList.toggle("sel",b.dataset.av===av));
