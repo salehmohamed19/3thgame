@@ -374,6 +374,33 @@ pre.code{max-width:100%}
 kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-family:Consolas,monospace;font-size:12px;color:#aef3ff}
 .labcolhead{margin-bottom:6px}
 @media(max-width:640px){.labeditor,.labout{height:240px;min-height:200px;font-size:14px}.labselect{min-width:100%}}
+/* ---- تفاعلية أكتر: حركة السؤال · اهتزاز · ضغط · سحب وإفلات ---- */
+.gamecard.qin{animation:qIn .34s cubic-bezier(.2,.85,.3,1)}
+@keyframes qIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.question.qshake{animation:shake .42s ease}
+.option:active:not(:disabled){transform:translateX(-3px) scale(.985)}
+.chip,.matchbtn{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.chip:active:not(:disabled),.matchbtn:active:not(:disabled){transform:scale(.945)}
+.chip.dragging{opacity:.32;filter:grayscale(.45)}
+.chipdrag{position:fixed;z-index:120;pointer-events:none;box-shadow:0 16px 30px #000b;transform:translate(-50%,-50%) rotate(-2deg) scale(1.05)}
+.orderans.dropok,.orderpool.dropok{border-color:var(--green);background:#78e6a71a}
+/* تفاعلية أكتر: وميض الإجابة الخطأ · نبض المطابقة · استعجال المؤقت · نبض نقطة السؤال */
+.option.wrong{animation:shake .42s ease}
+.matchbtn.matched{animation:optPop .4s ease}
+.timerwrap.low #timerText{color:var(--pink);font-weight:900;animation:blinkSoft .7s infinite}
+@keyframes blinkSoft{50%{opacity:.55}}
+.stepdots i.now{animation:dotPulse 1.4s ease-in-out infinite}
+@keyframes dotPulse{50%{box-shadow:0 0 0 4px #62e9ed33}}
+@media (prefers-reduced-motion:reduce){.gamecard.qin,.question.qshake,.option.wrong,.matchbtn.matched,.stepdots i.now{animation:none!important}}
+/* ---- تثبيت اللعبة على الشاشة الرئيسية / رابط دائم يرجع له الطالب ---- */
+.installcard{grid-template-columns:1fr auto;border-color:#2f6f8e;background:linear-gradient(115deg,#153a56,#17403f)}
+.installlink{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:11px;background:#00000040;border:1px dashed #6fd7e866;border-radius:12px;padding:8px 11px}
+.installlink code{direction:ltr;unicode-bidi:embed;font-family:Consolas,monospace;font-size:12.5px;color:#aef3ff;flex:1;min-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.installsteps{margin:9px 0 0;padding-inline-start:18px;color:#d9f4ff;font-size:13px;line-height:2}
+.installsteps b{color:var(--cyan)}
+.linkbox{background:#ffffff0a;border:1px solid var(--line);border-radius:15px;padding:13px 15px;margin-top:6px}
+.linkbox .linkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:640px){.installcard{grid-template-columns:1fr}.installcard .installbtns{flex-direction:row!important;flex-wrap:wrap}}
 @media print{body>*{display:none!important}#certPrint{display:block!important}}
 </style>
 </head>
@@ -434,6 +461,23 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 </div>
 
 <div class="statgrid" id="homeStats"></div>
+
+<!-- تثبيت اللعبة / الرابط الدائم -->
+<div class="bigcard installcard" id="installCard" style="margin-top:14px">
+<div>
+<div class="eyebrow" style="color:#8fe9ff">📌 خلي اللعبة معاك دايماً</div>
+<h3>ثبّت اللعبة على شاشة هاتفك (أو انسخ الرابط)</h3>
+<p id="installDesc">لما تثبّتها هتلاقي أيقونتها جنب باقي تطبيقاتك وترجع لها بضغطة واحدة من غير ما تدوّر على اللينك — وكل تقدمك بيتحفظ زي ما هو.</p>
+<div class="installlink"><code id="installLink">…</code>
+<button class="btn secondary small" data-action="copy-link">🔗 نسخ الرابط</button>
+<button class="btn secondary small" data-action="share-link">📤 مشاركة</button></div>
+<div id="installStepsWrap"></div>
+</div>
+<div class="installbtns" style="display:flex;flex-direction:column;gap:9px;min-width:170px">
+<button class="btn" data-action="install-app" id="installBtn">📥 ثبّت اللعبة الآن</button>
+<span class="muted" id="installNote" style="font-size:12px;text-align:center">مجانية · بدون متجر · بتشتغل أوفلاين</span>
+</div>
+</div>
 
 <div class="sectionhead"><h3>🗺️ خريطة المهمات</h3>
 <label class="toggle"><input type="checkbox" id="freeToggle" data-action-change="freeplay"><span class="switch"></span>العب بحرية (فتح كل المهمات)</label></div>
@@ -1585,6 +1629,45 @@ function buddySay(txt,ms){const el=$("buddyBubble");const b=$("zeroBuddy");if(!e
  if(!b||!b.classList.contains("show")){toast(txt);return}
  el.textContent=txt;el.classList.add("show");clearTimeout(el._h);
  el._h=setTimeout(()=>el.classList.remove("show"),ms||6500)}
+function haptic(p){try{if(!navigator.vibrate)return;if(DB.settings&&DB.settings.haptics===false)return;navigator.vibrate(p)}catch(_){}}
+function shakeCard(){const el=document.querySelector("#gameCard .question")||$("gameCard");if(!el)return;el.classList.remove("qshake");void el.offsetWidth;el.classList.add("qshake");setTimeout(()=>el.classList.remove("qshake"),650)}
+/* ================= تثبيت اللعبة / إضافة للشاشة الرئيسية ================= */
+let deferredInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;updateInstallUI()});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;try{localStorage.setItem("dh_installed","1")}catch(_){}toast("✅ اتثبتت اللعبة! هتلاقي أيقونتها على شاشة جهازك");updateInstallUI()});
+function isStandalone(){try{if(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)return true}catch(_){}return !!navigator.standalone}
+function gameLink(){try{return location.href.split("#")[0]}catch(_){return location.href||""}}
+function isIOSDevice(){return /iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function isAndroidDevice(){return /Android/i.test(navigator.userAgent)}
+function installStepsHTML(){
+ if(isIOSDevice())return `<ol class="installsteps"><li>افتح اللعبة في متصفح <b>Safari</b></li><li>اضغط زر <b>المشاركة ⬆️</b> في نصف الشاشة الأسفل</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> وبعدين <b>«إضافة»</b> ✓</li></ol>`;
+ if(isAndroidDevice())return `<ol class="installsteps"><li>افتح اللعبة في متصفح <b>Chrome</b></li><li>اضغط القائمة <b>⋮</b> أعلى المتصفح</li><li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b> ✓</li></ol>`;
+ return `<ol class="installsteps"><li>افتح اللعبة في <b>Chrome</b> أو <b>Edge</b></li><li>اضغط أيقونة <b>التثبيت 📥</b> في شريط العنوان (جانب شريط البحث)</li><li>أو القائمة <b>⋮</b> ← «تثبيت أبطال العالم الرقمي» ✓</li></ol>`;
+}
+function updateInstallUI(){
+ const link=gameLink();
+ ["installLink","profLink"].forEach(id=>{const el=$(id);if(el)el.textContent=link});
+ const standalone=isStandalone(),hasPrompt=!!deferredInstallPrompt;
+ let btnText=hasPrompt?"📥 ثبّت اللعبة الآن":"📥 طريقة التثبيت",note="",steps="",desc=null;
+ if(standalone){btnText="✅ اللعبة مثبتة عندك";note="افتحها من أيقونتها زي أي تطبيق";desc="اللعبة مثبتة عندك! أيقونتها على شاشة جهازك — اضغط عليها وهتفتح على طول، وكل تقدمك محفوظ زي ما هو 😊"}
+ else if(hasPrompt){note="دوس الزر وهيتم التثبيت في ثانية واحدة";desc="ثبّت اللعبة وهتلاقي أيقونتها جنب باقي تطبيقاتك وترجع لها بضغطة واحدة من غير ما تدوّر على اللينك — وكل تقدمك بيتحفظ زي ما هو."}
+ else{steps=installStepsHTML();note="اتبع الخطوات اللي جنبك";desc="اللعبة بتشتغل على أي جهاز من غير تطبيقات: ثبّتها على شاشة هاتفك عشان ترجع لها بسرعة، أو انسخ الرابط وابعته لزميلك."}
+ const d=$("installDesc");if(d&&desc)d.textContent=desc;
+ document.querySelectorAll('[data-action="install-app"]').forEach(b=>{b.textContent=btnText;b.disabled=standalone});
+ const n=$("installNote");if(n)n.textContent=note;
+ ["installStepsWrap","profInstallSteps"].forEach(id=>{const el=$(id);if(el)el.innerHTML=steps});
+}
+function promptInstall(){
+ if(isStandalone()){toast("✅ اللعبة مثبتة عندك بالفعل");return}
+ if(deferredInstallPrompt){const dp=deferredInstallPrompt;deferredInstallPrompt=null;
+  try{dp.prompt()}catch(_){updateInstallUI();return}
+  if(dp.userChoice&&dp.userChoice.then){dp.userChoice.then(c=>{if(c&&c.outcome==="accepted")toast("🎉 بنثبّت اللعبة.. هتلاقيها على شاشتك");updateInstallUI()}).catch(()=>updateInstallUI())}else updateInstallUI();
+  return}
+ toast(isIOSDevice()?"📱 iPhone/iPad: افتح اللعبة في Safari ← زر المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية»":isAndroidDevice()?"📱 Chrome: القائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»":"💻 من المتصفح: القائمة ⋮ ← «تثبيت التطبيق» أو أيقونة التثبيت في شريط العنوان");
+}
+function fallbackCopy(txt,done){try{const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);const ok=document.execCommand("copy");ta.remove();if(ok)done();else toast("مقدرنش ننسخ تلقائي.. انسخ الرابط من الصندوق بنفسك")}catch(_){toast("مقدرنش ننسخ تلقائي.. انسخ الرابط من الصندوق بنفسك")}}
+function copyLink(){const txt=gameLink();const done=()=>{toast("🔗 اتنسخ الرابط! ابعته لزميلك أو احفظه عندك");haptic(20)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done))}else fallbackCopy(txt,done)}
+function shareLink(){const url=gameLink();const data={title:"أبطال العالم الرقمي — لعبة ICT",text:"ارجع للعبة من الرابط ده 👇",url};if(navigator.share){try{navigator.share(data).catch(()=>{});return}catch(_){}}copyLink()}
 function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#62e9ed","#ffd166","#ff75a8","#78e6a7","#a18cff"];for(let i=0;i<(n||36);i++){const el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%5];el.style.animationDuration=(1.6+Math.random()*1.4)+"s";el.style.animationDelay=(Math.random()*.4)+"s";el.style.transform="rotate("+Math.random()*180+"deg)";document.body.appendChild(el);setTimeout(()=>el.remove(),3800)}}
 /* ================= Storage & Profile ================= */
 const DB_KEY="digitalHeroes_v3";
@@ -1676,6 +1759,7 @@ $("dailyBtn").disabled=false;
 const mc=(p.mistakes||[]).length;const mb=$("mistakesBtn");if(mb){mb.disabled=mc===0;mb.textContent=mc?("افتح الدفتر 📓 ("+mc+")"):"الدفتر فاضي ✓"}
 const md=$("mistakesDesc");if(md&&mc)md.innerHTML="عندك <b>"+mc+"</b> سؤالاً في الدفتر من الأسئلة اللي غلطت فيها. جاوبهم صح ويتشالوا واحد واحد لحد ما الدفتر يفضى!";
 $("freeToggle").checked=!!p.freePlay;
+updateInstallUI();
 }
 function missionCard(p,m,i){const un=unlocked(p,i);const rec=p.missions[i];const stars=rec?rec.stars:0;
 const starsHtml=[1,2,3].map(s=>`<span class="${s<=stars?"":"off"}">★</span>`).join("");
@@ -1756,7 +1840,7 @@ renderQuestion()}
 function qTimeLimit(q){return(q.t==="order"||q.t==="match")?70:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;const isExam=Q.kind==="exam"||Q.kind==="final";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
 const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
-Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound()}const wrap=$("timerWrap");
+Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound();haptic(16)}const wrap=$("timerWrap");
 codySyncMood();
 if(!Q._nagged&&remain>0&&remain<(qTimeLimit(q)-12)*1000){Q._nagged=true;codySay(pickCody(CODY_SLOW),"think",3400)}
 if(isExam){const s=Math.ceil(remain/1000);if(txt)txt.textContent="⏱️ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(remain<=0){stopTimer();submitAnswer(false,"انتهى وقت الامتحان",true)}return}
@@ -1776,8 +1860,9 @@ if(q.t==="mcq"||q.t==="tf"){
 body+=`<div class="options">${q.displayOpts.map((o,j)=>`<button class="option" data-action="opt" data-j="${j}"><span class="letter">${["أ","ب","ج","د"][j]||"•"}</span>${esc(o.txt)}</button>`).join("")}</div>`}
 else if(q.t==="order"){
 body+=`<div class="muted" style="margin-bottom:7px">اضغط الخطوات من القائمة بالترتيب الصحيح، وضغط أي خطوة مختارة يرجعها مكانها:</div>
-<div class="orderans" id="orderAns">${q.selected.length?q.selected.map((s,k)=>`<button class="chip inans" data-action="order-remove" data-k="${k}"><span class="num">${k+1}</span>${esc(s)}</button>`).join(""):`<span class="muted">لسه مخترتش حاجة…</span>`}</div>
-<div class="orderpool">${q.pool.map((s,k)=>`<button class="chip" data-action="order-add" data-k="${k}">${esc(s)}</button>`).join("")}</div>
+<div class="orderans" id="orderAns">${q.selected.length?q.selected.map((s,k)=>`<button class="chip inans" data-action="order-remove" data-k="${k}" data-s="${esc(s)}"><span class="num">${k+1}</span>${esc(s)}</button>`).join(""):`<span class="muted">لسه مخترتش حاجة…</span>`}</div>
+<div class="orderpool">${q.pool.map((s,k)=>`<button class="chip" data-action="order-add" data-k="${k}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+<div class="muted" style="font-size:12.5px;margin-top:8px">💡 تقدر كمان تسحب الخطوة بإصبعك أو بالفأرة وتسقطها في مكانها</div>
 <div style="margin-top:10px"><button class="btn small" id="orderCheck" data-action="order-check" ${q.selected.length===q.steps.length?"":"disabled"}>تأكيد الترتيب ✓</button></div>`}
 else if(q.t==="match"){
 body+=`<div class="muted" style="margin-bottom:9px">اضغط مصطلح من الشمال وبعدين معناه الصحيح من اليمين. أي غلطة هتقلل فرصة العلامة الكاملة:</div>
@@ -1794,14 +1879,15 @@ $("gameCard").innerHTML=`
 ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
 <div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 للاختيار · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">خروج ✕</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
-startTimerIfNeeded();Q._nagged=false;codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
+startTimerIfNeeded();Q._nagged=false;
+if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
 function startTimerIfNeeded(){startTimer()}
 function calcPoints(isCorrect){if(!isCorrect)return 0;const isTimed=Q.kind==="exam"||Q.kind==="final";const base=isTimed?60:100;const remainFrac=(isTimed||!Q.deadline)?0:Math.max(0,Math.min(1,(Q.deadline-Date.now())/(qTimeLimit(Q.list[Q.idx])*1000)));let pts=base+Math.round(remainFrac*50);if(Q.combo>=2)pts+=Math.min(40,(Q.combo-1)*10);if(Q.hintUsed)pts=Math.round(pts/2);pts=Math.round(pts*Q.replayFactor);return Math.max(10,pts)}
 function flyXP(txt,x,y){const el=document.createElement("div");el.className="xpfly";el.textContent=txt;el.style.left=(x||window.innerWidth/2-30)+"px";el.style.top=(y||window.innerHeight/2)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}
 function submitAnswer(isCorrect,chosenText,timedOut){if(!Q||Q.locked)return;Q.locked=true;stopTimer();const q=Q.list[Q.idx];const p=prof();
 let pts=0;
-if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();setComboBoost(Q.combo);if(Q.combo===3||Q.combo===5||Q.combo===8||Q.combo===12)sfxCombo(Q.combo);confetti(Q.combo>=3?18:12);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;flyXP("+"+pts+" XP",rc?rc.left:innerWidth/2,rc?rc.top-10:innerHeight/2)}
-else{Q.combo=0;sfxWrong();setComboBoost(0)}
+if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();setComboBoost(Q.combo);if(Q.combo===3||Q.combo===5||Q.combo===8||Q.combo===12)sfxCombo(Q.combo);confetti(Q.combo>=3?18:12);haptic(Q.combo>=3?[25,45,25]:25);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;flyXP("+"+pts+" XP",rc?rc.left:innerWidth/2,rc?rc.top-10:innerHeight/2)}
+else{Q.combo=0;sfxWrong();setComboBoost(0);haptic([45,70,45]);shakeCard()}
 zeroReact(isCorrect);
 if(p){p.stats.answered++;if(isCorrect)p.stats.correct++;p.stats.bestCombo=Math.max(p.stats.bestCombo||0,Q.bestCombo)}
 Q.attempts.push({q,correct:isCorrect,chosen:chosenText||"—",correctText:correctTextOf(q),why:q.why,timedOut:!!timedOut,hint:Q.hintUsed});
@@ -1917,7 +2003,7 @@ ${missionsRows}
 <button class="btn secondary small" data-action="toggle-edit">✏️ تعديل البروفايل</button>
 <button class="btn secondary small" data-action="review-start">📓 دفتر أخطائي (${(p.mistakes||[]).length})</button>
 <button class="btn secondary small" data-action="cert" ${doneCount(p)>=curriculumFor(p).length?"":"disabled"}>🎓 شهادتي ${doneCount(p)>=curriculumFor(p).length?"":"(أكمل كل المهمات)"}</button>
-<button class="btn secondary small" data-action="sound">${DB.settings.sound?"🔇 كتم الصوت":"🔊 تشغيل الصوت"}</button>
+<button class="btn secondary small" data-action="haptics">${DB.settings.haptics===false?"📳 تشغيل الاهتزاز":"📳 إيقاف الاهتزاز"}</button><button class="btn secondary small" data-action="sound">${DB.settings.sound?"🔇 كتم الصوت":"🔊 تشغيل الصوت"}</button>
 </div>
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:10px 13px">
 <span>🎵 مستوى الموسيقى</span>
@@ -1932,12 +2018,23 @@ ${missionsRows}
 <div class="muted" style="font-size:12.5px;line-height:1.8;margin-bottom:8px">الصق كود التقدم وهيتعمل ملف جديد بنفس نقاطك وإنجازاتك على الجهاز ده:</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><textarea id="profImportText" class="inputname" rows="2" style="flex:1;min-width:220px;resize:vertical" placeholder="الصق كود التقدم هنا (يبدأ بـ DHB1:)…"></textarea>
 <button class="btn small" data-action="profile-import">استيراد التقدم ✓</button></div></div>
+<div class="sectionhead" style="margin-top:24px"><h3 style="font-size:18px">📌 رابط اللعبة (ثبّتها عشان ترجع لها بسرعة)</h3></div>
+<div class="linkbox">
+<div class="muted" style="font-size:13px;line-height:1.9">اللعبة شغالة على الرابط ده على جهازك — انسخه وابعته لزميلك، أو ثبّتها على شاشة هاتفك فتفتحها زي أي تطبيق من غير ما تفتح المتصفح وتدوّر على اللينك:</div>
+<div class="installlink"><code id="profLink">…</code></div>
+<div class="linkrow">
+<button class="btn small" data-action="install-app" id="profInstallBtn">📥 ثبّت اللعبة على الهاتف</button>
+<button class="btn small secondary" data-action="copy-link">🔗 نسخ الرابط</button>
+<button class="btn small secondary" data-action="share-link">📤 مشاركة الرابط</button>
+</div>
+<div id="profInstallSteps"></div>
+</div>
 <div class="sectionhead" style="margin-top:24px"><h3 style="font-size:18px">👥 ملفات على هذا الجهاز (${DB.profiles.length})</h3><button class="btn small" data-action="new-profile">+ ملف جديد</button></div>
 <div id="profilesList">${DB.profiles.map(pr=>`<div class="profrow"><span class="av">${esc(pr.avatar)}</span><div style="flex:1;min-width:140px"><b>${esc(pr.name)}</b> <span class="tag" style="font-size:11px">${pr.id===p.id?"الملف الحالي":""}</span><div class="muted" style="font-size:12px">${esc(pr.grade)} · ${pr.xp} XP · ${doneCount(pr)}/${curriculumFor(pr).length} مهمات</div></div>${pr.id!==p.id?`<button class="btn small secondary" data-action="switch-profile" data-id="${pr.id}">تبديل</button><button class="btn small secondary" data-action="delete-profile" data-id="${pr.id}">حذف</button>`:""}</div>`).join("")}</div>
 <div style="border-top:1px solid var(--line);margin-top:22px;padding-top:16px">
 <button class="btn small pink" data-action="reset-progress">↺ إعادة تعيين تقدمي (نقاطي وإنجازاتي)</button>
 <div class="muted" style="margin-top:8px;font-size:12px">الملفات والتقدم محفوظة محلياً على هذا الجهاز والمتصفح فقط.</div></div>`;
-show("profile")}
+updateInstallUI();show("profile")}
 /* Edit avatar picker */
 let editAvatar=null,editFrame="none";
 function renderFramePickers(){const p=prof();const el=$("edFrames");if(!el||!p)return;editFrame=frameUnlocked(p,p.frame||"none")?(p.frame||"none"):"none";
@@ -2440,11 +2537,15 @@ function renderLab(){
 /* ================= Actions ================= */
 let onboardingReturn=false;
 function fillOnboard(fromProfile){obAvatarSel="🤖";const ob=$("obAvatars");if(ob)ob.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===obAvatarSel?"sel":""}" data-action="pick-avatar" data-role="ob" data-av="${a}">${a}</button>`).join("");$("obName").value="";$("obSchool").value="";$("obGrade").value="ثالثة إعدادي";$("obCancel").style.display=fromProfile?"inline-block":"none";$("onboardTitle").textContent=fromProfile?"أنشئ ملف بطل جديد":"أنشئ ملف البطل بتاعك";$("topbar").style.display="none";show("onboard")}
-document.addEventListener("click",e=>{const el=e.target.closest("[data-action]");if(!el)return;const a=el.dataset.action;const p=prof();
+document.addEventListener("click",e=>{if(Date.now()-_orderDragEndAt<400)return;const el=e.target.closest("[data-action]");if(!el)return;const a=el.dataset.action;const p=prof();
 function home(){stopTimer();Q=null;renderHome();show("home")}
 if(a==="home"){if(!p)fillOnboard(false);else home()}
 else if(a==="profile"){renderAvatarPickers();renderProfile()}
+else if(a==="haptics"){DB.settings.haptics=(DB.settings.haptics===false);saveDB();renderProfile();toast(DB.settings.haptics===false?"📳 تم إيقاف الاهتزاز":"📳 الاهتزاز شغّال وقت الإجابات")}
 else if(a==="sound"){DB.settings.sound=!DB.settings.sound;saveDB();renderHeader();if(DB.settings.sound){beep(660,.12);toast("🔊 المؤثرات الصوتية شغالة")}else toast("🔇 تم إيقاف الصوت");if($("view-profile").classList.contains("active"))renderProfile()}
+else if(a==="install-app"){promptInstall()}
+else if(a==="copy-link"){copyLink()}
+else if(a==="share-link"){shareLink()}
 else if(a==="tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];const zt=$("zeroTip");if(zt)zt.textContent=t;beep(700,.08);setBuddyMood("happy",1800)}
 else if(a==="zero-tip"){const t=TIPS[Math.floor(Math.random()*TIPS.length)];buddySay("🤖 كودي: "+t,7500);beep(720,.08);zeroReact(true)}
 else if(a==="cody-tip"){codyPeek(TIPS[Math.floor(Math.random()*TIPS.length)]);beep(760,.09);
@@ -2566,7 +2667,92 @@ if(fp){const p=prof();if(!p)return;p.freePlay=fp.checked;saveDB();touchStreak(p)
 if(e.target&&e.target.id==="adminKindSel"){adminKindF=e.target.value;renderAttemptList()}
 if(e.target&&e.target.id==="adminStudSort"){adminStudSort=e.target.value;renderStudentsList()}
 if(e.target&&e.target.id==="adminReviewSel"){adminReviewF=e.target.value;renderAttemptList()}});
-function refreshOrder(){const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="order")return;const ans=$("orderAns");if(ans)ans.innerHTML=q.selected.length?q.selected.map((s,k)=>`<button class="chip inans" data-action="order-remove" data-k="${k}"><span class="num">${k+1}</span>${esc(s)}</button>`).join(""):`<span class="muted">لسه مخترتش حاجة…</span>`;const pool=ans&&ans.nextElementSibling;if(pool)pool.innerHTML=q.pool.map((s,k)=>`<button class="chip" data-action="order-add" data-k="${k}">${esc(s)}</button>`).join("");const chk=$("orderCheck");if(chk)chk.disabled=q.selected.length!==q.steps.length}
+function refreshOrder(){const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="order")return;const ans=$("orderAns");if(ans)ans.innerHTML=q.selected.length?q.selected.map((s,k)=>`<button class="chip inans" data-action="order-remove" data-k="${k}" data-s="${esc(s)}"><span class="num">${k+1}</span>${esc(s)}</button>`).join(""):`<span class="muted">لسه مخترتش حاجة…</span>`;const pool=ans&&ans.nextElementSibling;if(pool)pool.innerHTML=q.pool.map((s,k)=>`<button class="chip" data-action="order-add" data-k="${k}" data-s="${esc(s)}">${esc(s)}</button>`).join("");const chk=$("orderCheck");if(chk)chk.disabled=q.selected.length!==q.steps.length}
+/* ---- سحب وإفلات لسؤال ترتيب الخطوات (فأرة + لمس) ---- */
+let _orderDragEndAt=-999999999,_od=null,_odTouchGuard=null;
+function odEnd(sync){
+ const d=_od;if(!d)return;
+ if(d.timer){clearTimeout(d.timer);d.timer=null}
+ _od=null;
+ try{if(d.ghost)d.ghost.remove()}catch(_){}
+ try{if(d.src)d.src.classList.remove("dragging")}catch(_){}
+ document.querySelectorAll(".orderans,.orderpool").forEach(c=>c.classList.remove("dropok"));
+ if(_odTouchGuard){document.removeEventListener("touchmove",_odTouchGuard,{passive:false});_odTouchGuard=null}
+ try{document.body.style.userSelect=""}catch(_){}
+ if(d.armed){try{if(sync)odSyncFromDOM()}catch(_){}try{refreshOrder()}catch(_){}_orderDragEndAt=Date.now()}
+}
+function odSyncFromDOM(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="order")return false;
+ const sel=Array.prototype.map.call(document.querySelectorAll("#orderAns .chip"),b=>b.dataset.s);
+ const pool=Array.prototype.map.call(document.querySelectorAll(".orderpool .chip"),b=>b.dataset.s);
+ if(sel.length+pool.length!==q.steps.length)return false;
+ q.selected=sel;q.pool=pool;return true;
+}
+function odArm(e){
+ const d=_od;if(!d||d.armed)return;d.armed=true;
+ if(d.timer){clearTimeout(d.timer);d.timer=null}
+ try{
+  const g=d.src.cloneNode(true);g.classList.add("chipdrag");g.removeAttribute("data-action");g.style.width=d.src.offsetWidth+"px";
+  document.body.appendChild(g);d.ghost=g;
+ }catch(_){}
+ d.src.classList.add("dragging");
+ try{document.body.style.userSelect="none"}catch(_){}
+ _odTouchGuard=ev=>{if(_od&&_od.armed&&ev.cancelable)ev.preventDefault()};
+ document.addEventListener("touchmove",_odTouchGuard,{passive:false});
+ odMove(e.clientX,e.clientY);
+}
+function odMove(x,y){
+ const d=_od;if(!d||!d.armed)return;
+ if(d.ghost){d.ghost.style.left=x+"px";d.ghost.style.top=y+"px"}
+ const under=document.elementFromPoint(x,y);
+ const chip=under&&under.closest?under.closest(".chip"):null;
+ const cont=chip?chip.closest(".orderans,.orderpool"):(under&&under.closest?under.closest(".orderans,.orderpool"):null);
+ document.querySelectorAll(".orderans,.orderpool").forEach(c=>c.classList.remove("dropok"));
+ if(!cont)return;
+ cont.classList.add("dropok");
+ if(chip&&chip!==d.src){
+  const r=chip.getBoundingClientRect();
+  const before=(y<r.top+r.height/2)||(Math.abs(y-(r.top+r.height/2))<=r.height/2&&x<r.left+r.width/2);
+  const ref=before?chip:chip.nextSibling;
+  if(ref!==d.src&&(d.src.parentElement!==cont||d.src.nextSibling!==ref))cont.insertBefore(d.src,ref);
+  return;
+ }
+ if(d.src.parentElement!==cont){
+  const ph=cont.querySelector("span.muted");if(ph&&ph.parentElement===cont)ph.remove();
+  cont.appendChild(d.src);
+ }
+}
+document.addEventListener("pointerdown",e=>{
+ if(!Q||Q.locked||e.button)return;
+ const chip=e.target&&e.target.closest?e.target.closest(".chip"):null;
+ if(!chip)return;
+ if(!chip.closest("#orderAns")&&!chip.closest(".orderpool"))return;
+ const q=Q.list[Q.idx];if(!q||q.t!=="order")return;
+ odEnd(false);
+ const o={src:chip,x:e.clientX,y:e.clientY,armed:false,touch:e.pointerType!=="mouse"};
+ _od=o;
+ if(o.touch)o.timer=setTimeout(()=>{if(_od===o&&!o.armed)odArm({clientX:o.x,clientY:o.y})},430);
+},true);
+window.addEventListener("pointermove",e=>{
+ const d=_od;if(!d)return;
+ if(!d.armed){
+  const dx=Math.abs(e.clientX-d.x),dy=Math.abs(e.clientY-d.y);
+  if(d.touch){if(dx>10||dy>10)odEnd(false);return}
+  if(dx>8||dy>8)odArm(e);else return;
+ }
+ odMove(e.clientX,e.clientY);
+});
+window.addEventListener("pointerup",()=>odEnd(true));
+window.addEventListener("pointercancel",()=>odEnd(false));
+window.addEventListener("blur",()=>odEnd(false));
+document.addEventListener("contextmenu",e=>{if(_od&&_od.armed&&e.cancelable)e.preventDefault()});
+/* ---- سحب بالإصبع يسار بعد كشف الإجابة: السؤال التالي ---- */
+let _swp={x:0,y:0,t:0};
+document.addEventListener("touchstart",e=>{if(!Q||!e.touches[0])return;const t=e.touches[0];_swp={x:t.clientX,y:t.clientY,t:Date.now()}},{passive:true});
+document.addEventListener("touchend",e=>{if(!Q||!e.changedTouches[0])return;const fb=$("feedback");if(!fb||!fb.classList.contains("show"))return;
+ const t=e.changedTouches[0],dx=t.clientX-_swp.x,dy=t.clientY-_swp.y;
+ if(Date.now()-_swp.t>700||dx>=-90||Math.abs(dy)>70)return;
+ nextQuestion()},{passive:true});
 function refreshMatch(){if(!Q)return;const q=Q.list[Q.idx];const matchedRights=Object.values(q.matched||{});
 document.querySelectorAll(".matchbtn").forEach(b=>{const v=b.dataset.v;const isMatched=!!(q.matched&&q.matched[v])||matchedRights.includes(v);
 b.classList.toggle("matched",isMatched);b.classList.toggle("sel",v===Q.matchSelLeft||v===Q.matchSelRight);if(isMatched)b.disabled=true})}
@@ -2574,7 +2760,7 @@ function renderQuestionKeepHint(){const d=Q.deadline,s=Q.qStart;renderQuestion()
 function tryMatch(){const q=Q?Q.list[Q.idx]:null;if(!q||!Q.matchSelLeft||!Q.matchSelRight)return;
 const pair=q.pairs.find(pr=>pr[0]===Q.matchSelLeft);
 if(pair&&pair[1]===Q.matchSelRight){q.matched[Q.matchSelLeft]=Q.matchSelRight;Q.matchSelLeft=null;Q.matchSelRight=null;beep(880,.1);if(Object.keys(q.matched).length===q.pairs.length){finishMatch()}else refreshMatch()}
-else{q.mistakes++;const l=Q.matchSelLeft,r=Q.matchSelRight;Q.matchSelLeft=null;Q.matchSelRight=null;beep(200,.15,"triangle");
+else{q.mistakes++;const l=Q.matchSelLeft,r=Q.matchSelRight;Q.matchSelLeft=null;Q.matchSelRight=null;beep(200,.15,"triangle");haptic(35);
 document.querySelectorAll(".matchbtn").forEach(b=>{if(b.dataset.v===l||b.dataset.v===r)b.classList.add("shake")});
 setTimeout(()=>{if(Q&&!Q.locked){document.querySelectorAll(".matchbtn").forEach(b=>b.classList.remove("shake"));refreshMatch()}},380)}}
 function finishMatch(){const q=Q.list[Q.idx];const ok=(q.mistakes||0)===0;submitAnswer(ok,ok?"كل المطابقات صح من أول مرة":"أكملت المطابقات مع أخطاء",false)}
@@ -2586,6 +2772,7 @@ startQuiz=function(cfg){QQmission=cfg.missionIdx!=null?cfg.missionIdx:null;Qmeta
 /* Expose for inline action handler scope (same script) */
 window.addEventListener("load",()=>{
 loadDB();initBg();initCritters();initZero();ensureMusicGesture();
+try{updateInstallUI()}catch(_){}
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
 if(prof()){renderHome();show("home")}
