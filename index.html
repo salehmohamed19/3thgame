@@ -254,6 +254,7 @@ details.attempt .anslist{margin-top:10px;display:grid;gap:7px}
 .admintab{border:1px solid var(--line);background:#ffffff0d;color:var(--muted);border-radius:12px;padding:9px 16px;font-weight:800}
 .admintab.sel{background:#62e9ed22;color:var(--cyan);border-color:#62e9ed66}
 .studrow{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#ffffff08;border-radius:14px;padding:10px 13px;margin-top:9px;flex-wrap:wrap}
+.studcode{display:inline-block;font-family:Consolas,monospace;font-size:11px;font-weight:800;color:#aef3ff;background:#62e9ed1f;border:1px solid #62e9ed55;border-radius:999px;padding:1px 8px;margin-inline-start:5px;direction:ltr;unicode-bidi:embed;vertical-align:middle;letter-spacing:.4px}
 .countbadge{position:absolute;top:-7px;inset-inline-end:-7px;background:var(--pink);color:#fff;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:99px;display:none;place-items:center;padding:0 5px;border:2px solid #141f42}
 .iconbtn{position:relative}
 .musicbtn.off{opacity:.45}
@@ -413,6 +414,40 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 .linkbox .linkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 @media(max-width:640px){.installcard{grid-template-columns:1fr}.installcard .installbtns{flex-direction:row!important;flex-wrap:wrap}}
 @media print{body>*{display:none!important}#certPrint{display:block!important}}
+/* ---- v3.3: رحلة المهام · الشخصيات · الشهادات والسكنات · وضع الكتابة ---- */
+.journey{position:relative;--rail:58px;padding:2px 0 10px}
+.journey:before{content:"";position:absolute;top:14px;bottom:14px;right:calc(var(--rail)/2 - 2px);width:4px;border-radius:99px;background:linear-gradient(180deg,#62e9ed88,#a18cff77,#ff75a877);opacity:.45}
+.jnode{display:flex;gap:12px;align-items:stretch;position:relative;padding:7px 0}
+.jrail{width:var(--rail);flex:none;display:flex;justify-content:center;position:relative}
+.jdot{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:var(--panel);border:3px solid var(--line);position:relative;z-index:1;box-shadow:0 0 0 6px var(--bg);margin-top:10px}
+.jnode.done .jdot{border-color:var(--green);background:#123326}
+.jnode.current .jdot{border-color:var(--cyan);animation:dotPulse 1.8s ease-in-out infinite}
+.jnode.locked .jdot{filter:grayscale(.75);opacity:.75}
+.jnode .mission{flex:1;min-width:0}
+.jnode .mission:hover{transform:none}
+.jnow{position:absolute;bottom:-10px;inset-inline-start:50%;transform:translateX(50%);font-style:normal;font-size:9.5px;font-weight:900;background:var(--cyan);color:#06202a;border-radius:99px;padding:1px 7px;white-space:nowrap;z-index:2}
+.jflag{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#ffffff0d;border:3px dashed var(--line);z-index:1;margin-top:10px}
+.jcapTxt{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;background:#ffffff07;border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:13px}
+.jcapTxt b{font-size:14px}
+.jfinish .jflag{border-color:var(--gold);background:#ffd16614}
+.guiderow{display:flex;gap:12px;align-items:center;background:linear-gradient(115deg,#a18cff14,#62e9ed10);border:1px solid #a18cff44;border-radius:18px;padding:11px 13px;margin:14px 0 6px}
+.guiderow .gav{width:54px;height:54px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:31px;background:#a18cff1f;border:1px solid #a18cff55}
+.guidebubble{font-size:13.5px;line-height:1.8}
+.guidebubble .who{display:block;color:#c9bcff;font-weight:900;font-size:12px;margin-bottom:2px}
+.guidebar{display:flex;gap:8px;align-items:center;background:#a18cff12;border:1px solid #a18cff33;border-radius:12px;padding:6px 11px;margin:9px 0 0;font-size:12.5px;flex-wrap:wrap;line-height:1.7}
+.guidebar .gav{font-size:18px}
+.certgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.certcard{background:#ffffff09;border:1px solid var(--line);border-radius:15px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center}
+.certcard.locked{opacity:.5;filter:grayscale(.85)}
+.certcard .ci{font-size:30px}
+.certcard b{font-size:12.5px;line-height:1.5}
+.certcard .cd{font-size:11px;color:var(--muted);line-height:1.6}
+.certcard .btn{margin-top:auto}
+.typedbox{background:#ffffff08;border:1px dashed #62e9ed55;border-radius:15px;padding:12px;margin-top:4px}
+.typedbox .tdtag{font-size:12px;color:var(--cyan);font-weight:900;margin-bottom:8px}
+.frame-bronze{box-shadow:0 0 0 3px #cd7f32,0 0 16px #cd7f3288!important;border-color:#cd7f32!important}
+.frame-silver{box-shadow:0 0 0 3px #d7dde8,0 0 18px #d7dde8aa!important;border-color:#d7dde8!important;animation:glowpulse 1.8s ease-in-out infinite}
+@media(max-width:640px){.journey{--rail:44px}.jdot{width:40px;height:40px;font-size:19px;border-width:2px}.jflag{width:40px;height:40px;font-size:19px}.jnode{gap:8px}.jnode .mission{padding:13px}.certgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -541,10 +576,40 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 /* ================= DATA: curriculum (from ICT_EN_Prp3_TR1.pdf) ================= */
 const LEVELS=[{xp:0,title:"مستكشف مبتدئ 🌱"},{xp:500,title:"نجم صاعد ⭐"},{xp:1200,title:"مبرمج واعد 💻"},{xp:2200,title:"خبير رقمي 🛡️"},{xp:3500,title:"بطل العالم الرقمي 👑"}];
 const AVATARS=["🤖","🦊","🐱","🦸","🧑‍💻","👾","🚀","🐼"];
-const FRAMES=[{id:"none",name:"بدون إطار",icon:"○"},{id:"gold",name:"ذهبي",icon:"🥇",xp:1000,reqText:"1000 XP"},{id:"turquoise",name:"فيروزي ملكي",icon:"🔷",xp:2200,reqText:"2200 XP"},{id:"diamond",name:"ماسي",icon:"💎",xp:3500,reqText:"3500 XP + إكمال المنهج"}];
-function frameUnlocked(p,id){const f=FRAMES.find(x=>x.id===id);if(!f||id==="none")return true;if((p.xp||0)<(f.xp||0))return false;if(id==="diamond"&&doneCount(p)<curriculumFor(p).length)return false;return true}
+const FRAMES=[{id:"none",name:"بدون إطار",icon:"○"},{id:"bronze",name:"برونزي",icon:"🥉",certs:1,reqText:"شهادة تكريم واحدة"},{id:"silver",name:"فضي",icon:"🥈",certs:2,reqText:"شهادتان"},{id:"gold",name:"ذهبي",icon:"🥇",certs:3,reqText:"3 شهادات"},{id:"turquoise",name:"فيروزي ملكي",icon:"🔷",certs:4,reqText:"4 شهادات"},{id:"diamond",name:"ماسي",icon:"💎",certs:5,reqText:"كل الشهادات (5)"}];
+/* شهادات التكريم: بتتفتح بالتقدم والامتحانات، وكل شهادة بتفتح سكن (إطار) جديد */
+const CERTS=[
+ {id:"unit1",icon:"🥉",title:"شهادة الوحدة الأولى",desc:"إتمام كل مهمات الوحدة الأولى",line:"قد أتمّ بنجاح جميع مهمات <b>الوحدة الأولى</b>"},
+ {id:"unit2",icon:"🥈",title:"شهادة الوحدة الثانية",desc:"إتمام كل مهمات الوحدة الثانية",line:"قد أتمّ بنجاح جميع مهمات <b>الوحدة الثانية</b>"},
+ {id:"curriculum",icon:"🏆",title:"شهادة إتمام المنهج",desc:"إتمام كل مهمات المنهج",line:"قد أتمّ بنجاح جميع مهمات منهج الكمبيوتر وتكنولوجيا المعلومات والاتصالات"},
+ {id:"final",icon:"🎓",title:"شهادة الامتحان النهائي",desc:"اجتياز الامتحان النهائي الشامل (60%+)",line:"قد اجتاز <b>الامتحان النهائي الشامل</b> بنتيجة"},
+ {id:"excellent",icon:"🌟",title:"شهادة التميز",desc:"85%+ في النهائي أو 90%+ في التدريبي",line:"قد حقق تميزاً استثنائياً في التقييم بنتيجة"}];
+function certUnitDone(p,u){const curr=curriculumFor(p);const idxs=curr.map((m,i)=>m.unit===u?i:-1).filter(i=>i>=0);return idxs.length>0&&idxs.every(i=>p.missions[i])}
+function certGot(p,id){if(!p)return false;
+ if(id==="unit1")return certUnitDone(p,1);
+ if(id==="unit2")return certUnitDone(p,2);
+ if(id==="curriculum")return doneCount(p)>=curriculumFor(p).length;
+ if(id==="final")return (p.finalBest||0)>=60;
+ if(id==="excellent")return (p.finalBest||0)>=85||(p.examBest||0)>=90;
+ return false}
+function certsOf(p){return CERTS.map(c=>Object.assign({},c,{got:certGot(p,c.id)}))}
+function certCount(p){return certsOf(p).filter(c=>c.got).length}
+function frameUnlocked(p,id){const f=FRAMES.find(x=>x.id===id);if(!f||id==="none")return true;return certCount(p)>=(f.certs||0)}
 function frameClass(p){return p&&p.frame&&p.frame!=="none"?"frame-"+p.frame:""}
 const TIPS=["اقرأ شرح كودي قبل كل مهمة.. المعلومة اللي هتتعلمها هنا هي نفسها اللي في الامتحان! 📘","ركز على كلمة «ليه؟» بعد كل إجابة.. دي أهم من الإجابة نفسها. 💡","الترتيب مهم في الخوارزمية زي الترتيب في الطبخ.. خطوة مكانها بيغير النتيجة! 👨‍🍳","في Python الفهرس بيبدأ من صفر.. text[0] هو أول حرف دايماً! 🔤","لما تغلط متقفلش اللعبة.. راجع التوضيح وجرب تاني، الغلط هنا بيعلمك. 🌱","الذكاء الاصطناعي بيتعلم من البيانات.. البرنامج التقليدية بتنفذ خطوات ثابتة. 🤖","سلسلة صحيحة ورا بعضها بتكبر الكومبو 🔥 وبتزود نقاطك!","الدقّة أهم من السرعة.. بس السرعة في المؤقت بتديلك نقاط أكتر ⚡","لو السؤال فيه «الأدق» أو «الأصح».. اقرأ كل الاختيارات الأول قبل ما تختار 👀","في سؤال الكود: شغّل الكود ذهنياً سطر بسطر من فوق لتحت 🖥️","الدقة في الإجابة بتيجي من قراءة السؤال مرتين، مش من الحفظ 🧠","لو واقف في سؤال صعب، اضغط «💡 تلميح» وكمّل — مش لازم تسيبه 💙"];
+/* شخصيات الدروس: كل درس بيقابله مرشد ليه اسم وشخصية وكلامه الخاص */
+const GUIDES=[
+ {name:"كابتن نور",emoji:"🧑‍🚀",tag:"قائدة مركز القيادة",line:"أي مهمة كبيرة بنقسّمها لمهام صغيرة، وبعدين نحل كل جزء لوحده. يلا نبدأ!"},
+ {name:"د. رامي",emoji:"🧑‍🔬",tag:"عالم بيانات",line:"البيانات كنز، بس مش كل رقم نصدقه على طول. اسأل دايماً: البيانات دي جت منين؟"},
+ {name:"مريم",emoji:"👩‍💻",tag:"مبرمجة",line:"الكود مش سحر؛ خطوات مرتبة. لو حصل خطأ، اقرأ السطر اللي قبله الأول."},
+ {name:"بكس",emoji:"🤖",tag:"مساعد آلي",line:"أنا بتعلم من كل إجابة زيي زيك بالظبط. غلطة النهاردة = معرفة بكرة."},
+ {name:"أستاذة سلمى",emoji:"👩‍🏫",tag:"معلمة ICT",line:"أول ما تشوف مصطلح إنجليزي، اربطه بمعناه العربي على طول. ده نص مفتاح الدرس."},
+ {name:"حكيم البيانات",emoji:"🧙",tag:"خبير أرشيف",line:"معلومة واحدة مش حكاية، لكن ألف معلومة مرتبة تبقى حكاية تانية خالص."},
+ {name:"الرائد آدم",emoji:"🕵️",tag:"ضابط أمن سيبراني",line:"كلمة السر زي مفتاح بيتك. متديش حد نسخة منه، ولا تكتبها في مكان عام."},
+ {name:"ليلى",emoji:"🎨",tag:"مصممة واجهات",line:"أحسن واجهة هي اللي المستخدم يفهمها من غير ما يفكر. البساطة شغل صعب!"},
+ {name:"سيف",emoji:"🧑‍🔧",tag:"فني شبكات",line:"أي مشكلة ليها سبب. اشيل الاحتمالات واحدة واحدة لحد ما السبب يبان."},
+ {name:"نورا",emoji:"👩‍⚖️",tag:"حارسة الملكية الفكرية",line:"اللي تعمله بمجهودك يبقى ملكك، واذكر مصدر أي حاجة تاخدها من غيرك."}];
+function guideFor(i){const n=GUIDES.length;return GUIDES[(((i||0)%n)+n)%n]}
 const MISSIONS_AR=[
 {id:1,unit:1,icon:"🧩",color:"#62e9ed",title:"شفرة الإنقاذ: التفكير الحاسوبي",en:"Computational Thinking & Problem Solving",desc:"اتعلم تفكر زي الكمبيوتر: قسّم المشكلة، لاحظ الأنماط، ركز على المهم، واكتب خطوات الحل.",
 learn:["التفكير الحاسوبي (Computational Thinking): طريقة منظمة للتفكير تساعدنا نحل المشكلات زي ما الكمبيوتر بيحلها، وتقدر تستخدمها في حياتك اليومية مش في البرمجة بس.","أربع خطوات أساسية: (1) تقسيم المشكلة Decomposition يعني نجزّأ المشكلة الكبيرة لأجزاء صغيرة. (2) التعرف على الأنماط Pattern Recognition يعني نلاحظ أوجه التشابه بين المشكلات. (3) التجريد Abstraction يعني نركز على المعلومات المهمة ونسيب التفاصيل غير الضرورية. (4) تصميم الخوارزمية Algorithm Design يعني نكتب خطوات واضحة ومرتبة للحل.","خطوات حل أي مشكلة بالترتيب: فهم المشكلة ← تحديد المدخلات والمخرجات ← وضع خطوات الحل (الخوارزمية) ← تحويل الحل إلى كود ← اختبار الحل. والتفكير الحاسوبي هو الأساس النظري، وخطوات الحل هي تطبيقه العملي.","أمثلة الكتاب: العدد الزوجي باقي قسمته على 2 يساوي صفر (num % 2 == 0). متوسط 3 أعداد = (a+b+c)/3 ونستخدم float عشان الناتج ممكن يكون عشري زي 85.5. مساحة المستطيل = الطول × العرض.","تنبيهات امتحانية: الدالة int() لا تحول كلمة مثل «five» أو «ten» لرقم، بل تعطي ValueError. والدالة range(1, 6) تعطي الأعداد 1 إلى 5 فقط (الحد الأخير غير داخل). والرمز % يعني باقي القسمة."],
@@ -1413,7 +1478,7 @@ function queueStudentSync(){if(!CLOUD_CONFIG.enabled||typeof prof!=="function")r
 function fetchStudents(){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CLOUD_CONFIG.anonKey)return Promise.resolve(null);
 return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/students?select=*&order=xp.desc&limit=300",{headers:cloudHeaders()})
 .then(r=>{if(!r.ok)throw new Error("http "+r.status);return r.json()})
-.then(rows=>(rows||[]).map(r=>({id:"cloud-"+r.profile_id,profileId:r.profile_id,name:r.name||"طالب",avatar:r.avatar||"🤖",frame:r.frame==="rainbow"?"turquoise":(r.frame||"none"),grade:r.grade||"",school:r.school||"",xp:r.xp||0,_done:r.missions_done||0,_stars:r.stars||0,finalBest:r.final_best||0,showOnBoard:r.visible!==false})))
+.then(rows=>(rows||[]).map(r=>({id:"cloud-"+r.profile_id,profileId:r.profile_id,name:r.name||"طالب",avatar:r.avatar||"🤖",frame:r.frame==="rainbow"?"turquoise":(r.frame||"none"),grade:r.grade||"",school:r.school||"",xp:r.xp||0,_done:r.missions_done||0,_stars:r.stars||0,finalBest:r.final_best||0,showOnBoard:r.visible!==false,raw:r})))
 .catch(()=>null)}
 function deleteCloudStudent(profileId){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CLOUD_CONFIG.anonKey)return Promise.resolve(false);
 return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/students?profile_id=eq."+encodeURIComponent(profileId),{method:"DELETE",headers:cloudHeaders()}).then(r=>r.ok).catch(()=>false)}
@@ -1430,13 +1495,16 @@ function saveAdminPinHash(hash){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CL
 return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/settings?on_conflict=key",{method:"POST",headers:Object.assign({},cloudHeaders(),{"Prefer":"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({key:"admin_pin_hash",value:hash,updated_at:new Date().toISOString()})}).then(r=>{if(!r.ok)console.warn("admin pin cloud sync failed:",r.status);return r.ok}).catch(()=>false)}
 function checkAdminPin(v){const local=DB.settings.adminPinHash||pinHash("1234");return fetchAdminPinHash().then(cloud=>{const target=cloud||local;return pinHash(v)===target})}
 function studentLocalPseudo(p){return Object.assign({},p,{profileId:p.id,_done:typeof doneCount==="function"?doneCount(p):0,_stars:typeof totalStars==="function"?totalStars(p):0})}
+/* رقم تعريفي ثابت لكل ملف طالب — مشتق من كود الملف (profile id) فمش بيتغير أبداً */
+function studentCode(id){const s=String(id||"");let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return "#"+(100000+((h>>>0)%900000))}
+function codeTag(id){if(!id)return "";return `<span class="studcode" title="الرقم التعريفي الثابت · كود الملف: ${esc(String(id))}">${studentCode(id)}</span>`}
 function renderLeaderboard(list,isCloud){const cur=typeof prof==="function"?prof():null;
 const hint=$("leaderHint");if(hint)hint.textContent=isCloud?"☁️ مباشر: كل اللي بيلعبوا اللعبة مرتبين حسب XP — بتتحدث من السحابة":"على جهازك فقط حالياً — فعّل قاعدة البيانات (README) عشان كل زمايلك يظهروا لبعض";
 const sorted=[...(list||[])].filter(pr=>!cur||pr.id===cur.id||pr.profileId===cur.id||pr.showOnBoard!==false).filter(pr=>!cur||gradeGroupOf(pr)===gradeGroupOf(cur))
 .sort((a,b)=>((b.xp||0)-(a.xp||0))||(((b._stars!=null?b._stars:0))-((a._stars!=null?a._stars:0))));
 $("leaderWrap").innerHTML=sorted.length?sorted.map((pr,ix)=>{const medal=ix===0?"🥇":ix===1?"🥈":ix===2?"🥉":String(ix+1);const me=cur&&(pr.id===cur.id||pr.profileId===cur.id);
 const dn=pr._done!=null?pr._done:(typeof doneCount==="function"?doneCount(pr):0);const st=pr._stars!=null?pr._stars:(typeof totalStars==="function"?totalStars(pr):0);
-return `<div class="rankrow ${me?"me":""}"><span class="rk">${medal}</span><span class="av ${typeof frameClass==="function"?frameClass(pr):""}">${esc(pr.avatar||"🤖")}</span><div style="flex:1;min-width:150px"><b>${esc(pr.name||"طالب")}${me?' <span class="tag gold" style="font-size:11px">ده أنت!</span>':""}</b><div class="muted" style="font-size:12px">${esc(typeof levelOf==="function"?levelOf(pr.xp||0).title:"")} · 🗺️ ${dn}/${curriculumFor(pr).length} · 🏆 نهائي ${(pr.finalBest||0)}%</div></div><b style="color:var(--gold)">${pr.xp||0} XP</b><span style="color:var(--gold)">⭐ ${st}</span></div>`}).join("")+(isCloud?"":(DB.profiles.length<2?`<div class="muted" style="margin-top:8px;font-size:12.5px">لوحة الشرف بتعرض طلاب نفس الصف بس — اعمل ملف تاني لزميلك في نفس الصف أو فعّل السحابة ونافسوا بعض! 👥</div>`:"")):`<div class="muted">لسه مفيش أبطال على الجهاز ده.</div>`}
+return `<div class="rankrow ${me?"me":""}"><span class="rk">${medal}</span><span class="av ${typeof frameClass==="function"?frameClass(pr):""}">${esc(pr.avatar||"🤖")}</span><div style="flex:1;min-width:150px"><b>${esc(pr.name||"طالب")}${codeTag(pr.profileId||pr.id)}${me?' <span class="tag gold" style="font-size:11px">ده أنت!</span>':""}</b><div class="muted" style="font-size:12px">${esc(typeof levelOf==="function"?levelOf(pr.xp||0).title:"")} · 🗺️ ${dn}/${curriculumFor(pr).length} · 🏆 نهائي ${(pr.finalBest||0)}%</div></div><b style="color:var(--gold)">${pr.xp||0} XP</b><span style="color:var(--gold)">⭐ ${st}</span></div>`}).join("")+(isCloud?"":(DB.profiles.length<2?`<div class="muted" style="margin-top:8px;font-size:12.5px">لوحة الشرف بتعرض طلاب نفس الصف بس — اعمل ملف تاني لزميلك في نفس الصف أو فعّل السحابة ونافسوا بعض! 👥</div>`:"")):`<div class="muted">لسه مفيش أبطال على الجهاز ده.</div>`}
 function loadCloudLeaderboard(){return fetchStudents().then(rows=>{if(!rows||!rows.length)return;const byKey=new Map();rows.forEach(r=>byKey.set(r.profileId,r));(DB.profiles||[]).forEach(p=>byKey.set(p.id,studentLocalPseudo(p)));renderLeaderboard([...byKey.values()],true)})}
 function fetchCloudAttempts(){if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url||!CLOUD_CONFIG.anonKey){toast("☁️ السحابة مش مفعّلة: فعّلها من CLOUD_CONFIG أعلى كود اللعبة (تعليمات Supabase في README)");return Promise.resolve(0)}
 return fetch(CLOUD_CONFIG.url.replace(/\/+$/,"")+"/rest/v1/"+CLOUD_CONFIG.table+"?select=*&order=created_at.desc&limit=500",{headers:cloudHeaders()})
@@ -1677,7 +1745,7 @@ const DB_KEY="digitalHeroes_v3";
 function blankProfile(name,avatar,grade,school){return{id:"p"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name:name||"بطل",avatar:avatar||"🤖",grade:grade||"ثالثة إعدادي",school:school||"",createdAt:todayStr(),xp:0,missions:{},examBest:0,examsTaken:0,finalBest:0,finalAttempts:0,dailyDone:{},dailyDate:"",dailyScore:0,stats:{answered:0,correct:0,bestCombo:0},streakDays:0,lastPlayed:"",freePlay:false,mistakes:[],frame:"none"}}
 let DB={profiles:[],activeId:null,attempts:[],settings:{sound:true,music:true,musicVol:55,examType:"mixed",adminPin:"1234"}};
 function loadDB(){try{const raw=localStorage.getItem(DB_KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.profiles)){DB=d}}}catch(e){}
-if(!DB.settings)DB.settings={};if(DB.settings.sound===undefined)DB.settings.sound=true;if(DB.settings.music===undefined)DB.settings.music=true;if(!DB.settings.examType)DB.settings.examType="mixed";if(!DB.settings.adminPinHash)DB.settings.adminPinHash=pinHash(DB.settings.adminPin||"1234");if(DB.settings.adminPin!==undefined)delete DB.settings.adminPin;if(DB.settings.musicVol==null)DB.settings.musicVol=55;
+if(!DB.settings)DB.settings={};if(DB.settings.sound===undefined)DB.settings.sound=true;if(DB.settings.music===undefined)DB.settings.music=true;if(!DB.settings.examType)DB.settings.examType="mixed";if(!DB.settings.adminPinHash)DB.settings.adminPinHash=pinHash(DB.settings.adminPin||"1234");if(DB.settings.adminPin!==undefined)delete DB.settings.adminPin;if(DB.settings.musicVol==null)DB.settings.musicVol=55;if(DB.settings.typedMode===undefined)DB.settings.typedMode=false;
 if(!Array.isArray(DB.attempts))DB.attempts=[];
 DB.profiles.forEach(p=>{if(p.finalBest===undefined)p.finalBest=0;if(p.finalAttempts===undefined)p.finalAttempts=0;if(!Array.isArray(p.mistakes))p.mistakes=[];if(!p.frame)p.frame="none";if(p.frame==="rainbow")p.frame="turquoise"})}
 let saveWarned=false;
@@ -1734,8 +1802,11 @@ const cards=[["⭐",p.xp,"نقطة خبرة XP"],["🏆",levelOf(p.xp).title.rep
 $("homeStats").innerHTML=cards.map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("");
 let html="";
 [1,2].forEach(u=>{const list=MISSIONS.map((m,i)=>({m,i})).filter(x=>x.m.unit===u);const um=unitMeta(u);
-html+=`<div class="unitbanner ${u===2?"u2":""}"><div class="uic">${um.icon}</div><div><h3>الوحدة ${u===1?"الأولى":"الثانية"}: ${um.name}</h3><p>${list.length} دروس · ${list.reduce((s,x)=>s+x.m.qs.length,0)} سؤالاً وتحدياً تفاعلياً</p></div></div><div class="missions">`;
-list.forEach(({m,i})=>{html+=missionCard(p,m,i)});html+="</div>"});
+html+=`<div class="unitbanner ${u===2?"u2":""}"><div class="uic">${um.icon}</div><div><h3>الوحدة ${u===1?"الأولى":"الثانية"}: ${um.name}</h3><p>${list.length} دروس · ${list.reduce((s,x)=>s+x.m.qs.length,0)} سؤالاً وتحدياً تفاعلياً</p></div></div><div class="journey">`;
+if(u===1)html+=journeyCap("start",p);
+list.forEach(({m,i})=>{html+=journeyNode(p,m,i)});
+if(u===2)html+=journeyCap("finish",p);
+html+="</div>"});
 $("unitsWrap").innerHTML=html;
 const et=DB.settings.examType||"mixed";
 document.querySelectorAll("#examTypeChips .typechip").forEach(c=>c.classList.toggle("sel",c.dataset.type===et));
@@ -1764,6 +1835,12 @@ const md=$("mistakesDesc");if(md&&mc)md.innerHTML="عندك <b>"+mc+"</b> سؤا
 $("freeToggle").checked=!!p.freePlay;
 updateInstallUI();
 }
+function journeyNode(p,m,i){const un=unlocked(p,i),rec=p.missions[i],isCur=un&&!rec&&i===nextMissionIdx(p);
+return `<div class="jnode ${rec?"done":""} ${un?"":"locked"} ${isCur?"current":""}">
+<div class="jrail"><span class="jdot" title="${isCur?"أنت هنا":esc(m.title)}">${isCur?esc(p.avatar):m.icon}${isCur?'<i class="jnow">أنت هنا</i>':""}</span></div>
+${missionCard(p,m,i)}</div>`}
+function journeyCap(kind,p){const fin=kind==="finish";const all=doneCount(p)>=curriculumFor(p).length;
+return `<div class="jnode jcap ${fin?"jfinish":""}"><div class="jrail"><span class="jflag">${fin?(all?esc(p.avatar):"🏁"):"🚩"}</span></div><div class="jcapTxt"><b>${fin?"نهاية الرحلة":"بداية الرحلة"}</b><span class="muted">${fin?(all?"وصلت للنهاية! كل المهمات مكتملة — شهادتك مستنياك 🎓":"هنا آخر محطة.. كمّل المهمات اللي فاضلة توصل للشهادة"):("أهلاً يا "+esc(p.name)+"! كل مهمة هتقربك خطوة من الشهادة")}</span></div></div>`}
 function missionCard(p,m,i){const un=unlocked(p,i);const rec=p.missions[i];const stars=rec?rec.stars:0;
 const starsHtml=[1,2,3].map(s=>`<span class="${s<=stars?"":"off"}">★</span>`).join("");
 const meta=rec?`أفضل نتيجة: ${rec.correct}/${rec.total} (${rec.pct}%)`:`${m.qs.length} تحديات`;
@@ -1778,12 +1855,14 @@ ${rec?`<div class="progressline" style="margin-top:8px"><i style="width:${rec.pc
 </article>`}
 /* ================= Learn ================= */
 function renderLearn(i){const p=prof();syncCurriculum();const m=MISSIONS[i];if(!p||!m)return;if(!unlocked(p,i)){toast("🔒 دي مهمة مقفولة: أكّمل المهمة اللي قبلها أو شغّل «العب بحرية»");return}
+const g=guideFor(i);
 $("learnCard").innerHTML=`
 <div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag" style="border-color:${m.color}66;color:${m.color}">${m.icon} الدرس ${m.id} · ${m.unit===1?"الوحدة الأولى":"الوحدة الثانية"}</span></div>
 <div class="codyrow"><div class="codyStage" data-mood="ask"><span class="codyHero">${zeroRobotSVG("learn")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> ${isLangsProfile(p)?"اقرأ المصطلحات الإنجليزي الأول وبعدين ابدأ التحديات 💪":"اقرأ الملخص ده كله الأول — المعلومة اللي هتتعلمها هنا هي نفسها اللي هتظهر في الامتحان 📖"}</div></div>
 <div style="font-size:44px">${m.icon}</div>
 <h2 style="margin:4px 0 2px;font-size:clamp(21px,4vw,28px)">${esc(m.title)}</h2>
 <div class="muted" dir="ltr" style="text-align:right;font-size:13px">${esc(m.en)}</div>
+<div class="guiderow"><span class="gav">${g.emoji}</span><div class="guidebubble"><span class="who">${esc(g.name)} · ${esc(g.tag)}</span>${esc(g.line)}</div></div>
 <div class="eyebrow" style="margin-top:14px">${isLangsProfile(p)?"📘 English Terms & Definitions (from the book)":"📘 ملخص الدرس في دقائق (من الكتاب)"}</div>
 <div class="learnpts">${m.learn.map(x=>`<div class="learnpt"><span class="ck">✓</span><span>${x}</span></div>`).join("")}</div>
 <div class="eyebrow">🔑 مصطلحات لازم تعرفها</div>
@@ -1815,6 +1894,24 @@ return c})}
 function correctTextOf(q){if(q.t==="match")return q.pairs.map(p=>p[0]+" ← "+p[1]).join("؛ ");if(q.t==="order")return q.steps.join(" ← ");if(q.t==="input")return Array.isArray(q.a)?q.a.join(" / "):String(q.a);return q.opts[q.a]}
 function normAns(v){return String(v==null?"":v).trim().toLowerCase().replace(/[“”"'‘’]/g,"").replace(/\s+/g," ")}
 function checkTyped(q,val){const arr=Array.isArray(q.a)?q.a:[q.a];return arr.some(x=>normAns(x)===normAns(val))}
+function typedModeOn(){return !!(DB.settings&&DB.settings.typedMode)}
+/* تطبيع عربي مرن لمقارنة الإجابات المكتوبة في وضع التحدي */
+function normText(v){return String(v==null?"":v).toLowerCase()
+ .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+ .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+ .replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+ .replace(/[^\p{L}\p{N}\s]/gu," ")
+ .replace(/(^|\s)ال(?=\S)/g,"$1")
+ .replace(/\s+/g," ").trim()}
+function editDist(a,b){const n=a.length,m=b.length;if(!n)return m;if(!m)return n;let prev=Array.from({length:m+1},(_,j)=>j),cur=new Array(m+1);
+ for(let i=1;i<=n;i++){cur[0]=i;for(let j=1;j<=m;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1))}const t=prev;prev=cur;cur=t}return prev[m]}
+function simRatio(a,b){const mx=Math.max(a.length,b.length);return mx?1-editDist(a,b)/mx:1}
+function tfValue(v){const n=normText(v);if(/^(صح|صحيح|true|yes|نعم|t|1)$/.test(n))return true;if(/^(خطا|غلط|false|no|لا|f|0)$/.test(n))return false;return null}
+function checkChoiceTyped(q,val){const correct=correctTextOf(q);if(!String(val||"").trim())return false;
+ if(q.t==="tf"){const uv=tfValue(val),cv=tfValue(correct);if(uv!=null&&cv!=null)return uv===cv}
+ const u=normText(val),c=normText(correct);if(!u)return false;if(u===c)return true;
+ if(/^-?\d+([.,]\d+)?$/.test(u)&&/^-?\d+([.,]\d+)?$/.test(c))return Number(u.replace(",","."))===Number(c.replace(",","."));
+ return simRatio(u,c)>=0.82}
 function questionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach((q,qi)=>{if(q.t==="mcq"||q.t==="tf"||q.t==="input")pool.push({q,mi,qi})})});return pool}
 function startQuiz(cfg){const p=prof();if(!p)return;stopTimer();syncCurriculum();
 if(cfg.kind==="mission")setMusicTheme(cfg.missionIdx,MISSIONS[cfg.missionIdx].unit);
@@ -1853,6 +1950,7 @@ if(remain<=0){stopTimer();submitAnswer(false,"⏰ خلص الوقت!",true)}},20
 function stopTimer(){if(Q&&Q.timerId){clearInterval(Q.timerId);Q.timerId=null}}
 function renderQuestion(){const p=prof();const q=Q.list[Q.idx];const total=Q.list.length;Q.locked=false;Q.hintUsed=false;Q.matchSelLeft=null;Q.matchSelRight=null;
 const m=Q.missionIdx!=null?MISSIONS[Q.missionIdx]:null;
+const g=Q.kind==="mission"&&Q.missionIdx!=null?guideFor(Q.missionIdx):null;
 const title=Q.kind==="mission"?(m.icon+" "+m.title):Q.kind==="final"?"🏆 الامتحان النهائي الشامل":Q.kind==="exam"?"📝 امتحان تدريبي":Q.kind==="review"?"📓 دفتر الأخطاء":"🌟 تحدي اليوم";
 const dots=Q.list.map((_,k)=>`<i class="${k<Q.idx?"done":k===Q.idx?"now":""}"></i>`).join("");
 let body="";
@@ -1860,7 +1958,8 @@ if(q.code)body+=`<pre class="code">${esc(q.code)}</pre>`;
 if(q.table)body+=q.table;
 body+=`<div class="question">${q.q}</div>`;
 if(q.t==="mcq"||q.t==="tf"){
-body+=`<div class="options">${q.displayOpts.map((o,j)=>`<button class="option" data-action="opt" data-j="${j}"><span class="letter">${["أ","ب","ج","د"][j]||"•"}</span>${esc(o.txt)}</button>`).join("")}</div>`}
+ if(typedModeOn())body+=`<div class="typedbox"><div class="tdtag">✍️ وضع التحدي: اكتب الإجابة بنفسك من غير اختيارات</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="typeAnswer" class="inputname" style="flex:1;min-width:200px" placeholder="اكتب إجابتك هنا…" autocomplete="off" dir="auto"><button class="btn" id="typeCheck" data-action="type-check">تحقق ✓</button></div><div class="muted" style="font-size:12px;margin-top:7px">💡 الإجابة بتتقبل لو مطابقة أو قريبة جداً من الصح — والتلميح متاح لو وقفت.</div></div>`;
+ else body+=`<div class="options">${q.displayOpts.map((o,j)=>`<button class="option" data-action="opt" data-j="${j}"><span class="letter">${["أ","ب","ج","د"][j]||"•"}</span>${esc(o.txt)}</button>`).join("")}</div>`}
 else if(q.t==="order"){
 body+=`<div class="muted" style="margin-bottom:7px">اضغط الخطوات من القائمة بالترتيب الصحيح، وضغط أي خطوة مختارة يرجعها مكانها:</div>
 <div class="orderans" id="orderAns">${q.selected.length?q.selected.map((s,k)=>`<button class="chip inans" data-action="order-remove" data-k="${k}" data-s="${esc(s)}"><span class="num">${k+1}</span>${esc(s)}</button>`).join(""):`<span class="muted">لسه مخترتش حاجة…</span>`}</div>
@@ -1876,6 +1975,7 @@ else if(q.t==="input"){
 }
 $("gameCard").innerHTML=`
 <div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
+${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${DB.settings.typedMode?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(DB.settings.typedMode?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
 <div class="timerwrap" id="timerWrap"><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 <div class="stepdots">${dots}</div>
 <div class="codyrow"><div class="codyStage" id="codyStage" data-mood="ask" data-action="cody-tip" title="اضغط على كودي وهيدّيك نصيحة"><span class="codyHero">${zeroRobotSVG("game")}</span></div><div class="story codybubble" id="mascotLine"><span class="who">🤖 كودي:</span> <span id="codyText"></span></div></div>
@@ -1913,6 +2013,7 @@ const nb=$("nextBtn");if(nb){nb.style.display="inline-block";nb.focus({preventSc
 if(p){touchStreak(p);saveDB();renderHeader();const pill=$("hXp");if(pill&&pill.parentElement){pill.parentElement.classList.remove("bump");void pill.parentElement.offsetWidth;pill.parentElement.classList.add("bump")}}}
 function nextQuestion(){if(!Q)return;if((Q.kind==="exam"||Q.kind==="final")&&Date.now()>Q.examDeadline){finishQuiz();return}if(Q.idx<Q.list.length-1){Q.idx++;renderQuestion()}else finishQuiz()}
 function finishQuiz(){stopTimer();const p=prof();if(!p)return;touchStreak(p);
+const certIdsBefore=certsOf(p).filter(c=>c.got).map(c=>c.id);
 const total=Q.list.length;const pct=total?Math.round(Q.correct/total*100):0;
 const stars=pct===100?3:pct>=70?2:1;
 let extraLine="",gradeLine="";
@@ -1946,6 +2047,8 @@ if(isFirst){p.xp+=200;Q.earned+=200}
 icon=pct===100?"🏆":"🌟";title=pct>=80?"تحدي اليوم اتكسر! 🌟":"أحسنت! بكره تحدي جديد";
 extraLine=firstToday?"🎁 مكافأة إكمال تحدي اليوم: <b>+200 XP</b> · أيام التحدي المكتملة: <b>"+dayCount+"</b>":"أنجزت تحدي اليوم قبل كده النهاردة، المكافأة بتتاخد مرة واحدة في اليوم.";
 gradeLine="تحدي اليوم"}
+const newCerts=certsOf(p).filter(c=>c.got&&!certIdsBefore.includes(c.id));
+if(newCerts.length)extraLine+="<br>🎓 كسبت شهادة تكريم جديدة: <b>"+newCerts.map(c=>esc(c.title)+" "+c.icon).join(" · ")+"</b> — افتح سكن جديد من ملفك!";
 const wrongs=Q.attempts.filter(a=>!a.correct);lastWrong=wrongs.map(a=>a.q);lastWrongCount=lastWrong.length;
 const reviewHtml=wrongs.length?`<div style="text-align:right;max-width:640px;margin:16px auto 0"><h3 style="text-align:right">🔍 راجع أخطاءك وتعلم منها</h3>${wrongs.map(a=>`<div class="reviewitem"><b>${esc(a.q.q)}</b><br><span class="yours">إجابتك: ${esc(a.chosen)}</span><br><span class="corr">الصح: ${esc(a.correctText)}</span><br><span class="muted">${esc(a.why)}</span></div>`).join("")}</div>`:`<div class="summary" style="max-width:640px;margin:16px auto 0;text-align:center">🎉 مفيش أخطاء! إجاباتك كلها صحيحة.</div>`;
 lastRewardCtx={available:!!Q.firstCompletion,claimed:false,missionIdx:Q.missionIdx};
@@ -1982,7 +2085,7 @@ return `<div class="profrow"><span class="av">${m.icon}</span><div style="flex:1
 $("profileCard").innerHTML=`
 <div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag gold">👤 ملف البطل</span></div>
 <div class="profilehead"><div class="bigav ${frameClass(p)}">${esc(p.avatar)}</div>
-<div style="flex:1;min-width:230px"><h2 style="margin:0 0 2px;font-size:26px">${esc(p.name)}</h2>
+<div style="flex:1;min-width:230px"><h2 style="margin:0 0 2px;font-size:26px">${esc(p.name)}${codeTag(p.id)}</h2>
 <div class="muted">🎒 ${esc(p.grade)}${p.school?" · 🏫 "+esc(p.school):""}<br>عضو منذ ${esc(p.createdAt)} · آخر لعب: ${p.lastPlayed||"لسه"}</div>
 <div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>${esc(lv.title)}</b><span class="muted">${lv.next?("المستوى الجاي عند "+lv.next+" XP"):("أعلى مستوى!")}</span></div><div class="levelbar" style="margin-top:5px"><i style="width:${lv.pct}%"></i></div></div></div></div>
 <div class="codyrow"><div class="codyStage" data-mood="happy"><span class="codyHero">${zeroRobotSVG("prof")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> ${esc(profLine)}</div></div>
@@ -1991,12 +2094,15 @@ ${[["⭐",p.xp,"نقطة خبرة"],["🏆",lv.title.replace(/^[^\s]+\s/,''),"ا
 </div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🏅 الشارات (${got}/${badges.length})</h3></div>
 <div class="badges">${badges.map(b=>`<div class="badge ${b.got?"":"locked"}"><div class="bi">${b.icon}</div><b>${esc(b.name)}</b><div class="bdesc">${esc(b.desc)}</div><div style="font-size:11px;margin-top:3px;color:${b.got?"var(--green)":"var(--muted)"}">${b.got?"✓ مكتسبة":"🔒 مقفولة"}</div></div>`).join("")}</div>
+<div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🎓 شهادات التكريم (${certCount(p)}/${CERTS.length})</h3><span class="muted">كل شهادة بتفتح سكن جديد للأفاتار</span></div>
+<div class="certgrid">${certsOf(p).map(c=>`<div class="certcard ${c.got?"":"locked"}"><div class="ci">${c.icon}</div><b>${esc(c.title)}</b><div class="cd">${c.got?"✓ مكتسبة":esc(c.desc)}</div>${c.got?`<button class="btn small secondary" data-action="cert-view" data-cert="${c.id}">👁️ اعرضها</button>`:""}</div>`).join("")}</div>
+<div class="muted" style="font-size:12px;margin-top:8px">السكنات بتتفتح بالشهادات: 🥉 شهادة واحدة ← 🥈 شهادتان ← 🥇 3 ← 🔷 4 ← 💎 كل الشهادات.</div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🗺️ إنجازات المهمات</h3></div>
 ${missionsRows}
 <div id="editBox" style="display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
 <div class="field"><label for="edName">الاسم</label><input id="edName" class="inputname" maxlength="20" value="${esc(p.name)}"></div>
 <div class="field"><label>الأفاتار</label><div class="avatargrid" id="edAvatars"></div></div>
-<div class="field"><label>إطار الأفاتار (يُفتح بنقاطك ومستواك)</label><div class="typechips" id="edFrames" style="margin-top:2px"></div></div>
+<div class="field"><label>إطار الأفاتار (سكنات تتفتح بشهادات التكريم)</label><div class="typechips" id="edFrames" style="margin-top:2px"></div></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
 <div class="field"><label for="edGrade">الصف الدراسي</label><select id="edGrade" class="inputname">${["أولى إعدادي","ثانية إعدادي","ثانية إعدادي لغات","ثالثة إعدادي","ثالثة إعدادي لغات"].map(g=>`<option ${g===p.grade?"selected":""}>${g}</option>`).join("")}</select></div>
 <div class="field"><label for="edSchool">المدرسة (اختياري)</label><input id="edSchool" class="inputname" maxlength="40" value="${esc(p.school)}"></div></div>
@@ -2006,8 +2112,9 @@ ${missionsRows}
 <button class="btn secondary small" data-action="toggle-edit">✏️ تعديل البروفايل</button>
 <button class="btn secondary small" data-action="review-start">📓 دفتر أخطائي (${(p.mistakes||[]).length})</button>
 <button class="btn secondary small" data-action="cert" ${doneCount(p)>=curriculumFor(p).length?"":"disabled"}>🎓 شهادتي ${doneCount(p)>=curriculumFor(p).length?"":"(أكمل كل المهمات)"}</button>
-<button class="btn secondary small" data-action="haptics">${DB.settings.haptics===false?"📳 تشغيل الاهتزاز":"📳 إيقاف الاهتزاز"}</button><button class="btn secondary small" data-action="sound">${DB.settings.sound?"🔇 كتم الصوت":"🔊 تشغيل الصوت"}</button>
+<button class="btn secondary small" data-action="haptics">${DB.settings.haptics===false?"📳 تشغيل الاهتزاز":"📳 إيقاف الاهتزاز"}</button><button class="btn secondary small" data-action="sound">${DB.settings.sound?"🔇 كتم الصوت":"🔊 تشغيل الصوت"}</button><button class="btn secondary small" data-action="typed-mode">${DB.settings.typedMode?"✍️ وضع الكتابة: شغال":"⌨️ وضع الكتابة: مقفول"}</button>
 </div>
+<div class="muted" style="font-size:12px;margin-top:8px">✍️ وضع الكتابة: في الأسئلة الاختيارية بتكتب الإجابة بنفسك بدل ما تختار — أصعب شوية، بس بيثبت المعلومة. التلميحات شغالة زي ما هي.</div>
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:10px 13px">
 <span>🎵 مستوى الموسيقى</span>
 <input type="range" id="musicVol" min="0" max="100" step="1" value="${DB.settings.musicVol==null?55:DB.settings.musicVol}" style="flex:1;min-width:150px" aria-label="مستوى صوت الموسيقى">
@@ -2066,7 +2173,7 @@ function renderAttemptList(){const el=$("adminList");if(!el)return;const list=fi
 if(!list.length){el.innerHTML=`<div class="attempt" style="text-align:center;color:var(--muted)">مفيش محاولات مطابقة. لسه الطلاب محلوا الامتحان النهائي أو امتحاناً تدريبياً.</div>`;return}
 el.innerHTML=list.map(a=>{const effScore=a.adminScore!=null?a.adminScore:a.score;const effPct=a.total?Math.round(effScore/a.total*100):a.pct;
 return `<details class="attempt ${a.reviewed?"":"pending"}" ${a.reviewed?"":"open"}>
-<summary>${esc(a.avatar)} <b>${esc(a.name)}</b> — ${a.kind==="final"?"🏆 الامتحان النهائي الشامل":"📝 امتحان تدريبي ("+esc(a.examType)+")"}
+<summary>${esc(a.avatar)} <b>${esc(a.name)}</b>${codeTag(String(a.profileId||"").startsWith("cloud-")?"":a.profileId)} — ${a.kind==="final"?"🏆 الامتحان النهائي الشامل":"📝 امتحان تدريبي ("+esc(a.examType)+")"}
 <br><span class="muted" style="font-size:12.5px;font-weight:600">🎒 ${esc(a.grade||"")}${a.school?" · 🏫 "+esc(a.school):""} · 🗓️ ${esc(a.date)} ${esc(a.time)} · ⏱️ ${Math.floor((a.durationSec||0)/60)}د ${(a.durationSec||0)%60}ث · XP +${a.xp||0}</span>
 <span class="tag ${a.reviewed?"":"gold"}" style="margin-inline-start:6px">${a.reviewed?"✓ اتراجعت":"🔔 لسه متراجعتش"}</span>
 <span class="tag" style="margin-inline-start:4px">${effScore}/${a.total} · ${effPct}% (${gradeWord(effPct)})${a.adminScore!=null?" · ✏️ درجة الأدمن":""}</span></summary>
@@ -2093,18 +2200,35 @@ return `<div class="attempt" style="background:#ffffff05">
 <b style="font-size:13.5px">🏅 الشارات (${badges.length}/${badgesAll.length})</b><div class="muted" style="font-size:12.5px;margin:6px 0 12px">${badges.length?badges.map(b=>b.icon+" "+esc(b.name)).join(" · "):"لسه مفيش شارات"}</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small secondary" data-action="att-student" data-name="${esc(pr.name)}">📬 كل محاولاته</button><button class="btn small secondary" data-action="att-report" data-id="${pr.id}">🖨️ تقرير الطالب</button><button class="btn small secondary" data-action="stud-reset" data-id="${pr.id}">↺ تصفير تقدمه</button></div></div>`}
 function renderStudentsList(){const el=$("adminStudentsList");if(!el)return;
-let list=DB.profiles.slice();const q=(adminStudSearch||"").trim().toLowerCase();if(q)list=list.filter(pr=>(pr.name+" "+(pr.school||"")+" "+(pr.grade||"")).toLowerCase().includes(q));
+let list=DB.profiles.slice();const q=(adminStudSearch||"").trim().toLowerCase();if(q)list=list.filter(pr=>(pr.name+" "+(pr.school||"")+" "+(pr.grade||"")+" "+studentCode(pr.id)+" "+(pr.id||"")).toLowerCase().includes(q));
 if(adminStudSort==="progress")list.sort((a,b)=>doneCount(b)-doneCount(a)||b.xp-a.xp);else if(adminStudSort==="recent")list.sort((a,b)=>String(b.lastPlayed||"").localeCompare(String(a.lastPlayed||"")));else if(adminStudSort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"ar"));else list.sort((a,b)=>b.xp-a.xp);
 const avg=DB.profiles.length?Math.round(DB.profiles.reduce((s,x)=>s+doneCount(x)/curriculumFor(x).length*100,0)/DB.profiles.length):0;const sumStars=DB.profiles.reduce((s,x)=>s+totalStars(x),0);
 const summary=`<div class="attempt" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between"><span>👥 <b>${DB.profiles.length}</b> طالب</span><span>📊 متوسط التقدم <b>${avg}%</b></span><span>⭐ <b>${sumStars}</b> نجمة</span><span>📬 <b>${(DB.attempts||[]).length}</b> محاولة امتحان</span></div>`;
 el.innerHTML=summary+(list.length?list.map(pr=>{const atts=(DB.attempts||[]).filter(a=>a.profileId===pr.id);
-return `<div class="studrow"><span class="${frameClass(pr)}" style="font-size:26px;border-radius:12px;padding:4px 9px;background:#ffffff12">${esc(pr.avatar)}</span><div style="flex:1;min-width:170px"><b>${esc(pr.name)}</b> <span class="tag" style="font-size:11px">${esc(levelOf(pr.xp).title)}</span><div class="muted" style="font-size:12.5px">🎒 ${esc(pr.grade)}${pr.school?" · 🏫 "+esc(pr.school):""}<br>⭐ ${pr.xp} XP · 🗺️ ${doneCount(pr)}/${curriculumFor(pr).length} مهمات · 🏆 نهائي: ${(pr.finalBest||0)}% (${pr.finalAttempts||0} محاولة) · 📝 تدريبي: ${pr.examBest||0}% · آخر لعب: ${pr.lastPlayed||"—"}</div></div><button class="btn small secondary" data-action="att-student" data-name="${esc(pr.name)}">عرض محاولاته (${atts.length})</button><button class="btn small secondary" data-action="stud-details" data-id="${pr.id}">👁️ التفاصيل</button><button class="btn small pink" data-action="stud-del" data-id="${pr.id}">🗑 حذف الطالب</button></div><div class="studdetails" id="studdet-${pr.id}" style="display:none;margin-top:-4px">${studentDetails(pr)}</div>`}).join(""):`<div class="attempt">مفيش طلاب مطابقين للبحث.</div>`)}
-function renderCloudStudentsList(){const el=$("adminCloudStudents");if(!el)return;if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url){el.innerHTML="";return}
-el.innerHTML=`<div class="muted" style="margin-top:14px;font-size:13px">☁️ بحب طلاب السحابة…</div>`;
-fetchStudents().then(rows=>{if(!el)return;
- if(!rows){el.innerHTML=`<div class="attempt" style="margin-top:10px">⚠️ تعذر جلب الطلاب من السحابة.. اتأكد من الاتصال وإعدادات Supabase.</div>`;return}
+return `<div class="studrow"><span class="${frameClass(pr)}" style="font-size:26px;border-radius:12px;padding:4px 9px;background:#ffffff12">${esc(pr.avatar)}</span><div style="flex:1;min-width:170px"><b>${esc(pr.name)}${codeTag(pr.id)}</b> <span class="tag" style="font-size:11px">${esc(levelOf(pr.xp).title)}</span><div class="muted" style="font-size:12.5px">🎒 ${esc(pr.grade)}${pr.school?" · 🏫 "+esc(pr.school):""}<br>⭐ ${pr.xp} XP · 🗺️ ${doneCount(pr)}/${curriculumFor(pr).length} مهمات · 🏆 نهائي: ${(pr.finalBest||0)}% (${pr.finalAttempts||0} محاولة) · 📝 تدريبي: ${pr.examBest||0}% · آخر لعب: ${pr.lastPlayed||"—"}</div></div><button class="btn small secondary" data-action="att-student" data-name="${esc(pr.name)}">عرض محاولاته (${atts.length})</button><button class="btn small secondary" data-action="stud-details" data-id="${pr.id}">👁️ التفاصيل</button><button class="btn small pink" data-action="stud-del" data-id="${pr.id}">🗑 حذف الطالب</button></div><div class="studdetails" id="studdet-${pr.id}" style="display:none;margin-top:-4px">${studentDetails(pr)}</div>`}).join(""):`<div class="attempt">مفيش طلاب مطابقين للبحث.</div>`)}
+let _cloudRowsCache=null;
+function renderCloudStudentsList(force){const el=$("adminCloudStudents");if(!el)return;if(!CLOUD_CONFIG.enabled||!CLOUD_CONFIG.url){el.innerHTML="";return}
+ if(_cloudRowsCache&&!force){renderCloudRows(el,_cloudRowsCache);return}
+ el.innerHTML=`<div class="muted" style="margin-top:14px;font-size:13px">☁️ بحب طلاب السحابة…</div>`;
+ fetchStudents().then(rows=>{if(!el)return;
+  if(!rows){el.innerHTML=`<div class="attempt" style="margin-top:10px">⚠️ تعذر جلب الطلاب من السحابة.. اتأكد من الاتصال وإعدادات Supabase.</div>`;return}
+  _cloudRowsCache=rows;renderCloudRows(el,rows)})}
+function cloudStudentDetails(r){
+ const raw=r.raw||r;
+ const answered=raw.answered||0,correct=raw.correct||0;
+ const acc=answered?Math.round(correct/answered*100):0;
+ const cells=[["⭐",r.xp||0,"XP"],["🗺️",r._done||0,"مهمات"],["⭐",r._stars||0,"نجوم"],["🎯",acc+"%","دقة"],["🔥",(raw.streak_days||0)+" يوم","سلسلة"],["🏆",(raw.final_best||0)+"%","أفضل نهائي"],["📝",(raw.exam_best||0)+"%","أفضل تدريبي"],["✅",correct+"/"+answered,"إجابات صح"]];
+ return `<div class="attempt" style="background:#ffffff05">
+ <div class="muted" style="font-size:12.5px;line-height:1.9;margin-bottom:8px">🆔 الرقم التعريفي: <b>${studentCode(r.profileId)}</b> · كود الملف: <code class="inl" dir="ltr">${esc(r.profileId||"")}</code><br>🎒 ${esc(r.grade||"")}${r.school?" · 🏫 "+esc(r.school):""} · 📅 آخر لعب: ${esc(raw.last_played||"—")} · ☁️ آخر تحديث: ${esc(String(raw.updated_at||"").replace("T"," ").slice(0,16))} · ${r.showOnBoard===false?"🙈 مخفي من لوحة الشرف":"👁️ ظاهر في لوحة الشرف"}</div>
+ <div class="adminstat">${cells.map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small secondary" data-action="att-student" data-name="${esc(r.name||"")}">📬 محاولاته في السجل</button></div></div>`;
+}
+function renderCloudRows(el,rows){
+ const q=(adminStudSearch||"").trim().toLowerCase();
  const others=rows.filter(st=>!DB.profiles.some(pr=>pr.id===st.profileId));
- el.innerHTML=`<div class="sectionhead" style="margin:16px 0 6px"><h3 style="font-size:16px">☁️ طلاب السحابة (${others.length})</h3><span class="muted">بياناتهم من أجهزة تانية</span></div>`+(others.length?others.map(st=>`<div class="studrow"><span class="av ${frameClass(st)}">${esc(st.avatar||"🤖")}</span><div style="flex:1;min-width:150px"><b>${esc(st.name||"طالب")}</b><div class="muted" style="font-size:12px">🎒 ${esc(st.grade||"")} · ⭐ ${st.xp||0} XP · 🗺️ ${st._done||0}/${curriculumFor(st).length} · ${esc(levelOf(st.xp||0).title)}</div></div><button class="btn small pink" data-action="cloud-stud-del" data-pid="${esc(st.profileId)}" data-name="${esc(st.name||"طالب")}" data-school="${esc(st.school||"")}">🗑 حذف من لوحة الشرف</button></div>`).join(""):`<div class="muted" style="font-size:12.5px">مفيش طلاب تانيين على السحابة.</div>`)})}
+ const filtered=q?others.filter(st=>(st.name+" "+(st.school||"")+" "+(st.grade||"")+" "+studentCode(st.profileId)+" "+(st.profileId||"")).toLowerCase().includes(q)):others;
+ el.innerHTML=`<div class="sectionhead" style="margin:16px 0 6px"><h3 style="font-size:16px">☁️ طلاب السحابة (${filtered.length}${q&&filtered.length!==others.length?" من "+others.length:""})</h3><span class="muted">بياناتهم من أجهزة تانية · الرقم التعريفي جنب كل اسم</span></div>`+(filtered.length?filtered.map(st=>`<div class="studrow"><span class="av ${frameClass(st)}">${esc(st.avatar||"🤖")}</span><div style="flex:1;min-width:150px"><b>${esc(st.name||"طالب")}${codeTag(st.profileId)}</b><div class="muted" style="font-size:12px">🎒 ${esc(st.grade||"")}${st.school?" · 🏫 "+esc(st.school):""}<br>⭐ ${st.xp||0} XP · 🗺️ ${st._done||0}/${curriculumFor(st).length} · ⭐ ${st._stars||0} نجمة · ${esc(levelOf(st.xp||0).title)} · آخر لعب: ${esc((st.raw&&st.raw.last_played)||"—")}</div></div><button class="btn small secondary" data-action="cloud-stud-details" data-pid="${esc(st.profileId)}">👁️ التفاصيل</button><button class="btn small pink" data-action="cloud-stud-del" data-pid="${esc(st.profileId)}" data-name="${esc(st.name||"طالب")}" data-school="${esc(st.school||"")}">🗑 حذف من لوحة الشرف</button></div><div class="studdetails" id="clouddet-${esc(st.profileId)}" style="display:none;margin-top:-4px">${cloudStudentDetails(st)}</div>`).join(""):`<div class="muted" style="font-size:12.5px">${q?"مفيش طالب مطابق للبحث على السحابة.":"مفيش طلاب تانيين على السحابة."}</div>`)
+}
 function renderAnalytics(){const el=$("adminAnalytics");if(!el)return;const A=DB.attempts||[];
 if(!A.length){el.innerHTML=`<div class="attempt" style="text-align:center;color:var(--muted)">لسه مفيش محاولات امتحانات. لما الطلبة يحلوا امتحان تدريبي أو نهائي هتلاقي هنا تحليلاً كاملاً.</div>`;return}
 const avg=Math.round(A.reduce((s,a)=>s+(a.pct||0),0)/A.length);
@@ -2164,7 +2288,7 @@ const rows=A.map(a=>{const eff=a.adminScore!=null?a.adminScore:a.score;const pct
 return [a.name,a.avatar,a.grade,a.school,a.kind==="final"?"امتحان نهائي شامل":("تدريبي "+a.examType),a.date,a.time,a.score,a.total,a.pct,a.adminScore==null?"":a.adminScore,a.adminScore==null?"":pct,gradeWord(pct),a.xp,a.durationSec,a.reviewed?"تمت المراجعة":"بانتظار المراجعة",a.adminNote||""].map(q).join(",")});
 downloadFile("نتائج_الامتحانات.csv","\ufeff"+head.map(q).join(",")+"\n"+rows.join("\n"),"text/csv;charset=utf-8");toast("⬇️ تم تنزيل ملف النتائج CSV")}
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="adminSearch"){adminSearch=e.target.value;renderAttemptList()}
-if(e.target&&e.target.id==="adminStudSearch"){adminStudSearch=e.target.value;renderStudentsList()}
+if(e.target&&e.target.id==="adminStudSearch"){adminStudSearch=e.target.value;renderStudentsList();renderCloudStudentsList()}
 if(e.target&&e.target.id==="glossarySearch"){glossarySearch=e.target.value;renderGlossaryList()}
 if(e.target&&e.target.id==="musicVol"){DB.settings.musicVol=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0));saveDB();const lab=$("musicVolVal");if(lab)lab.textContent=DB.settings.musicVol+"%";applyMusicVolume()}});
 document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="adminPinInput"&&e.key==="Enter"){const b=document.querySelector('[data-action="admin-enter"]');if(b)b.click()}
@@ -2188,14 +2312,21 @@ const html=`<div class="cert" style="text-align:right"><div style="text-align:ce
 <p style="text-align:center">🗺️ المهمات المكتملة: <b>${doneCount(pr)}/${curriculumFor(pr).length}</b> · ⭐ النجوم: <b>${totalStars(pr)}/${curriculumFor(pr).length*3}</b> · 🎯 الدقة: <b>${pr.stats&&pr.stats.answered?Math.round(pr.stats.correct/pr.stats.answered*100):0}%</b> (${pr.stats?pr.stats.correct:0}/${pr.stats?pr.stats.answered:0})<br>📝 أفضل امتحان تدريبي: <b>${pr.examBest||0}%</b> (${pr.examsTaken||0} محاولة) · 🏆 أفضل امتحان نهائي: <b>${pr.finalBest||0}%</b> (${pr.finalAttempts||0} محاولة) · 📓 في الدفتر: <b>${(pr.mistakes||[]).length}</b> سؤالاً للمراجعة<br><span style="font-size:13px;color:#7c671f">📅 تاريخ التقرير: ${todayStr()} · آخر لعب للطالب: ${pr.lastPlayed||"—"}</span></p></div>`;
 $("certWrap").innerHTML=html;$("certPrint").innerHTML=html;show("cert")}
 /* ================= Certificate ================= */
-function renderCert(){const p=prof();if(!p||doneCount(p)<curriculumFor(p).length)return;const lv=levelOf(p.xp);const um=UNITS_META.get(curriculumFor(p))||UNITS_META.get(MISSIONS_AR);
-const html=`<div class="cert"><div class="seal">🏆</div>
-<div class="eyebrow" style="color:#8a6100">شهادة إتمام منهج ICT</div>
+function renderCert(kind){const p=prof();if(!p)return;const cert=certsOf(p).find(c=>c.id===(kind||"curriculum"));if(!cert||!cert.got){toast("🔒 الشهادة دي لسه مش مفتوحة — كمّل المهمات أو الامتحان الأول");return}
+const lv=levelOf(p.xp);const um=UNITS_META.get(curriculumFor(p))||UNITS_META.get(MISSIONS_AR);
+const best=Math.max(p.finalBest||0,p.examBest||0);
+const line=(cert.id==="unit1"||cert.id==="unit2")?`${cert.line} من منهج الكمبيوتر وتكنولوجيا المعلومات والاتصالات ${gradeLabelOf(p)} (الترم الأول).`
+ :cert.id==="curriculum"?`${cert.line} ${gradeLabelOf(p)} (الترم الأول)، وجمع <b>${p.xp} XP</b> و<b>${totalStars(p)} نجمة</b> ووصل إلى مستوى <b>${esc(lv.title)}</b>.`
+ :cert.id==="final"?`${cert.line} <b>${p.finalBest||0}%</b> في <b>الامتحان النهائي الشامل</b> لمنهج ICT ${gradeLabelOf(p)}.`
+ :`${cert.line} <b>${best}%</b> في التقييم الشامل لمنهج ICT ${gradeLabelOf(p)}.`;
+const unitLine=(cert.id==="unit1"||cert.id==="unit2")?` · ${esc(um[cert.id==="unit1"?0:1].name)}`:"";
+const html=`<div class="cert"><div class="seal">${cert.icon}</div>
+<div class="eyebrow" style="color:#8a6100">${esc(cert.title)} · شهادة تكريم</div>
 <h2>أبطال العالم الرقمي</h2>
 <p>تشهد اللعبة بأن البطل / البطلة</p><div class="cname">${esc(p.name)} ${esc(p.avatar)}</div>
 <div class="cline"></div>
-<p>قد أتمّ بنجاح جميع مهمات منهج الكمبيوتر وتكنولوجيا المعلومات والاتصالات ${gradeLabelOf(p)} (الترم الأول)، وجمع <b>${p.xp} XP</b> و<b>${totalStars(p)} نجمة</b> ووصل إلى مستوى <b>${esc(lv.title)}</b>${p.finalBest?("، وحقق في <b>الامتحان النهائي الشامل</b> نتيجة <b>"+p.finalBest+"%</b>"):""}.</p>
-<p style="font-size:13.5px;color:#7c671f">الوحدة الأولى: ${esc(um[0].name)} · الوحدة الثانية: ${esc(um[1].name)}<br>تاريخ الإصدار: ${todayStr()} · © 2026 المهندس صالح محمد صالح</p>
+<p>${line}</p>
+<p style="font-size:13.5px;color:#7c671f">🎓 شهادات التكريم: ${certCount(p)} من ${CERTS.length}${unitLine} · ⭐ ${p.xp} XP · المستوى: ${esc(lv.title)}<br>تاريخ الإصدار: ${todayStr()} · © 2026 المهندس صالح محمد صالح</p>
 <div style="font-size:34px;margin-top:8px">🤖 🧠 👑</div></div>`;
 $("certWrap").innerHTML=html;$("certPrint").innerHTML=html;show("cert")}
 /* ================= 🧪 معمل بايثون: محرر كود حقيقي + تنفيذ داخل المتصفح ================= */
@@ -2819,6 +2950,7 @@ function home(){stopTimer();Q=null;renderHome();show("home")}
 if(a==="home"){if(!p)fillOnboard(false);else home()}
 else if(a==="profile"){renderAvatarPickers();renderProfile()}
 else if(a==="haptics"){DB.settings.haptics=(DB.settings.haptics===false);saveDB();renderProfile();toast(DB.settings.haptics===false?"📳 تم إيقاف الاهتزاز":"📳 الاهتزاز شغّال وقت الإجابات")}
+else if(a==="typed-mode"){DB.settings.typedMode=!DB.settings.typedMode;saveDB();renderProfile();toast(DB.settings.typedMode?"✍️ وضع التحدي شغال: هتكتب الإجابة بنفسك من غير اختيارات":"⌨️ رجعنا لوضع الاختيارات")}
 else if(a==="sound"){DB.settings.sound=!DB.settings.sound;saveDB();renderHeader();if(DB.settings.sound){beep(660,.12);toast("🔊 المؤثرات الصوتية شغالة")}else toast("🔇 تم إيقاف الصوت");if($("view-profile").classList.contains("active"))renderProfile()}
 else if(a==="install-app"){promptInstall()}
 else if(a==="copy-link"){copyLink()}
@@ -2854,7 +2986,8 @@ else if(a==="exam"){startQuiz({kind:"exam"})}
 else if(a==="daily"){startQuiz({kind:"daily"})}
 else if(a==="again"){startQuiz({kind:QmetaKind||"exam"})}
 else if(a==="quit"){stopTimer();Q=null;QQmission=null;home();toast("رجعت للخريطة.. تقدم الجولة دي لم يُسجل")}
-else if(a==="cert"){renderCert()}
+else if(a==="cert"){renderCert("curriculum")}
+else if(a==="cert-view"){renderCert(el.dataset.cert||"curriculum")}
 else if(a==="print-cert"){window.print()}
 else if(a==="pick-avatar"){const role=el.dataset.role,av=el.dataset.av;
 document.querySelectorAll(`[data-role="${role}"]`).forEach(b=>b.classList.toggle("sel",b.dataset.av===av));
@@ -2870,9 +3003,16 @@ else if(a==="delete-profile"){const id=el.dataset.id;const target=DB.profiles.fi
 confirmModal("حذف الملف","هل أنت متأكد من حذف ملف «"+target.name+"» بكل تقدمه؟ لا يمكن التراجع.","حذف نهائي",()=>{DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.activeId===id)DB.activeId=DB.profiles[0].id;saveDB();renderProfile();toast("تم حذف الملف")})}
 else if(a==="reset-progress"){confirmModal("إعادة تعيين التقدم","سيتم تصفير نقاط XP والمهام المكتملة والشارات لهذا الملف فقط، مع الاحتفاظ بالاسم والأفاتار والصف.","إعادة تعيين",()=>{const keep={name:p.name,avatar:p.avatar,grade:p.grade,school:p.school,freePlay:p.freePlay};const fresh=blankProfile(keep.name,keep.avatar,keep.grade,keep.school);fresh.freePlay=keep.freePlay;fresh.id=p.id;fresh.createdAt=p.createdAt;const idx=DB.profiles.findIndex(x=>x.id===p.id);DB.profiles[idx]=fresh;saveDB();renderProfile();toast("تم تصفير التقدم.. ابدأ من جديد يا بطل 💪")})}
 else if(a==="opt"){if(!Q||Q.locked)return;const j=Number(el.dataset.j);const q=Q.list[Q.idx];el.dataset.chosen="1";const o=q.displayOpts[j];submitAnswer(!!o.correct,o.txt,false)}
-else if(a==="type-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="input")return;const inp=$("typeAnswer");const val=inp?inp.value:"";if(!String(val).trim()){toast("اكتب إجابتك الأول ✍️");return}submitAnswer(checkTyped(q,val),val,false)}
+else if(a==="type-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const inp=$("typeAnswer");const val=inp?inp.value:"";if(!String(val).trim()){toast("اكتب إجابتك الأول ✍️");return}
+ let ok=false;
+ if(q.t==="input")ok=checkTyped(q,val);
+ else if((q.t==="mcq"||q.t==="tf")&&typedModeOn())ok=checkChoiceTyped(q,val);
+ else return;
+ submitAnswer(ok,val,false)}
 else if(a==="hint"){if(!Q||Q.locked||Q.hintUsed)return;const q=Q.list[Q.idx];Q.hintUsed=true;el.disabled=true;
-if(q.t==="mcq"||q.t==="tf"){let doneEliminate=false;document.querySelectorAll(".option").forEach((b,j)=>{if(!doneEliminate&&q.displayOpts[j]&&!q.displayOpts[j].correct){b.classList.add("eliminated");b.disabled=true;doneEliminate=true}});toast("💡 اتشال اختيار غلط واحد.. ركز!")}
+if(q.t==="mcq"||q.t==="tf"){
+ if(typedModeOn()){const inp=$("typeAnswer");const ans=correctTextOf(q);const first=String(ans).split(/\s+/)[0]||"";if(inp){inp.value=first?first+" ":"";inp.focus()}toast("💡 أول كلمة من الإجابة ظهرت.. كمّلها")}
+ else{let doneEliminate=false;document.querySelectorAll(".option").forEach((b,j)=>{if(!doneEliminate&&q.displayOpts[j]&&!q.displayOpts[j].correct){b.classList.add("eliminated");b.disabled=true;doneEliminate=true}});toast("💡 اتشال اختيار غلط واحد.. ركز!")}}
 else if(q.t==="order"){const nxt=q.steps[q.selected.length];const k=q.pool.indexOf(nxt);if(k>=0){q.pool.splice(k,1);q.selected.push(nxt)}renderQuestionKeepHint()}
 else if(q.t==="match"){const pair=q.pairs.find(pr=>!q.matched[pr[0]]);if(pair){q.matched[pair[0]]=pair[1];if(Object.keys(q.matched).length===q.pairs.length){finishMatch()}else renderQuestionKeepHint()}else renderQuestionKeepHint()}
 else if(q.t==="input"){const inp=$("typeAnswer");const ans=Array.isArray(q.a)?String(q.a[0]):String(q.a);if(inp){inp.value=ans.slice(0,1);inp.focus()}toast("💡 بداية الإجابة ظهرت.. كمّلها")}
@@ -2905,8 +3045,9 @@ confirmModal("حذف الطالب","حذف «"+target.name+"» نهائياً؟ 
 else if(a==="stud-details"){const box=$("studdet-"+el.dataset.id);if(box)box.style.display=box.style.display==="none"?"block":"none"}
 else if(a==="stud-reset"){const id=el.dataset.id;const target=DB.profiles.find(x=>x.id===id);if(!target)return;
 confirmModal("إعادة تعيين تقدم الطالب","تصفير XP والمهام والشارات لملف «"+target.name+"»؟ الاسم والأفاتار والصف هيفضلوا زي ما هم.","إعادة تعيين",()=>{const keep={name:target.name,avatar:target.avatar,grade:target.grade,school:target.school,freePlay:target.freePlay};const fresh=blankProfile(keep.name,keep.avatar,keep.grade,keep.school);fresh.freePlay=keep.freePlay;fresh.id=target.id;fresh.createdAt=target.createdAt;const idx=DB.profiles.findIndex(x=>x.id===target.id);DB.profiles[idx]=fresh;saveDB();syncStudent(fresh);renderStudentsList();renderHeader();toast("تم تصفير تقدم الطالب")})}
+else if(a==="cloud-stud-details"){const box=$("clouddet-"+el.dataset.pid);if(box)box.style.display=box.style.display==="none"?"block":"none"}
 else if(a==="cloud-stud-del"){const pid=el.dataset.pid,nm=el.dataset.name||"الطالب";
-confirmModal("حذف الطالب من السحابة","حذف «"+nm+"» من لوحة الشرف السحابية وكل محاولاته من سجل الامتحانات السحابي؟ مفيش رجوع.","حذف",()=>{const sch=el.dataset.school||"";el.disabled=true;DB.attempts=(DB.attempts||[]).filter(x=>!(x.name===nm&&(String(x.profileId||"").startsWith("cloud-")||(sch&&(x.school||"")===sch))));saveDB();Promise.all([deleteCloudStudent(pid),deleteCloudAttempts(nm,sch)]).then(([ok])=>{toast(ok?"✓ اتحذف من لوحة الشرف والسجل السحابي":"⚠️ تعذر الحذف.. جرّب تاني");renderCloudStudentsList();renderAttemptList();renderAdminStats();renderPending()})})}
+confirmModal("حذف الطالب من السحابة","حذف «"+nm+"» من لوحة الشرف السحابية وكل محاولاته من سجل الامتحانات السحابي؟ مفيش رجوع.","حذف",()=>{const sch=el.dataset.school||"";el.disabled=true;DB.attempts=(DB.attempts||[]).filter(x=>!(x.name===nm&&(String(x.profileId||"").startsWith("cloud-")||(sch&&(x.school||"")===sch))));saveDB();Promise.all([deleteCloudStudent(pid),deleteCloudAttempts(nm,sch)]).then(([ok])=>{toast(ok?"✓ اتحذف من لوحة الشرف والسجل السحابي":"⚠️ تعذر الحذف.. جرّب تاني");renderCloudStudentsList(true);renderAttemptList();renderAdminStats();renderPending()})})}
 else if(a==="att-pending-filter"){adminReviewF="pending";const s=$("adminReviewSel");if(s)s.value="pending";renderAttemptList();toast("🔔 دي المحاولات اللي لسه متراجعتش")}
 else if(a==="exam-type"){DB.settings.examType=el.dataset.type;saveDB();renderHome();beep(620,.08);toast(el.dataset.type==="theory"?"📖 امتحان نظري: 20 سؤال مفاهيم":el.dataset.type==="practical"?"💻 امتحان عملي: 15 تحدي كود":"📚 امتحان مختلط: 20 سؤال")}
 else if(a==="review-start"){if(!p)return;if(!(p.mistakes||[]).length){toast("📓 الدفتر فاضي! اغلط في أي سؤال وهيتحفظ هنا عشان تراجعه");return}startQuiz({kind:"review"})}
