@@ -129,6 +129,11 @@ code.inl{direction:ltr;display:inline-block;background:#0b142c;border:1px solid 
 .timerbar{flex:1;height:9px;border-radius:99px;background:#ffffff19;overflow:hidden}
 .timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:100%}
 .timerbar.low i{background:linear-gradient(90deg,#ff5f7e,var(--pink));animation:pulseRed .5s infinite}
+.tring{width:26px;height:26px;flex:none;transform:rotate(-90deg)}
+.tring circle{fill:none;stroke-width:3.2}
+.tring .tringbg{stroke:#ffffff1f}
+.tring .tringfg{stroke:var(--cyan);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear,stroke .3s}
+.timerwrap.low .tring .tringfg{stroke:var(--pink)}
 .comboflame{font-weight:900;color:var(--gold)}
 .comboflame.bump{animation:pop .5s ease;display:inline-block}
 .story{padding:12px 15px;border-right:4px solid var(--gold);border-radius:13px;background:#ffffff0c;line-height:1.9;color:#e2e9ff;margin:15px 0;font-size:14.5px}
@@ -484,6 +489,123 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 @keyframes arrivePop{40%{transform:scale(1.22)}}
 @media(max-width:640px){.cardgrid{grid-template-columns:1fr 1fr}.bossbar .bossface{font-size:29px}}
 @media (prefers-reduced-motion:reduce){.walkghost,.bossbar .bossface{animation:none!important}}
+/* ================= v3.5: إحساس اللعب (Game Feel) ================= */
+/* ---- 1) جوّه السؤال: دخول الخيارات · شرارات · أرقام نقاط طايرة ---- */
+.options .option{animation:optIn .32s ease backwards}
+.options .option:nth-child(2){animation-delay:.05s}.options .option:nth-child(3){animation-delay:.1s}.options .option:nth-child(4){animation-delay:.15s}.options .option:nth-child(5){animation-delay:.2s}.options .option:nth-child(6){animation-delay:.25s}
+@keyframes optIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.spark{position:fixed;z-index:66;pointer-events:none;font-size:15px;animation:sparkFly .85s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15) rotate(140deg)}}
+.dmg{position:fixed;z-index:66;pointer-events:none;font-weight:900;color:var(--gold);font-size:clamp(20px,4vw,30px);text-shadow:0 2px 10px #000c,0 0 18px #ffd16677;animation:dmgFly .95s ease-out forwards}
+@keyframes dmgFly{0%{opacity:0;transform:translate(-50%,0) scale(.5)}15%{opacity:1;transform:translate(-50%,-12px) scale(1.25)}100%{opacity:0;transform:translate(-50%,-70px) scale(.9)}}
+#comboTxt{display:inline-block;transition:transform .2s,color .2s}
+#comboTxt.bump{animation:pop .5s ease}
+#comboTxt.hot{color:#ffb067;text-shadow:0 0 14px #ffd166aa}
+.hintpulse{animation:hintSqueeze .55s ease}
+@keyframes hintSqueeze{30%{transform:scale(.86,.9) rotate(-4deg)}60%{transform:scale(1.08,.96) rotate(3deg)}}
+/* ---- 2) البوس: دم متحرك · ضربة · غضب · كلام ---- */
+.bosshp i{background:linear-gradient(90deg,#ff75a8,#ffd166,#ff75a8);background-size:220% 100%;animation:bossflow 2.4s linear infinite;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes bossflow{to{background-position:220% 0}}
+.bossbar{position:relative;overflow:visible}
+.bossbar.hit{animation:shake .4s ease;border-color:var(--gold)}
+.bossbar.hit .bossface{animation:bossHurt .5s ease}
+@keyframes bossHurt{20%{transform:translateX(-9px) rotate(-9deg) scale(1.08)}45%{transform:translateX(9px) rotate(9deg)}70%{transform:translateX(-5px) rotate(-5deg)}}
+.bossbar.rage{box-shadow:0 0 26px #ff75a866;border-color:#ff75a8}
+.bosstaunt{position:absolute;inset-inline-start:50px;top:-16px;background:#2a1235;border:1px solid #ff75a877;border-radius:12px;padding:4px 10px;font-size:11.5px;font-weight:800;color:#ffd3e8;opacity:0;transform:translateY(8px) scale(.9);transition:.3s;pointer-events:none;z-index:3;max-width:78%}
+.bosstaunt.show{opacity:1;transform:none}
+.shakeit{animation:screenShake .5s ease}
+@keyframes screenShake{15%{transform:translate(-5px,3px) rotate(-.4deg)}35%{transform:translate(5px,-3px) rotate(.4deg)}55%{transform:translate(-4px,-2px)}75%{transform:translate(3px,2px)}100%{transform:none}}
+/* ---- 3) الترقية · الإنجازات ---- */
+.lvlup{position:fixed;inset:0;z-index:96;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,#0a102600 25%,#0a1026b8 75%);animation:appear .2s}
+.lvlup .ring{position:absolute;width:38vmin;height:38vmin;border:3px solid var(--gold);border-radius:50%;box-shadow:0 0 60px #ffd16688,inset 0 0 60px #ffd16655;animation:lvlRing 1.5s ease-out forwards}
+.lvlup .ring.r2{border-color:var(--cyan);animation-delay:.18s}
+@keyframes lvlRing{from{transform:scale(.15);opacity:1}to{transform:scale(2.6);opacity:0}}
+.lvlup .lvtext{position:relative;text-align:center;animation:pop .55s ease}
+.lvlup .lvtext .big{font-size:clamp(40px,10vw,76px);line-height:1}
+.lvlup .lvtext b{display:block;font-size:clamp(18px,4vw,26px);color:var(--gold);text-shadow:0 2px 12px #000}
+.lvlup .lvtext span{color:var(--muted);font-size:13px}
+.achtoast{position:fixed;inset-inline-start:14px;bottom:14px;z-index:97;pointer-events:none;display:flex;gap:11px;align-items:center;background:linear-gradient(120deg,#1b2c55,#2a1b45);border:1px solid var(--gold);border-radius:16px;padding:10px 15px;box-shadow:0 18px 40px #000b;animation:achIn .5s cubic-bezier(.2,.9,.3,1.2)}
+.achtoast .ai{font-size:30px;animation:pop .7s .15s ease backwards}
+.achtoast b{display:block;font-size:13.5px;color:var(--gold)}
+.achtoast span{font-size:11.5px;color:var(--muted)}
+.achtoast.out{animation:achOut .4s ease forwards}
+@keyframes achIn{from{opacity:0;transform:translateX(-120%)}to{opacity:1;transform:none}}
+@keyframes achOut{to{opacity:0;transform:translateX(-120%)}}
+/* ---- 4) اللمس: موجة تحت الصباع ---- */
+.ripple{position:absolute;border-radius:50%;background:#ffffff4d;transform:scale(0);animation:rippleAnim .55s ease-out forwards;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(1);opacity:0}}
+.btn,.option,.chip,.matchbtn,.typechip,.avatarpick{position:relative;overflow:hidden}
+/* ---- 5) الخريطة: مسار مضيّء · أفاتار حي · بارالاكس ---- */
+.hero .mascotwrap{transition:transform .25s ease;will-change:transform}
+body[data-time="day"] .hero{background:linear-gradient(115deg,#24406f,#3a2a5c)}
+body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)}
+.journeyfill{position:absolute;top:14px;right:calc(var(--rail)/2 - 2px);width:4px;border-radius:99px;background:linear-gradient(180deg,var(--cyan),var(--green));box-shadow:0 0 14px #62e9edaa;pointer-events:none;transition:height .9s ease;z-index:0}
+.jnode.current .jdot{animation:dotPulse 1.8s ease-in-out infinite,idleBob 2.6s ease-in-out infinite}
+@keyframes idleBob{50%{transform:translateY(-4px)}}
+.jdot[data-tip]:hover:after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);right:50%;transform:translateX(50%);background:#16264e;border:1px solid var(--cyan);border-radius:9px;padding:3px 9px;font-size:11px;font-weight:800;white-space:nowrap;z-index:6;pointer-events:none;box-shadow:0 8px 18px #0009}
+/* ---- 6) بطاقات وشارات بتتقلب 3D ---- */
+.gcard{height:150px;padding:0;background:none;border:0;perspective:800px}
+.gflip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+.gcard.flipped .gflip{transform:rotateY(180deg)}
+.gfront,.gback{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:15px;padding:9px;background:#ffffff09}
+.gback{transform:rotateY(180deg);background:linear-gradient(150deg,#1d2f60,#2a1b45);border-color:#a18cff66}
+.badge{height:118px;padding:0;background:none;border:0;perspective:700px}
+.bflip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.8,.3,1)}
+.badge.flipped .bflip{transform:rotateY(180deg)}
+.bfront,.bback{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--line);border-radius:15px;padding:8px;background:#ffffff09;text-align:center}
+.bback{transform:rotateY(180deg);background:linear-gradient(150deg,#1d2f60,#2a1b45);border-color:#ffd16666}
+.gfront,.gback,.bfront,.bback{overflow:hidden;-webkit-backface-visibility:hidden}
+.gflip,.bflip{-webkit-transform-style:preserve-3d}
+/* ---- 7) أنواع أسئلة تفاعلية جديدة ---- */
+.codepick{direction:ltr;text-align:left;background:#0b142c;border:1px solid #39507e;border-radius:13px;padding:8px;margin:9px 0;font-family:Consolas,'Courier New',monospace;font-size:14px;line-height:1.7;overflow-x:auto}
+.codeline{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;color:#d7f6ff;font:inherit;padding:3px 9px;white-space:pre;cursor:pointer}
+.codeline:hover:not(:disabled){background:#62e9ed1a;border-color:#62e9ed55}
+.codeline .ln{display:inline-block;width:2.2em;color:#5f6f9c;user-select:none}
+.codeline.picked-ok{background:#78e6a72b;border-color:var(--green)}
+.codeline.picked-bad{background:#ff75a826;border-color:var(--pink)}
+.codeline.reveal-ok{background:#78e6a71a;border-color:#78e6a766}
+.codeline.eliminated{opacity:.3;text-decoration:line-through;pointer-events:none}
+.fillcode{direction:ltr;text-align:left;background:#0b142c;border:1px solid #39507e;border-radius:13px;padding:12px 14px;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:2.1;white-space:pre-wrap;margin:9px 0}
+.fillblank{display:inline-grid;place-items:center;min-width:74px;height:26px;margin:0 3px;padding:0 7px;border:1.5px dashed var(--cyan);border-radius:8px;background:#62e9ed0d;color:#aef3ff;font:inherit;vertical-align:middle;transition:.15s}
+.fillblank.filled{border-style:solid;background:#0f5f63}
+.fillblank.sel{box-shadow:0 0 0 3px #ffd16666;border-color:var(--gold)}
+.fillblank.ok{border-color:var(--green);background:#78e6a72b}
+.fillblank.bad{border-color:var(--pink);background:#ff75a826}
+.fillpool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.hotspotwrap{display:grid;place-items:center;margin:12px 0;padding:8px;background:#ffffff07;border:1px solid var(--line);border-radius:16px}
+.hotspotwrap svg{max-width:100%;height:auto}
+.hs-shape{cursor:pointer;transition:.2s}
+.hs-shape:hover .hs-body{filter:brightness(1.35);stroke-width:3}
+.hs-shape.hs-ok .hs-body{fill:#78e6a72b;stroke:var(--green)!important}
+.hs-shape.hs-bad .hs-body{fill:#ff75a826;stroke:var(--pink)!important}
+.hs-shape.hs-reveal .hs-body{stroke:var(--gold)!important;stroke-dasharray:5 3}
+.flowwrap{display:grid;gap:6px;margin:10px 0;justify-items:center}
+.fshape{min-width:210px;max-width:94%;text-align:center;padding:8px 14px;border:2px solid #53658e;background:#ffffff09;font-weight:800;font-size:13.5px;transition:.25s;opacity:.55}
+.fshape.k-oval{border-radius:99px}.fshape.k-rect{border-radius:8px}.fshape.k-para{transform:skewX(-12deg)}.fshape.k-para span{display:inline-block;transform:skewX(12deg)}
+.fshape.k-diamond{position:relative;border:0;background:none;padding:26px 30px;margin:8px 0;min-width:220px;max-width:280px;transform:none}
+.fshape.k-diamond .fdia{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fshape.k-diamond .fdia polygon{fill:#ffffff0b;stroke:#53658e;stroke-width:2;vector-effect:non-scaling-stroke;transition:.25s}
+.fshape.k-diamond span{position:relative;z-index:1;display:block;font-size:12.5px;line-height:1.45}
+.fshape.k-diamond.on{transform:none;background:none;box-shadow:none;border:0}
+.fshape.k-diamond.on .fdia polygon{fill:#62e9ed1c;stroke:var(--cyan);filter:drop-shadow(0 0 6px #62e9ed66)}
+.fshape.k-diamond.done .fdia polygon{stroke:var(--green)}
+.fshape.on{opacity:1;border-color:var(--cyan);background:#62e9ed1c;box-shadow:0 0 18px #62e9ed55;transform:scale(1.04)}
+.fshape.done{opacity:.85;border-color:var(--green)}
+.fvarrow{color:#5f6f9c;font-size:15px;line-height:1}
+.fvars{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 2px;font-size:13px}
+.fvars .fvar{background:#0b142c;border:1px solid #39507e;border-radius:9px;padding:3px 10px;font-family:Consolas,monospace;direction:ltr}
+.fvars .fout{border-color:var(--green);color:#c9ffde}
+.matchcols{position:relative}
+.matchlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.matchlines path{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 5px #78e6a788)}
+.matchcol{position:relative;z-index:2}
+/* ---- 8) تحدي السرعة ---- */
+.rushclock{font-size:clamp(26px,6vw,40px);font-weight:900;color:var(--gold);text-align:center;letter-spacing:1px;margin:4px 0 2px}
+.rushclock.low{color:var(--pink);animation:pulseRed .6s infinite}
+.rushscore{display:flex;justify-content:center;gap:16px;font-weight:900;font-size:14px;color:var(--muted);margin-bottom:6px}
+.rushscore b{color:var(--cyan)}
+@media (prefers-reduced-motion:reduce){.spark,.dmg,.achtoast,.lvlup .ring{animation:none!important}}
+@media(max-width:640px){.gcard{height:142px}.badge{height:112px}.bosstaunt{inset-inline-start:38px;font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -580,6 +702,9 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 <div class="bigcard"><div><div class="eyebrow" style="color:#ffa8c8">📓 دفتر الأخطاء</div><h3 id="mistakesTitle">راجع أسئلتك اللي غلطت فيها</h3><p id="mistakesDesc">كل سؤال تغلط فيه بيتحفظ هنا. العبهم تاني لحد ما تجاوبهم صح ويتشالوا من الدفتر — دي أسرع طريقة تقفل بيها المنهج قبل الامتحان!</p></div><button class="btn pink" data-action="review-start" id="mistakesBtn">افتح الدفتر 📓</button></div>
 <div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">📖 قاموس المصطلحات</div><h3>كل المصطلحات في مكان واحد</h3><p>ابحث عن أي مصطلح إنجليزي من دروس المنهج واعرف معناه في ثانية.</p></div><button class="btn" data-action="glossary">افتح القاموس 📖</button></div>
 <div class="bigcard"><div><div class="eyebrow" style="color:var(--green)">🧪 معمل بايثون</div><h3>اكتب كود بايثون وشغّله بنفسك فعلاً</h3><p>محرر كود حقيقي جوّه اللعبة: اكتب، اضغط تشغيل، وشوف الناتج الحي — مع أمثلة جاهزة وكمان كود من دروس منهجك، ورسائل خطأ بالعربي بتقولك غلطتك فين بالظبط.</p></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn secondary" data-action="lab-selftest-home">🧠 اختبر بنفسك</button><button class="btn" data-action="lab">افتح المعمل 🧪</button></div></div>
+<div class="bigcard"><div><div class="eyebrow" style="color:var(--gold)">🕹️ مختبر التفاعل الجديد</div><h3>أنواع أسئلة جديدة: اسحب الكود · اكتشف الغلطة · شغّل المخطط</h3><p>جرّب التحديات الجديدة: املا الكود الفاضي ببلوكات جاهزة، دوس على السطر الغلط، شغّل مخطط انسيابي خطوة بخطوة، وطابِق بين الأشكال بخطوط بتتوصل لوحدها.</p></div><button class="btn pink" data-action="interactive-lab">افتح المختبر 🕹️</button></div>
+<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">⚡ تحدي السرعة · جديد</div><h3>60 ثانية · أكبر عدد أسئلة صح</h3><p>جولة سريعة من المنهج كله: كل إجابة صح بتزود العدّاد والكومبو، ومفيش وقت راحة. جاهز للسباق؟</p></div><button class="btn" data-action="speed">ابدأ السباق ⚡</button></div>
+<div class="bigcard"><div><div class="eyebrow" style="color:#ffa8c8">⏱️ صحح الكود بسرعة · جديد</div><h3>90 ثانية · اكتشف الغلطة في كل كود</h3><p>أكواد فيها غلطة واحدة مستخبية في كل واحد — دوس على السطر الغلط قبل ما الوقت يخلص.</p></div><button class="btn pink" data-action="rush">ابدأ التحدي ⏱️</button></div>
 </div>
 </section>
 
@@ -1628,7 +1753,8 @@ const MUSIC_THEMES=[
  {shift:0,order:[0,1,2,3],pat:[0,3,6,10,12]},
  {shift:-3,order:[1,3,0,2],pat:[0,4,7,10,14]},
  {shift:4,order:[2,0,3,1],pat:[0,2,5,8,11,14]},
- {shift:-5,order:[3,2,1,0],pat:[0,3,7,11,14]}
+ {shift:-5,order:[3,2,1,0],pat:[0,3,7,11,14]},
+ {shift:-7,order:[3,0,2,1],pat:[0,1,4,7,10,13]}
 ];
 const STEP_DUR=60/72/2; /* base 8th notes @72bpm */
 let stepDur=STEP_DUR;
@@ -1846,7 +1972,7 @@ return[
 {id:"boss2",icon:"👁️",name:"صائد الكيان",desc:"اهزم بوس الوحدة الثانية",got:bossBeaten(p,2)},
 {id:"cards",icon:"🃏",name:"جامع الشخصيات",desc:"افتح كل بطاقات المرشدين",got:guideCardsOf(p).every(c=>c.got)}]}
 /* ================= Navigation ================= */
-function show(view){if(view!=="game")setMood("hype");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const el=$("view-"+view);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});updateZeroBuddy()}
+function show(view){if(view!=="game")setMood("hype");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const el=$("view-"+view);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});updateZeroBuddy();if(view==="home")setTimeout(decorateJourney,80)}
 function renderHeader(){const p=prof();$("topbar").style.display=p?"flex":"none";if(!p)return;document.title="أبطال العالم الرقمي | منهج ICT · "+p.grade;const lv=levelOf(p.xp);const bs=$("brandSub");if(bs)bs.textContent="منهج ICT · "+p.grade+" · الترم الأول";const mg=$("makerGrade");if(mg)mg.textContent="لعبة منهج ICT · "+p.grade;$("hXp").textContent=p.xp;$("hStars").textContent=totalStars(p);$("hStreak").textContent=p.streakDays||0;$("hAvatar").textContent=p.avatar;$("hAvatar").className="av "+frameClass(p);$("hName").textContent=p.name;$("hLevel").textContent=lv.title;$("soundBtn").textContent=DB.settings.sound?"🔊":"🔇";const mb=$("musicBtn");if(mb){mb.textContent=DB.settings.music?"🎵":"🔇";mb.classList.toggle("off",!DB.settings.music)}const pending=(DB.attempts||[]).filter(a=>!a.reviewed).length;const ab=$("adminBadge");if(ab){ab.textContent=pending;ab.style.display=pending?"grid":"none"}const ft=$("freeToggle");if(ft)ft.checked=!!p.freePlay}
 function unlocked(p,i){if(i===0)return true;if(p.freePlay)return true;return !!p.missions[i-1]}
 function finalUnlocked(p){return !!(p&&(p.freePlay||doneCount(p)>=curriculumFor(p).length))}
@@ -1858,6 +1984,9 @@ function nextMissionIdx(p){for(let i=0;i<MISSIONS.length;i++)if(!p.missions[i])r
 let zeroTipTimer=null;
 function renderHome(){const p=prof();if(!p)return;renderHeader();setMusicTheme(0,1);syncCurriculum();
 $("heroTitle").textContent="أهلاً يا "+p.name+"! مستعد تكمل؟ 🚀";
+ const hr=new Date().getHours();const greet=hr<5?"🌙 ليلة هادية.. كودي صاحي معاك!":hr<12?"☀️ صباح الخير يا بطل!":hr<18?"🌤️ نهارك سعيد!":"🌙 مساء الخير!";
+ const hey=document.querySelector("#view-home .hero .eyebrow");if(hey)hey.textContent=greet+" 🤖 رفيقك كودي بيقولك أهلاً!";
+ document.body.dataset.time=(hr<6||hr>=18)?"night":"day";
  const langs=isLangsProfile(p),prep2=isPrep2Profile(p),prep2langs=isPrep2LangsProfile(p),prep1=isPrep1Profile(p);
 $("heroText").textContent=prep1?"10 مهمات من منهج الكمبيوتر للصف الأول الإعدادي: التكنولوجيا الخضراء، التحول الرقمي، أنظمة التشغيل، البريد الإلكتروني، الحوسبة السحابية، قواعد البيانات، ومشروعك الرقمي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2langs?"8 مهمات من منهج ICT للصف الثاني الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2?"8 مهمات من منهج الكمبيوتر للصف الثاني الإعدادي: أنظمة ذكية وتغيرات مناخية، تهديدات سيبرانية، بيانات ضخمة وذكاء اصطناعي، وتصميم مواقع إنترنت. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":langs?"9 مهمات من منهج ICT للصف الثالث الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":"9 مهمات من منهج الكمبيوتر للصف الثالث الإعدادي: تفكير حاسوبي، خوارزميات، Python، ذكاء اصطناعي وأمن سيبراني. اتعلم الأول، بعدين العب واجمع النجوم والشارات!";
 const lnBtn=document.querySelector('[data-action="learn-next"]');if(lnBtn)lnBtn.textContent=langs?"📘 مصطلحات قبل ما تلعب":"📘 اتعلم قبل ما تلعب";
@@ -1875,7 +2004,9 @@ list.forEach(({m,i})=>{html+=journeyNode(p,m,i)});
 html+=bossNode(p,u);
 if(u===2)html+=journeyCap("finish",p);
 html+="</div>"});
+html+=bossRushCard(p);
 $("unitsWrap").innerHTML=html;
+decorateJourney();
 renderStoryStrip(p);
 const et=DB.settings.examType||"mixed";
 document.querySelectorAll("#examTypeChips .typechip").forEach(c=>c.classList.toggle("sel",c.dataset.type===et));
@@ -1907,7 +2038,7 @@ playPendingWalk();
 }
 function journeyNode(p,m,i){const un=unlocked(p,i),rec=p.missions[i],isCur=un&&!rec&&i===nextMissionIdx(p);
 return `<div class="jnode ${rec?"done":""} ${un?"":"locked"} ${isCur?"current":""}">
-<div class="jrail"><span class="jdot" data-mi="${i}" title="${isCur?"أنت هنا":esc(m.title)}">${isCur?esc(p.avatar):m.icon}${isCur?'<i class="jnow">أنت هنا</i>':""}</span></div>
+<div class="jrail"><span class="jdot" data-mi="${i}" data-tip="${isCur?"أنت هنا":esc(m.title)}" title="${isCur?"أنت هنا":esc(m.title)}">${isCur?esc(p.avatar):m.icon}${isCur?'<i class="jnow">أنت هنا</i>':""}</span></div>
 ${missionCard(p,m,i)}</div>`}
 function bossNode(p,u){const b=BOSSES[u];const un=unitComplete(p,u);const beaten=bossBeaten(p,u);
 return `<div class="jnode jboss ${un?"":"locked"} ${beaten?"done":""}">
@@ -2000,9 +2131,16 @@ let Q=null;
 function prepareQuestions(list,seedRng){return list.map(q=>{const c=clone(q);
 if(c.t==="match"){c.lefts=shuffle(c.pairs.map(p=>p[0]),seedRng);c.rights=shuffle(c.pairs.map(p=>p[1]),seedRng);c.matched={};c.mistakes=0}
 else if(c.t==="order"){c.pool=shuffle(c.steps,seedRng);c.selected=[]}
-else if(c.t!=="input"){c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
+else if(c.t==="fill"){c.selected=Array((c.answers||[]).length).fill("");c.pool=shuffle(c.tokens||[],seedRng);c.selToken=null}
+else if(c.t==="flow"){c.stepIdx=-1;c.vars={};c.out=[];if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
+else if(Array.isArray(c.opts)){c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 return c})}
-function correctTextOf(q){if(q.t==="match")return q.pairs.map(p=>p[0]+" ← "+p[1]).join("؛ ");if(q.t==="order")return q.steps.join(" ← ");if(q.t==="input")return Array.isArray(q.a)?q.a.join(" / "):String(q.a);return q.opts[q.a]}
+function correctTextOf(q){if(q.t==="match")return q.pairs.map(p=>p[0]+" ← "+p[1]).join("؛ ");if(q.t==="order")return q.steps.join(" ← ");if(q.t==="input")return Array.isArray(q.a)?q.a.join(" / "):String(q.a);
+if(q.t==="bug"){const lines=String(q.code||"").split("\n");return "السطر "+(q.bugLine+1)+": "+(lines[q.bugLine]||"")}
+if(q.t==="fill")return (q.answers||[]).join(" · ");
+if(q.t==="hotspot")return (q.shapes&&q.shapes[q.a])?q.shapes[q.a].label:"";
+if(q.t==="flow")return q.opts[q.a];
+return q.opts[q.a]}
 function normAns(v){return String(v==null?"":v).trim().toLowerCase().replace(/[“”"'‘’]/g,"").replace(/\s+/g," ")}
 function checkTyped(q,val){const arr=Array.isArray(q.a)?q.a:[q.a];return arr.some(x=>normAns(x)===normAns(val))}
 function typedModeOn(){return !!(DB.settings&&DB.settings.typedMode)}
@@ -2025,8 +2163,10 @@ function checkChoiceTyped(q,val){const correct=correctTextOf(q);if(!String(val||
  return simRatio(u,c)>=0.82}
 function questionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach((q,qi)=>{if(q.t==="mcq"||q.t==="tf"||q.t==="input")pool.push({q,mi,qi})})});return pool}
 function startQuiz(cfg){const p=prof();if(!p)return;stopTimer();syncCurriculum();
-if(cfg.kind==="mission")setMusicTheme(cfg.missionIdx,MISSIONS[cfg.missionIdx].unit);
-else if(cfg.kind==="exam"||cfg.kind==="final"||cfg.kind==="boss")setMusicTheme(3,1);
+if(cfg.musicTheme!=null)setMusicTheme(cfg.musicTheme,1);
+else if(cfg.kind==="mission")setMusicTheme(cfg.missionIdx,MISSIONS[cfg.missionIdx].unit);
+else if(cfg.kind==="boss")setMusicTheme(4,1);
+else if(cfg.kind==="exam"||cfg.kind==="final")setMusicTheme(3,1);
 else setMusicTheme(1,1);
 if(cfg.kind==="exam"||cfg.kind==="final"||cfg.kind==="boss")sfxAlert();else sfxStart();
 let rng=null;
@@ -2041,13 +2181,17 @@ else if(cfg.kind==="daily"){const pool=shuffle(questionPool(),rng).slice(0,5);qu
 else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi]&&MISSIONS[mk.mi].qs[mk.qi]);questions=shuffle(ms).slice(0,20).map(mk=>{const c=clone(MISSIONS[mk.mi].qs[mk.qi]);c._mi=mk.mi;c._qi=mk.qi;return c});if(!questions.length){toast("📓 دفتر الأخطاء فاضي دلوقتي.. اغلط في أي مهمة وارجع راجعها هنا");return}}
  else if(cfg.kind==="boss"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
  else if(cfg.kind==="custom"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
-Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:0,timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:cfg.kind==="boss"?cfg.bossUnit:null,bossHp:cfg.kind==="boss"?BOSS_HP:0,bossMax:BOSS_HP};
+ else if(cfg.kind==="speed"){questions=tagOrigins(shuffle(questionPool()).slice(0,40))}
+ else if(cfg.kind==="rush"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
+Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:(cfg.kind==="speed"||cfg.kind==="rush")?Date.now()+(cfg.seconds||(cfg.kind==="speed"?60:90))*1000:0,rushLabel:cfg.label||"تحدي السرعة",timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:cfg.kind==="boss"?cfg.bossUnit:null,bossHp:cfg.kind==="boss"?BOSS_HP:0,bossMax:BOSS_HP};
 setComboBoost(0);
-setMood(cfg.kind==="final"||cfg.kind==="exam"||cfg.kind==="boss"?"exam":cfg.kind==="review"?"focus":"focus");show("game");
+setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":(cfg.kind==="speed"||cfg.kind==="rush")?"hype":cfg.kind==="review"?"focus":"focus");show("game");
 if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])buddySay("🚀 بدأت مهمة «"+MISSIONS[cfg.missionIdx].title+"» — كودي معاك في كل سؤال!",6500);
 else if(cfg.kind==="final")buddySay("🏆 الامتحان النهائي: 30 سؤالاً في 20 دقيقة — ركّز يا بطل، النتيجة بتتسجل للمعلم!",7000);
 else if(cfg.kind==="exam")buddySay("⏱️ امتحان السرعة ابدأ — خد وقتك وركز، أحسن نتيجة ليك هي اللي بتتسجل 📝",6500);
 else if(cfg.kind==="boss")buddySay("⚔️ معركة البوس بدأت! "+BOSSES[cfg.bossUnit].name+" قدامك — كل إجابة صح بتنقص دمه، وركز في «ليه؟» لو غلطت!",7500);
+else if(cfg.kind==="speed")buddySay("⚡ تحدي السرعة: 60 ثانية بس — جاوب أسرع ما تقدر وخلي الكومبو يكبر!",5000);
+else if(cfg.kind==="rush")buddySay("⏱️ صحح الكود بسرعة: 90 ثانية — دوس على السطر الغلط في كل كود!",5000);
 else if(cfg.kind==="daily")buddySay("🌟 تحدي اليوم: 5 أسئلة وبس — كملها وخد مكافأة 200 XP 🎁",6500);
 renderQuestion()}
 function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("🔒 خلص كل مهمات الوحدة الأول عشان البوس يفتح");return}
@@ -2058,13 +2202,13 @@ function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("
  while(picked.length<BOSS_QS){const x=pool[Math.floor(Math.random()*pool.length)];const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;picked.push(c)}
  startQuiz({kind:"boss",bossUnit:u,questions:picked,label:BOSSES[u].name,replayFactor:bossBeaten(p,u)?0.25:1})}
 function qTimeLimit(q){return(q.t==="order"||q.t==="match")?70:45}
-function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;const isExam=Q.kind==="exam"||Q.kind==="final";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
+function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;const isExam=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
 const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
 Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound();haptic(16)}const wrap=$("timerWrap");
 codySyncMood();
 if(!Q._nagged&&remain>0&&remain<(qTimeLimit(q)-12)*1000){Q._nagged=true;codySay(pickCody(CODY_SLOW),"think",3400)}
-if(isExam){const s=Math.ceil(remain/1000);if(txt)txt.textContent="⏱️ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(remain<=0){stopTimer();submitAnswer(false,"انتهى وقت الامتحان",true)}return}
-const total=qTimeLimit(q)*1000;const pct=Math.round(remain/total*100);bar.style.width=pct+"%";if(txt)txt.textContent="⏱️ "+Math.ceil(remain/1000)+" ث";
+if(isExam){const s=Math.ceil(remain/1000);if(txt)txt.textContent="⏱️ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");const ring=$("timerRing");if(ring){const tot=Math.max(1,Q.examDeadline-Q.started);ring.style.strokeDashoffset=String(100-Math.round(remain/tot*100))}const rc=$("rushClock");if(rc){rc.textContent="⏱️ "+s;rc.classList.toggle("low",s<=10)}if(remain<=0){stopTimer();submitAnswer(false,"انتهى وقت التحدي",true)}return}
+const total=qTimeLimit(q)*1000;const pct=Math.round(remain/total*100);bar.style.width=pct+"%";const ring=$("timerRing");if(ring)ring.style.strokeDashoffset=String(100-pct);if(txt)txt.textContent="⏱️ "+Math.ceil(remain/1000)+" ث";
 if(wrap)wrap.classList.toggle("low",remain<10000);
 if(remain<=0){stopTimer();submitAnswer(false,"⏰ خلص الوقت!",true)}},200)}
 function stopTimer(){if(Q&&Q.timerId){clearInterval(Q.timerId);Q.timerId=null}}
@@ -2087,40 +2231,56 @@ body+=`<div class="muted" style="margin-bottom:7px">اضغط الخطوات من
 <div class="muted" style="font-size:12.5px;margin-top:8px">💡 تقدر كمان تسحب الخطوة بإصبعك أو بالفأرة وتسقطها في مكانها</div>
 <div style="margin-top:10px"><button class="btn small" id="orderCheck" data-action="order-check" ${q.selected.length===q.steps.length?"":"disabled"}>تأكيد الترتيب ✓</button></div>`}
 else if(q.t==="match"){
-body+=`<div class="muted" style="margin-bottom:9px">اضغط مصطلح من الشمال وبعدين معناه الصحيح من اليمين. أي غلطة هتقلل فرصة العلامة الكاملة:</div>
+body+=`<div class="muted" style="margin-bottom:9px">اضغط مصطلح من الشمال وبعدين معناه الصحيح من اليمين (أو اسحب من المصطلح للتعريف). أي غلطة هتقلل فرصة العلامة الكاملة:</div>
 <div class="matchcols"><div class="matchcol">${q.lefts.map((l,j)=>{const done=q.matched[l];return `<button class="matchbtn ${done?"matched":""} ${Q.matchSelLeft===l?"sel":""}" data-action="match-left" data-v="${esc(l)}" ${done||Q.locked?"disabled":""}>${esc(l)}</button>`}).join("")}</div>
 <div class="matchcol">${q.rights.map((r,j)=>{const done=Object.values(q.matched).includes(r);return `<button class="matchbtn ${done?"matched":""} ${Q.matchSelRight===r?"sel":""}" data-action="match-right" data-v="${esc(r)}" ${done||Q.locked?"disabled":""}>${esc(r)}</button>`}).join("")}</div></div>`}
+else if(q.t==="bug"){
+ body+=`<div class="codepick">${String(q.code||"").split("\n").map((ln,k)=>`<button class="codeline" data-action="code-pick" data-k="${k}"><span class="ln">${k+1}</span>${esc(ln)||" "}</button>`).join("")}</div>`}
+else if(q.t==="fill"){
+ const parts=String(q.template||"").split("___");let codeHtml="";
+ parts.forEach((seg,k)=>{codeHtml+=esc(seg);if(k<parts.length-1){const val=q.selected[k];codeHtml+=`<button class="fillblank ${val?"filled":""}" data-action="fill-blank" data-k="${k}">${val?esc(val):"؟"}</button>`}});
+ body+=`<div class="muted" style="margin-bottom:7px">🧩 اضغط على البلوك الصح من تحت وبعدين على المكان الفاضي:</div><div class="fillcode">${codeHtml}</div><div class="fillpool">${q.pool.map((tok,k)=>`<button class="chip ${q.selToken===k?"inans":""}" data-action="fill-token" data-k="${k}">${esc(tok)}</button>`).join("")}</div><div style="margin-top:6px"><button class="btn small" data-action="fill-check" ${q.selected.every(Boolean)?"":"disabled"}>تأكيد الكود ✓</button></div>`}
+else if(q.t==="hotspot"){
+ body+=`<div class="muted" style="margin-bottom:7px">🎯 ${esc(q.prompt||"اضغط على الشكل المطلوب في المخطط:")}</div><div class="hotspotwrap">${hotspotSVG(q)}</div>`}
+else if(q.t==="flow"){
+ body+=flowHTML(q)
+}
 else if(q.t==="input"){
  body+=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="typeAnswer" class="inputname" style="flex:1;min-width:200px" placeholder="اكتب إجابتك هنا…" autocomplete="off" dir="ltr"><button class="btn" id="typeCheck" data-action="type-check">تحقق ✓</button></div>`;
 }
 $("gameCard").innerHTML=`
 <div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
+${Q.kind==="speed"||Q.kind==="rush"?`<div class="rushclock" id="rushClock">⏱️ ${Math.max(0,Math.ceil((Q.examDeadline-Date.now())/1000))}</div><div class="rushscore">✅ <b>${Q.correct}</b> صح · 🔥 كومبو <b>${Q.combo}</b> · ${esc(Q.rushLabel||"تحدي السرعة")}</div>`:""}
 ${Q.kind==="boss"?bossBarHTML():""}
 ${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${DB.settings.typedMode?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(DB.settings.typedMode?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
-<div class="timerwrap" id="timerWrap"><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
-<div class="stepdots">${dots}</div>
+<div class="timerwrap" id="timerWrap"><svg class="tring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tringbg" cx="18" cy="18" r="15.9155"/><circle class="tringfg" id="timerRing" cx="18" cy="18" r="15.9155"/></svg><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
+${Q.kind==="speed"||Q.kind==="rush"?"":`<div class="stepdots">${dots}</div>`}
 <div class="codyrow"><div class="codyStage" id="codyStage" data-mood="ask" data-action="cody-tip" title="اضغط على كودي وهيدّيك نصيحة"><span class="codyHero">${zeroRobotSVG("game")}</span></div><div class="story codybubble" id="mascotLine"><span class="who">🤖 كودي:</span> <span id="codyText"></span></div></div>
 ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
 <div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 للاختيار · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">خروج ✕</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
 startTimerIfNeeded();Q._nagged=false;
-if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
+if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
 function startTimerIfNeeded(){startTimer()}
 function bossBarHTML(){const b=BOSSES[Q.bossUnit];const hp=Math.max(0,Q.bossHp);const w=Math.round(hp/Q.bossMax*100);
-return `<div class="bossbar"><span class="bossface">${b.icon}</span><div style="flex:1;min-width:0"><div class="bosstop"><b>${esc(b.name)}</b><span id="bossHpTxt">${hp} / ${Q.bossMax} HP</span></div><div class="bosshp"><i id="bossHpFill" style="width:${w}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:4px">كل إجابة صح = ${BOSS_DMG} ضرر · محتاج ${Math.ceil(BOSS_HP/BOSS_DMG)} إجابات صح من ${BOSS_QS}</div></div></div>`}
-function calcPoints(isCorrect){if(!isCorrect)return 0;const isTimed=Q.kind==="exam"||Q.kind==="final";const base=isTimed?60:100;const remainFrac=(isTimed||!Q.deadline)?0:Math.max(0,Math.min(1,(Q.deadline-Date.now())/(qTimeLimit(Q.list[Q.idx])*1000)));let pts=base+Math.round(remainFrac*50);if(Q.combo>=2)pts+=Math.min(40,(Q.combo-1)*10);if(Q.hintUsed)pts=Math.round(pts/2);pts=Math.round(pts*Q.replayFactor);return Math.max(10,pts)}
+return `<div class="bossbar ${hp<=Q.bossMax*.3?"rage":""}" id="bossBar"><span class="bossface">${b.icon}</span><div style="flex:1;min-width:0"><div class="bosstop"><b>${esc(b.name)}</b><span id="bossHpTxt">${hp} / ${Q.bossMax} HP</span></div><div class="bosshp"><i id="bossHpFill" style="width:${w}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:4px">كل إجابة صح = ${BOSS_DMG} ضرر · محتاج ${Math.ceil(BOSS_HP/BOSS_DMG)} إجابات صح من ${BOSS_QS}</div></div><div class="bosstaunt" id="bossTaunt"></div></div>`}
+function calcPoints(isCorrect){if(!isCorrect)return 0;const isTimed=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const base=isTimed?60:100;const remainFrac=(isTimed||!Q.deadline)?0:Math.max(0,Math.min(1,(Q.deadline-Date.now())/(qTimeLimit(Q.list[Q.idx])*1000)));let pts=base+Math.round(remainFrac*50);if(Q.combo>=2)pts+=Math.min(40,(Q.combo-1)*10);if(Q.hintUsed)pts=Math.round(pts/2);pts=Math.round(pts*Q.replayFactor);return Math.max(10,pts)}
 function flyXP(txt,x,y){const el=document.createElement("div");el.className="xpfly";el.textContent=txt;el.style.left=(x||window.innerWidth/2-30)+"px";el.style.top=(y||window.innerHeight/2)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}
 function submitAnswer(isCorrect,chosenText,timedOut){if(!Q||Q.locked)return;Q.locked=true;stopTimer();const q=Q.list[Q.idx];const p=prof();
-let pts=0;
-if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();setComboBoost(Q.combo);if(Q.combo===3||Q.combo===5||Q.combo===8||Q.combo===12)sfxCombo(Q.combo);confetti(Q.combo>=3?18:12);haptic(Q.combo>=3?[25,45,25]:25);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;flyXP("+"+pts+" XP",rc?rc.left:innerWidth/2,rc?rc.top-10:innerHeight/2)}
+let pts=0;const lvPre=levelOf(p.xp).idx;
+if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();setComboBoost(Q.combo);if(Q.combo===3||Q.combo===5||Q.combo===8||Q.combo===12)sfxCombo(Q.combo);confetti(Q.combo>=3?18:12);haptic(Q.combo>=3?[25,45,25]:25);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;const srcEl=document.querySelector('.option[data-chosen="1"]')||r;const sr=srcEl?srcEl.getBoundingClientRect():null;flyXP("+"+pts+" XP",sr?sr.left+sr.width/2-34:(rc?rc.left:innerWidth/2),sr?sr.top-6:(rc?rc.top-10:innerHeight/2));burstAt(srcEl);flyCoin(srcEl);const lvPost=levelOf(p.xp).idx;if(lvPost>lvPre)setTimeout(()=>levelUpFX(lvPost,levelOf(p.xp).title),420)}
 else{Q.combo=0;sfxWrong();setComboBoost(0);haptic([45,70,45]);shakeCard()}
 zeroReact(isCorrect);
-if(Q.kind==="boss"){if(isCorrect){Q.bossHp=Math.max(0,Q.bossHp-BOSS_DMG);const hf=$("bossHpFill");if(hf)hf.style.width=Math.round(Q.bossHp/Q.bossMax*100)+"%";const ht=$("bossHpTxt");if(ht)ht.textContent=Q.bossHp+" / "+Q.bossMax+" HP";if(Q.bossHp<=0){const nb0=$("nextBtn");if(nb0)nb0.textContent="اهزمته! شوف الجايزة 🏆"}}else{const bb=BOSSES[Q.bossUnit];if(bb)toast("😈 "+bb.taunt)}}
+if(Q.kind==="boss"){bossHitFX(isCorrect);if(isCorrect){Q.bossHp=Math.max(0,Q.bossHp-BOSS_DMG);const hf=$("bossHpFill");if(hf)hf.style.width=Math.round(Q.bossHp/Q.bossMax*100)+"%";const ht=$("bossHpTxt");if(ht)ht.textContent=Q.bossHp+" / "+Q.bossMax+" HP";if(Q.bossHp<=0){const nb0=$("nextBtn");if(nb0)nb0.textContent="اهزمته! شوف الجايزة 🏆";confetti(50);haptic([40,60,40,60,80])}}else{const bb=BOSSES[Q.bossUnit];if(bb)toast("😈 "+bb.taunt)}}
 if(p){p.stats.answered++;if(isCorrect)p.stats.correct++;p.stats.bestCombo=Math.max(p.stats.bestCombo||0,Q.bestCombo)}
 Q.attempts.push({q,correct:isCorrect,chosen:chosenText||"—",correctText:correctTextOf(q),why:q.why,timedOut:!!timedOut,hint:Q.hintUsed});
 if(q._mi!=null&&q._qi!=null&&p){if(!Array.isArray(p.mistakes))p.mistakes=[];const ix=p.mistakes.findIndex(x=>x.mi===q._mi&&x.qi===q._qi);if(isCorrect&&(Q.kind==="review"||Q.kind==="custom")&&ix>=0)p.mistakes.splice(ix,1);else if(!isCorrect&&Q.kind!=="review"&&ix<0)p.mistakes.push({mi:q._mi,qi:q._qi})}
 document.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;const correct=q.displayOpts&&q.displayOpts[j]&&q.displayOpts[j].correct;if(correct)b.classList.add("correct");else if(b.dataset.chosen==="1")b.classList.add("wrong")});
 document.querySelectorAll(".chip,.matchbtn").forEach(b=>{b.disabled=true});
+document.querySelectorAll(".codeline,.fillblank").forEach(b=>{b.disabled=true});
+document.querySelectorAll(".codeline").forEach((b,k)=>{if(q.t!=="bug")return;if(k===q.bugLine)b.classList.add("reveal-ok");if(b.dataset.picked==="1")b.classList.add(k===q.bugLine?"picked-ok":"picked-bad")});
+document.querySelectorAll(".fillblank").forEach((b,k)=>{if(q.t==="fill")b.classList.add((q.selected[k]||"")===q.answers[k]?"ok":"bad")});
+document.querySelectorAll(".hs-shape").forEach((g,k)=>{if(q.t!=="hotspot")return;if(k===q.a)g.classList.add("hs-reveal");if(k===q.chosen)g.classList.add(k===q.a?"hs-ok":"hs-bad")});
 const ti=$("typeAnswer");if(ti)ti.disabled=true;const tc=$("typeCheck");if(tc)tc.disabled=true;
 const fb=$("feedback");fb.className="feedback show "+(isCorrect?"good":"bad");
 fb.innerHTML=(isCorrect?("🎉 إجابة مظبوطة! برافو يا "+esc(p?p.name:"بطل")+". كسبت <b>+"+pts+" XP</b>"+(Q.combo>=2?" وكومبوك وصل ×"+Q.combo+" 🔥":"")):(timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح:":"💡 مش دي المرة دي! ولا يهمك، دي إجابة الصح:"))+"<br><b>الإجابة الصحيحة:</b> "+esc(correctTextOf(q))+"<br><b>ليه؟</b> "+esc(q.why);
@@ -2131,15 +2291,16 @@ const ml=$("mascotLine");if(ml){let line,mood;
   if(prevAtt&&!prevAtt.correct)line="غلطتين ورا بعض.. متقلقش يا بطل، اهدأ واقرا «ليه؟» اللي تحت وهيتبين لك الصح 🧘";
   else line=timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح تحت 👇":pickCody(CODY_WRONG)}
  codySay(line,mood,4600)}
-const ct=$("comboTxt");if(ct){ct.textContent=Q.combo>=2?"🔥 كومبو ×"+Q.combo:"";ct.classList.remove("bump");void ct.offsetWidth;ct.classList.add("bump")}
+const ct=$("comboTxt");if(ct){ct.textContent=Q.combo>=2?"🔥 كومبو ×"+Q.combo:"";ct.classList.toggle("hot",Q.combo>=5);ct.style.transform="scale("+(1+Math.min(.45,Q.combo*.05))+")";ct.classList.remove("bump");void ct.offsetWidth;ct.classList.add("bump")}
+if(Q.kind==="speed"||Q.kind==="rush"){const rs=document.querySelector(".rushscore");if(rs)rs.innerHTML="✅ <b>"+Q.correct+"</b> صح · 🔥 كومبو <b>"+Q.combo+"</b> · "+esc(Q.rushLabel||"تحدي السرعة")}
 const hb=$("hintBtn");if(hb)hb.disabled=true;
 const nb=$("nextBtn");if(nb){nb.style.display="inline-block";nb.focus({preventScroll:true})}
 if(p){touchStreak(p);saveDB();renderHeader();const pill=$("hXp");if(pill&&pill.parentElement){pill.parentElement.classList.remove("bump");void pill.parentElement.offsetWidth;pill.parentElement.classList.add("bump")}}}
-function nextQuestion(){if(!Q)return;if(Q.kind==="boss"&&Q.bossHp<=0){finishQuiz();return}if((Q.kind==="exam"||Q.kind==="final")&&Date.now()>Q.examDeadline){finishQuiz();return}if(Q.idx<Q.list.length-1){Q.idx++;renderQuestion()}else finishQuiz()}
+function nextQuestion(){if(!Q)return;if(Q.kind==="boss"&&Q.bossHp<=0){finishQuiz();return}if((Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush")&&Date.now()>Q.examDeadline){finishQuiz();return}if(Q.idx<Q.list.length-1){Q.idx++;renderQuestion()}else finishQuiz()}
 function finishQuiz(){stopTimer();const p=prof();if(!p)return;touchStreak(p);
 const certIdsBefore=certsOf(p).filter(c=>c.got).map(c=>c.id);
 const storyIdxBefore=storyScenesOf(p).map((s,ix)=>s.got?ix:-1).filter(ix=>ix>=0);
-const total=Q.list.length;const pct=total?Math.round(Q.correct/total*100):0;
+const total=Q.list.length;const answeredN=Q.attempts.length;const pct=(Q.kind==="speed"||Q.kind==="rush")?(answeredN?Math.round(Q.correct/answeredN*100):0):(total?Math.round(Q.correct/total*100):0);
 const stars=pct===100?3:pct>=70?2:1;
 let extraLine="",gradeLine="";
 const lvBefore=levelOf(Q.xpBefore);
@@ -2176,6 +2337,9 @@ else if(Q.kind==="boss"){const u=Q.bossUnit;const b=BOSSES[u];if(!p.bosses)p.bos
   extraLine=(first?("🎁 مكافأة قهر البوس: <b>+"+b.reward+" XP</b>"):("↻ إعادة معركة: <b>+"+bonus+" XP</b> تدريبي"))+"<br>👹 دم البوس المتبقي: <b>"+Math.max(0,Q.bossHp)+"</b> من "+Q.bossMax;
  }else{icon="👹";title="البوس لسه واقف! جرّب تاني";extraLine="💪 محتاج "+Math.ceil(BOSS_HP/BOSS_DMG)+" إجابات صح على الأقل عشان تهزمه. راجع أخطاءك وجرب تاني!"}
  gradeLine=b.title+" · "+Q.correct+"/"+total+" صح"}
+else if(Q.kind==="speed"||Q.kind==="rush"){icon=pct>=70?"🏆":"⚡";title=Q.kind==="speed"?"سباق سريع!":(Q.rushLabel==="ملحمة البوسين"?"غلبت الملحمة! ⚔️":"تحدي تصحيح الكود خلص!");
+ extraLine="⚡ جاوبت صح على <b>"+Q.correct+"</b> من "+total+" سؤال · أفضل كومبو ×"+Q.bestCombo+" · مدة الجولة "+Math.round((Date.now()-Q.started)/1000)+" ثانية";
+ gradeLine=Q.rushLabel||"تحدي السرعة"}
 else{const t=todayStr();const firstToday=!p.dailyDone[t];p.dailyDone[t]=60;p.dailyScore=Q.correct;const isFirst=firstToday;const dayCount=Object.keys(p.dailyDone).length;
 if(isFirst){p.xp+=200;Q.earned+=200}
 icon=pct===100?"🏆":"🌟";title=pct>=80?"تحدي اليوم اتكسر! 🌟":"أحسنت! بكره تحدي جديد";
@@ -2191,21 +2355,21 @@ const reviewHtml=wrongs.length?`<div style="text-align:right;max-width:640px;mar
 lastRewardCtx={available:!!Q.firstCompletion,claimed:false,missionIdx:Q.missionIdx};
 if(Q.kind==="exam"||Q.kind==="final"){const att={id:"a"+Date.now()+"_"+Math.random().toString(36).slice(2,6),profileId:p.id,name:p.name,avatar:p.avatar,grade:p.grade,school:p.school,kind:Q.kind,examType:Q.kind==="final"?"نهائي شامل (60% نظري)":({mixed:"مختلط",theory:"نظري",practical:"عملي"}[DB.settings.examType]||"مختلط"),date:todayStr(),time:new Date().toLocaleTimeString("ar-EG"),score:Q.correct,total:total,pct:pct,xp:Q.earned,durationSec:Math.round((Date.now()-Q.started)/1000),reviewed:false,adminScore:null,adminNote:"",answers:Q.attempts.map(a=>({q:a.q.q,code:a.q.code||"",category:qCategory(a.q),chosen:a.chosen,correctText:a.correctText,correct:!!a.correct,why:a.why}))};
 DB.attempts.unshift(att);if(DB.attempts.length>600)DB.attempts.length=600;lastAttemptRef=att;syncAttempt(att)}
-saveDB();
+saveDB();queueNewBadges(p);
 $("gameCard").innerHTML=`<div class="result">
 <div class="trophy">${icon}</div>
 <div class="eyebrow">${Q.kind==="mission"?"اكتملت المهمة":"انتهى التحدي"}</div>
 <h2 style="font-size:clamp(22px,4vw,30px);margin:6px 0">${esc(title)}</h2>
 <div class="codyrow" style="max-width:620px;margin:6px auto 0"><div class="codyStage big" data-mood="${pct>=70?"happy":pct>=50?"think":"sad"}"><span class="codyHero">${zeroRobotSVG("result")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> ${esc(pct===100?"علامة كاملة! كودي هيولع الاحتفال 🔥":pct>=85?"نتيجة رهيبة يا بطل! كمل على كده 🏆":pct>=70?"شغل ممتاز يا "+p.name+"! كودي مبسوط منك 🎉":pct>=50?"كويس جداً! راجع أخطاءك وهتتقفلها في الجولة الجاية 💪":"ولا يهمك — دي أول محطة في طريق النجاح، وراجع الأخطاء وهتقفلها 🌱")}</div></div>
 <div class="resultstars">${[1,2,3].map(s=>`<span class="${s<= (Q.kind==="mission"?(p.missions[Q.missionIdx]?p.missions[Q.missionIdx].stars:stars):stars)?"":"off"}">★</span>`).join("")}</div>
-<p>«${esc(gradeLine)}» · جاوبت صح على <b>${Q.correct}</b> من <b>${total}</b> تحديات (<b>${pct}%</b>)<br>🔥 أفضل كومبو في الجولة: ×${Q.bestCombo}</p>
+<p>«${esc(gradeLine)}» · جاوبت صح على <b>${Q.correct}</b> من <b>${(Q.kind==="speed"||Q.kind==="rush")?Q.attempts.length:total}</b> تحديات (<b>${pct}%</b>)<br>🔥 أفضل كومبو في الجولة: ×${Q.bestCombo}</p>
 <div class="summary">⭐ نقاط الجولة: <b>${Q.earned} XP</b><br>${extraLine}<br>🏅 مجموع XP الكلي: <b>${p.xp} XP</b> · المستوى: <b>${esc(levelOf(p.xp).title)}</b>${lvAfter.idx>lvBefore.idx?"<br>🚀 <b>مبروك! وصلت لمستوى جديد!</b>":""}</div>
 ${sceneHtml}
 ${reviewHtml}
 <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px">
 <button class="btn" data-action="home">العودة لخريطة المهمات</button>
 ${Q.kind==="mission"?`${Q.firstCompletion?`<button class="btn pink rewardbtn" data-action="reward">🎁 افتح صندوق المكافأة</button>`:""}<button class="btn secondary" data-action="replay">↻ إعادة المهمة</button><button class="btn secondary" data-action="retry-wrong" ${lastWrongCount?"":"disabled"}>🔁 راجع أخطاءك${lastWrongCount?" ("+lastWrongCount+")":""}</button><button class="btn pink" data-action="next-mission" ${Q.missionIdx<MISSIONS.length-1&&unlocked(p,Q.missionIdx+1)?"":"disabled"}>المهمة التالية ←</button>`:""}
-${Q.kind!=="mission"&&Q.kind!=="custom"&&Q.kind!=="boss"?`<button class="btn secondary" data-action="again">العب تاني</button>`:""}
+${Q.kind!=="mission"&&Q.kind!=="custom"&&Q.kind!=="boss"&&Q.kind!=="speed"&&Q.kind!=="rush"?`<button class="btn secondary" data-action="again">العب تاني</button>`:""}
 ${Q.kind==="boss"?`<button class="btn pink" data-action="boss" data-unit="${Q.bossUnit}">⚔️ تحدى البوس تاني</button>`:""}
 ${(Q.kind==="exam"||Q.kind==="final")?`<button class="btn pink" data-action="share-result">📤 انسخ كود نتيجتي وابته للمعلم</button>`:""}
 ${doneCount(p)>=curriculumFor(p).length?`<button class="btn pink" data-action="cert">🎓 اطبع شهادتي</button>`:""}
@@ -2232,12 +2396,12 @@ $("profileCard").innerHTML=`
 ${[["⭐",p.xp,"نقطة خبرة"],["🏆",lv.title.replace(/^[^\s]+\s/,''),"المستوى"],["🎯",acc+"%","الدقة"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",doneCount(p)+"/"+curriculumFor(p).length,"مهمات مكتملة"],["⭐",totalStars(p)+"/"+(curriculumFor(p).length*3),"نجوم مجمعة"],["🔥",(p.streakDays||0)+" يوم","سلسلة الالتزام"],["📝",p.examBest+"%","أفضل امتحان"],["🏆",(p.finalBest||0)+"%","أفضل امتحان نهائي"],["👹",bossesWon(p)+"/2","بوسات مهزومة"],["🃏",guideCardsOf(p).filter(c=>c.got).length+"/"+GUIDES.length,"بطاقات شخصيات"]].map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}
 </div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🏅 الشارات (${got}/${badges.length})</h3></div>
-<div class="badges">${badges.map(b=>`<div class="badge ${b.got?"":"locked"}"><div class="bi">${b.icon}</div><b>${esc(b.name)}</b><div class="bdesc">${esc(b.desc)}</div><div style="font-size:11px;margin-top:3px;color:${b.got?"var(--green)":"var(--muted)"}">${b.got?"✓ مكتسبة":"🔒 مقفولة"}</div></div>`).join("")}</div>
+<div class="badges">${badges.map(b=>`<div class="badge ${b.got?"":"locked"}" data-action="flip-badge" role="button" tabindex="0" title="اضغط لتعرف تفاصيل الشارة"><div class="bflip"><div class="bfront"><div class="bi">${b.icon}</div><b>${esc(b.name)}</b><div style="font-size:10.5px;color:${b.got?"var(--green)":"var(--muted)"}">${b.got?"✓ مكتسبة":"🔒 مقفولة"}</div></div><div class="bback"><div style="font-size:24px">${b.icon}</div><b style="font-size:11.5px">${esc(b.name)}</b><div class="bdesc">${esc(b.desc)}</div></div></div></div>`).join("")}</div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🎓 شهادات التكريم (${certCount(p)}/${CERTS.length})</h3><span class="muted">كل شهادة بتفتح سكن جديد للأفاتار</span></div>
 <div class="certgrid">${certsOf(p).map(c=>`<div class="certcard ${c.got?"":"locked"}"><div class="ci">${c.icon}</div><b>${esc(c.title)}</b><div class="cd">${c.got?"✓ مكتسبة":esc(c.desc)}</div>${c.got?`<button class="btn small secondary" data-action="cert-view" data-cert="${c.id}">👁️ اعرضها</button>`:""}</div>`).join("")}</div>
 <div class="muted" style="font-size:12px;margin-top:8px">السكنات بتتفتح بالشهادات: 🥉 شهادة واحدة ← 🥈 شهادتان ← 🥇 3 ← 🔷 4 ← 💎 كل الشهادات.</div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🃏 بطاقات الشخصيات (${guideCardsOf(p).filter(c=>c.got).length}/${GUIDES.length})</h3><span class="muted">كل مرشد بتكمّل درسه بتفتح بطاقته</span></div>
-<div class="cardgrid">${guideCardsOf(p).map(c=>`<div class="gcard ${c.got?"":"locked"}"><div class="gface">${c.got?c.emoji:"❔"}</div><b>${c.got?esc(c.name):"بطاقة مقفولة"}</b><div class="gtag">${c.got?esc(c.tag):("بتفتح في الدرس رقم "+(c.firstIdx!=null?c.firstIdx+1:"؟"))}</div>${c.got?`<div class="gline">«${esc(c.line)}»</div>`:""}</div>`).join("")}</div>
+<div class="cardgrid">${guideCardsOf(p).map(c=>`<div class="gcard ${c.got?"":"locked"}" ${c.got?'data-action="flip-card" role="button" tabindex="0" title="اضغط لتقلب البطاقة"':""}><div class="gflip"><div class="gfront"><div class="gface">${c.got?c.emoji:"❔"}</div><b>${c.got?esc(c.name):"بطاقة مقفولة"}</b><div class="gtag">${c.got?esc(c.tag):("بتفتح في الدرس رقم "+(c.firstIdx!=null?c.firstIdx+1:"؟"))}</div></div>${c.got?`<div class="gback"><div style="font-size:26px">${c.emoji}</div><b style="font-size:12px">${esc(c.name)}</b><div class="gline">«${esc(c.line)}»</div></div>`:""}</div></div>`).join("")}</div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🗺️ إنجازات المهمات</h3></div>
 ${missionsRows}
 <div id="editBox" style="display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
@@ -2435,6 +2599,8 @@ if(e.target&&e.target.id==="glossarySearch"){glossarySearch=e.target.value;rende
 if(e.target&&e.target.id==="musicVol"){DB.settings.musicVol=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0));saveDB();const lab=$("musicVolVal");if(lab)lab.textContent=DB.settings.musicVol+"%";applyMusicVolume()}});
 document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="adminPinInput"&&e.key==="Enter"){const b=document.querySelector('[data-action="admin-enter"]');if(b)b.click()}
 if(e.target&&e.target.id==="typeAnswer"&&e.key==="Enter"){e.preventDefault();const b=document.getElementById("typeCheck");if(b)b.click()}
+const flipEl=e.target&&e.target.closest?e.target.closest('[data-action="flip-card"],[data-action="flip-badge"]'):null;
+if(flipEl&&(e.key==="Enter"||e.key===" ")){e.preventDefault();flipEl.click()}
 /* اختصار معمل بايثون: Ctrl+Enter لتشغيل الكود من داخل المحرر */
 if(e.target&&e.target.id==="labEditor"&&(e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();labRun();return}
 /* اختصارات اللعبة: 1-4 لاختيار الإجابة · Enter للمتابعة · H للتلميح */
@@ -3147,19 +3313,35 @@ else if(a==="delete-profile"){const id=el.dataset.id;const target=DB.profiles.fi
 confirmModal("حذف الملف","هل أنت متأكد من حذف ملف «"+target.name+"» بكل تقدمه؟ لا يمكن التراجع.","حذف نهائي",()=>{DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.activeId===id)DB.activeId=DB.profiles[0].id;saveDB();renderProfile();toast("تم حذف الملف")})}
 else if(a==="reset-progress"){confirmModal("إعادة تعيين التقدم","سيتم تصفير نقاط XP والمهام المكتملة والشارات لهذا الملف فقط، مع الاحتفاظ بالاسم والأفاتار والصف.","إعادة تعيين",()=>{const keep={name:p.name,avatar:p.avatar,grade:p.grade,school:p.school,freePlay:p.freePlay};const fresh=blankProfile(keep.name,keep.avatar,keep.grade,keep.school);fresh.freePlay=keep.freePlay;fresh.id=p.id;fresh.createdAt=p.createdAt;const idx=DB.profiles.findIndex(x=>x.id===p.id);DB.profiles[idx]=fresh;saveDB();renderProfile();toast("تم تصفير التقدم.. ابدأ من جديد يا بطل 💪")})}
 else if(a==="opt"){if(!Q||Q.locked)return;const j=Number(el.dataset.j);const q=Q.list[Q.idx];el.dataset.chosen="1";const o=q.displayOpts[j];submitAnswer(!!o.correct,o.txt,false)}
+else if(a==="code-pick"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="bug")return;const k=Number(el.dataset.k);el.dataset.picked="1";submitAnswer(k===q.bugLine,"السطر "+(k+1)+": "+String(q.code||"").split("\n")[k],false)}
+else if(a==="fill-token"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="fill")return;const k=Number(el.dataset.k);q.selToken=(q.selToken===k)?null:k;refreshFill()}
+else if(a==="fill-blank"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="fill")return;const k=Number(el.dataset.k);if(q.selected[k])q.selected[k]="";else if(q.selToken!=null)q.selected[k]=q.pool[q.selToken];refreshFill()}
+else if(a==="fill-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="fill")return;const ok=q.selected.every((v,k)=>v===q.answers[k]);submitAnswer(ok,q.selected.join(" | "),false)}
+else if(a==="hotspot"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="hotspot")return;const k=Number(el.dataset.k);q.chosen=k;submitAnswer(k===q.a,(q.shapes[k]||{}).label||"",false)}
+else if(a==="flow-step"){flowStep()}
+else if(a==="flip-card"){if(!el.classList.contains("locked"))el.classList.toggle("flipped")}
+else if(a==="flip-badge"){el.classList.toggle("flipped")}
+else if(a==="interactive-lab"){startQuiz({kind:"custom",questions:INTERACTIVE_QS,label:"مختبر التفاعل",replayFactor:1})}
+else if(a==="speed"){startQuiz({kind:"speed"})}
+else if(a==="rush"){startQuiz({kind:"rush",questions:CODE_RUSH_QS,seconds:90,label:"صحح الكود بسرعة"})}
+else if(a==="bossrush"){if(!p||bossesWon(p)<2){toast("🔒 اهزم بوسات الوحدتين الأول");return}const pool=[];[1,2].forEach(u=>{MISSIONS.forEach((m,mi)=>{if(m.unit!==u)return;m.qs.forEach((q,qi)=>pool.push({q,mi,qi}))})});const picked=shuffle(pool).slice(0,12).map(x=>{const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c});startQuiz({kind:"rush",questions:picked,seconds:120,label:"ملحمة البوسين",musicTheme:4})}
 else if(a==="type-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const inp=$("typeAnswer");const val=inp?inp.value:"";if(!String(val).trim()){toast("اكتب إجابتك الأول ✍️");return}
  let ok=false;
  if(q.t==="input")ok=checkTyped(q,val);
  else if((q.t==="mcq"||q.t==="tf")&&typedModeOn())ok=checkChoiceTyped(q,val);
  else return;
  submitAnswer(ok,val,false)}
-else if(a==="hint"){if(!Q||Q.locked||Q.hintUsed)return;const q=Q.list[Q.idx];Q.hintUsed=true;el.disabled=true;
+else if(a==="hint"){if(!Q||Q.locked||Q.hintUsed)return;const q=Q.list[Q.idx];Q.hintUsed=true;el.disabled=true;el.classList.add("hintpulse");setTimeout(()=>el.classList.remove("hintpulse"),650);
 if(q.t==="mcq"||q.t==="tf"){
  if(typedModeOn()){const inp=$("typeAnswer");const ans=correctTextOf(q);const first=String(ans).split(/\s+/)[0]||"";if(inp){inp.value=first?first+" ":"";inp.focus()}toast("💡 أول كلمة من الإجابة ظهرت.. كمّلها")}
  else{let doneEliminate=false;document.querySelectorAll(".option").forEach((b,j)=>{if(!doneEliminate&&q.displayOpts[j]&&!q.displayOpts[j].correct){b.classList.add("eliminated");b.disabled=true;doneEliminate=true}});toast("💡 اتشال اختيار غلط واحد.. ركز!")}}
 else if(q.t==="order"){const nxt=q.steps[q.selected.length];const k=q.pool.indexOf(nxt);if(k>=0){q.pool.splice(k,1);q.selected.push(nxt)}renderQuestionKeepHint()}
 else if(q.t==="match"){const pair=q.pairs.find(pr=>!q.matched[pr[0]]);if(pair){q.matched[pair[0]]=pair[1];if(Object.keys(q.matched).length===q.pairs.length){finishMatch()}else renderQuestionKeepHint()}else renderQuestionKeepHint()}
 else if(q.t==="input"){const inp=$("typeAnswer");const ans=Array.isArray(q.a)?String(q.a[0]):String(q.a);if(inp){inp.value=ans.slice(0,1);inp.focus()}toast("💡 بداية الإجابة ظهرت.. كمّلها")}
+else if(q.t==="bug"){const wrongBtns=[...document.querySelectorAll(".codeline")].filter((b,k)=>k!==q.bugLine);const b=wrongBtns[0];if(b){b.classList.add("eliminated");b.disabled=true}toast("💡 اتشال سطر بريء من الشك.. الغلطة في واحد من الباقي")}
+else if(q.t==="fill"){const k=q.selected.findIndex(v=>!v);if(k>=0){q.selected[k]=q.answers[k];refreshFill()}toast("💡 اتملى مكان فاضي بالإجابة الصح")}
+else if(q.t==="hotspot"){let n=0;document.querySelectorAll(".hs-shape").forEach((s,k)=>{if(k!==q.a&&n<2){s.style.opacity=".25";n++}});toast("💡 شلت شكلين مش مطلوبين.. ركز في الباقي")}
+else if(q.t==="flow"){flowStep()}
 toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص");codySay(pickCody(CODY_HINT),"think",3600)}
 else if(a==="order-add"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.pool[k];q.pool.splice(k,1);q.selected.push(val);refreshOrder()}
 else if(a==="order-remove"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.selected[k];q.selected.splice(k,1);q.pool.push(val);refreshOrder()}
@@ -3315,13 +3497,15 @@ document.addEventListener("contextmenu",e=>{if(_od&&_od.armed&&e.cancelable)e.pr
 /* ---- سحب بالإصبع يسار بعد كشف الإجابة: السؤال التالي ---- */
 let _swp={x:0,y:0,t:0};
 document.addEventListener("touchstart",e=>{if(!Q||!e.touches[0])return;const t=e.touches[0];_swp={x:t.clientX,y:t.clientY,t:Date.now()}},{passive:true});
+document.addEventListener("touchmove",e=>{if(!Q||!e.touches[0])return;const fb=$("feedback");if(!fb||!fb.classList.contains("show"))return;const t=e.touches[0],dx=t.clientX-_swp.x,dy=t.clientY-_swp.y;if(Math.abs(dy)>Math.abs(dx))return;const gc=$("gameCard");if(gc&&dx<0){const d=Math.max(dx,-150);gc.style.transition="none";gc.style.transform="translateX("+d+"px) rotate("+(d/70)+"deg)";gc.style.opacity=String(Math.max(.5,1-Math.abs(d)/300))}},{passive:true});
 document.addEventListener("touchend",e=>{if(!Q||!e.changedTouches[0])return;const fb=$("feedback");if(!fb||!fb.classList.contains("show"))return;
  const t=e.changedTouches[0],dx=t.clientX-_swp.x,dy=t.clientY-_swp.y;
+ const gc=$("gameCard");if(gc){gc.style.transition="transform .25s ease,opacity .25s ease";gc.style.transform="";gc.style.opacity="";setTimeout(()=>{if(gc)gc.style.transition=""},320)}
  if(Date.now()-_swp.t>700||dx>=-90||Math.abs(dy)>70)return;
  nextQuestion()},{passive:true});
 function refreshMatch(){if(!Q)return;const q=Q.list[Q.idx];const matchedRights=Object.values(q.matched||{});
 document.querySelectorAll(".matchbtn").forEach(b=>{const v=b.dataset.v;const isMatched=!!(q.matched&&q.matched[v])||matchedRights.includes(v);
-b.classList.toggle("matched",isMatched);b.classList.toggle("sel",v===Q.matchSelLeft||v===Q.matchSelRight);if(isMatched)b.disabled=true})}
+b.classList.toggle("matched",isMatched);b.classList.toggle("sel",v===Q.matchSelLeft||v===Q.matchSelRight);if(isMatched)b.disabled=true});requestAnimationFrame(drawMatchLines)}
 function renderQuestionKeepHint(){const d=Q.deadline,s=Q.qStart;renderQuestion();Q.deadline=d;Q.qStart=s;Q.hintUsed=true;const hb=$("hintBtn");if(hb)hb.disabled=true}
 function tryMatch(){const q=Q?Q.list[Q.idx]:null;if(!q||!Q.matchSelLeft||!Q.matchSelRight)return;
 const pair=q.pairs.find(pr=>pr[0]===Q.matchSelLeft);
@@ -3335,9 +3519,232 @@ let QQmission=null,QmetaKind=null,lastRewardCtx={available:false,claimed:false,m
 const _origStart=startQuiz;
 /* Wrap startQuiz to remember context for result buttons */
 startQuiz=function(cfg){QQmission=cfg.missionIdx!=null?cfg.missionIdx:null;QmetaKind=cfg.kind==="exam"?"exam":cfg.kind==="daily"?"daily":cfg.kind==="final"?"final":cfg.kind==="review"?"review":null;_origStart(cfg)};
+/* ================= v3.5: إحساس اللعب — دوال مساعدة ================= */
+function reduceMotion(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
+function burstAt(el,icons){
+ if(!el||reduceMotion())return;
+ const r=el.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ icons=icons||["✨","⭐","💫","✨"];
+ for(let i=0;i<10;i++){const s=document.createElement("span");s.className="spark";s.textContent=icons[i%icons.length];
+  const ang=Math.random()*Math.PI*2,dist=40+Math.random()*70;
+  s.style.setProperty("--dx",Math.cos(ang)*dist+"px");s.style.setProperty("--dy",(Math.sin(ang)*dist-30)+"px");
+  s.style.left=cx+"px";s.style.top=cy+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
+}
+function damageNumber(x,y,txt){if(reduceMotion())return;const d=document.createElement("div");d.className="dmg";d.textContent=txt;d.style.left=x+"px";d.style.top=y+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function flyCoin(fromEl){
+ if(!fromEl||reduceMotion()||!fromEl.animate)return;
+ const target=$("hXp")&&$("hXp").parentElement;if(!target)return;
+ const a=fromEl.getBoundingClientRect(),b=target.getBoundingClientRect();
+ const c=document.createElement("span");c.textContent="⭐";
+ c.style.cssText="position:fixed;z-index:98;pointer-events:none;font-size:22px;left:"+(a.left+a.width/2)+"px;top:"+(a.top+a.height/2)+"px";
+ document.body.appendChild(c);
+ const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+ const anim=c.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+(dx*.5)+"px,"+(dy*.5-70)+"px) scale(1.4)",opacity:1,offset:.55},{transform:"translate("+dx+"px,"+dy+"px) scale(.5)",opacity:.2}],{duration:750,easing:"cubic-bezier(.2,.7,.3,1)"});
+ anim.onfinish=()=>{c.remove();const pill=$("hXp");if(pill&&pill.parentElement){pill.parentElement.classList.remove("bump");void pill.parentElement.offsetWidth;pill.parentElement.classList.add("bump")}}
+}
+function levelUpFX(idx,title){
+ if(reduceMotion()){toast("🎉 مستوى جديد: "+title+"!");return}
+ const icons=["🌱","⭐","💻","🛡️","👑"];
+ const ov=document.createElement("div");ov.className="lvlup";
+ ov.innerHTML='<div class="ring"></div><div class="ring r2"></div><div class="lvtext"><div class="big">'+(icons[idx]||"🚀")+'</div><b>'+esc(title)+'</b><span>مستوى جديد · المستوى '+(idx+1)+'</span></div>';
+ document.body.appendChild(ov);sfxLevelUp();confetti(42);
+ setTimeout(()=>ov.remove(),2000);
+}
+function achievementToast(b){
+ const el=document.createElement("div");el.className="achtoast";
+ el.innerHTML='<span class="ai">'+b.icon+'</span><div><b>إنجاز جديد: '+esc(b.name)+'</b><span>'+esc(b.desc)+'</span></div>';
+ document.body.appendChild(el);sfxReward();confetti(26);
+ setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),450)},4200);
+}
+function queueNewBadges(p){
+ if(!p)return;
+ const seen=new Set(p.seenBadges||[]);
+ const fresh=badgesOf(p).filter(b=>b.got&&!seen.has(b.id));
+ if(!fresh.length)return;
+ fresh.forEach(b=>seen.add(b.id));p.seenBadges=[...seen];saveDB();
+ fresh.forEach((b,i)=>setTimeout(()=>achievementToast(b),1100+i*1300));
+}
+function sfxBossHit(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;
+ tone(110,{vol:.06,dur:.32,attack:.004,glideTo:55,when:t});tone(330,{type:"triangle",vol:.03,dur:.16,attack:.002,when:t});tone(1400,{type:"sine",vol:.016,dur:.1,attack:.002,when:t})}
+function sfxLevelUp(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;[523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach((f,i)=>tone(f,{vol:.04,dur:.7,attack:.006,harm:true,echo:true,when:t+i*.075}))}
+function bossHitFX(ok){
+ const bar=$("bossBar");if(!bar)return;
+ if(ok){
+  bar.classList.remove("hit");void bar.offsetWidth;bar.classList.add("hit");setTimeout(()=>bar.classList.remove("hit"),470);
+  const fr=bar.getBoundingClientRect();damageNumber(fr.left+fr.width*.72,fr.top+14,"-"+BOSS_DMG);
+  document.body.classList.add("shakeit");setTimeout(()=>document.body.classList.remove("shakeit"),540);sfxBossHit();
+ }else{
+  const tp=$("bossTaunt");if(!tp)return;
+  tp.textContent=pickCody(["😈 مش كفاية! جرب تاني!","ههههه! الإجابة دي غلط!","أنا عارف كل خطواتك!","ضعيف… ضعيف جداً!"]);
+  tp.classList.add("show");clearTimeout(tp._t);tp._t=setTimeout(()=>tp.classList.remove("show"),2300);
+ }
+}
+function initRipple(){
+ document.addEventListener("pointerdown",e=>{
+  const b=e.target&&e.target.closest?e.target.closest(".btn,.option,.chip,.matchbtn,.typechip,.avatarpick"):null;
+  if(!b||b.disabled||reduceMotion())return;
+  const r=b.getBoundingClientRect(),size=Math.max(r.width,r.height)*1.7;
+  const sp=document.createElement("span");sp.className="ripple";
+  sp.style.width=sp.style.height=size+"px";
+  sp.style.left=(e.clientX-r.left-size/2)+"px";sp.style.top=(e.clientY-r.top-size/2)+"px";
+  b.appendChild(sp);setTimeout(()=>sp.remove(),600);
+ },{passive:true});
+}
+/* وصل المصطلح بتعريفه بالسحب: تسحب من الشمال وتفلت على اليمين (أو العكس) */
+let _mdrag=null;
+function initMatchDrag(){
+ document.addEventListener("pointerdown",e=>{
+  if(!Q||Q.locked)return;
+  const b=e.target&&e.target.closest?e.target.closest(".matchbtn"):null;
+  if(!b||b.disabled)return;
+  const cols=document.querySelectorAll(".matchcol");if(cols.length<2)return;
+  _mdrag={v:b.dataset.v,side:b.parentElement===cols[0]?0:1};
+ },true);
+ document.addEventListener("pointerup",e=>{
+  const d=_mdrag;_mdrag=null;
+  if(!d||!Q||Q.locked)return;
+  const b=e.target&&e.target.closest?e.target.closest(".matchbtn"):null;
+  if(!b||b.disabled)return;
+  const cols=document.querySelectorAll(".matchcol");if(cols.length<2)return;
+  const side=b.parentElement===cols[0]?0:1;
+  if(side===d.side)return;
+  if(side===1){Q.matchSelLeft=d.v;Q.matchSelRight=b.dataset.v}
+  else{Q.matchSelLeft=b.dataset.v;Q.matchSelRight=d.v}
+  refreshMatch();tryMatch();
+ },true);
+}
+function initPointerFX(){
+ if(reduceMotion())return;
+ let raf=null,px=0,py=0;
+ window.addEventListener("pointermove",e=>{
+  px=(e.clientX/window.innerWidth-.5)*2;py=(e.clientY/window.innerHeight-.5)*2;
+  if(raf)return;
+  raf=requestAnimationFrame(()=>{
+   raf=null;
+   const mw=document.querySelector(".hero .mascotwrap");if(mw)mw.style.transform="translate("+(px*8).toFixed(1)+"px,"+(py*6).toFixed(1)+"px)";
+   document.querySelectorAll(".gloworb").forEach((o,i)=>{o.style.translate=(px*(i?16:-12)).toFixed(1)+"px "+(py*(i?11:9)).toFixed(1)+"px"});
+   document.querySelectorAll(".zero-eye").forEach(g=>{try{g.style.translate=(px*2.4).toFixed(1)+"px "+(py*2).toFixed(1)+"px"}catch(_){}});
+  });
+ },{passive:true});
+}
+function decorateJourney(){
+ document.querySelectorAll("#unitsWrap .journey").forEach(j=>{
+  const nodes=[...j.querySelectorAll(".jnode")];if(!nodes.length)return;
+  let last=null;nodes.forEach(n=>{if(n.classList.contains("done")||n.classList.contains("current"))last=n});
+  if(!last)return;
+  const jr=j.getBoundingClientRect(),nr=last.getBoundingClientRect();
+  if(!jr.height)return;
+  const h=(nr.top-jr.top)+(last.classList.contains("current")?nr.height*.45:nr.height*.85);
+  const target=Math.max(0,h)+"px";
+  let f=j.querySelector(".journeyfill");
+  if(!f){f=document.createElement("i");f.className="journeyfill";f.style.height="0px";j.appendChild(f)}
+  /* الأنيميشن لو الصفحة ظاهرة، والطول الصح فوراً كضمان لو rAF متأخر (تاب في الخلفية مثلاً) */
+  requestAnimationFrame(()=>{if(f.isConnected)f.style.height=target});
+  setTimeout(()=>{if(f.isConnected)f.style.height=target},240);
+ });
+}
+function drawMatchLines(){
+ const box=document.querySelector(".matchcols");if(!box||!Q)return;
+ const q=Q.list[Q.idx];if(!q||q.t!=="match")return;
+ let svg=box.querySelector("svg.matchlines");
+ if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","matchlines");box.appendChild(svg)}
+ const br=box.getBoundingClientRect();if(!br.width)return;
+ svg.setAttribute("viewBox","0 0 "+br.width+" "+br.height);
+ svg.innerHTML="";
+ const cols=box.querySelectorAll(".matchcol");if(cols.length<2)return;
+ const L=cols[0],R=cols[1];
+ Object.keys(q.matched||{}).forEach(key=>{
+  const lb=[...L.querySelectorAll(".matchbtn")].find(b=>b.dataset.v===key);
+  const rb=[...R.querySelectorAll(".matchbtn")].find(b=>b.dataset.v===q.matched[key]);
+  if(!lb||!rb)return;
+  const a=lb.getBoundingClientRect(),b=rb.getBoundingClientRect();
+  const x1=a.left-br.left,y1=a.top-br.top+a.height/2,x2=b.right-br.left,y2=b.top-br.top+b.height/2;
+  const midX=(x1+x2)/2;
+  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+  path.setAttribute("d","M"+x1+","+y1+" C"+midX+","+y1+" "+midX+","+y2+" "+x2+","+y2);
+  svg.appendChild(path);
+ });
+}
+function hotspotSVG(q){
+ const shapes=q.shapes||[];let y=26;
+ const rows=shapes.map((s,k)=>{
+  const kind=s.kind||"rect";let body="",h=0;
+  if(kind==="oval"){body='<ellipse class="hs-body" cx="160" cy="'+(y+16)+'" rx="78" ry="18" fill="#62e9ed14" stroke="#62e9ed" stroke-width="2"/>';h=36}
+  else if(kind==="para"){body='<polygon class="hs-body" points="104,'+y+' 216,'+y+' 232,'+(y+32)+' 88,'+(y+32)+'" fill="#a18cff14" stroke="#a18cff" stroke-width="2"/>';h=36}
+  else if(kind==="diamond"){body='<polygon class="hs-body" points="160,'+y+' 236,'+(y+30)+' 160,'+(y+60)+' 84,'+(y+30)+'" fill="#ffd16614" stroke="#ffd166" stroke-width="2"/>';h=64}
+  else{body='<rect class="hs-body" x="88" y="'+y+'" width="144" height="34" rx="8" fill="#78e6a714" stroke="#78e6a7" stroke-width="2"/>';h=38}
+  const ty=kind==="diamond"?y+34:y+(h===36?18:19);
+  const g='<g class="hs-shape" data-action="hotspot" data-k="'+k+'">'+body+'<text x="160" y="'+ty+'" text-anchor="middle" font-size="12" font-weight="800" fill="#f5f7ff" font-family="Cairo,Tahoma,sans-serif" pointer-events="none">'+esc(s.label||"")+'</text></g>';
+  const arrow=k<shapes.length-1?'<line x1="160" y1="'+(y+h)+'" x2="160" y2="'+(y+h+16)+'" stroke="#5f6f9c" stroke-width="2" marker-end="url(#hsarr)"/>':"";
+  y+=h+22;
+  return g+arrow;
+ }).join("");
+ return '<svg viewBox="0 0 320 '+y+'" width="320" role="img" aria-label="مخطط انسيابي"><defs><marker id="hsarr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#5f6f9c"/></marker></defs>'+rows+'</svg>';
+}
+function flowBoxHTML(q){
+ const st=q.steps||[];
+ const shapes=st.map((s,k)=>{
+  const cls="fshape k-"+(s.shape||"rect")+" "+(k===q.stepIdx?"on":k<q.stepIdx?"done":"");
+  const dia=(s.shape==="diamond")?'<svg class="fdia" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,2 98,50 50,98 2,50"/></svg>':"";
+  return (k?'<div class="fvarrow">▼</div>':"")+'<div class="'+cls+'">'+dia+'<span>'+esc(s.text||"")+(s.tag?' <b style="color:var(--gold)">('+esc(s.tag)+')</b>':"")+"</span></div>";
+ }).join("");
+ const vars=Object.keys(q.vars||{}).map(k=>'<span class="fvar">'+esc(k)+" = "+esc(String(q.vars[k]))+"</span>").join("");
+ const out=(q.out||[]).map(o=>'<span class="fvar fout">🖨️ '+esc(o)+"</span>").join("");
+ return '<div class="flowwrap">'+shapes+'</div><div class="fvars">'+vars+out+'</div>';
+}
+function flowHTML(q){
+ return '<div class="muted" style="margin-bottom:6px">🧭 شغّل المخطط خطوة بخطوة وشوف القيم بتتغير:</div><div id="flowBox">'+flowBoxHTML(q)+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button class="btn small flowbtn" id="flowBtn" data-action="flow-step">▶ ابدأ التشغيل</button></div>'+(Array.isArray(q.displayOpts)?'<div class="options">'+q.displayOpts.map((o,j)=>'<button class="option" data-action="opt" data-j="'+j+'"><span class="letter">'+(["أ","ب","ج","د"][j]||"•")+'</span>'+esc(o.txt)+"</button>").join("")+"</div>":"");
+}
+function flowStep(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="flow")return;
+ if(q.stepIdx>=q.steps.length-1)return;
+ q.stepIdx++;const st=q.steps[q.stepIdx]||{};
+ if(st.set)Object.assign(q.vars,st.set);
+ if(st.print)q.out.push(st.print);
+ refreshFlow();haptic(12);
+}
+function refreshFlow(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="flow")return;
+ const box=$("flowBox");if(box)box.innerHTML=flowBoxHTML(q);
+ const btn=$("flowBtn");
+ if(btn){const done=q.stepIdx>=q.steps.length-1;
+  btn.textContent=done?"✓ المخطط خلص":(q.stepIdx<0?"▶ ابدأ التشغيل":"▶ خطوة تانية");
+  if(done)btn.disabled=true}
+}
+function refreshFill(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="fill")return;
+ document.querySelectorAll(".fillblank").forEach((b,k)=>{const v=q.selected[k];b.textContent=v||"؟";b.classList.toggle("filled",!!v)});
+ document.querySelectorAll(".fillpool .chip").forEach((b,k)=>b.classList.toggle("inans",k===q.selToken));
+ const chk=document.querySelector('[data-action="fill-check"]');if(chk)chk.disabled=!q.selected.every(Boolean);
+}
+function bossRushCard(p){
+ if(!p||bossesWon(p)<2)return "";
+ return '<div class="bigcard" style="margin-top:14px;border-color:#ff75a866;background:linear-gradient(115deg,#3a1630,#2a1235)"><div><div class="eyebrow" style="color:var(--pink)">⚔️ ملحمة البوسين · جديد</div><h3>غلبت البوسين الاتنين… تقدر تغلب الملحمة؟</h3><p>12 سؤالاً مختلطاً من الوحدتين في 120 ثانية. التحدي ده للشجعان بس.</p></div><button class="btn pink" data-action="bossrush">ابدأ الملحمة ⚔️</button></div>';
+}
+/* أنواع الأسئلة التفاعلية الجديدة: مختبر التفاعل + تحدي تصحيح الكود */
+const INTERACTIVE_QS=[
+ {t:"bug",story:"البرنامج بيجمع رقمين بس فيه سطر واحد غلط.",q:"دوس على السطر اللي فيه الغلطة:",code:'num1 = int(input("Enter first: "))\nnum2 = int(input("Enter second: "))\nsum = num1 - num2\nprint(sum)',bugLine:2,why:"عشان نجمع لازم نستخدم + مش -، فالصح: sum = num1 + num2."},
+ {t:"fill",story:"عايزين نطبع الأرقام من 0 إلى 4.",q:"املا الأماكن الفاضية بالبلوكات الصح:",template:"for i in range(___):\n    print(___)",tokens:["5","i","4","print"],answers:["5","i"],why:"range(5) بتدّي الأرقام 0 و1 و2 و3 و4، وبنطبع i في كل لفة."},
+ {t:"hotspot",story:"ده مخطط انسيابي بيحدد إذا كان الرقم زوجي ولا فردي.",q:"دوس على شكل القرار (الشرط) في المخطط:",shapes:[{kind:"oval",label:"البداية"},{kind:"para",label:"ادخل num"},{kind:"diamond",label:"num % 2 == 0 ؟"},{kind:"rect",label:"اطبع Even"},{kind:"rect",label:"اطبع Odd"},{kind:"oval",label:"النهاية"}],a:2,why:"المعين هو شكل القرار (الشرط) في المخطط الانسيابي، والإجابة بتتفرع نعم/لا."},
+ {t:"flow",story:"شغّل المخطط ده خطوة خطوة.",q:"بعد ما المخطط يخلص، إيه اللي بيتطبع؟",steps:[{shape:"oval",text:"البداية"},{shape:"rect",text:"num = 7",set:{num:7}},{shape:"diamond",text:"num % 2 == 0 ؟",tag:"لا"},{shape:"rect",text:"اطبع Odd",print:"Odd"},{shape:"oval",text:"النهاية"}],opts:["Even","Odd","7","لا يطبع حاجة"],a:1,why:"7 عدد فردي، باقي قسمته على 2 مش صفر، فبنمشي في مسار «لا» ونطبع Odd."},
+ {t:"bug",story:"كود بيطبع أول حرف من الاسم.",q:"فين الغلطة؟",code:'name = "Sara"\nprint(name[1])',bugLine:1,why:"الفهرس بيبدأ من صفر، فأول حرف هو name[0]، وname[1] هو الحرف التاني."},
+ {t:"fill",story:"عايزين نضيف اسم جديد لآخر القائمة.",q:"املا المكان الفاضي:",template:'names = ["Ali", "Sara"]\nnames.___("Omar")\nprint(names)',tokens:["append","remove","add","pop"],answers:["append"],why:"append() بتضيف العنصر في نهاية القائمة، أما remove() بتحذف."},
+ {t:"match",story:"وصّل كل نوع سؤال بتعريفه.",q:"طابِق بين المصطلح ومعناه:",pairs:[["String","حروف فقط وغير قابلة للتعديل"],["List","أي نوع وقابلة للتعديل"],["append()","إضافة عنصر للنهاية"],["len()","عدد الحروف"]]},
+ {t:"flow",story:"المخطط ده بيقارن رقمين ويطبع الأكبر.",q:"إيه اللي هيطبع في الآخر؟",steps:[{shape:"oval",text:"البداية"},{shape:"rect",text:"a = 9 · b = 4",set:{a:9,b:4}},{shape:"diamond",text:"a > b ؟",tag:"نعم"},{shape:"rect",text:"اطبع a",print:"9"},{shape:"oval",text:"النهاية"}],opts:["4","9","نعم","لا يطبع حاجة"],a:1,why:"9 أكبر من 4، فالشرط صح وبنمشي في «نعم» ونطبع قيمة a = 9."}
+];
+const CODE_RUSH_QS=[
+ {t:"bug",story:"كود بيقول إذا كان الرقم زوجي.",q:"دوس على السطر الغلط:",code:'num = int(input())\nif num % 2 = 0:\n    print("Even")',bugLine:1,why:"المقارنة في الشرط بتتكتب == مش =، لأن = للإسناد."},
+ {t:"bug",story:"حلقة تكرار بتطبع أرقام.",q:"فين السطر الغلط؟",code:'for i in range(3)\n    print(i)',bugLine:0,why:"سطر for لازم ينتهي بنقطتين : قبل جسم الحلقة."},
+ {t:"bug",story:"دالة بتجمع رقمين.",q:"دوس على السطر الغلط:",code:'def add(a, b):\n    return a - b',bugLine:1,why:"الدالة اسمها add المفروض تجمع +، مش تطرح -."},
+ {t:"bug",story:"كود بيطبع عنصر من قائمة.",q:"فين الغلطة؟",code:'names = ["Ali", "Sara"]\nprint(names[2])',bugLine:1,why:"القائمة فيها عنصرين بس بفهرسين 0 و1، فـ names[2] هيعمل IndexError."},
+ {t:"bug",story:"برنامج بيحسب السنة الجاية.",q:"دوس على السطر الغلط:",code:'age = input("Age: ")\nprint(age + 1)',bugLine:1,why:"input() بترجع نص، ولازم نحوله لرقم بـ int(age) قبل الجمع."},
+ {t:"bug",story:"كود فيه قوس ناقص.",q:"فين الغلطة؟",code:'print("Hello"\nprint("Bye")',bugLine:0,why:"سطر الطباعة الأول ناقصه قوس قفل ) في آخر السطر."}
+];
 /* Expose for inline action handler scope (same script) */
 window.addEventListener("load",()=>{
-loadDB();initBg();initCritters();initZero();ensureMusicGesture();
+loadDB();initBg();initCritters();initZero();ensureMusicGesture();initRipple();initMatchDrag();initPointerFX();
+try{const p0=prof();if(p0&&!Array.isArray(p0.seenBadges)){p0.seenBadges=badgesOf(p0).filter(b=>b.got).map(b=>b.id);saveDB()}}catch(_){}
+window.addEventListener("resize",()=>{if(document.querySelector(".matchcols"))drawMatchLines();if(document.querySelector("#view-home.active"))decorateJourney()});
 try{updateInstallUI()}catch(_){}
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));

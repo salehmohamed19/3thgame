@@ -1,6 +1,6 @@
 /* Digital Heroes service worker — network-first so game updates always show,
    with offline fallback to the last cached copy. Bump CACHE version on big releases. */
-const CACHE = "digital-heroes-v7";
+const CACHE = "digital-heroes-v8";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./skulpt.min.js", "./skulpt-stdlib.js"];
 
 self.addEventListener("install", (e) => {
