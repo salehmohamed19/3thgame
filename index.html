@@ -272,8 +272,8 @@ details.attempt .anslist{margin-top:10px;display:grid;gap:7px}
 .frame-turquoise{box-shadow:0 0 0 3px #2dd4bf,0 0 18px #14b8a6aa!important;border-color:#2dd4bf!important;animation:glowpulse 1.6s ease-in-out infinite}
 @keyframes glowpulse{50%{box-shadow:0 0 0 3px #5eead4,0 0 22px #2dd4bfcc!important}}
 .frame-diamond{box-shadow:0 0 0 3px #b8faff,0 0 22px #62e9edcc!important;border-color:#b8faff!important;animation:glowpulse 1.2s ease-in-out infinite}
-.rewardbtn{animation:chestshake 1s ease-in-out infinite}
-@keyframes chestshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.5deg) scale(1.03)}45%{transform:rotate(2.5deg)}70%{transform:rotate(-1.5deg)}}
+/* مكافأة الإتمام ثابتة ومعروفة — بدون اهتزاز/ترقب عشوائي (توافق درس ضوابط الألعاب) */
+.rewardbtn{animation:none}
 .mistakebadge{background:var(--pink);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:900}
 @media(max-width:700px){.adminstat{grid-template-columns:1fr 1fr}}
 /* ---- Responsive polish: phones first, then large screens ---- */
@@ -606,6 +606,19 @@ body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)
 .rushscore b{color:var(--cyan)}
 @media (prefers-reduced-motion:reduce){.spark,.dmg,.achtoast,.lvlup .ring{animation:none!important}}
 @media(max-width:640px){.gcard{height:142px}.badge{height:112px}.bosstaunt{inset-inline-start:38px;font-size:10.5px}}
+/* ---- v3.6: جدول أسبوعي + منشئ مخطط + نموذج خطي ---- */
+.schedmeter{height:14px;border-radius:99px;background:#ffffff19;overflow:hidden}
+.schedmeter i{display:block;height:100%;transition:width .35s ease}
+.fbgrid{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.fbcell{flex:1;min-width:64px;height:74px;border-radius:14px;border:2px dashed #53658e;background:#ffffff08;display:grid;place-items:center;font-size:30px;position:relative;transition:.3s}
+.fbcell.treasure{border-color:var(--gold);background:#ffd16614}
+.fbcell.roboton{border-color:var(--cyan);background:#62e9ed1f;box-shadow:0 0 16px #62e9ed55}
+.fbstep{outline-offset:2px}
+.fbstep.on{outline:3px solid var(--cyan);opacity:1!important;transform:scale(1.03)}
+.lmrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.lmrow label{font-weight:800;min-width:170px}
+.lmrow input[type=range]{flex:1;min-width:150px}
+.lmval{min-width:86px;font-weight:900;color:var(--cyan)}
 </style>
 </head>
 <body>
@@ -680,6 +693,7 @@ body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)
 </div>
 
 <div id="storyWrap" style="margin-top:14px"></div>
+<div id="resumeWrap" style="margin-top:14px"></div>
 
 <div class="sectionhead"><h3>🗺️ خريطة المهمات</h3>
 <label class="toggle"><input type="checkbox" id="freeToggle" data-action-change="freeplay"><span class="switch"></span>العب بحرية (فتح كل المهمات)</label></div>
@@ -698,12 +712,15 @@ body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)
 <button type="button" class="typechip" data-action="exam-type" data-type="theory">📖 نظري فقط</button>
 <button type="button" class="typechip" data-action="exam-type" data-type="practical">💻 عملي (كود بايثون)</button>
 </div></div><button class="btn pink" data-action="exam">ابدأ الامتحان ⏱️</button></div>
-<div class="bigcard alt"><div><div class="eyebrow">🌟 تحدي اليوم</div><h3 id="dailyTitle">تحدي اليوم: 5 أسئلة + مكافأة 200 XP</h3><p id="dailyDesc">كل يوم أسئلة جديدة على حسب تاريخ النهاردة. كملها مرة واحدة وخد المكافأة!</p></div><button class="btn" data-action="daily" id="dailyBtn">العب تحدي اليوم ⚡</button></div>
+<div class="bigcard alt"><div><div class="eyebrow">🌟 تحدي الجلسة</div><h3 id="dailyTitle">تحدي الجلسة: 5 أسئلة + مكافأة أول مرة 200 XP</h3><p id="dailyDesc">متاح في أي وقت — مفيش حاجة بتفوتك لو ملعبتش النهاردة. أول مرة تكمّله تاخد المكافأة، والإعادة بعدها تدريب.</p></div><button class="btn" data-action="daily" id="dailyBtn">العب تحدي الجلسة ⚡</button></div>
 <div class="bigcard"><div><div class="eyebrow" style="color:#ffa8c8">📓 دفتر الأخطاء</div><h3 id="mistakesTitle">راجع أسئلتك اللي غلطت فيها</h3><p id="mistakesDesc">كل سؤال تغلط فيه بيتحفظ هنا. العبهم تاني لحد ما تجاوبهم صح ويتشالوا من الدفتر — دي أسرع طريقة تقفل بيها المنهج قبل الامتحان!</p></div><button class="btn pink" data-action="review-start" id="mistakesBtn">افتح الدفتر 📓</button></div>
 <div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">📖 قاموس المصطلحات</div><h3>كل المصطلحات في مكان واحد</h3><p>ابحث عن أي مصطلح إنجليزي من دروس المنهج واعرف معناه في ثانية.</p></div><button class="btn" data-action="glossary">افتح القاموس 📖</button></div>
 <div class="bigcard"><div><div class="eyebrow" style="color:var(--green)">🧪 معمل بايثون</div><h3>اكتب كود بايثون وشغّله بنفسك فعلاً</h3><p>محرر كود حقيقي جوّه اللعبة: اكتب، اضغط تشغيل، وشوف الناتج الحي — مع أمثلة جاهزة وكمان كود من دروس منهجك، ورسائل خطأ بالعربي بتقولك غلطتك فين بالظبط.</p></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn secondary" data-action="lab-selftest-home">🧠 اختبر بنفسك</button><button class="btn" data-action="lab">افتح المعمل 🧪</button></div></div>
+<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">🧭 ابنِ المخطط وشغّله · جديد</div><h3>ابنِ خوارزمية وتمشي كودي للكنز</h3><p>اسحب بلوكات المخطط الانسيابي بالترتيب الصح (إدخال، عملية، قرار، إخراج)، وبعدين شغّله خطوة بخطوة وشوف الروبوت والقيم بيتحركوا قدامك.</p></div><button class="btn" data-action="flowbuild">افتح منشئ المخطط 🧭</button></div>
 <div class="bigcard"><div><div class="eyebrow" style="color:var(--gold)">🕹️ مختبر التفاعل الجديد</div><h3>أنواع أسئلة جديدة: اسحب الكود · اكتشف الغلطة · شغّل المخطط</h3><p>جرّب التحديات الجديدة: املا الكود الفاضي ببلوكات جاهزة، دوس على السطر الغلط، شغّل مخطط انسيابي خطوة بخطوة، وطابِق بين الأشكال بخطوط بتتوصل لوحدها.</p></div><button class="btn pink" data-action="interactive-lab">افتح المختبر 🕹️</button></div>
-<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">⚡ تحدي السرعة · جديد</div><h3>60 ثانية · أكبر عدد أسئلة صح</h3><p>جولة سريعة من المنهج كله: كل إجابة صح بتزود العدّاد والكومبو، ومفيش وقت راحة. جاهز للسباق؟</p></div><button class="btn" data-action="speed">ابدأ السباق ⚡</button></div>
+<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--green)">👨‍👩‍👧 العبوا مع بعض · على نفس الجهاز</div><h3 id="coopTitle">وضع تعاوني: بدّلوا الجهاز سؤال بسؤال</h3><p>زي ما الكتاب بيقول: لعب الأهل مع الطفل بيبني لغة حوار مشتركة وبيخلي المتابعة طبيعية. واحد يقرأ السؤال ويتوقع بصوت عالي، والتاني يختار ويناقش «ليه؟» — وبدّلوا الأدوار كل سؤال. من غير نت ولا شات ولا بيانات شخصية.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px"><input id="coopName" class="inputname" style="flex:1;min-width:160px" maxlength="20" placeholder="اسم الشريك (ولي الأمر/صديق)…"><button class="btn" data-action="coop-toggle" id="coopBtn">شغّل الوضع التعاوني 👥</button></div></div></div>
+<div class="bigcard"><div><div class="eyebrow" style="color:#ff9db8">🛡️ مختبر حماية اللعب · تفاعلي</div><h3>اكشف الحيل وابنِ جدولك بنفسك</h3><p>مش أسئلة حفظ: صّنف إعلانات الألعاب والحيل اللي جواها، ورتّب خطوات الرقابة الأبوية، وابنِ جدول أسبوعك بعدّاد حقيقي على قاعدة الكتاب (3 ساعات أسبوعياً كحد أقصى) — مع نشاط بديل.</p></div><button class="btn pink" data-action="rules-lab">افتح مختبر الحماية 🛡️</button></div>
+<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">⚡ تحدي السرعة · اختياري</div><h3>60 ثانية · أكبر عدد أسئلة صح — وبعدها راحتك</h3><p>جولة قصيرة ومحدودة من المنهج كله. ولو مش في مود السباق، فيه جنبها جولة هادية من غير مؤقت خالص — اختار اللي يناسبك، وبعد أي جولة تقدر تاخد استراحة.</p></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn secondary" data-action="calm">🧘 جولة هادية (بدون مؤقت)</button><button class="btn" data-action="speed">ابدأ السباق ⚡</button></div></div>
 <div class="bigcard"><div><div class="eyebrow" style="color:#ffa8c8">⏱️ صحح الكود بسرعة · جديد</div><h3>90 ثانية · اكتشف الغلطة في كل كود</h3><p>أكواد فيها غلطة واحدة مستخبية في كل واحد — دوس على السطر الغلط قبل ما الوقت يخلص.</p></div><button class="btn pink" data-action="rush">ابدأ التحدي ⏱️</button></div>
 </div>
 </section>
@@ -716,6 +733,9 @@ body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)
 
 <!-- LAB -->
 <section class="view" id="view-lab"><div class="panel gamecard" id="labCard" style="max-width:980px"></div></section>
+
+<!-- FLOW BUILDER -->
+<section class="view" id="view-flowbuild"><div class="panel" id="flowBuildCard" style="max-width:840px;margin:auto"></div></section>
 
 <!-- PROFILE -->
 <section class="view" id="view-profile"><div class="panel" id="profileCard"></div></section>
@@ -1760,12 +1780,12 @@ const STEP_DUR=60/72/2; /* base 8th notes @72bpm */
 let stepDur=STEP_DUR;
 let musicTimer=null,musicStep=0,nextStepTime=0,melodyIdx=2,musicTheme=0,musicTranspose=1;
 function setMusicTheme(i,unit){musicTheme=Math.abs(Math.round(i||0))%MUSIC_THEMES.length;musicTranspose=Math.pow(2,(((unit===2)?-2:0)+(MUSIC_THEMES[musicTheme].shift||0))/12);musicStep=0}
-/* كومبو لاعب قوي = الموسيقى بتبقى أسرع وأقوى (تحفيز مباشر) */
+/* الكومبو بيضيف لمسة موسيقية خفيفة ومحدودة بسقف منخفض — مفيش تصعيد بيخلي اللاعب «لازم يكمل» (توافق درس ضوابط الألعاب) */
 let comboBoost=0;
-function setComboBoost(n){const v=Math.max(0,Math.min(7,n||0));if(v===comboBoost)return;comboBoost=v;applyMusicVolume();applyMusicTempo()}
-function moodFactor(){const b=1+Math.min(.5,comboBoost*.075);return (currentMood==="exam"?.34:currentMood==="focus"?.52:1.15)*b}
+function setComboBoost(n){const v=Math.max(0,Math.min(3,n||0));if(v===comboBoost)return;comboBoost=v;applyMusicVolume();applyMusicTempo()}
+function moodFactor(){const b=1+Math.min(.15,comboBoost*.05);return (currentMood==="exam"?.34:currentMood==="focus"?.52:1.15)*b}
 function applyMusicVolume(){if(!audioCtx||!musicBus)return;const v=((DB.settings.musicVol==null?55:DB.settings.musicVol)/100);const target=DB.settings.music?v*moodFactor():0;musicBus.gain.setTargetAtTime(target,audioCtx.currentTime,.25)}
-function moodTempo(){return currentMood==="hype"?60/(96+comboBoost*3)/2:currentMood==="exam"?60/60/2:60/(72+comboBoost*5)/2}
+function moodTempo(){return currentMood==="hype"?60/(96+comboBoost*1)/2:currentMood==="exam"?60/60/2:60/(72+comboBoost*2)/2}
 function applyMusicTempo(){const nd=moodTempo();if(nd===stepDur)return;stepDur=nd;if(musicTimer){clearInterval(musicTimer);musicTimer=setInterval(schedulerTick,Math.round(stepDur*1000))}}
 function setMood(m){const changed=m!==currentMood;currentMood=m;if(changed){applyMusicVolume();applyMusicTempo()}}
 function schedulePad(chord,t){chord.tones.forEach((f,i)=>{tone(f*musicTranspose,{bus:"music",type:i<2?"sine":"triangle",vol:i<2?.020:.012,dur:stepDur*20+1.2,attack:1.4,when:t})});
@@ -1794,9 +1814,8 @@ function scheduleStep(s,t){
    if(inBar===8){melodyIdx=Math.max(0,Math.min(tones2.length-1,melodyIdx+(Math.random()<.5?-1:1)));schedulePluck(tones2[melodyIdx],t,.030)}
    /* نهاية كل بار: سلم صاعد صغير = شعور بالتحفيز والاستمرار */
    if(inBar===14){const r=chord.root*musicTranspose*2;[0,4,7].forEach((sc,i)=>tone(r*Math.pow(2,sc/12),{bus:"music",type:"sine",vol:.022,dur:.5,attack:.01,echo:true,when:t+i*.075}))}
-   /* الكومبو الكبير بيزود طاقة الموسيقى: نغمات لمعة فوق الإيقاع */
-   if(comboBoost>=3&&inBar%4===2)tone(tones2[(melodyIdx+2)%tones2.length]*2,{bus:"music",type:"sine",vol:.016,dur:.4,attack:.006,echo:true,when:t});
-   if(comboBoost>=5&&inBar%2===1)hat(t,.012);
+   /* لمسة خفيفة عند كومبو 3 فقط (بدون أي تصعيد إضافي عند كومبو أكبر) */
+   if(comboBoost>=3&&inBar%4===2)tone(tones2[(melodyIdx+2)%tones2.length]*2,{bus:"music",type:"sine",vol:.010,dur:.4,attack:.006,echo:true,when:t});
  }else if(currentMood==="exam"){
    if(inBar===0||inBar===10)schedulePluck(tones2[melodyIdx],t,.024);
  }else{
@@ -1851,7 +1870,7 @@ function zeroReact(ok){const b=$("zeroBuddy");if(!b)return;b.classList.remove("c
 const CODY_RIGHT=["إجابة مظبوطة يا بطل! 🎉","برافو! كودي فخور بيك 🔥","جامد جداً! خلّي الكومبو يكبر 💪","أحسنت! المعلومة دي هتفيدك في الامتحان ✨","ممتاز! كمل على كده 🚀","صح! يلا بينا للتحدي اللي بعده 🎯"];
 const CODY_WRONG=["ولا يهمك، الغلط هنا بيعلمك 🌱","ركّز في «ليه؟» اللي تحت وهيتبين الصح 💡","معلش، دي فرصة تعلّم مش فشل 🤗","كودي واثق فيك — راجع التوضيح وكمّل 💙","خلاص، عدّيناها.. الجاي أكيد صح 💪"];
 const CODY_SLOW=["لسه بفكر؟ خد وقتك بس خلي بالك من المؤقت ⏳","ممكن تضغط «💡 تلميح» لو احتجت مساعدة","اقرأ السؤال تاني بهدوء.. الإجابة قربت 🧠"];
-const CODY_COMBO=["كومبو ×{n}! كودي متحمس 🔥","×{n} صح ورا بعض! الموسيقى زادت طاقة ⚡","سلسلة {n}! كمل كده يا بطل 🚀"];
+const CODY_COMBO=["كومبو ×{n}! كودي متحمس 🔥","×{n} صح ورا بعض! برافو ⚡","سلسلة {n}! كمل كده يا بطل 🚀"];
 const CODY_HINT=["أهوه! التلميح سلاح مشروع 💡","التلميح بينزّل نقاطك شوية.. بيكشف اختيار غلط واحد بس","ركز على الكلمات المفتاحية في السؤال 🔑"];
 let codyTypeTimer=null,codyMoodTimer=null,codyBase="",codyBaseMood="ask";
 function pickCody(arr){return arr[Math.floor(Math.random()*arr.length)]}
@@ -1922,12 +1941,12 @@ function shareLink(){const url=gameLink();const data={title:"أبطال العا
 function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#62e9ed","#ffd166","#ff75a8","#78e6a7","#a18cff"];for(let i=0;i<(n||36);i++){const el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%5];el.style.animationDuration=(1.6+Math.random()*1.4)+"s";el.style.animationDelay=(Math.random()*.4)+"s";el.style.transform="rotate("+Math.random()*180+"deg)";document.body.appendChild(el);setTimeout(()=>el.remove(),3800)}}
 /* ================= Storage & Profile ================= */
 const DB_KEY="digitalHeroes_v3";
-function blankProfile(name,avatar,grade,school){return{id:"p"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name:name||"بطل",avatar:avatar||"🤖",grade:grade||"ثالثة إعدادي",school:school||"",createdAt:todayStr(),xp:0,missions:{},examBest:0,examsTaken:0,finalBest:0,finalAttempts:0,dailyDone:{},dailyDate:"",dailyScore:0,stats:{answered:0,correct:0,bestCombo:0},streakDays:0,lastPlayed:"",freePlay:false,mistakes:[],frame:"none",bosses:{}}}
+function blankProfile(name,avatar,grade,school){return{id:"p"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name:name||"بطل",avatar:avatar||"🤖",grade:grade||"ثالثة إعدادي",school:school||"",createdAt:todayStr(),xp:0,missions:{},examBest:0,examsTaken:0,finalBest:0,finalAttempts:0,dailyDone:{},dailyDate:"",dailyScore:0,dailyRewardDone:false,stats:{answered:0,correct:0,bestCombo:0},streakDays:0,activeDays:0,lastPlayed:"",freePlay:false,mistakes:[],frame:"none",bosses:{},session:null,weeklyPlay:{key:"",sec:0},playLimitMin:0,coopDone:0,storyChoices:{},flowBuilt:false,modelDone:false,rulesDone:false,seenBadges:[]}}
 let DB={profiles:[],activeId:null,attempts:[],settings:{sound:true,music:true,musicVol:55,examType:"mixed",adminPin:"1234"}};
 function loadDB(){try{const raw=localStorage.getItem(DB_KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.profiles)){DB=d}}}catch(e){}
 if(!DB.settings)DB.settings={};if(DB.settings.sound===undefined)DB.settings.sound=true;if(DB.settings.music===undefined)DB.settings.music=true;if(!DB.settings.examType)DB.settings.examType="mixed";if(!DB.settings.adminPinHash)DB.settings.adminPinHash=pinHash(DB.settings.adminPin||"1234");if(DB.settings.adminPin!==undefined)delete DB.settings.adminPin;if(DB.settings.musicVol==null)DB.settings.musicVol=55;if(DB.settings.typedMode===undefined)DB.settings.typedMode=false;
 if(!Array.isArray(DB.attempts))DB.attempts=[];
-DB.profiles.forEach(p=>{if(p.finalBest===undefined)p.finalBest=0;if(p.finalAttempts===undefined)p.finalAttempts=0;if(!Array.isArray(p.mistakes))p.mistakes=[];if(!p.frame)p.frame="none";if(p.frame==="rainbow")p.frame="turquoise";if(!p.bosses||typeof p.bosses!=="object")p.bosses={}})}
+DB.profiles.forEach(p=>{if(p.finalBest===undefined)p.finalBest=0;if(p.finalAttempts===undefined)p.finalAttempts=0;if(!Array.isArray(p.mistakes))p.mistakes=[];if(!p.frame)p.frame="none";if(p.frame==="rainbow")p.frame="turquoise";if(!p.bosses||typeof p.bosses!=="object")p.bosses={};if(p.activeDays==null)p.activeDays=p.streakDays||0;if(!p.weeklyPlay||typeof p.weeklyPlay!=="object")p.weeklyPlay={key:"",sec:0};if(p.session===undefined)p.session=null;if(p.playLimitMin==null)p.playLimitMin=0;if(p.coopDone==null)p.coopDone=0;if(!p.storyChoices||typeof p.storyChoices!=="object")p.storyChoices={};if(p.dailyRewardDone===undefined)p.dailyRewardDone=!!(p.dailyDone&&Object.keys(p.dailyDone).length);if(p.rulesDone===undefined)p.rulesDone=false;if(p.flowBuilt===undefined)p.flowBuilt=false;if(p.modelDone===undefined)p.modelDone=false})}
 let saveWarned=false;
 function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(DB))}catch(e){if(!saveWarned){saveWarned=true;toast("تنبيه: التقدم محفوظ خلال الجلسة الحالية فقط في هذا المتصفح.")}}queueStudentSync()}
 function prof(){return DB.profiles.find(p=>p.id===DB.activeId)||DB.profiles[0]||null}
@@ -1951,7 +1970,8 @@ function storyScenesOf(p){return STORY.map((s,ix)=>{const idxs=unitMissionIdxs(p
 function storyUnlockedCount(p){return storyScenesOf(p).filter(s=>s.got).length}
 function latestStory(p){let last=null;storyScenesOf(p).forEach(s=>{if(s.got)last=s});return last}
 function guideCardsOf(p){return GUIDES.map((g,gi)=>{const idxs=curriculumFor(p).map((m,i)=>guideFor(i)===g?i:-1).filter(i=>i>=0);const done=idxs.filter(i=>p.missions[i]).length;return Object.assign({},g,{idx:gi,got:done>0,done,total:idxs.length,firstIdx:idxs.length?idxs[0]:null})})}
-function touchStreak(p){const t=todayStr();if(p.lastPlayed===t)return;if(p.lastPlayed===dateAdd(t,-1))p.streakDays=(p.streakDays||0)+1;else p.streakDays=1;p.lastPlayed=t}
+/* أيام نشاط متراكمة: بتزيد يوم جديد لعبت فيه ومبتنقصش أبداً (بدون ضغط «لازم ترجع بكرة» — توافق درس ضوابط الألعاب) */
+function touchStreak(p){const t=todayStr();if(p.lastPlayed===t)return;p.activeDays=(p.activeDays||p.streakDays||0)+1;p.streakDays=p.activeDays;p.lastPlayed=t}
 function badgesOf(p){const done=doneCount(p);const st=p.stats||{answered:0,correct:0,bestCombo:0};
 const perfect=Object.values(p.missions||{}).some(m=>m.stars===3);
 const curr=curriculumFor(p);
@@ -1964,13 +1984,14 @@ return[
 {id:"sharp",icon:"🎯",name:"قناص",desc:"أجب صح على 25 سؤالاً",got:st.correct>=25},
 {id:"combo",icon:"🔥",name:"لا يتوقف",desc:"5 إجابات صحيحة متتالية",got:st.bestCombo>=5},
 {id:"exam",icon:"🎓",name:"متفوق الامتحان",desc:"80% أو أكثر في امتحان شامل",got:p.examBest>=80},
-{id:"streak",icon:"📅",name:"منضبط",desc:"سلسلة 3 أيام متتالية",got:(p.streakDays||0)>=3},
-{id:"daily",icon:"🌟",name:"نجم اليوم",desc:"3 أيام تحدٍّ مختلف",got:Object.keys(p.dailyDone||{}).length>=3},
+{id:"streak",icon:"📅",name:"منضبط",desc:"نشاط في 3 أيام مختلفة (مش لازم متتالية)",got:(p.activeDays||p.streakDays||0)>=3},
+{id:"daily",icon:"🌟",name:"نجم الجلسة",desc:"أكمل تحدي الجلسة في 3 أيام مختلفة",got:Object.keys(p.dailyDone||{}).length>=3},
 {id:"champ",icon:"👑",name:"بطل العالم الرقمي",desc:"أكمل كل مهمات المنهج",got:done>=curr.length},
 {id:"final",icon:"🏆",name:"خريج الامتحان النهائي",desc:"اجتز الامتحان النهائي الشامل (60%+)",got:(p.finalBest||0)>=60},
 {id:"boss1",icon:"🦠",name:"قاهر الفيروس",desc:"اهزم بوس الوحدة الأولى",got:bossBeaten(p,1)},
 {id:"boss2",icon:"👁️",name:"صائد الكيان",desc:"اهزم بوس الوحدة الثانية",got:bossBeaten(p,2)},
-{id:"cards",icon:"🃏",name:"جامع الشخصيات",desc:"افتح كل بطاقات المرشدين",got:guideCardsOf(p).every(c=>c.got)}]}
+{id:"cards",icon:"🃏",name:"جامع الشخصيات",desc:"افتح كل بطاقات المرشدين",got:guideCardsOf(p).every(c=>c.got)},
+{id:"coop",icon:"👨‍👩‍👧",name:"شريك اللعب",desc:"أكمل جولة كاملة بالتناوب مع ولي أمرك أو صديقك",got:(p.coopDone||0)>=1}]}
 /* ================= Navigation ================= */
 function show(view){if(view!=="game")setMood("hype");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const el=$("view-"+view);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});updateZeroBuddy();if(view==="home")setTimeout(decorateJourney,80)}
 function renderHeader(){const p=prof();$("topbar").style.display=p?"flex":"none";if(!p)return;document.title="أبطال العالم الرقمي | منهج ICT · "+p.grade;const lv=levelOf(p.xp);const bs=$("brandSub");if(bs)bs.textContent="منهج ICT · "+p.grade+" · الترم الأول";const mg=$("makerGrade");if(mg)mg.textContent="لعبة منهج ICT · "+p.grade;$("hXp").textContent=p.xp;$("hStars").textContent=totalStars(p);$("hStreak").textContent=p.streakDays||0;$("hAvatar").textContent=p.avatar;$("hAvatar").className="av "+frameClass(p);$("hName").textContent=p.name;$("hLevel").textContent=lv.title;$("soundBtn").textContent=DB.settings.sound?"🔊":"🔇";const mb=$("musicBtn");if(mb){mb.textContent=DB.settings.music?"🎵":"🔇";mb.classList.toggle("off",!DB.settings.music)}const pending=(DB.attempts||[]).filter(a=>!a.reviewed).length;const ab=$("adminBadge");if(ab){ab.textContent=pending;ab.style.display=pending?"grid":"none"}const ft=$("freeToggle");if(ft)ft.checked=!!p.freePlay}
@@ -1994,7 +2015,7 @@ const done=doneCount(p),pct=Math.round(done/MISSIONS.length*100);
 $("overallBar").style.width=pct+"%";$("overallPct").textContent=pct+"%";
 $("overallText").textContent=done+" من "+MISSIONS.length+" مهمات مكتملة · "+totalStars(p)+" من "+(MISSIONS.length*3)+" نجمة · المستوى: "+levelOf(p.xp).title;
 const acc=p.stats.answered?Math.round(p.stats.correct/p.stats.answered*100):0;
-const cards=[["⭐",p.xp,"نقطة خبرة XP"],["🏆",levelOf(p.xp).title.replace(/^[^\s]+\s/,''),"مستواك الحالي"],["🎯",acc+"%","دقة إجاباتك"],["🔥",(p.streakDays||0)+" يوم","سلسلة الالتزام"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",done+"/"+MISSIONS.length,"مهمات مكتملة"]];
+const cards=[["⭐",p.xp,"نقطة خبرة XP"],["🏆",levelOf(p.xp).title.replace(/^[^\s]+\s/,''),"مستواك الحالي"],["🎯",acc+"%","دقة إجاباتك"],["🔥",(p.streakDays||0)+" يوم","أيام نشاط متراكمة"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",done+"/"+MISSIONS.length,"مهمات مكتملة"]];
 $("homeStats").innerHTML=cards.map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("");
 let html="";
 [1,2].forEach(u=>{const list=MISSIONS.map((m,i)=>({m,i})).filter(x=>x.m.unit===u);const um=unitMeta(u);
@@ -2026,10 +2047,11 @@ const sorted=DB.profiles.filter(pr=>gradeGroupOf(pr)===gradeGroupOf(p)).sort((a,
 $("leaderWrap").innerHTML=sorted.map((pr,ix)=>{const medal=ix===0?"🥇":ix===1?"🥈":ix===2?"🥉":String(ix+1);const me=pr.id===p.id;
 return `<div class="rankrow ${me?"me":""}"><span class="rk">${medal}</span><span class="av ${frameClass(pr)}">${esc(pr.avatar)}</span><div style="flex:1;min-width:150px"><b>${esc(pr.name)}${me?' <span class="tag gold" style="font-size:11px">ده أنت!</span>':""}</b><div class="muted" style="font-size:12px">${esc(levelOf(pr.xp).title)} · 🗺️ ${doneCount(pr)}/${curriculumFor(pr).length} · 🏆 نهائي ${(pr.finalBest||0)}%</div></div><b style="color:var(--gold)">${pr.xp} XP</b><span style="color:var(--gold)">⭐ ${totalStars(pr)}</span></div>`}).join("")+(sorted.length<2?`<div class="muted" style="margin-top:8px;font-size:12.5px">لوحة الشرف بتعرض طلاب نفس الصف بس — اعمل ملف تاني لزميلك في نفس الصف ونافسوا بعض! 👥</div>`:"");
 if(CLOUD_CONFIG.enabled&&CLOUD_CONFIG.url)loadCloudLeaderboard();
-const t=todayStr(),dailyDone=p.dailyDone&&p.dailyDone[t];
+const t=todayStr(),dailyRewardDone=!!p.dailyRewardDone;
 clearInterval(zeroTipTimer);zeroTipTimer=setInterval(()=>{if(document.hidden)return;const tip=$("zeroTip");const hv=$("view-home");if(tip&&hv&&hv.classList.contains("active"))tip.textContent=TIPS[Math.floor(Math.random()*TIPS.length)]},9000);
-$("dailyBtn").textContent=dailyDone?("أنجزت تحدي اليوم ✓ ("+p.dailyScore+"/5)"):("العب تحدي اليوم ⚡");
+$("dailyBtn").textContent=dailyRewardDone?("العب تحدي الجلسة تاني (تدريب) ⚡"):("العب تحدي الجلسة ⚡ (+200 XP أول مرة)");
 $("dailyBtn").disabled=false;
+renderResumeWrap(p);COOP.on=!!DB.settings.coopOn;COOP.partner=DB.settings.coopPartner||"شريكي";{const cb=$("coopBtn"),cn=$("coopName");if(cb)cb.textContent=COOP.on?("اقفل الوضع التعاوني (شغال مع "+COOP.partner+")"):"شغّل الوضع التعاوني 👥";if(cn&&document.activeElement!==cn)cn.value=COOP.on?"":cn.value}
 const mc=(p.mistakes||[]).length;const mb=$("mistakesBtn");if(mb){mb.disabled=mc===0;mb.textContent=mc?("افتح الدفتر 📓 ("+mc+")"):"الدفتر فاضي ✓"}
 const md=$("mistakesDesc");if(md&&mc)md.innerHTML="عندك <b>"+mc+"</b> سؤالاً في الدفتر من الأسئلة اللي غلطت فيها. جاوبهم صح ويتشالوا واحد واحد لحد ما الدفتر يفضى!";
 $("freeToggle").checked=!!p.freePlay;
@@ -2118,25 +2140,44 @@ $("glossaryCard").innerHTML=`
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" data-action="glossary-quiz">🎯 درّبني على المصطلحات</button></div>
 <div id="glossaryList" style="display:grid;gap:8px"></div>`;
 show("glossary");renderGlossaryList()}
+/* اختيارات قصصية داخل مشاهد القصة: قرار واحد لكل مشهد مهم — بعواقب مشروحة، من غير أي مكافأة عشوائية */
+const STORY_CHOICES={
+ "2-1":{q:"🤔 الرسالة بتقول «غلط واحد وهتفضل هنا للأبد» — هتعمل إيه؟",opts:[{t:"أفكّر بهدوء وأفرّق بين الحقيقة والتزييف زي ما اتعلمت",ok:1,why:"صح! التفكير الناقد هو اللي بيحررنا من الفخ — زي ما اتعلمنا في درس التزييف العميق."},{t:"أشارك الرسالة فوراً مع كل أصحابي زي ما هي",ok:0,why:"لا! مشاركة محتوى قبل التحقق ممكن تنشر خوفاً كاذباً وتضر غيرنا."}]},
+ "2-3":{q:"🤔 الكيان بيطلب اسمك الكامل وعنوانك عشان يساعدك — هتعمل إيه؟",opts:[{t:"أديله البيانات بسرعة عشان يساعدني",ok:0,why:"غلط! البيانات الشخصية (PII) متتشاركش مع أي أداة أو كيان غريب أبداً."},{t:"أساعده من غير أي بيانات شخصية، وأسأل ولي أمري الأول",ok:1,why:"صح! نقدر نساعد ونتعاون من غير ما نضحي بخصوصيتنا — وده بالضبط درس حماية البيانات."}]},
+ "1-4":{q:"🤔 الفيروس الجائع بيهدد ياخد بياناتكم — أول تصرف صح؟",opts:[{t:"أفعّل حماية مركز القيادة وأستخدم اللي اتعلمته في المهمات",ok:1,why:"صح! اللي اتعلمته في الوحدة الأولى (التفكير الحاسوبي والخوارزميات) هو سلاحك."},{t:"أسيب الكل وأجري من غير ما أعمل حاجة",ok:0,why:"الهروب بيسيب مركز القيادة مكشوفاً — المواجهة الذكية بالمعرفة هي الحل."}]}
+};
 /* ================= Story ================= */
 function renderStory(){const p=prof();if(!p)return;const scenes=storyScenesOf(p);const got=scenes.filter(s=>s.got).length;
 $("storyCard").innerHTML=`
 <div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag gold">📖 قصة المغامرة</span></div>
 <h2 style="margin:4px 0;font-size:24px">📖 قصة المغامرة</h2>
 <p class="muted" style="line-height:1.9">كل مهمة بتكشف مشهد من حكاية «مركز القيادة الرقمية». فتحت <b>${got}</b> من <b>${STORY.length}</b> مشهد لحد دلوقتي — وكل مشهد جديد بيظهر لوحده بعد المهمة.</p>
-<div class="storytimeline">${scenes.map(s=>`<div class="storycard ${s.got?"":"locked"}"><span class="sic">${s.got?s.icon:"🔒"}</span><div><div class="eyebrow">${s.u===1?"الوحدة الأولى":"الوحدة الثانية"} · مشهد ${s.k+1}</div><h3>${s.got?esc(s.title):"مشهد لسه مقفول"}</h3><p>${s.got?esc(s.text):("كمّل "+(s.need-s.done)+" مهمة كمان في الوحدة دي عشان يفتح.")}</p></div></div>`).join("")}</div>`;
+<div class="storytimeline">${scenes.map(s=>`<div class="storycard ${s.got?"":"locked"}"><span class="sic">${s.got?s.icon:"🔒"}</span><div><div class="eyebrow">${s.u===1?"الوحدة الأولى":"الوحدة الثانية"} · مشهد ${s.k+1}</div><h3>${s.got?esc(s.title):"مشهد لسه مقفول"}</h3><p>${s.got?esc(s.text):("كمّل "+(s.need-s.done)+" مهمة كمان في الوحدة دي عشان يفتح.")}</p>${(()=>{const ch=s.got?STORY_CHOICES[s.u+"-"+s.k]:null;if(!ch)return"";const key=s.u+"-"+s.k;const prev=p.storyChoices&&p.storyChoices[key];return `<div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:9px"><div style="font-weight:800;font-size:13.5px">${esc(ch.q)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:7px">${ch.opts.map(o=>`<button class="btn small ${prev?"secondary":""}" data-action="story-choice" data-key="${key}" data-ok="${o.ok?1:0}" ${prev?"disabled":""}>${esc(o.t)}</button>`).join("")}</div>${prev?`<div class="muted" style="margin-top:7px;font-size:13px">${prev.ok?"✅":"💡"} ${esc(prev.why)}</div>`:`<div class="muted" style="font-size:11.5px;margin-top:5px">اختيار واحد — والقرار الصح +30 XP (مرة واحدة لكل مشهد)</div>`}</div>`})()}</div></div>`).join("")}</div>`;
 show("story")}
 /* ================= Quiz Engine ================= */
 let Q=null;
+/* ================= جلسة اللعب: وقت نشط + استئناف + خطة وقت الأسرة ================= */
+let SESSION={activeSec:0,flushedSec:0,nextReminderSec:Infinity};
+let COOP={on:false,partner:"شريكي"};
+function weekKeyOf(d){const x=d?new Date(d):new Date();const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return todayStr(x)}
+function flushPlayTime(p){if(!p)return;const delta=SESSION.activeSec-SESSION.flushedSec;if(delta<=0)return;const wk=weekKeyOf();if(!p.weeklyPlay||p.weeklyPlay.key!==wk)p.weeklyPlay={key:wk,sec:0};p.weeklyPlay.sec=(p.weeklyPlay.sec||0)+delta;SESSION.flushedSec=SESSION.activeSec}
+function playTick(){if(document.hidden)return;const p=prof();if(!p)return;SESSION.activeSec++;if(SESSION.activeSec%15===0){flushPlayTime(p);saveDB()}const lim=p.playLimitMin||0;if(lim>0&&SESSION.nextReminderSec===Infinity)SESSION.nextReminderSec=SESSION.activeSec+lim*60;if(lim>0&&SESSION.activeSec>=SESSION.nextReminderSec&&SESSION.nextReminderSec!==Infinity){SESSION.nextReminderSec=SESSION.activeSec+600;flushPlayTime(p);saveDB();confirmModal("⏰ وقت استراحة مهم",`لعبت ${lim} دقيقة متواصلة في الجلسة دي. حسب خطة الأسرة، خد راحة دلوقتي — ممكن تلعب رياضة أو ترسم أو تقرأ، وبعدين ارجع في أي وقت. تقدمك محفوظ وهتلاقيه في «أكمل من حيث توقفت».`,"تمام، هاخد استراحة 🛌",()=>{sessionBreak()});toast("🛌 أكمل 10 دقائق براحتك، أو اختار «استراحة» من النافذة")}}
+function sessionBreak(){const p=prof();if(p){flushPlayTime(p)}saveSessionProgress(true);stopTimer();Q=null;if(p){renderHome();show("home")}saveDB();toast("🛌 استراحة سعيدة! جسمك وعقلك محتاجين راحة — ارجع وقت ما تحب، تقدمك محفوظ 💪")}
+function resumableKind(k){return k==="mission"||k==="custom"||k==="calm"}
+function saveSessionProgress(force){const p=prof();if(!p||!Q||!resumableKind(Q.kind))return false;const effIdx=Q.locked?Q.idx+1:Q.idx;if(effIdx>=Q.list.length){p.session=null;return false}let listCopy,attCopy;try{listCopy=JSON.parse(JSON.stringify(Q.list));attCopy=JSON.parse(JSON.stringify((Q.attempts||[]).map(a=>{let qq={};try{qq=JSON.parse(JSON.stringify(a.q||{}))}catch(_){qq={q:a.q?a.q.q:""}}["displayOpts","lefts","rights","matched","pool","selected","selToken","stepIdx","vars","out","mins","alt","chosen"].forEach(k=>{delete qq[k]});return{q:qq,correct:!!a.correct,chosen:a.chosen||"—",correctText:a.correctText||"",why:a.why||(qq&&qq.why)||"",timedOut:!!a.timedOut,hint:!!a.hint}})))}catch(_){return false}p.session={v:1,kind:Q.kind,missionIdx:Q.missionIdx,label:Q.label||"",idx:effIdx,correct:Q.correct,combo:Q.combo||0,bestCombo:Q.bestCombo||0,earned:Q.earned||0,list:listCopy,attempts:attCopy,xpBefore:Q.xpBefore,replayFactor:Q.replayFactor,firstCompletion:!!Q.firstCompletion,mistakesBefore:Q.mistakesBefore||0,total:Q.list.length};saveDB();return true}
+function resumeSession(){const p=prof();if(!p||!p.session||!Array.isArray(p.session.list)||!p.session.list.length){toast("مفيش تقدم متوقف حالياً");return}const s=p.session;if(s.idx>=s.list.length){p.session=null;saveDB();return}stopTimer();syncCurriculum();Q={kind:s.kind,missionIdx:s.missionIdx,label:s.label||"",list:s.list,idx:s.idx,correct:s.correct,combo:0,bestCombo:s.bestCombo||0,earned:s.earned||0,attempts:s.attempts||[],locked:false,hintUsed:false,started:Date.now(),xpBefore:s.xpBefore!=null?s.xpBefore:(p.xp-(s.earned||0)),replayFactor:s.replayFactor!=null?s.replayFactor:1,firstCompletion:!!s.firstCompletion,mistakesBefore:s.mistakesBefore||0,examDeadline:0,rushLabel:"",timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:null,bossHp:0,bossMax:0};QQmission=s.missionIdx!=null?s.missionIdx:null;setComboBoost(0);setMood("focus");show("game");renderQuestion();toast("▶ رجعنا من حيث توقفت — أهلاً بعودتك يا بطل!")}
+function renderResumeWrap(p){const el=$("resumeWrap");if(!el)return;const s=p?p.session:null;const wk=weekKeyOf();const wsec=p&&p.weeklyPlay&&p.weeklyPlay.key===wk?(p.weeklyPlay.sec||0)+Math.max(0,SESSION.activeSec-SESSION.flushedSec):0;const wmin=Math.round(wsec/60);const lim=p?p.playLimitMin||0:0;if(!s&&!wsec&&!lim){el.innerHTML="";return}const mTitle=s&&s.missionIdx!=null&&MISSIONS[s.missionIdx]?MISSIONS[s.missionIdx].title:(s?s.label||"جولة متوقفة":"");const pct=wsec?(Math.min(100,wsec/(180*60)*100)):0;el.innerHTML=`<div class="bigcard" style="border-color:#2f6f8e;background:linear-gradient(115deg,#153a56,#17403f)"><div><div class="eyebrow" style="color:var(--cyan)">⏰ جلستك</div><h3>${s?("عندك تقدم متوقف: "+esc(mTitle)+" — سؤال "+(s.idx+1)+" من "+s.total):"مفيش تقدم متوقف"}</h3><p>${wsec?("وقت لعبك هذا الأسبوع: <b>"+wmin+" دقيقة</b> من هدف الكتاب (بحد أقصى 3 ساعات أسبوعياً). ده مجرد مقياس بهدوء — مفيش عقاب ولا حاجة بتفوتك."):""}</p>${wsec?`<div class="progressline" style="margin-top:8px"><i style="width:${pct}%;background:${pct>=100?"linear-gradient(90deg,#ff5f7e,#ff75a8)":"linear-gradient(90deg,var(--cyan),var(--green))"}"></i></div><div class="muted" style="font-size:12px;margin-top:5px">${pct>=100?"وصلت لهدف الأسبوع اللي في الكتاب 🎉 خد راحة وارجع الأسبوع الجاي على مهلك":""}${lim?(" · خطة الأسرة: تذكير استراحة بعد "+lim+" دقيقة من اللعب المتواصل"):""}</div>`:""}</div>${s?`<button class="btn" data-action="resume-session">▶ أكمل من حيث توقفت</button>`:""}</div>`}
 function prepareQuestions(list,seedRng){return list.map(q=>{const c=clone(q);
 if(c.t==="match"){c.lefts=shuffle(c.pairs.map(p=>p[0]),seedRng);c.rights=shuffle(c.pairs.map(p=>p[1]),seedRng);c.matched={};c.mistakes=0}
 else if(c.t==="order"){c.pool=shuffle(c.steps,seedRng);c.selected=[]}
 else if(c.t==="fill"){c.selected=Array((c.answers||[]).length).fill("");c.pool=shuffle(c.tokens||[],seedRng);c.selToken=null}
+else if(c.t==="schedule"){c.mins=(c.days||[]).map(()=>0);c.alt=""}
 else if(c.t==="flow"){c.stepIdx=-1;c.vars={};c.out=[];if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 else if(Array.isArray(c.opts)){c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 return c})}
 function correctTextOf(q){if(q.t==="match")return q.pairs.map(p=>p[0]+" ← "+p[1]).join("؛ ");if(q.t==="order")return q.steps.join(" ← ");if(q.t==="input")return Array.isArray(q.a)?q.a.join(" / "):String(q.a);
 if(q.t==="bug"){const lines=String(q.code||"").split("\n");return "السطر "+(q.bugLine+1)+": "+(lines[q.bugLine]||"")}
+if(q.t==="schedule")return "أسبوع كله ≤ "+(q.max||180)+" دقيقة، ونهاية الأسبوع ≤ "+(q.wkndMax||60)+" دقيقة، مع نشاط بديل واحد على الأقل";
 if(q.t==="fill")return (q.answers||[]).join(" · ");
 if(q.t==="hotspot")return (q.shapes&&q.shapes[q.a])?q.shapes[q.a].label:"";
 if(q.t==="flow")return q.opts[q.a];
@@ -2181,6 +2222,7 @@ else if(cfg.kind==="daily"){const pool=shuffle(questionPool(),rng).slice(0,5);qu
 else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi]&&MISSIONS[mk.mi].qs[mk.qi]);questions=shuffle(ms).slice(0,20).map(mk=>{const c=clone(MISSIONS[mk.mi].qs[mk.qi]);c._mi=mk.mi;c._qi=mk.qi;return c});if(!questions.length){toast("📓 دفتر الأخطاء فاضي دلوقتي.. اغلط في أي مهمة وارجع راجعها هنا");return}}
  else if(cfg.kind==="boss"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
  else if(cfg.kind==="custom"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
+ else if(cfg.kind==="calm"){questions=tagOrigins(shuffle(questionPool()).slice(0,20))}
  else if(cfg.kind==="speed"){questions=tagOrigins(shuffle(questionPool()).slice(0,40))}
  else if(cfg.kind==="rush"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
 Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:(cfg.kind==="speed"||cfg.kind==="rush")?Date.now()+(cfg.seconds||(cfg.kind==="speed"?60:90))*1000:0,rushLabel:cfg.label||"تحدي السرعة",timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:cfg.kind==="boss"?cfg.bossUnit:null,bossHp:cfg.kind==="boss"?BOSS_HP:0,bossMax:BOSS_HP};
@@ -2190,9 +2232,10 @@ if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])buddySay("🚀 بدأت مهم
 else if(cfg.kind==="final")buddySay("🏆 الامتحان النهائي: 30 سؤالاً في 20 دقيقة — ركّز يا بطل، النتيجة بتتسجل للمعلم!",7000);
 else if(cfg.kind==="exam")buddySay("⏱️ امتحان السرعة ابدأ — خد وقتك وركز، أحسن نتيجة ليك هي اللي بتتسجل 📝",6500);
 else if(cfg.kind==="boss")buddySay("⚔️ معركة البوس بدأت! "+BOSSES[cfg.bossUnit].name+" قدامك — كل إجابة صح بتنقص دمه، وركز في «ليه؟» لو غلطت!",7500);
-else if(cfg.kind==="speed")buddySay("⚡ تحدي السرعة: 60 ثانية بس — جاوب أسرع ما تقدر وخلي الكومبو يكبر!",5000);
+else if(cfg.kind==="calm")buddySay("🧘 جولة هادية: مفيش مؤقت ولا سباق — فكر على مهلك وخد وقتك",5000);
+else if(cfg.kind==="speed")buddySay("⚡ تحدي السرعة: 60 ثانية وبس — جولة قصيرة، وبعدها خد راحتك",5000);
 else if(cfg.kind==="rush")buddySay("⏱️ صحح الكود بسرعة: 90 ثانية — دوس على السطر الغلط في كل كود!",5000);
-else if(cfg.kind==="daily")buddySay("🌟 تحدي اليوم: 5 أسئلة وبس — كملها وخد مكافأة 200 XP 🎁",6500);
+else if(cfg.kind==="daily")buddySay("🌟 تحدي الجلسة: 5 أسئلة على مهلك — المكافأة لأول إكمال، والإعادة تدريب في أي وقت",6500);
 renderQuestion()}
 function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("🔒 خلص كل مهمات الوحدة الأول عشان البوس يفتح");return}
  syncCurriculum();
@@ -2202,7 +2245,7 @@ function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("
  while(picked.length<BOSS_QS){const x=pool[Math.floor(Math.random()*pool.length)];const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;picked.push(c)}
  startQuiz({kind:"boss",bossUnit:u,questions:picked,label:BOSSES[u].name,replayFactor:bossBeaten(p,u)?0.25:1})}
 function qTimeLimit(q){return(q.t==="order"||q.t==="match")?70:45}
-function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;const isExam=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
+function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;if(Q.kind==="calm"){const t0=$("timerText"),b0=$("timerFill");if(t0)t0.textContent="🧘 بدون مؤقت";if(b0)b0.style.width="100%";Q.qStart=Date.now();Q.deadline=0;return}const isExam=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
 const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
 Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound();haptic(16)}const wrap=$("timerWrap");
 codySyncMood();
@@ -2215,7 +2258,7 @@ function stopTimer(){if(Q&&Q.timerId){clearInterval(Q.timerId);Q.timerId=null}}
 function renderQuestion(){const p=prof();const q=Q.list[Q.idx];const total=Q.list.length;Q.locked=false;Q.hintUsed=false;Q.matchSelLeft=null;Q.matchSelRight=null;
 const m=Q.missionIdx!=null?MISSIONS[Q.missionIdx]:null;
 const g=Q.kind==="mission"&&Q.missionIdx!=null?guideFor(Q.missionIdx):null;
-const title=Q.kind==="mission"?(m.icon+" "+m.title):Q.kind==="boss"?(BOSSES[Q.bossUnit].icon+" "+BOSSES[Q.bossUnit].name):Q.kind==="final"?"🏆 الامتحان النهائي الشامل":Q.kind==="exam"?"📝 امتحان تدريبي":Q.kind==="review"?"📓 دفتر الأخطاء":"🌟 تحدي اليوم";
+const title=Q.kind==="mission"?(m.icon+" "+m.title):Q.kind==="boss"?(BOSSES[Q.bossUnit].icon+" "+BOSSES[Q.bossUnit].name):Q.kind==="final"?"🏆 الامتحان النهائي الشامل":Q.kind==="exam"?"📝 امتحان تدريبي":Q.kind==="review"?"📓 دفتر الأخطاء":Q.kind==="calm"?"🧘 جولة هادئة":Q.kind==="custom"?"🧪 "+(Q.label||"تحدي تفاعلي"):"🌟 تحدي الجلسة";
 const dots=Q.list.map((_,k)=>`<i class="${k<Q.idx?"done":k===Q.idx?"now":""}"></i>`).join("");
 let body="";
 if(q.code)body+=`<pre class="code">${esc(q.code)}</pre>`;
@@ -2245,6 +2288,20 @@ else if(q.t==="hotspot"){
 else if(q.t==="flow"){
  body+=flowHTML(q)
 }
+else if(q.t==="schedule"){
+ const stepS=q.step||15,maxS=q.max||180,wkMaxS=q.wkndMax||60;
+ const totS=q.mins.reduce((a,b)=>a+b,0);
+ const wkndS=q.days.reduce((a,d,k)=>a+(d.weekend?q.mins[k]:0),0);
+ const overS=totS>maxS||wkndS>wkMaxS;
+ body+=`<div class="schedwrap">
+ <div class="muted" style="margin-bottom:8px">📅 ظبّط وقت ألعابك بالأزرار (−/+ ${stepS} دقيقة): الأسبوع كله ≤ ${maxS} دقيقة (3 ساعات)، ونهاية الأسبوع ≤ ${wkMaxS} دقيقة، ولازم نشاط بديل واحد على الأقل في الأسبوع.</div>
+ ${q.days.map((d,k)=>`<div style="display:flex;gap:8px;align-items:center;margin:7px 0;flex-wrap:wrap"><span style="flex:1;min-width:165px;font-weight:800">${esc(d.label)}</span><button class="btn secondary small schedbtn" data-action="sched-minus" data-k="${k}">− ${stepS}</button><b id="schedVal${k}" style="min-width:80px;text-align:center">${q.mins[k]} دقيقة</b><button class="btn secondary small schedbtn" data-action="sched-plus" data-k="${k}">+ ${stepS}</button></div>`).join("")}
+ <div class="schedmeter"><i id="schedFill" style="width:${Math.min(100,totS/maxS*100)}%;background:${overS?"linear-gradient(90deg,#ff5f7e,#ff75a8)":"linear-gradient(90deg,var(--cyan),var(--green))"}"></i></div>
+ <div class="muted" id="schedTotal" style="margin:6px 0">المجموع: ${totS} من ${maxS} دقيقة · نهاية الأسبوع: ${wkndS} من ${wkMaxS} دقيقة ${overS?"⚠️ عدّيت حد الكتاب — قلّل شوية":""}</div>
+ <div style="margin:9px 0"><span class="muted">نشاط بديل في الأسبوع (اختار واحد على الأقل): </span>${(q.alts||[]).map(a=>`<button class="chip schedbtn ${q.alt===a?"inans":""}" data-action="sched-alt" data-v="${esc(a)}">${esc(a)}</button>`).join(" ")}</div>
+ <button class="btn small" id="schedCheck" data-action="sched-check" ${totS?"":"disabled"}>تأكيد جدولي ✓</button>
+ </div>`;
+}
 else if(q.t==="input"){
  body+=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="typeAnswer" class="inputname" style="flex:1;min-width:200px" placeholder="اكتب إجابتك هنا…" autocomplete="off" dir="ltr"><button class="btn" id="typeCheck" data-action="type-check">تحقق ✓</button></div>`;
 }
@@ -2253,13 +2310,14 @@ $("gameCard").innerHTML=`
 ${Q.kind==="speed"||Q.kind==="rush"?`<div class="rushclock" id="rushClock">⏱️ ${Math.max(0,Math.ceil((Q.examDeadline-Date.now())/1000))}</div><div class="rushscore">✅ <b>${Q.correct}</b> صح · 🔥 كومبو <b>${Q.combo}</b> · ${esc(Q.rushLabel||"تحدي السرعة")}</div>`:""}
 ${Q.kind==="boss"?bossBarHTML():""}
 ${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${DB.settings.typedMode?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(DB.settings.typedMode?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
+${COOP.on?`<div class="guidebar" style="border-color:#78e6a766;background:#78e6a712"><span class="gav">👥</span><span><b>دور ${Q.idx%2===0?esc(p?p.name:"البطل"):esc(COOP.partner)}:</b> ${Q.idx%2===0?"اقرأ السؤال واتوقّع بصوت عالي، وبعدين اختار":"توقّع بصوت عالي الأول، وبعدين اختاروا مع بعض"} · بدّلوا الجهاز بعد كل سؤال</span></div>`:""}
 <div class="timerwrap" id="timerWrap"><svg class="tring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tringbg" cx="18" cy="18" r="15.9155"/><circle class="tringfg" id="timerRing" cx="18" cy="18" r="15.9155"/></svg><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 ${Q.kind==="speed"||Q.kind==="rush"?"":`<div class="stepdots">${dots}</div>`}
 <div class="codyrow"><div class="codyStage" id="codyStage" data-mood="ask" data-action="cody-tip" title="اضغط على كودي وهيدّيك نصيحة"><span class="codyHero">${zeroRobotSVG("game")}</span></div><div class="story codybubble" id="mascotLine"><span class="who">🤖 كودي:</span> <span id="codyText"></span></div></div>
 ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
-<div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 للاختيار · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">خروج ✕</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
-startTimerIfNeeded();Q._nagged=false;
+<div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 للاختيار · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">⏸ حفظ وعودة</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
+startTimerIfNeeded();Q._nagged=false;saveSessionProgress();
 if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
 function startTimerIfNeeded(){startTimer()}
 function bossBarHTML(){const b=BOSSES[Q.bossUnit];const hp=Math.max(0,Q.bossHp);const w=Math.round(hp/Q.bossMax*100);
@@ -2276,7 +2334,7 @@ if(p){p.stats.answered++;if(isCorrect)p.stats.correct++;p.stats.bestCombo=Math.m
 Q.attempts.push({q,correct:isCorrect,chosen:chosenText||"—",correctText:correctTextOf(q),why:q.why,timedOut:!!timedOut,hint:Q.hintUsed});
 if(q._mi!=null&&q._qi!=null&&p){if(!Array.isArray(p.mistakes))p.mistakes=[];const ix=p.mistakes.findIndex(x=>x.mi===q._mi&&x.qi===q._qi);if(isCorrect&&(Q.kind==="review"||Q.kind==="custom")&&ix>=0)p.mistakes.splice(ix,1);else if(!isCorrect&&Q.kind!=="review"&&ix<0)p.mistakes.push({mi:q._mi,qi:q._qi})}
 document.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;const correct=q.displayOpts&&q.displayOpts[j]&&q.displayOpts[j].correct;if(correct)b.classList.add("correct");else if(b.dataset.chosen==="1")b.classList.add("wrong")});
-document.querySelectorAll(".chip,.matchbtn").forEach(b=>{b.disabled=true});
+document.querySelectorAll(".chip,.matchbtn,.schedbtn").forEach(b=>{b.disabled=true});const scb=$("schedCheck");if(scb)scb.disabled=true;
 document.querySelectorAll(".codeline,.fillblank").forEach(b=>{b.disabled=true});
 document.querySelectorAll(".codeline").forEach((b,k)=>{if(q.t!=="bug")return;if(k===q.bugLine)b.classList.add("reveal-ok");if(b.dataset.picked==="1")b.classList.add(k===q.bugLine?"picked-ok":"picked-bad")});
 document.querySelectorAll(".fillblank").forEach((b,k)=>{if(q.t==="fill")b.classList.add((q.selected[k]||"")===q.answers[k]?"ok":"bad")});
@@ -2290,14 +2348,15 @@ const ml=$("mascotLine");if(ml){let line,mood;
  else{mood="sad";
   if(prevAtt&&!prevAtt.correct)line="غلطتين ورا بعض.. متقلقش يا بطل، اهدأ واقرا «ليه؟» اللي تحت وهيتبين لك الصح 🧘";
   else line=timedOut?"⏰ خلص الوقت! ولا يهمك، دي إجابة الصح تحت 👇":pickCody(CODY_WRONG)}
+ if(COOP.on)line+=" 👥 دلوقتي دور "+((Q.idx%2===0)?COOP.partner:(p?p.name:"البطل"))+" — بدّلوا الجهاز!";
  codySay(line,mood,4600)}
 const ct=$("comboTxt");if(ct){ct.textContent=Q.combo>=2?"🔥 كومبو ×"+Q.combo:"";ct.classList.toggle("hot",Q.combo>=5);ct.style.transform="scale("+(1+Math.min(.45,Q.combo*.05))+")";ct.classList.remove("bump");void ct.offsetWidth;ct.classList.add("bump")}
 if(Q.kind==="speed"||Q.kind==="rush"){const rs=document.querySelector(".rushscore");if(rs)rs.innerHTML="✅ <b>"+Q.correct+"</b> صح · 🔥 كومبو <b>"+Q.combo+"</b> · "+esc(Q.rushLabel||"تحدي السرعة")}
 const hb=$("hintBtn");if(hb)hb.disabled=true;
 const nb=$("nextBtn");if(nb){nb.style.display="inline-block";nb.focus({preventScroll:true})}
-if(p){touchStreak(p);saveDB();renderHeader();const pill=$("hXp");if(pill&&pill.parentElement){pill.parentElement.classList.remove("bump");void pill.parentElement.offsetWidth;pill.parentElement.classList.add("bump")}}}
+if(p){touchStreak(p);saveDB();saveSessionProgress();renderHeader();const pill=$("hXp");if(pill&&pill.parentElement){pill.parentElement.classList.remove("bump");void pill.parentElement.offsetWidth;pill.parentElement.classList.add("bump")}}}
 function nextQuestion(){if(!Q)return;if(Q.kind==="boss"&&Q.bossHp<=0){finishQuiz();return}if((Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush")&&Date.now()>Q.examDeadline){finishQuiz();return}if(Q.idx<Q.list.length-1){Q.idx++;renderQuestion()}else finishQuiz()}
-function finishQuiz(){stopTimer();const p=prof();if(!p)return;touchStreak(p);
+function finishQuiz(){stopTimer();const p=prof();if(!p)return;p.session=null;touchStreak(p);
 const certIdsBefore=certsOf(p).filter(c=>c.got).map(c=>c.id);
 const storyIdxBefore=storyScenesOf(p).map((s,ix)=>s.got?ix:-1).filter(ix=>ix>=0);
 const total=Q.list.length;const answeredN=Q.attempts.length;const pct=(Q.kind==="speed"||Q.kind==="rush")?(answeredN?Math.round(Q.correct/answeredN*100):0):(total?Math.round(Q.correct/total*100):0);
@@ -2328,7 +2387,7 @@ else if(Q.kind==="review"){const before=Q.mistakesBefore||0;const remain=(p.mist
 icon=remain===0?"🏆":"📓";title=remain===0?"الدفتر بقى فاضي! أتقنت كل أخطاءك 🎉":"برافو! كمل تصفية الدفتر";
 extraLine="📓 أتقنت <b>"+mastered+"</b> سؤالاً في الجولة دي · المتبقي في الدفتر: <b>"+remain+"</b>"+(remain?"<br>ارجع العبهم تاني لحد ما يتصفروا خالص!":"");
 gradeLine="مراجعة دفتر الأخطاء"}
-else if(Q.kind==="custom"){const lab=Q.label||"مراجعة أخطاء المهمة";icon=pct>=70?"🎖️":"📓";title=pct>=70?"شغل حلو! كمل على كده":"محاولة كويسة.. ذاكر وجرب تاني";extraLine=Q.label?"🎯 تدرّبت على "+esc(lab)+" — كررها لحد ما كل التعريفات تثبت.":"🔁 أي سؤال تجاوبه صح هنا بيتشال من دفتر الأخطاء.";gradeLine=lab}
+else if(Q.kind==="custom"){const lab=Q.label||"مراجعة أخطاء المهمة";icon=pct>=70?"🎖️":"📓";title=pct>=70?"شغل حلو! كمل على كده":"محاولة كويسة.. ذاكر وجرب تاني";extraLine=Q.label?"🎯 تدرّبت على "+esc(lab)+" — كررها لحد ما كل التعريفات تثبت.":"🔁 أي سؤال تجاوبه صح هنا بيتشال من دفتر الأخطاء.";if(lab==="مختبر حماية اللعب"){if(!p.rulesDone){p.rulesDone=true;p.xp+=150;Q.earned+=150;extraLine+="<br>🛡️ مكافأة أول مرة في مختبر حماية اللعب: <b>+150 XP</b> — دلوقتي تقدر تكشف أي حيلة لعبة!"}else extraLine+="<br>🛡️ إعادة تدريب على كشف الحيل — برافو إنك بتراجع."}gradeLine=lab}
 else if(Q.kind==="boss"){const u=Q.bossUnit;const b=BOSSES[u];if(!p.bosses)p.bosses={};
  const won=Q.bossHp<=0;const first=won&&!bossBeaten(p,u);
  if(won){const prev=p.bosses[u]||{};p.bosses[u]={beaten:true,best:Math.max(prev.best||0,Q.correct),ts:todayStr()};
@@ -2340,11 +2399,16 @@ else if(Q.kind==="boss"){const u=Q.bossUnit;const b=BOSSES[u];if(!p.bosses)p.bos
 else if(Q.kind==="speed"||Q.kind==="rush"){icon=pct>=70?"🏆":"⚡";title=Q.kind==="speed"?"سباق سريع!":(Q.rushLabel==="ملحمة البوسين"?"غلبت الملحمة! ⚔️":"تحدي تصحيح الكود خلص!");
  extraLine="⚡ جاوبت صح على <b>"+Q.correct+"</b> من "+total+" سؤال · أفضل كومبو ×"+Q.bestCombo+" · مدة الجولة "+Math.round((Date.now()-Q.started)/1000)+" ثانية";
  gradeLine=Q.rushLabel||"تحدي السرعة"}
-else{const t=todayStr();const firstToday=!p.dailyDone[t];p.dailyDone[t]=60;p.dailyScore=Q.correct;const isFirst=firstToday;const dayCount=Object.keys(p.dailyDone).length;
-if(isFirst){p.xp+=200;Q.earned+=200}
-icon=pct===100?"🏆":"🌟";title=pct>=80?"تحدي اليوم اتكسر! 🌟":"أحسنت! بكره تحدي جديد";
-extraLine=firstToday?"🎁 مكافأة إكمال تحدي اليوم: <b>+200 XP</b> · أيام التحدي المكتملة: <b>"+dayCount+"</b>":"أنجزت تحدي اليوم قبل كده النهاردة، المكافأة بتتاخد مرة واحدة في اليوم.";
-gradeLine="تحدي اليوم"}
+else if(Q.kind==="calm"){icon=pct>=70?"🎖️":"🌟";title=pct>=70?"جولة هادئة رائعة! 🧘":"جولة هادئة كويسة.. على مهلك دايماً";
+extraLine="🧘 <b>بدون مؤقت وبدون سباق</b> — جاوبت صح على <b>"+Q.correct+"</b> من "+total+" · أفضل كومبو ×"+Q.bestCombo+"<br>خد راحتك: بعد أي جولة تقدر تكمل أو تاخد استراحة، براحتك خالص.";
+gradeLine="جولة هادئة بدون مؤقت"}
+else{const t=todayStr();const firstReward=!p.dailyRewardDone;p.dailyDone[t]=60;p.dailyScore=Q.correct;const dayCount=Object.keys(p.dailyDone).length;
+if(firstReward){p.dailyRewardDone=true;p.xp+=200;Q.earned+=200}
+else{p.xp+=50;Q.earned+=50}
+icon=pct===100?"🏆":"🌟";title=pct>=80?"تحدي الجلسة اتكسر! 🌟":"أحسنت! الجلسة الجاية على مهلك";
+extraLine=firstReward?"🎁 مكافأة أول إكمال: <b>+200 XP</b> · أيام نشاطك مع التحدي: <b>"+dayCount+"</b>":"↻ إعادة تدريب: <b>+50 XP</b> · التحدي متاح دايماً، مفيش حاجة بتفوتك.";
+gradeLine="تحدي الجلسة"}
+if(COOP.on&&(Q.kind==="mission"||Q.kind==="custom"||Q.kind==="calm"||Q.kind==="daily")){p.coopDone=(p.coopDone||0)+1;extraLine+="<br>👨‍👩‍👧 لعبتوا مع بعض: <b>"+esc(p.name)+"</b> و<b>"+esc(COOP.partner)+"</b> تناوبتوا على الأسئلة واتناقشتوا في «ليه؟» — كده بالضبط بيشتغل التعاون اللي الكتاب بيوصي بيه 🎮"}
 const newCerts=certsOf(p).filter(c=>c.got&&!certIdsBefore.includes(c.id));
 if(newCerts.length)extraLine+="<br>🎓 كسبت شهادة تكريم جديدة: <b>"+newCerts.map(c=>esc(c.title)+" "+c.icon).join(" · ")+"</b> — افتح سكن جديد من ملفك!";
 const lvAfter=levelOf(p.xp);
@@ -2368,9 +2432,10 @@ ${sceneHtml}
 ${reviewHtml}
 <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px">
 <button class="btn" data-action="home">العودة لخريطة المهمات</button>
-${Q.kind==="mission"?`${Q.firstCompletion?`<button class="btn pink rewardbtn" data-action="reward">🎁 افتح صندوق المكافأة</button>`:""}<button class="btn secondary" data-action="replay">↻ إعادة المهمة</button><button class="btn secondary" data-action="retry-wrong" ${lastWrongCount?"":"disabled"}>🔁 راجع أخطاءك${lastWrongCount?" ("+lastWrongCount+")":""}</button><button class="btn pink" data-action="next-mission" ${Q.missionIdx<MISSIONS.length-1&&unlocked(p,Q.missionIdx+1)?"":"disabled"}>المهمة التالية ←</button>`:""}
+${Q.kind==="mission"?`${Q.firstCompletion?`<button class="btn pink rewardbtn" data-action="reward">🎁 مكافأة إتمام المهمة: +100 XP (ثابتة ومعروفة)</button>`:""}<button class="btn secondary" data-action="replay">↻ إعادة المهمة</button><button class="btn secondary" data-action="retry-wrong" ${lastWrongCount?"":"disabled"}>🔁 راجع أخطاءك${lastWrongCount?" ("+lastWrongCount+")":""}</button><button class="btn pink" data-action="next-mission" ${Q.missionIdx<MISSIONS.length-1&&unlocked(p,Q.missionIdx+1)?"":"disabled"}>المهمة التالية ←</button>`:""}
 ${Q.kind!=="mission"&&Q.kind!=="custom"&&Q.kind!=="boss"&&Q.kind!=="speed"&&Q.kind!=="rush"?`<button class="btn secondary" data-action="again">العب تاني</button>`:""}
 ${Q.kind==="boss"?`<button class="btn pink" data-action="boss" data-unit="${Q.bossUnit}">⚔️ تحدى البوس تاني</button>`:""}
+${(Q.kind==="speed"||Q.kind==="rush"||Q.kind==="calm")?`<span style="flex-basis:100%;text-align:center" class="muted">🛌 <b>خد راحتك:</b> الجولة خلصت — تقدر تستريح دلوقتي وترجع في أي وقت، أو تعمل جولة تانية لو حابب:</span><button class="btn secondary" data-action="home">🛌 استراحة / إنهاء الجلسة</button>${Q.kind!=="rush"?`<button class="btn" data-action="again">↻ جولة تانية</button>`:""}${Q.kind==="speed"?`<button class="btn secondary" data-action="calm">🧘 جولة هادية بعدها</button>`:""}`:""}
 ${(Q.kind==="exam"||Q.kind==="final")?`<button class="btn pink" data-action="share-result">📤 انسخ كود نتيجتي وابته للمعلم</button>`:""}
 ${doneCount(p)>=curriculumFor(p).length?`<button class="btn pink" data-action="cert">🎓 اطبع شهادتي</button>`:""}
 </div></div>`;
@@ -2382,7 +2447,7 @@ function renderProfile(){const p=prof();if(!p)return;renderHeader();syncCurricul
 const lv=levelOf(p.xp);const acc=p.stats.answered?Math.round(p.stats.correct/p.stats.answered*100):0;
 const badges=badgesOf(p);const got=badges.filter(b=>b.got).length;
 const dailyDays=Object.keys(p.dailyDone||{}).length;
-const profLine=doneCount(p)>=curriculumFor(p).length?"خلّصت المنهج كله يا "+p.name+"! 🎓 اطبع شهادتك وادخل الامتحان النهائي، كودي واثق فيك":(p.streakDays>=3?"سلسلة "+p.streakDays+" أيام متتالية يا "+p.name+"! 🔥 كودي شايفك شغّال على طول":(p.xp>=1000?"جبت "+p.xp+" XP — قربت تفتح الإطار الذهبي 🥇":"كمّل مهماتك واجمع النجوم.. كودي معاك في كل خطوة 💪"));
+const profLine=doneCount(p)>=curriculumFor(p).length?"خلّصت المنهج كله يا "+p.name+"! 🎓 اطبع شهادتك وادخل الامتحان النهائي، كودي واثق فيك":((p.activeDays||p.streakDays||0)>=3?"نشاطك متراكم في "+(p.activeDays||p.streakDays)+" أيام مختلفة يا "+p.name+"! 🔥 على مهلك، كل يوم تذاكر فيه بيتحسب":(p.xp>=1000?"جبت "+p.xp+" XP — قربت تفتح الإطار الذهبي 🥇":"كمّل مهماتك واجمع النجوم.. كودي معاك في كل خطوة 💪"));
 const missionsRows=MISSIONS.map((m,i)=>{const r=p.missions[i];const un=unlocked(p,i);
 return `<div class="profrow"><span class="av">${m.icon}</span><div style="flex:1;min-width:150px"><b style="font-size:14px">${esc(m.title)}</b><div class="muted" style="font-size:12px">${un?(r?("أفضل نتيجة "+r.correct+"/"+r.total+" · "+r.pct+"% · آخر مرة "+r.ts):"لسه ملعبتش"):"🔒 مقفولة"}</div></div><span class="stars">${r?[1,2,3].map(s=>`<span class="${s<=r.stars?"":"off"}">★</span>`).join(""):""}</span></div>`}).join("");
 $("profileCard").innerHTML=`
@@ -2393,7 +2458,7 @@ $("profileCard").innerHTML=`
 <div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>${esc(lv.title)}</b><span class="muted">${lv.next?("المستوى الجاي عند "+lv.next+" XP"):("أعلى مستوى!")}</span></div><div class="levelbar" style="margin-top:5px"><i style="width:${lv.pct}%"></i></div></div></div></div>
 <div class="codyrow"><div class="codyStage" data-mood="happy"><span class="codyHero">${zeroRobotSVG("prof")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> ${esc(profLine)}</div></div>
 <div class="statgrid2">
-${[["⭐",p.xp,"نقطة خبرة"],["🏆",lv.title.replace(/^[^\s]+\s/,''),"المستوى"],["🎯",acc+"%","الدقة"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",doneCount(p)+"/"+curriculumFor(p).length,"مهمات مكتملة"],["⭐",totalStars(p)+"/"+(curriculumFor(p).length*3),"نجوم مجمعة"],["🔥",(p.streakDays||0)+" يوم","سلسلة الالتزام"],["📝",p.examBest+"%","أفضل امتحان"],["🏆",(p.finalBest||0)+"%","أفضل امتحان نهائي"],["👹",bossesWon(p)+"/2","بوسات مهزومة"],["🃏",guideCardsOf(p).filter(c=>c.got).length+"/"+GUIDES.length,"بطاقات شخصيات"]].map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}
+${[["⭐",p.xp,"نقطة خبرة"],["🏆",lv.title.replace(/^[^\s]+\s/,''),"المستوى"],["🎯",acc+"%","الدقة"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",doneCount(p)+"/"+curriculumFor(p).length,"مهمات مكتملة"],["⭐",totalStars(p)+"/"+(curriculumFor(p).length*3),"نجوم مجمعة"],["🔥",(p.streakDays||0)+" يوم","أيام نشاط متراكمة"],["📝",p.examBest+"%","أفضل امتحان"],["🏆",(p.finalBest||0)+"%","أفضل امتحان نهائي"],["👹",bossesWon(p)+"/2","بوسات مهزومة"],["🃏",guideCardsOf(p).filter(c=>c.got).length+"/"+GUIDES.length,"بطاقات شخصيات"]].map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}
 </div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🏅 الشارات (${got}/${badges.length})</h3></div>
 <div class="badges">${badges.map(b=>`<div class="badge ${b.got?"":"locked"}" data-action="flip-badge" role="button" tabindex="0" title="اضغط لتعرف تفاصيل الشارة"><div class="bflip"><div class="bfront"><div class="bi">${b.icon}</div><b>${esc(b.name)}</b><div style="font-size:10.5px;color:${b.got?"var(--green)":"var(--muted)"}">${b.got?"✓ مكتسبة":"🔒 مقفولة"}</div></div><div class="bback"><div style="font-size:24px">${b.icon}</div><b style="font-size:11.5px">${esc(b.name)}</b><div class="bdesc">${esc(b.desc)}</div></div></div></div>`).join("")}</div>
@@ -2421,6 +2486,16 @@ ${missionsRows}
 <button class="btn secondary small" data-action="haptics">${DB.settings.haptics===false?"📳 تشغيل الاهتزاز":"📳 إيقاف الاهتزاز"}</button><button class="btn secondary small" data-action="sound">${DB.settings.sound?"🔇 كتم الصوت":"🔊 تشغيل الصوت"}</button><button class="btn secondary small" data-action="typed-mode">${DB.settings.typedMode?"✍️ وضع الكتابة: شغال":"⌨️ وضع الكتابة: مقفول"}</button>
 </div>
 <div class="muted" style="font-size:12px;margin-top:8px">✍️ وضع الكتابة: في الأسئلة الاختيارية بتكتب الإجابة بنفسك بدل ما تختار — أصعب شوية، بس بيثبت المعلومة. التلميحات شغالة زي ما هي.</div>
+<div style="margin-top:14px;background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:12px">
+<div style="font-weight:800">⏰ خطة وقت اللعب (بمساعدة ولي الأمر)</div>
+<p class="muted" style="font-size:12.5px;line-height:1.9;margin:6px 0 10px">من الكتاب: وقت لعب متفق عليه وبحد أقصى 3 ساعات أسبوعياً. الخطة دي <b>تذكير استراحة هادي بس</b> — مفيش قفل ولا عقاب ولا حاجة بتفوتك. ضبطها محتاج رقم الأدمن/المعلم.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<select id="playPlanSel" class="inputname" style="flex:1;min-width:180px" aria-label="مدة تذكير الجلسة">${[[0,"بدون تذكير (الافتراضي)"],[15,"تذكير كل 15 دقيقة"],[20,"تذكير كل 20 دقيقة"],[30,"تذكير كل 30 دقيقة"],[45,"تذكير كل 45 دقيقة"],[60,"تذكير كل ساعة"]].map(o=>`<option value="${o[0]}" ${String(o[0])===String(p.playLimitMin||0)?"selected":""}>${o[1]}</option>`).join("")}</select>
+<input id="playPlanPin" type="password" inputmode="numeric" class="inputname" style="flex:1;min-width:140px" placeholder="رقم الأدمن 🔐" autocomplete="off">
+<button class="btn small" data-action="playplan-save">حفظ الخطة ✓</button>
+</div>
+<div class="muted" style="font-size:12px;margin-top:8px">نشاط هذا الأسبوع: <b>${Math.round(((p.weeklyPlay&&p.weeklyPlay.key===weekKeyOf())?(p.weeklyPlay.sec||0):0)/60)} دقيقة</b> · بدل اللعب بعد الاستراحة: رياضة ⚽ أو رسم 🎨 أو قراءة 📚</div>
+</div>
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:10px 13px">
 <span>🎵 مستوى الموسيقى</span>
 <input type="range" id="musicVol" min="0" max="100" step="1" value="${DB.settings.musicVol==null?55:DB.settings.musicVol}" style="flex:1;min-width:150px" aria-label="مستوى صوت الموسيقى">
@@ -2658,6 +2733,7 @@ const LAB_OK=["كود اشتغل تمام! كودي مبسوط 🎉","ناتج �
 const LAB_HINTS=["جرّب تغيّر الأرقام أو النصوص في الكود وشغّله تاني — ده أسرع طريقة تفهمه 🔬","لو عايز تدخل بيانات من المستخدم، استخدم input() زي ما في مثال «إدخال المستخدم» 📥","حط print() بعد كل خطوة مهمة عشان تشوف القيم أثناء التنفيذ 👀","خد كود من دروس منهجك من القائمة، وعدّله وشوف إيه اللي بيتغيّر — كده هتفهمه أحسن 🔁"];
 let _skPromise=null,_labSaveT=null,labTypeTimer=null,labMoodTimer=null,labPauseTimer=null,labPauseAt=null;
 const PY={running:false,cancelled:false,stopped:false,outLen:0,pending:null,runs:0,ms:null,pausedMs:0};
+let LAB_PRED={armed:false,text:""};
 const labNow=()=>(window.performance&&performance.now)?performance.now():Date.now();
 /* عدّاد الـ 4 ثواني لازم يتوقف والكود مستني إجابة input() من الطالب،
    وإلا الطالب اللي بيفكر في سؤاله هيتحط عليه مهلة غلط. */
@@ -2825,6 +2901,7 @@ function labRun(){
  const ta=$("labEditor");
  const code=ta?ta.value:"";
  if(!String(code).trim()){toast("اكتب كود بايثون الأول ✍️");return}
+ if(DB.settings.labPredict&&!LAB_PRED.armed){const pi=$("labPredTxt");const pv=pi?pi.value.trim():"";if(!pv){toast("🔮 اكتب توقعك للناتج الأول وبعدين شغّل — التوقع بيعلّم أكثر من التشغيل");if(pi)pi.focus();return}LAB_PRED.armed=true;LAB_PRED.text=pv}
  const out=$("labOut");if(out)out.innerHTML="";
  PY.outLen=0;PY.outText="";PY.stopped=false;PY.cancelled=false;PY.ms=null;PY.code=code;PY.pausedMs=0;
  labResumeClock();
@@ -2841,7 +2918,7 @@ function labRun(){
  }).then(()=>{
   labResumeClock();
   labSetRunning(false);
-  if(PY.cancelled){labSys("\n⏹ تم إيقاف التشغيل");labCodySay("وقفنا الكود عندك 👌","think",4000);return}
+  if(PY.cancelled){LAB_PRED.armed=false;labSys("\n⏹ تم إيقاف التشغيل");labCodySay("وقفنا الكود عندك 👌","think",4000);return}
   PY.runs++;
   labSys("\n✓ انتهى التشغيل بنجاح"+(PY.ms!=null?" · "+PY.ms+" مللي ثانية":""));
   const s2=$("labStatus");if(s2)s2.textContent="✓ انتهى بنجاح في "+(PY.ms!=null?PY.ms+"ms":"قليل");
@@ -2850,8 +2927,9 @@ function labRun(){
   zeroReact(true);
   labLearnCode(PY.code||code);saveDB();
   labCheckChallenge();
+  if(LAB_PRED.armed){const predTxt=LAB_PRED.text;LAB_PRED.armed=false;const actualTxt=String(PY.outText||"").trim();const nz=s=>String(s).replace(/\s+/g," ").trim();const exactTxt=nz(actualTxt)===nz(predTxt);labSys("\n🔮 توقعك: "+predTxt+"\n"+(exactTxt?"✅ توقعك صح بالظبط! عقلك شغّال زي الكمبيوتر 👏":"الناتج الفعلي مختلف شوية — قارن سطر بسطر وهتعرف فين الاختلاف 👀"));labCodySay(exactTxt?"🔮 توقعك طلع صح بالظبط! كده انت بتفكر زي الكمبيوتر فعلاً 🎯":"🔮 توقع مختلف.. ولا يهمك، التوقع هو أسرع طريقة للتعلم 🌱","happy",5200);const pi2=$("labPredTxt");if(pi2)pi2.value=""}
  }).catch(err=>{
-  labResumeClock();
+  LAB_PRED.armed=false;labResumeClock();
   labSetRunning(false);
   if(PY.cancelled||(err&&err.labCancel)){labSys("\n⏹ تم إيقاف التشغيل");const st2=$("labStatus");if(st2)st2.textContent="⏹ تم الإيقاف";labCodySay("وقفنا الكود عندك 👌","think",4000);return}
   labShowError(err);
@@ -3170,6 +3248,7 @@ function labCodySay(text,mood,holdMs){
  if(st){st.setAttribute("data-mood",mood||"ask");clearTimeout(labMoodTimer);
   if(holdMs)labMoodTimer=setTimeout(()=>{const s2=$("labCodyStage");if(s2)s2.setAttribute("data-mood","ask")},holdMs)}
 }
+function lmUpdate(){const wEl=$("lmW"),bEl=$("lmB"),xEl=$("lmX");if(!wEl||!bEl||!xEl)return;const w=parseFloat(wEl.value),b=parseFloat(bEl.value),x=parseFloat(xEl.value);const y=w*x+b;const setT=(id,v)=>{const e=$(id);if(e)e.textContent=v};setT("lmWv",w+" درجة/ساعة");setT("lmBv",b+" درجة");setT("lmXv",x+" ساعة");const X=i=>30+i*52,Yv=v=>Math.max(10,168-v*1.35);const pts=[0,1,2,3,4,5].map(i=>X(i)+","+Yv(w*i+b)).join(" ");const svg=$("lmSvg");if(svg){svg.innerHTML='<line x1="26" y1="168" x2="312" y2="168" stroke="#39507e" stroke-width="2"/><line x1="30" y1="8" x2="30" y2="172" stroke="#39507e" stroke-width="2"/><polyline points="'+pts+'" fill="none" stroke="#62e9ed" stroke-width="3" stroke-linecap="round"/><circle cx="'+X(x)+'" cy="'+Yv(y)+'" r="7" fill="#ffd166" stroke="#0a1026" stroke-width="2"/><text x="'+X(x)+'" y="'+(Yv(y)-12)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#ffd166" font-family="Cairo,Tahoma,sans-serif">'+y+'</text><text x="290" y="185" text-anchor="middle" font-size="11" fill="#afbce4" font-family="Cairo,Tahoma,sans-serif">ساعات (x)</text><text x="14" y="24" text-anchor="middle" font-size="11" fill="#afbce4" font-family="Cairo,Tahoma,sans-serif">درجة (y)</text>'}const out=$("lmOut");if(out)out.innerHTML="عند <b>"+x+" ساعة</b> مذاكرة: الدرجة المتوقعة <b>"+y+" درجة</b><br><span class='muted'>كل ساعة تضيف <b>"+w+"</b> درجة (w = الوزن)، والطالب يبدأ من <b>"+b+"</b> درجة حتى من غير مذاكرة (b = الانحياز). جرّب w=10 وb=40 وx=2 ← هتلاقي 60، زي مثال الكتاب بالضبط.</span>"}
 function renderLab(){
  const p=prof();if(!p){fillOnboard(false);return}
  if(PY.running&&$("labCard")&&$("labCard").innerHTML){show("lab");return}
@@ -3206,9 +3285,25 @@ function renderLab(){
  <button class="btn secondary" id="labStopBtn" data-action="lab-stop" disabled>⏹ إيقاف</button>
  <button class="btn secondary" data-action="lab-clear">🗑️ مسح</button>
  <button class="btn secondary" data-action="lab-copy">📋 نسخ الكود</button>
+ <label class="toggle"><input type="checkbox" id="labPredOn" ${DB.settings.labPredict?"checked":""}><span class="switch"></span>🔮 هتوقع الناتج الأول</label>
+ <span id="labPredWrap" style="display:${DB.settings.labPredict?"inline-flex":"none"};gap:8px;flex:1;min-width:220px"><input id="labPredTxt" class="inputname" style="flex:1" placeholder="اكتب توقعك للناتج هنا قبل ما تشغّل…" dir="ltr" autocomplete="off"></span>
+</div>
+<div id="linearLab" style="margin-top:14px;background:#ffffff08;border:1px solid #39507e;border-radius:14px;padding:14px">
+<h3 style="margin:4px 0">📈 مختبر النموذج الخطي <span dir="ltr">y = w×x + b</span></h3>
+<p class="muted" style="line-height:1.9">من درس التنبؤ: <b>x</b> ساعات المذاكرة، <b>y</b> الدرجة المتوقعة، <b>w</b> الزيادة لكل ساعة، <b>b</b> الدرجة من غير مذاكرة. حرّك السلايدرز وشوف الخط والناتج بيتغيروا لحظة بلحظة.</p>
+<div class="lmrow"><label for="lmW">الوزن w (درجة لكل ساعة)</label><input type="range" id="lmW" min="0" max="15" step="1" value="5" aria-label="الوزن"><b class="lmval" id="lmWv">5 درجة/ساعة</b></div>
+<div class="lmrow"><label for="lmB">الانحياز b (البداية من غير مذاكرة)</label><input type="range" id="lmB" min="0" max="50" step="5" value="10" aria-label="الانحياز"><b class="lmval" id="lmBv">10 درجة</b></div>
+<div class="lmrow"><label for="lmX">ساعات المذاكرة x</label><input type="range" id="lmX" min="0" max="5" step="1" value="3" aria-label="ساعات المذاكرة"><b class="lmval" id="lmXv">3 ساعة</b></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-top:10px">
+<svg id="lmSvg" viewBox="0 0 320 190" style="width:min(340px,100%);background:#0b142c;border:1px solid #39507e;border-radius:12px" role="img" aria-label="رسم بياني للنموذج الخطي"></svg>
+<div id="lmOut" class="summary" style="flex:1;min-width:220px;margin:0"></div>
+</div>
+<button class="btn small secondary" data-action="lm-done" style="margin-top:10px">✓ فهمت النموذج (+100 XP أول مرة)</button>
 </div>
 <div class="labhint">⌨️ اختصارات: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> تشغيل · <kbd>Tab</kbd> مسافة بادئة · <kbd>Enter</kbd> بيعمل سطر جديد بنفس المسافة · إجابات <code class="inl">input()</code> بتتكتب في مربع بيظهر داخل الناتج. (وقت الكتابة والتفكير في input() مش بيتحسب في المهلة). الحماية: الكود بيوقف تلقائياً بعد <b>4 ثواني</b> أو <b>20000 حرف</b> مخرجات عشان المتصفح ما يتوقفش.</div>`;
  show("lab");
+ ["lmW","lmB","lmX"].forEach(id=>{const el2=$(id);if(el2)el2.addEventListener("input",lmUpdate)});lmUpdate();
+ {const po=$("labPredOn");if(po)po.addEventListener("change",()=>{DB.settings.labPredict=!!po.checked;const wr=$("labPredWrap");if(wr)wr.style.display=po.checked?"inline-flex":"none";saveDB();if(po.checked){const pt=$("labPredTxt");if(pt)pt.focus()}labCodySay(po.checked?"🔮 وضع التوقع شغال: اكتب توقعك للناتج الأول وبعدين شغّل — كده بتفكر زي الكمبيوتر قبل ما تجرب":"🔮 وضع التوقع اتقفل.. شغّل عادي","ask",4500)})}
  if(!DB.settings.labSeen){DB.settings.labSeen=true;saveDB()}
  labRefreshSelfUI();
  const sel=$("labExamples");if(sel)sel.addEventListener("change",()=>labLoadExample(sel.value));
@@ -3259,6 +3354,7 @@ if(a==="home"){if(!p)fillOnboard(false);else home()}
 else if(a==="profile"){renderAvatarPickers();renderProfile()}
 else if(a==="haptics"){DB.settings.haptics=(DB.settings.haptics===false);saveDB();renderProfile();toast(DB.settings.haptics===false?"📳 تم إيقاف الاهتزاز":"📳 الاهتزاز شغّال وقت الإجابات")}
 else if(a==="typed-mode"){DB.settings.typedMode=!DB.settings.typedMode;saveDB();renderProfile();toast(DB.settings.typedMode?"✍️ وضع التحدي شغال: هتكتب الإجابة بنفسك من غير اختيارات":"⌨️ رجعنا لوضع الاختيارات")}
+else if(a==="playplan-save"){if(!p)return;const pinEl=$("playPlanPin"),selEl=$("playPlanSel");const v=pinEl?pinEl.value:"";checkAdminPin(v).then(ok=>{if(!ok){toast("❌ الرقم السري غلط.. خطة الوقت بتتضبط من ولي الأمر/المعلم بس");sfxWrong();return}const lim=selEl?parseInt(selEl.value,10)||0:0;p.playLimitMin=lim;SESSION.nextReminderSec=lim>0?SESSION.activeSec+lim*60:Infinity;saveDB();renderProfile();toast(lim?("⏰ اتحفظت خطة الأسرة: تذكير استراحة كل "+lim+" دقيقة — تذكير هادي بس، مفيش قفل"):"⏰ اتقفل تذكير الاستراحة.. اللعب براحتك")})}
 else if(a==="sound"){DB.settings.sound=!DB.settings.sound;saveDB();renderHeader();if(DB.settings.sound){beep(660,.12);toast("🔊 المؤثرات الصوتية شغالة")}else toast("🔇 تم إيقاف الصوت");if($("view-profile").classList.contains("active"))renderProfile()}
 else if(a==="install-app"){promptInstall()}
 else if(a==="copy-link"){copyLink()}
@@ -3274,6 +3370,7 @@ else if(a==="lab-selftest-home"){renderLab();if($("labEditor")&&!LAB_SELF.on)lab
 else if(a==="lab-challenge-new"){labNewChallenge()}
 else if(a==="lab-challenge-hint"){labChallengeHint()}
 else if(a==="lab-run"){labRun()}
+else if(a==="lm-done"){if(!p)return;if(p.modelDone){toast("📈 النموذج ده انت فهمته خلاص — جرّب قيم تانية براحتك");return}p.modelDone=true;p.xp+=100;saveDB();renderHeader();confetti(28);sfxReward();toast("📈 +100 XP — فهمت النموذج الخطي! جرّب تغيّر w وb وتشوف الناتج");labCodySay("📈 برافو! كده النموذج الخطي بقى في جيبك — جرّب w=10 وb=40 وx=2","happy",6000)}
 else if(a==="lab-stop"){labStop()}
 else if(a==="lab-clear"){labClear()}
 else if(a==="lab-copy"){const lta=$("labEditor");if(lta&&String(lta.value).trim())copyText(lta.value,"📋 اتنسخ الكود — الصقه في أي مكان تاني");else toast("المحرر فاضي.. اكتب كود الأول ✍️")}
@@ -3293,9 +3390,12 @@ else if(a==="retry-wrong"){if(!lastWrong.length){toast("مفيش أخطاء في
 else if(a==="exam"){startQuiz({kind:"exam"})}
 else if(a==="daily"){startQuiz({kind:"daily"})}
 else if(a==="again"){startQuiz({kind:QmetaKind||"exam"})}
-else if(a==="quit"){stopTimer();Q=null;QQmission=null;home();toast("رجعت للخريطة.. تقدم الجولة دي لم يُسجل")}
+else if(a==="quit"){const wasResumable=Q&&resumableKind(Q.kind);if(wasResumable)saveSessionProgress(true);stopTimer();const qk=Q?Q.kind:null;Q=null;QQmission=null;home();toast(wasResumable?"⏸ اتحفظ تقدمك — تقدر تكمل من «أكمل من حيث توقفت» في أي وقت":"رجعت للخريطة.. الجولات المؤقتة (امتحان/بانجاز وقت) متتحفظش")}
+else if(a==="resume-session"){resumeSession()}
+else if(a==="end-session"){sessionBreak()}
 else if(a==="cert"){renderCert("curriculum")}
 else if(a==="cert-view"){renderCert(el.dataset.cert||"curriculum")}
+else if(a==="story-choice"){if(!p)return;const key=el.dataset.key,ok=el.dataset.ok==="1";const ch=STORY_CHOICES[key];if(!ch)return;if(p.storyChoices&&p.storyChoices[key]){toast("الاختيار ده اتاخد خلاص في المشهد ده");return}const opt=ch.opts.find(o=>!!o.ok===ok)||ch.opts[0];p.storyChoices=p.storyChoices||{};p.storyChoices[key]={ok,why:opt.why};if(ok){p.xp+=30}saveDB();renderHeader();renderStory();toast(ok?"✅ قرار صح! +30 XP — كده يتعمل الأبطال":"💡 قرار محتاج تفكير.. اقرأ التوضيح تحت المشهد");if(ok){confetti(22);sfxReward()}else haptic(35)}
 else if(a==="story"){renderStory()}
 else if(a==="boss"){startBoss(Number(el.dataset.unit))}
 else if(a==="print-cert"){window.print()}
@@ -3317,12 +3417,24 @@ else if(a==="code-pick"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="
 else if(a==="fill-token"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="fill")return;const k=Number(el.dataset.k);q.selToken=(q.selToken===k)?null:k;refreshFill()}
 else if(a==="fill-blank"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="fill")return;const k=Number(el.dataset.k);if(q.selected[k])q.selected[k]="";else if(q.selToken!=null)q.selected[k]=q.pool[q.selToken];refreshFill()}
 else if(a==="fill-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="fill")return;const ok=q.selected.every((v,k)=>v===q.answers[k]);submitAnswer(ok,q.selected.join(" | "),false)}
+else if(a==="sched-plus"||a==="sched-minus"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="schedule")return;const k=Number(el.dataset.k),step=q.step||15;q.mins[k]=Math.max(0,Math.min(q.max||180,(q.mins[k]||0)+(a==="sched-plus"?step:-step)));refreshSchedule();beep(a==="sched-plus"?720:520,.06)}
+else if(a==="sched-alt"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="schedule")return;q.alt=(q.alt===el.dataset.v)?"":el.dataset.v;refreshSchedule();beep(700,.07)}
+else if(a==="sched-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="schedule")return;const tot=q.mins.reduce((x,y)=>x+y,0);const wknd=q.days.reduce((x,d,k)=>x+(d.weekend?q.mins[k]:0),0);const maxS=q.max||180,wkMaxS=q.wkndMax||60;if(!tot){toast("📅 اختار وقت لعب الأول بالأزرار +");return}if(tot>maxS){toast("⚠️ الأسبوع كله "+tot+" دقيقة — الحد الأقصى "+maxS+" دقيقة (3 ساعات) زي الكتاب");shakeCard();return}if(wknd>wkMaxS){toast("⚠️ نهاية الأسبوع "+wknd+" دقيقة — الحد "+wkMaxS+" دقيقة بس زي الكتاب");shakeCard();return}if(!q.alt){toast("🎨 اختار نشاط بديل واحد على الأقل (رياضة/قراءة/رسم)");return}submitAnswer(true,q.days.map((d,k)=>d.label.split(" ")[0]+": "+q.mins[k]+"د").join(" · ")+" | بديل: "+q.alt,false)}
 else if(a==="hotspot"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="hotspot")return;const k=Number(el.dataset.k);q.chosen=k;submitAnswer(k===q.a,(q.shapes[k]||{}).label||"",false)}
 else if(a==="flow-step"){flowStep()}
 else if(a==="flip-card"){if(!el.classList.contains("locked"))el.classList.toggle("flipped")}
 else if(a==="flip-badge"){el.classList.toggle("flipped")}
+else if(a==="flowbuild"){renderFlowBuild()}
+else if(a==="fb-add"){if(!FB.running){FB.seq.push(el.dataset.id);fbRefreshSeq();beep(700,.06)}}
+else if(a==="fb-remove"){if(!FB.running){FB.seq.splice(Number(el.dataset.k),1);fbRefreshSeq()}}
+else if(a==="fb-run"){fbRun()}
+else if(a==="fb-check"){fbCheck()}
+else if(a==="fb-clear"){if(!FB.running){FB.seq=[];fbRefreshSeq();fbLog("اتمسح! ابنِ من جديد 🧩");for(let k=0;k<4;k++){const c=$("fbCell"+k);if(c){c.classList.remove("roboton");c.textContent=k===0?"🤖":k===3?"🏁":""}}}}
+else if(a==="coop-toggle"){const inp=$("coopName");const nm=inp?inp.value.trim().slice(0,20):"";if(nm)DB.settings.coopPartner=nm;DB.settings.coopOn=!DB.settings.coopOn;COOP.on=!!DB.settings.coopOn;COOP.partner=DB.settings.coopPartner||"شريكي";saveDB();renderHome();toast(COOP.on?("👥 الوضع التعاوني شغال مع "+COOP.partner+" — بدّلوا الجهاز كل سؤال، واتناقشوا في «ليه؟» مع بعض"):"👥 الوضع التعاوني اتقفل.. لعب فردي زي ما كنت")}
+else if(a==="rules-lab"){startQuiz({kind:"custom",questions:isLangsProfile(p)?RULES_QS_EN:RULES_QS_AR,label:"مختبر حماية اللعب",replayFactor:1})}
 else if(a==="interactive-lab"){startQuiz({kind:"custom",questions:INTERACTIVE_QS,label:"مختبر التفاعل",replayFactor:1})}
 else if(a==="speed"){startQuiz({kind:"speed"})}
+else if(a==="calm"){startQuiz({kind:"calm"})}
 else if(a==="rush"){startQuiz({kind:"rush",questions:CODE_RUSH_QS,seconds:90,label:"صحح الكود بسرعة"})}
 else if(a==="bossrush"){if(!p||bossesWon(p)<2){toast("🔒 اهزم بوسات الوحدتين الأول");return}const pool=[];[1,2].forEach(u=>{MISSIONS.forEach((m,mi)=>{if(m.unit!==u)return;m.qs.forEach((q,qi)=>pool.push({q,mi,qi}))})});const picked=shuffle(pool).slice(0,12).map(x=>{const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c});startQuiz({kind:"rush",questions:picked,seconds:120,label:"ملحمة البوسين",musicTheme:4})}
 else if(a==="type-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const inp=$("typeAnswer");const val=inp?inp.value:"";if(!String(val).trim()){toast("اكتب إجابتك الأول ✍️");return}
@@ -3342,6 +3454,7 @@ else if(q.t==="bug"){const wrongBtns=[...document.querySelectorAll(".codeline")]
 else if(q.t==="fill"){const k=q.selected.findIndex(v=>!v);if(k>=0){q.selected[k]=q.answers[k];refreshFill()}toast("💡 اتملى مكان فاضي بالإجابة الصح")}
 else if(q.t==="hotspot"){let n=0;document.querySelectorAll(".hs-shape").forEach((s,k)=>{if(k!==q.a&&n<2){s.style.opacity=".25";n++}});toast("💡 شلت شكلين مش مطلوبين.. ركز في الباقي")}
 else if(q.t==="flow"){flowStep()}
+else if(q.t==="schedule"){toast("💡 الجدول الصح: الأسبوع ≤ 180 دقيقة، ونهاية الأسبوع ≤ 60 دقيقة، ونشاط بديل واحد على الأقل")}
 toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص");codySay(pickCody(CODY_HINT),"think",3600)}
 else if(a==="order-add"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.pool[k];q.pool.splice(k,1);q.selected.push(val);refreshOrder()}
 else if(a==="order-remove"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.selected[k];q.selected.splice(k,1);q.pool.push(val);refreshOrder()}
@@ -3377,14 +3490,13 @@ confirmModal("حذف الطالب من السحابة","حذف «"+nm+"» من �
 else if(a==="att-pending-filter"){adminReviewF="pending";const s=$("adminReviewSel");if(s)s.value="pending";renderAttemptList();toast("🔔 دي المحاولات اللي لسه متراجعتش")}
 else if(a==="exam-type"){DB.settings.examType=el.dataset.type;saveDB();renderHome();beep(620,.08);toast(el.dataset.type==="theory"?"📖 امتحان نظري: 20 سؤال مفاهيم":el.dataset.type==="practical"?"💻 امتحان عملي: 15 تحدي كود":"📚 امتحان مختلط: 20 سؤال")}
 else if(a==="review-start"){if(!p)return;if(!(p.mistakes||[]).length){toast("📓 الدفتر فاضي! اغلط في أي سؤال وهيتحفظ هنا عشان تراجعه");return}startQuiz({kind:"review"})}
-else if(a==="reward"){if(!lastRewardCtx.available||lastRewardCtx.claimed||!p){toast("🎁 الصندوق اتفتح خلاص أو لسه مفيش صندوق");return}lastRewardCtx.claimed=true;
-const pool=[{kind:"xp",amt:100,label:"🎁 +100 XP"},{kind:"xp",amt:150,label:"🎁 +150 XP يا جامد"},{kind:"xp",amt:75,label:"🎁 +75 XP"}];
-FRAMES.forEach(f=>{if(f.id!=="none"&&frameUnlocked(p,f.id)&&p.frame!==f.id)pool.push({kind:"frame",id:f.id,label:"🎁 فتحت إطار «"+f.name+"» "+f.icon})});
-const rw=pool[Math.floor(Math.random()*pool.length)];
-if(rw.kind==="xp")p.xp+=rw.amt;else p.frame=rw.id;
+else if(a==="reward"){if(!lastRewardCtx.available||lastRewardCtx.claimed||!p){toast("🎁 مكافأة الإتمام اتاخدت خلاص أو لسه مفيش مهمة مكتملة");return}lastRewardCtx.claimed=true;
+/* مكافأة إتمام ثابتة ومعروفة من البداية (+100 XP) — بدون أي عشوائية، احتراماً لضوابط درس الألعاب */
+const rw={amt:100,label:"🎁 +100 XP مكافأة إتمام المهمة"};
+p.xp+=rw.amt;
 touchStreak(p);saveDB();renderHeader();el.disabled=true;el.classList.remove("rewardbtn");el.textContent=rw.label+" ✓";confetti(45);sfxReward();
 const csw=document.querySelector("#codyStage");if(csw)csw.setAttribute("data-mood","wow");buddySay("🎁 "+rw.label+" — كودي مبسوط بيك!",6500);
-toast(rw.label+(rw.kind==="frame"?" — البسه من ✏️ تعديل البروفايل":""))}
+toast(rw.label+" ✓ (مكافأة ثابتة على إتمام المهمة)")}
 else if(a==="pick-frame"){const fid=el.dataset.frame;if(!p)return;if(!frameUnlocked(p,fid)){const f=FRAMES.find(x=>x.id===fid);toast("🔒 الإطار ده لسه مقفول: محتاج "+(f?f.reqText:""));return}editFrame=fid;document.querySelectorAll("#edFrames .typechip").forEach(b=>b.classList.toggle("sel",b.dataset.frame===fid));beep(700,.08);toast("✓ اخترت الإطار — احفظ التعديلات")}
 else if(a==="att-report"){const target=DB.profiles.find(x=>x.id===el.dataset.id);if(target)renderReportHTML(target)}
 else if(a==="share-result"){if(!lastAttemptRef){toast("لسه مفيش نتيجة تتشارك");return}copyText(encodeShare({t:"attempt",v:1,att:lastAttemptRef}),"📤 اتنسخ كود نتيجتك! ابعته لمعلمك واتساب أو تليجرام وهيظهر عنده في لوحة الأدمن")}
@@ -3405,7 +3517,7 @@ if(!np.missions||typeof np.missions!=="object")np.missions={};
 Object.keys(np.missions).forEach(k=>{const m=np.missions[k];if(!m||typeof m!=="object"){delete np.missions[k];return}m.pct=Math.max(0,Math.min(100,Number(m.pct)||0));m.stars=Math.max(0,Math.min(3,Number(m.stars)||0));m.correct=Math.max(0,Number(m.correct)||0);m.total=Math.max(0,Number(m.total)||0);m.ts=String(m.ts||"")});
 if(!np.stats||typeof np.stats!=="object")np.stats={answered:0,correct:0,bestCombo:0};
 np.stats.answered=Math.max(0,Number(np.stats.answered)||0);np.stats.correct=Math.max(0,Number(np.stats.correct)||0);np.stats.bestCombo=Math.max(0,Number(np.stats.bestCombo)||0);
-if(!np.dailyDone||typeof np.dailyDone!=="object")np.dailyDone={};
+if(!np.dailyDone||typeof np.dailyDone!=="object")np.dailyDone={};if(np.activeDays==null)np.activeDays=np.streakDays||0;if(!np.weeklyPlay||typeof np.weeklyPlay!=="object")np.weeklyPlay={key:"",sec:0};if(np.session&&typeof np.session!=="object")np.session=null;if(np.playLimitMin==null)np.playLimitMin=0;if(!np.storyChoices||typeof np.storyChoices!=="object")np.storyChoices={};
 if(DB.profiles.some(x=>x.name===np.name))np.name=np.name+" (مستورد)";
 DB.profiles.push(np);DB.activeId=np.id;saveDB();renderProfile();renderHeader();toast("🎉 اتستورد تقدم «"+np.name+"» بنجاح.. كمل من حيث وقفت!")}
 else if(a==="final"){if(!p)return;if(!finalUnlocked(p)){toast("🔒 الامتحان النهائي بيتفتح لما تكمل كل مهمات المنهج");return}startQuiz({kind:"final"})}
@@ -3518,7 +3630,7 @@ function finishMatch(){const q=Q.list[Q.idx];const ok=(q.mistakes||0)===0;submit
 let QQmission=null,QmetaKind=null,lastRewardCtx={available:false,claimed:false,missionIdx:null},lastAttemptRef=null,lastWrong=[],lastWrongCount=0;
 const _origStart=startQuiz;
 /* Wrap startQuiz to remember context for result buttons */
-startQuiz=function(cfg){QQmission=cfg.missionIdx!=null?cfg.missionIdx:null;QmetaKind=cfg.kind==="exam"?"exam":cfg.kind==="daily"?"daily":cfg.kind==="final"?"final":cfg.kind==="review"?"review":null;_origStart(cfg)};
+startQuiz=function(cfg){QQmission=cfg.missionIdx!=null?cfg.missionIdx:null;QmetaKind=cfg.kind==="exam"?"exam":cfg.kind==="daily"?"daily":cfg.kind==="final"?"final":cfg.kind==="review"?"review":cfg.kind==="calm"?"calm":cfg.kind==="speed"?"speed":null;_origStart(cfg)};
 /* ================= v3.5: إحساس اللعب — دوال مساعدة ================= */
 function reduceMotion(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
 function burstAt(el,icons){
@@ -3711,17 +3823,84 @@ function refreshFlow(){
   btn.textContent=done?"✓ المخطط خلص":(q.stepIdx<0?"▶ ابدأ التشغيل":"▶ خطوة تانية");
   if(done)btn.disabled=true}
 }
+function refreshSchedule(){const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="schedule")return;const maxS=q.max||180,wkMaxS=q.wkndMax||60;const tot=q.mins.reduce((a,b)=>a+b,0);const wknd=q.days.reduce((a,d,k)=>a+(d.weekend?q.mins[k]:0),0);const over=tot>maxS||wknd>wkMaxS;q.mins.forEach((m,k)=>{const el=$("schedVal"+k);if(el)el.textContent=m+" دقيقة"});const fill=$("schedFill");if(fill){fill.style.width=Math.min(100,tot/maxS*100)+"%";fill.style.background=over?"linear-gradient(90deg,#ff5f7e,#ff75a8)":"linear-gradient(90deg,var(--cyan),var(--green))"}const tt=$("schedTotal");if(tt)tt.innerHTML="المجموع: "+tot+" من "+maxS+" دقيقة · نهاية الأسبوع: "+wknd+" من "+wkMaxS+" دقيقة "+(over?"⚠️ عدّيت حد الكتاب — قلّل شوية":"");document.querySelectorAll('[data-action="sched-alt"]').forEach(b=>b.classList.toggle("inans",b.dataset.v===q.alt));const chk=$("schedCheck");if(chk)chk.disabled=!tot}
 function refreshFill(){
  const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="fill")return;
  document.querySelectorAll(".fillblank").forEach((b,k)=>{const v=q.selected[k];b.textContent=v||"؟";b.classList.toggle("filled",!!v)});
  document.querySelectorAll(".fillpool .chip").forEach((b,k)=>b.classList.toggle("inans",k===q.selToken));
  const chk=document.querySelector('[data-action="fill-check"]');if(chk)chk.disabled=!q.selected.every(Boolean);
 }
+/* ================= 🧭 منشئ المخطط الانسيابي: ابنِ الخوارزمية وشغّلها ================= */
+const FB_STEPS=[
+ {id:"in",shape:"para",label:"أدخل num (إدخال)",kind:"in"},
+ {id:"init",shape:"rect",label:"num = 0 (عملية)",kind:"init"},
+ {id:"loop",shape:"diamond",label:"هل num < 3 ؟ (قرار — نعم: زوّد وارجع)",kind:"loop"},
+ {id:"inc",shape:"rect",label:"num = num + 1 (عملية)",kind:"inc"},
+ {id:"out",shape:"para",label:"اطبع num (إخراج)",kind:"out"},
+ {id:"wrong1",shape:"rect",label:"اطبع num × 10 (؟؟)",kind:"wrong"},
+ {id:"wrong2",shape:"oval",label:"القفز للنهاية فوراً (؟؟)",kind:"wrong"}];
+const FB_GOAL=["in","init","loop","inc","out"];
+let FB={seq:[],running:false};
+function fbStepById(id){return FB_STEPS.find(s=>s.id===id)}
+function renderFlowBuild(){const p=prof();if(!p)return;FB={seq:[],running:false};
+$("flowBuildCard").innerHTML=`
+<div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag gold">🧭 منشئ المخطط الانسيابي</span></div>
+<h2 style="margin:6px 0">ابنِ الخوارزمية اللي توصل كودي للكنز 🏁</h2>
+<p class="muted" style="line-height:1.9">هدفنا: كودي يعدّ من 0 لحد 3 بخطوات ثابتة ويمشي 3 خطوات للكنز. دوس على البلوكات بالترتيب الصح عشان تبني المخطط، وبعدين شغّله وشوف القيم والروبوت بيتحركوا. تذكّر أشكال الكتاب: البيضاوي بداية/نهاية، المستطيل عملية، متوازي الأضلاع إدخال/إخراج، والمعين قرار.</p>
+<div class="fbgrid" id="fbGrid">${[0,1,2,3].map(i=>`<div class="fbcell ${i===3?"treasure":""}" id="fbCell${i}">${i===0?"🤖":i===3?"🏁":""}</div>`).join("")}</div>
+<div class="eyebrow" style="margin-top:10px">🔨 البلوكات المتاحة — دوس بالترتيب:</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:9px 0">${FB_STEPS.map(s=>`<button class="chip" data-action="fb-add" data-id="${s.id}" style="font-size:13px">${esc(s.label)}</button>`).join("")}</div>
+<div class="eyebrow">🧩 المخطط بتاعك — دوس أي خطوة لشيلها:</div>
+<div id="fbSeq" style="margin:9px 0"></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
+<button class="btn" data-action="fb-run" id="fbRunBtn">▶ شغّل المخطط</button>
+<button class="btn secondary" data-action="fb-check">✓ تحقق من الترتيب</button>
+<button class="btn secondary" data-action="fb-clear">🗑️ ابدأ من جديد</button>
+</div>
+<div id="fbLog" class="summary" style="margin-top:14px;text-align:right">لسه؟ ابنِ الخطوات الأول وبعدين شغّل… 🧭</div>`;
+show("flowbuild");fbRefreshSeq()}
+function fbRefreshSeq(){const el=$("fbSeq");if(!el)return;el.innerHTML=FB.seq.length?FB.seq.map((id,k)=>{const s=fbStepById(id);return `${k?'<div style="text-align:center;color:var(--muted)">▼</div>':""}<div class="fshape fbstep k-${s.shape}" id="fbStep${k}" data-action="fb-remove" data-k="${k}" role="button" tabindex="0" title="اضغط لشيل الخطوة" style="opacity:1;margin:0 auto">${esc(s.label)}</div>`}).join(""):`<span class="muted">المخطط فاضي — دوس بلوك من فوق 👆</span>`}
+function fbLog(html){const el=$("fbLog");if(el)el.innerHTML=html}
+function fbRun(){if(FB.running)return;const p=prof();if(!FB.seq.length){toast("ابنِ المخطط الأول بدوسة بلوكات 🧩");return}
+const missing=FB_GOAL.filter(id=>!FB.seq.includes(id));
+const hasWrong=FB.seq.some(id=>{const s=fbStepById(id);return s&&s.kind==="wrong"});
+FB.running=true;const rb=$("fbRunBtn");if(rb)rb.disabled=true;
+let num=null,pos=0;const log=[];
+const cell=i=>{for(let k=0;k<4;k++){const c=$("fbCell"+k);if(c){c.classList.toggle("roboton",k===i);c.textContent=k===i?"🤖":k===3?"🏁":""}}};
+const stepEl=k=>{FB.seq.forEach((_,j)=>{const e=$("fbStep"+j);if(e)e.classList.toggle("on",j===k)})};
+cell(0);fbLog("▶ بنشغّل المخطط بتاعك خطوة خطوة…");
+let idx=0;const iv=setInterval(()=>{
+ if(idx>=FB.seq.length){clearInterval(iv);FB.running=false;if(rb)rb.disabled=false;FB.seq.forEach((_,j)=>{const e=$("fbStep"+j);if(e)e.classList.remove("on")});
+  if(missing.length||hasWrong){fbLog("⚠️ المخطط مشي، بس <b>مش كامل أو فيه خطوة غلط</b>: "+(missing.length?("ناقص: "+missing.map(id=>esc(fbStepById(id).label)).join("، ")):"")+(hasWrong?" وفيه بلوك ملوش لازمة.":"")+"<br>راجع الترتيب ودوس «تحقق» عشان تتأكد.");beep(220,.15,"triangle");}
+  else{fbLog("🎉 <b>كودي وصل للكنز!</b> طبع <b>"+num+"</b> ومشي "+pos+" خطوات. المخطط سليم — دوس «تحقق» وخد مكافأة أول بناء +150 XP 🏅");confetti(35);if(p&&!p.flowBuilt){p.flowBuilt=true;p.xp+=150;saveDB();renderHeader()}sfxReward()}
+  return}
+ const id=FB.seq[idx],s=fbStepById(id);stepEl(idx);haptic(12);
+ if(s.kind==="in"){num=0;log.push("📥 أدخلنا num (هيبدأ من 0)")}
+ else if(s.kind==="init"){num=0;log.push("🧮 num = 0")}
+ else if(s.kind==="loop"){let guard=0;while(num!=null&&num<3&&guard<10){guard++;num++;pos=Math.min(3,pos+1);cell(pos);log.push("🔁 القرار: num = "+num+" أصغر من 3؟ أيوه — زوّدنا واتحركنا خطوة لقدّام 🤖")}if(num!=null&&num>=3)log.push("🔁 القرار: num = "+num+" — خلاص، مش أصغر من 3، نكمل للي بعده")}
+ else if(s.kind==="inc"){if(num==null)num=1;else if(num<3){num++;pos=Math.min(3,pos+1);cell(pos)}log.push("🧮 num بقت "+num)}
+ else if(s.kind==="out"){log.push("🖨️ اطبع num ← "+num)}
+ else{log.push("🤔 الخطوة «"+s.label+"» غريبة هنا…")}
+ fbLog(log.join("<br>"));idx++},650)}
+function fbCheck(){const p=prof();const ok=FB.seq.join("|")===FB_GOAL.join("|");if(ok){fbLog("✅ <b>الترتيب صح بالظبط!</b> إدخال ← عملية ← قرار (تكرار) ← عملية ← إخراج. دي خوارزمية تكرارية كاملة 👏");confetti(30);if(p&&!p.flowBuilt){p.flowBuilt=true;p.xp+=150;saveDB();renderHeader();toast("🏅 +150 XP — أول مخطط تبنيه وتشغّله!")}else if(p){toast("✅ المخطط صح")}beep(880,.12)}else{fbLog("لسه مش صح: عدد خطواتك "+FB.seq.length+" — دور على: إدخال أولاً، وبعدين عمليتين وبينهم قرار التكرار، والإخراج آخر حاجة. دوس «شغّل» وشوف فين بيقف الروبوت 👀");toast("🧭 الترتيب لسه مش صح — شغّل المخطط وشوف المشكلة");shakeCard()}}
 function bossRushCard(p){
  if(!p||bossesWon(p)<2)return "";
  return '<div class="bigcard" style="margin-top:14px;border-color:#ff75a866;background:linear-gradient(115deg,#3a1630,#2a1235)"><div><div class="eyebrow" style="color:var(--pink)">⚔️ ملحمة البوسين · جديد</div><h3>غلبت البوسين الاتنين… تقدر تغلب الملحمة؟</h3><p>12 سؤالاً مختلطاً من الوحدتين في 120 ثانية. التحدي ده للشجعان بس.</p></div><button class="btn pink" data-action="bossrush">ابدأ الملحمة ⚔️</button></div>';
 }
 /* أنواع الأسئلة التفاعلية الجديدة: مختبر التفاعل + تحدي تصحيح الكود */
+/* 🛡️ مختبر حماية اللعب: محاكاة تفاعلية لدرس الألعاب الخطرة (تصنيف الحيل + جدول أسبوعي + رقابة أبوية) */
+const RULES_QS_AR=[
+ {t:"match",story:"اتفرج على إعلانات ألعاب مختلفة ووصّل كل إعلان بالحيلة اللي جواه:",q:"طابِق بين الإعلان والحيلة:",pairs:[["📦 «افتح الصندوق بـ٥ جنيهات.. ممكن تكسب سيف نادر!»","Loot Boxes (قمار قانوني)"],["⏰ «العرض بينتهي في ٣ دقايق!»","FOMO (الخوف من فوات الفرصة)"],["🏆 «ادفع وتخطّى المستوى فوراً»","Pay to Win (ادفع لتربح)"],["🔁 جولة ورا جولة بلا زر توقف واضح ولا نهاية","Dark Patterns (حيل نفسية)"],["📚 لعبة تعليمية: بلا شراء وبلا عدّادات ضغط","لعبة آمنة — مفيهاش حيلة"]],why:"التعرف على الحيلة هو أول خطوة للحماية: الصندوق المدفوع العشوائي قمار قانوني، والعدّادات FOMO، والدفع للتقدم Pay to Win، والجولات بلا توقف Dark Patterns."},
+ {t:"order",story:"أسرتك قررت تضبط وقت لعبك بأدوات الرقابة الأبوية. رتّب الخطوات الصح:",q:"ما الترتيب الصحيح لضبط وقت اللعب؟",steps:["اتفق مع الأسرة على وقت ثابت للعب","افتح أداة الرقابة الأبوية (Family Link / Screen Time)","حدد مدة اللعب (بحد أقصى 3 ساعات أسبوعياً)","فعّل الإيقاف التلقائي عند انتهاء الوقت","راجعوا مع بعض تقرير الوقت أسبوعياً"],why:"من الكتاب: الاتفاق على الوقت + أدوات الرقابة الأبوية لإيقاف اللعبة عند انتهاء الوقت + المراجعة المشتركة."},
+ {t:"schedule",story:"الكتاب بيقول: ساعة واحدة في نهاية الأسبوع وبحد أقصى 3 ساعات أسبوعياً، وبدائل مهمة زي الرياضة والقراءة. ابنِ جدول أسبوعك:",q:"ظبّط وقت لعبك بحيث يحترم قواعد الكتاب:",days:[{label:"السبت (نهاية الأسبوع)",weekend:true},{label:"الأحد (نهاية الأسبوع)",weekend:true},{label:"الأربعاء",weekend:false},{label:"الجمعة",weekend:false}],step:15,max:180,wkndMax:60,alts:["⚽ رياضة","📚 قراءة","🎨 رسم"],why:"جدول يحترم الحدين (أسبوع ≤180 دقيقة ونهاية أسبوع ≤60) مع نشاط بديل — وهو بالضبط اتفاق الأسرة اللي الكتاب بيوصي بيه."}
+];
+const RULES_QS_EN=[
+ {t:"match",story:"Match each game ad with its trick:",q:"Match each ad with the trick inside it:",pairs:[["📦 Loot box for money with a random prize","Loot Boxes (legalized gambling)"],["⏰ Offer ends in 3 minutes!","FOMO (fear of missing out)"],["🏆 Pay to skip the level now","Pay to Win"],["🔁 Endless rounds with no clear stop button","Dark Patterns"],["📚 Educational game: no buying, no pressure timers","Safe game — no trick"]],why:"Recognizing the trick is the first step of protection: paid random boxes, countdown FOMO, pay-to-progress, and endless rounds."},
+ {t:"order",story:"Put the parental-control steps in the correct order:",q:"What is the correct order to set play time?",steps:["Agree with your family on a fixed play time","Open the parental control tool (Family Link / Screen Time)","Set the play duration (max 3 hours per week)","Turn on automatic stop when time ends","Review the weekly time report together"],why:"From the book: agree on time, use parental controls to stop the game at the limit, and review together."},
+ {t:"schedule",story:"Build your week within the book limits: max 3 hours per week, one hour at the weekend, with an alternative activity:",q:"Set your play time within the book rules:",days:[{label:"Saturday (weekend)",weekend:true},{label:"Sunday (weekend)",weekend:true},{label:"Wednesday",weekend:false},{label:"Friday",weekend:false}],step:15,max:180,wkndMax:60,alts:["⚽ Sport","📚 Reading","🎨 Drawing"],why:"A schedule that respects both limits with an alternative activity — exactly the family agreement the book recommends."}
+];
+/* ضم أسئلة محاكاة حماية اللعب لمهمة الألعاب الخطرة في منهج ثالثة إعدادي (عربي + لغات) */
+try{if(Array.isArray(MISSIONS_AR)&&MISSIONS_AR[7]&&MISSIONS_AR[7].id===8)MISSIONS_AR[7].qs.push(...RULES_QS_AR);if(typeof MISSIONS_EN!=="undefined"&&Array.isArray(MISSIONS_EN)&&MISSIONS_EN[7]&&MISSIONS_EN[7].id===8)MISSIONS_EN[7].qs.push(...RULES_QS_EN)}catch(_){}
 const INTERACTIVE_QS=[
  {t:"bug",story:"البرنامج بيجمع رقمين بس فيه سطر واحد غلط.",q:"دوس على السطر اللي فيه الغلطة:",code:'num1 = int(input("Enter first: "))\nnum2 = int(input("Enter second: "))\nsum = num1 - num2\nprint(sum)',bugLine:2,why:"عشان نجمع لازم نستخدم + مش -، فالصح: sum = num1 + num2."},
  {t:"fill",story:"عايزين نطبع الأرقام من 0 إلى 4.",q:"املا الأماكن الفاضية بالبلوكات الصح:",template:"for i in range(___):\n    print(___)",tokens:["5","i","4","print"],answers:["5","i"],why:"range(5) بتدّي الأرقام 0 و1 و2 و3 و4، وبنطبع i في كل لفة."},
@@ -3743,6 +3922,7 @@ const CODE_RUSH_QS=[
 /* Expose for inline action handler scope (same script) */
 window.addEventListener("load",()=>{
 loadDB();initBg();initCritters();initZero();ensureMusicGesture();initRipple();initMatchDrag();initPointerFX();
+setInterval(playTick,1000);window.addEventListener("beforeunload",()=>{const pp=prof();if(pp){flushPlayTime(pp);try{localStorage.setItem(DB_KEY,JSON.stringify(DB))}catch(_){}}});
 try{const p0=prof();if(p0&&!Array.isArray(p0.seenBadges)){p0.seenBadges=badgesOf(p0).filter(b=>b.got).map(b=>b.id);saveDB()}}catch(_){}
 window.addEventListener("resize",()=>{if(document.querySelector(".matchcols"))drawMatchLines();if(document.querySelector("#view-home.active"))decorateJourney()});
 try{updateInstallUI()}catch(_){}
