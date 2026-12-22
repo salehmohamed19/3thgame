@@ -698,6 +698,25 @@ body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)
 .ganface span.emo{transition:filter .5s}
 .ganface .noise{position:absolute;inset:0;background-image:radial-gradient(#ffffff44 1px,transparent 1.4px);background-size:7px 7px;opacity:.6;pointer-events:none;transition:opacity .5s}
 @media(max-width:640px){.ganstage{grid-template-columns:1fr}.ganfacewrap{order:-1}}
+/* ---- 🧺 مصنّف: عناصر بتتحط في خانات ---- */
+.sortpool{display:flex;gap:8px;flex-wrap:wrap;min-height:48px;background:#ffffff08;border:1px dashed #53658e;border-radius:12px;padding:10px;margin-bottom:9px}
+.sortbuckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.sortbucket{background:#ffffff09;border:1.5px dashed #54679b;border-radius:12px;padding:9px;min-height:76px;cursor:pointer;transition:.15s}
+.sortbucket:hover{border-color:var(--cyan);background:#62e9ed0d}
+.sortbtitle{font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:6px}
+.sortbwrap{display:flex;gap:6px;flex-wrap:wrap}
+.sortbwrap .chip{font-size:12.5px;padding:6px 9px}
+.chip.sort-ok{border-color:var(--green);background:#78e6a71a;color:#c9ffde}
+.chip.sort-bad{border-color:var(--pink);background:#ff75a81a;color:#ffd3e2}
+/* ---- 🖥️ محاكي try/except ---- */
+.trysimout{margin-top:9px;min-height:52px}
+/* ---- 📈 مختبر النموذج الخطي ---- */
+.linwrap{display:grid;grid-template-columns:1fr 1.2fr;gap:11px;align-items:center;background:#ffffff08;border:1px dashed #53658e;border-radius:14px;padding:11px}
+.lincontrols{display:grid;gap:9px}
+.lincontrols label{display:grid;gap:4px;font-size:13px;font-weight:800}
+.lincontrols input[type=range]{accent-color:var(--cyan);width:100%}
+.linchart{min-width:0}
+@media(max-width:640px){.linwrap{grid-template-columns:1fr}}
 /* ---- ⌨️ اكتب الكود وشغّله: محرر داخل السؤال ---- */
 #wcodeEd{min-height:140px;height:170px;font-size:14.5px}
 #wcodeOut{min-height:64px;height:88px;margin-top:9px}
@@ -2305,6 +2324,9 @@ else if(c.t==="trap"){c.sel=[]}
 else if(c.t==="inspect"){c.sel=[]}
 else if(c.t==="trace"){c.stepIdx=-1;c.vars={};c.out=[];if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 else if(c.t==="gan"){c.ganRound=-1;if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
+else if(c.t==="sort"){c.placed=Array((c.items||[]).length).fill(-1);c.selItem=-1}
+else if(c.t==="trysim"){c.lastCase=null;if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
+else if(c.t==="linlab"){c.w=c.w0||0;c.b=c.b0||0;if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 else if(c.t==="wcode"){c.outText="";c.ranOk=false}
 else if(Array.isArray(c.opts)){c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 return c})}
@@ -2324,6 +2346,7 @@ if(q.t==="flow")return q.opts[q.a];
 if(q.t==="trap"){const tr=(q.sentences||[]).filter(s=>s.trap).map(s=>s.text);return tr.length?tr.join(" · "):"الإعلان نضيف — مفيش أي جملة فيها حيلة"}
 if(q.t==="inspect"){const b=(q.spots||[]).filter(s=>s.bad).map(s=>s.txt);return b.length?b.join(" · "):"الفيديو سليم — مفيش علامة مشبوهة"}
 if(q.t==="trace")return q.opts[q.a];
+if(q.t==="sort")return (q.items||[]).map(it=>(q.buckets||[])[it.b]+" ← "+it.txt).join("؛ ");
 if(q.t==="wcode")return String(Array.isArray(q.expect)?q.expect[0]:q.expect||"").split("\n").join(" · ");
 return q.opts[q.a]}
 function normAns(v){return String(v==null?"":v).trim().toLowerCase().replace(/[“”"'‘’]/g,"").replace(/\s+/g," ")}
@@ -2388,7 +2411,7 @@ function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("
  const picked=shuffle(pool).slice(0,BOSS_QS).map(x=>{const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c});
  while(picked.length<BOSS_QS){const x=pool[Math.floor(Math.random()*pool.length)];const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;picked.push(c)}
  startQuiz({kind:"boss",bossUnit:u,questions:picked,label:BOSSES[u].name,replayFactor:bossBeaten(p,u)?0.25:1})}
-function qTimeLimit(q){return q.t==="wcode"?150:q.t==="trace"?90:(q.t==="order"||q.t==="match")?70:q.t==="trap"?60:q.t==="inspect"?60:q.t==="gan"?60:45}
+function qTimeLimit(q){return q.t==="wcode"?150:q.t==="trace"?90:(q.t==="order"||q.t==="match"||q.t==="sort")?90:q.t==="trap"?60:q.t==="inspect"?60:q.t==="gan"?60:q.t==="trysim"?70:q.t==="linlab"?70:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;if(Q.kind==="calm"){const t0=$("timerText"),b0=$("timerFill");if(t0)t0.textContent="🧘 بدون مؤقت";if(b0)b0.style.width="100%";Q.qStart=Date.now();Q.deadline=0;return}const isExam=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
 const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
 Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound();haptic(16)}const wrap=$("timerWrap");
@@ -2405,7 +2428,7 @@ const g=Q.kind==="mission"&&Q.missionIdx!=null?guideFor(Q.missionIdx):null;
 const title=Q.kind==="mission"?(m.icon+" "+m.title):Q.kind==="boss"?(BOSSES[Q.bossUnit].icon+" "+BOSSES[Q.bossUnit].name):Q.kind==="final"?"🏆 الامتحان النهائي الشامل":Q.kind==="exam"?"📝 امتحان تدريبي":Q.kind==="review"?"📓 دفتر الأخطاء":Q.kind==="calm"?"🧘 جولة هادئة":Q.kind==="custom"?"🧪 "+(Q.label||"تحدي تفاعلي"):"🌟 تحدي الجلسة";
 const dots=Q.list.map((_,k)=>`<i class="${k<Q.idx?"done":k===Q.idx?"now":""}"></i>`).join("");
 let body="";
-if(q.code)body+=`<pre class="code">${esc(q.code)}</pre>`;
+if(q.code&&q.t!=="trace"&&q.t!=="trysim")body+=`<pre class="code">${esc(q.code)}</pre>`;
 if(q.table)body+=q.table;
 body+=`<div class="question">${q.q}</div>`;
 if(q.t==="mcq"||q.t==="tf"){
@@ -2464,6 +2487,15 @@ else if(q.t==="trace"){
 else if(q.t==="gan"){
  body+=ganQuestionHTML(q);
 }
+else if(q.t==="sort"){
+ body+=sortHTML(q);
+}
+else if(q.t==="trysim"){
+ body+=trysimHTML(q);
+}
+else if(q.t==="linlab"){
+ body+=linlabHTML(q);
+}
 else if(q.t==="wcode"){
  body+=`<div class="muted" style="margin-bottom:7px">⌨️ ${esc(q.prompt||"اكتب كود بايثون وشغّله، والناتج المطلوب:")}</div>
  <div class="code" style="margin-bottom:8px">🎯 المطلوب: <b dir="ltr">${esc(String(Array.isArray(q.expect)?q.expect[0]:q.expect||""))}</b></div>
@@ -2477,7 +2509,7 @@ $("gameCard").innerHTML=`
 <div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
 ${Q.kind==="speed"||Q.kind==="rush"?`<div class="rushclock" id="rushClock">⏱️ ${Math.max(0,Math.ceil((Q.examDeadline-Date.now())/1000))}</div><div class="rushscore">✅ <b>${Q.correct}</b> صح · 🔥 كومبو <b>${Q.combo}</b> · ${esc(Q.rushLabel||"تحدي السرعة")}</div>`:""}
 ${Q.kind==="boss"?bossBarHTML():""}
-${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${typedModeOn()&&!["wcode","trap","inspect","trace"].includes(q.t)?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(typedModeOn()&&!["wcode","trap","inspect","trace"].includes(q.t)?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
+${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${typedModeOn()&&!["wcode","trap","inspect","trace","gan","sort","trysim","linlab"].includes(q.t)?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(typedModeOn()&&!["wcode","trap","inspect","trace","gan","sort","trysim","linlab"].includes(q.t)?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
 ${COOP.on?`<div class="guidebar" style="border-color:#78e6a766;background:#78e6a712"><span class="gav">👥</span><span><b>دور ${Q.idx%2===0?esc(p?p.name:"البطل"):esc(COOP.partner)}:</b> ${Q.idx%2===0?"اقرأ السؤال واتوقّع بصوت عالي، وبعدين اختار":"توقّع بصوت عالي الأول، وبعدين اختاروا مع بعض"} · بدّلوا الجهاز بعد كل سؤال</span></div>`:""}
 <div class="timerwrap" id="timerWrap"><svg class="tring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tringbg" cx="18" cy="18" r="15.9155"/><circle class="tringfg" id="timerRing" cx="18" cy="18" r="15.9155"/></svg><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 ${Q.kind==="speed"||Q.kind==="rush"?"":`<div class="stepdots">${dots}</div>`}
@@ -2486,7 +2518,7 @@ ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
 <div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 للاختيار · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">⏸ حفظ وعودة</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
 startTimerIfNeeded();Q._nagged=false;saveSessionProgress();
-if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);if(q.t==="gan")ganApply("qgan",q.ganRound==null?-1:q.ganRound);const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
+if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);if(q.t==="gan")ganApply("qgan",q.ganRound==null?-1:q.ganRound);if(q.t==="linlab")linlabSetup();const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
 function startTimerIfNeeded(){startTimer()}
 function bossBarHTML(){const b=BOSSES[Q.bossUnit];const hp=Math.max(0,Q.bossHp);const w=Math.round(hp/Q.bossMax*100);
 return `<div class="bossbar ${hp<=Q.bossMax*.3?"rage":""}" id="bossBar"><span class="bossface">${b.icon}</span><div style="flex:1;min-width:0"><div class="bosstop"><b>${esc(b.name)}</b><span id="bossHpTxt">${hp} / ${Q.bossMax} HP</span></div><div class="bosshp"><i id="bossHpFill" style="width:${w}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:4px">كل إجابة صح = ${BOSS_DMG} ضرر · محتاج ${Math.ceil(BOSS_HP/BOSS_DMG)} إجابات صح من ${BOSS_QS}</div></div><div class="bosstaunt" id="bossTaunt"></div></div>`}
@@ -2509,6 +2541,10 @@ document.querySelectorAll(".dfspot").forEach((b,k)=>{b.disabled=true;if(q.t==="i
 const dfc0=$("dfCheck");if(dfc0)dfc0.disabled=true;
 document.querySelectorAll('[data-action="trace-step"],[data-action="trace-reset"]').forEach(b=>b.disabled=true);
 document.querySelectorAll('[data-action="qgan-step"],[data-action="qgan-reset"]').forEach(b=>b.disabled=true);
+document.querySelectorAll('[data-action="sort-pick"],[data-action="sort-drop"],[data-action="sort-remove"],[data-action="sort-check"],[data-action="trysim-run"],[data-action="trysim-chip"]').forEach(b=>b.disabled=true);
+const tsi0=$("trysimInput");if(tsi0)tsi0.disabled=true;
+document.querySelectorAll("#linW,#linB").forEach(r=>{r.disabled=true});
+document.querySelectorAll(".sortbwrap .chip").forEach(ch=>{ch.disabled=true;if(q.t==="sort"){const k=Number(ch.dataset.k);const it=(q.items||[])[k]||{};ch.classList.add(q.placed[k]===it.b?"sort-ok":"sort-bad")}});
 const dfex=$("dfExplain");
 if(dfex&&q.t==="inspect"){dfex.innerHTML=(q.spots||[]).map((s,k)=>{const picked=(q.sel||[]).includes(k);const good=s.bad?picked:!picked;return '<div class="dfex '+(good?"ok":"no")+'"><span class="eic">'+(s.icon||"•")+'</span><div><b>'+esc(s.txt)+"</b>"+(picked?" · اخترتها":" · ما اخترتهاش")+'<br><span class="muted">'+esc(s.why||"")+"</span></div></div>"}).join("")}
 const wce=$("wcodeEd");if(wce)wce.disabled=true;document.querySelectorAll('[data-action="wcode-run"],[data-action="wcode-check"],[data-action="wcode-solve"]').forEach(b=>b.disabled=true);
@@ -3841,6 +3877,71 @@ function ganResetQ(){
  const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="gan"||Q.locked)return;
  q.ganRound=-1;ganApply("qgan",-1);
 }
+/* ================= v3.8: 🧺 مصنّف (sort) ================= */
+function sortPoolHTML(q){
+ const pool=(q.items||[]).map((it,k)=>q.placed[k]<0?'<button class="chip '+(q.selItem===k?"inans":"")+'" data-action="sort-pick" data-k="'+k+'">'+esc(it.txt)+"</button>":"").join("");
+ return pool;
+}
+function sortBucketsHTML(q){
+ return (q.buckets||[]).map((bn,bi)=>'<div class="sortbucket" data-action="sort-drop" data-b="'+bi+'"><div class="sortbtitle">'+esc(bn)+'</div><div class="sortbwrap">'+((q.items||[]).map((it,k)=>q.placed[k]===bi?'<button class="chip inans" data-action="sort-remove" data-k="'+k+'">'+esc(it.txt)+"</button>":"").join("")||'<span class="muted" style="font-size:12px">—</span>')+"</div></div>").join("");
+}
+function sortHTML(q){
+ return '<div class="muted" style="margin-bottom:7px">🧺 اضغط العنصر من فوق وبعدين اضغط الخانة الصح. لو حطيته في خانة غلط، اضغطه جوه الخانة يرجعه.</div><div class="sortpool" id="sortPool">'+(sortPoolHTML(q)||'<span class="muted">كل العناصر اتحطت ✓</span>')+'</div><div class="sortbuckets" id="sortBuckets">'+sortBucketsHTML(q)+'</div><div style="margin-top:9px"><button class="btn small" data-action="sort-check" '+(q.placed.every(x=>x>=0)?"":"disabled")+'>تأكيد التصنيف ✓</button></div>';
+}
+function refreshSort(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="sort")return;
+ const pool=$("sortPool");if(pool)pool.innerHTML=sortPoolHTML(q)||'<span class="muted">كل العناصر اتحطت ✓</span>';
+ const bk=$("sortBuckets");if(bk)bk.innerHTML=sortBucketsHTML(q);
+ const btn=document.querySelector('[data-action="sort-check"]');if(btn)btn.disabled=!q.placed.every(x=>x>=0);
+}
+/* ================= v3.8: 🖥️ محاكي try/except ================= */
+function trysimHTML(q){
+ const chips=(q.cases||[]).map((c,k)=>'<button class="chip" data-action="trysim-chip" data-k="'+k+'">'+esc(c.val)+"</button>").join(" ");
+ const opts=(q.displayOpts||[]).map((o,j)=>'<button class="option" data-action="opt" data-j="'+j+'"><span class="letter">'+(["أ","ب","ج","د"][j]||"•")+"</span>"+esc(o.txt)+"</button>").join("");
+ return '<div class="muted" style="margin-bottom:6px">🖥️ اكتب قيمة يدخلها المستخدم وشوف إيه اللي بيحصل جوّه try/except:</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="trysimInput" class="inputname" style="flex:1;min-width:160px" placeholder="مثال: 10 أو abc أو 0" dir="ltr" autocomplete="off"><button class="btn small" data-action="trysim-run">▶ جرّب</button></div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><span class="muted" style="font-size:12.5px">جرّب بسرعة:</span>'+chips+'</div><div id="trysimOut" class="trysimout" aria-live="polite"><span class="muted">لسه ما جرّبتش حاجة…</span></div><div class="options" style="margin-top:9px">'+opts+"</div>";
+}
+function trysimRun(val){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="trysim"||Q.locked)return;
+ const inp=$("trysimInput");
+ const v=String(val!=null?val:(inp?inp.value:"")).trim();
+ if(inp)inp.value=v;
+ const out=$("trysimOut");if(!out)return;
+ if(!v){out.innerHTML='<span class="muted">اكتب قيمة الأول…</span>';return}
+ const cs=q.cases||[];
+ const c=cs.find(x=>String(x.val).trim().toLowerCase()===v.toLowerCase());
+ if(!c){out.innerHTML='<div class="verdict warm" style="margin:6px 0;font-size:13px">🤔 القيمة دي مش من الأمثلة المتاحة: '+esc(cs.map(x=>x.val).join(" · "))+'</div>';return}
+ q.lastCase=c;
+ const err=!!c.err;
+ out.innerHTML='<div class="metarow '+(err?"hit":"ok")+'"><span class="eic">'+(err?"💥":"✅")+'</span><div><b>القيمة: <span dir="ltr">'+esc(c.val)+'</span></b><br><span class="muted">'+(err?("حصل خطأ: <b>"+esc(c.err)+"</b>"+(c.caught?(" · اللي مسكه: <b>"+esc(c.caught)+"</b>"):" · مفيش except مسكه")):"مفيش خطأ — الكود كمّل عادي")+'</span><br>🖨️ الناتج: <b dir="auto">'+esc(c.out||"")+"</b></div></div>";
+ haptic(12);
+}
+/* ================= v3.8: 📈 مختبر النموذج الخطي ================= */
+function linChartSVG(q){
+ const px=x=>34+x/4*(320-44),py=y=>160-y/100*144;
+ let grid="";
+ for(let gx=0;gx<=4;gx++)grid+='<line x1="'+px(gx)+'" y1="'+py(0)+'" x2="'+px(gx)+'" y2="'+py(100)+'" stroke="#ffffff12"/>';
+ for(let gy=0;gy<=100;gy+=20)grid+='<line x1="'+px(0)+'" y1="'+py(gy)+'" x2="'+px(4)+'" y2="'+py(gy)+'" stroke="#ffffff12"/>';
+ const pts=(q.points||[]).map(pt=>'<circle cx="'+px(pt.x)+'" cy="'+py(pt.y)+'" r="5" fill="#ffd166" stroke="#0b142c" stroke-width="2"/>').join("");
+ const poly=[0,1,2,3,4].map(x=>px(x)+","+py(Math.max(0,Math.min(100,(q.w||0)*x+(q.b||0))))).join(" ");
+ return '<svg viewBox="0 0 320 180" width="100%" role="img" aria-label="رسم النموذج الخطي"><rect x="0" y="0" width="320" height="180" fill="#0b142c" rx="10"/>'+grid+'<line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(4)+'" y2="'+py(0)+'" stroke="#5f6f9c" stroke-width="2"/><line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(0)+'" y2="'+py(100)+'" stroke="#5f6f9c" stroke-width="2"/><text x="304" y="173" fill="#afbce4" font-size="10">x</text><text x="22" y="22" fill="#afbce4" font-size="10">y</text>'+pts+'<polyline points="'+poly+'" fill="none" stroke="#62e9ed" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+function linlabHTML(q){
+ const opts=(q.displayOpts||[]).map((o,j)=>'<button class="option" data-action="opt" data-j="'+j+'"><span class="letter">'+(["أ","ب","ج","د"][j]||"•")+"</span>"+esc(o.txt)+"</button>").join("");
+ return '<div class="linwrap"><div class="lincontrols"><label>w (مقدار التأثير): <b id="linWval">'+q.w+'</b><input type="range" id="linW" min="0" max="'+(q.wMax||20)+'" step="'+(q.wStep||1)+'" value="'+q.w+'"></label><label>b (القيمة الثابتة): <b id="linBval">'+q.b+'</b><input type="range" id="linB" min="0" max="'+(q.bMax||60)+'" step="'+(q.bStep||5)+'" value="'+q.b+'"></label><div class="muted" id="linEq" style="direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:14px;color:var(--cyan)">y = '+q.w+'x + '+q.b+'</div><div class="muted" style="font-size:12px">🟡 النقط = البيانات الحقيقية · الخط الأزرق = توقع النموذج</div></div><div id="linChart" class="linchart">'+linChartSVG(q)+'</div></div><div class="options" style="margin-top:9px">'+opts+"</div>";
+}
+function linlabSetup(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="linlab")return;
+ const w=$("linW"),b=$("linB");
+ const upd=()=>{
+  if(w)q.w=Number(w.value);if(b)q.b=Number(b.value);
+  const wv=$("linWval");if(wv)wv.textContent=q.w;
+  const bv=$("linBval");if(bv)bv.textContent=q.b;
+  const eq=$("linEq");if(eq)eq.textContent="y = "+q.w+"x + "+q.b;
+  const ch=$("linChart");if(ch)ch.innerHTML=linChartSVG(q);
+ };
+ if(w)w.addEventListener("input",upd);
+ if(b)b.addEventListener("input",upd);
+}
 /* ================= v3.7: اكتب سؤالك — بنك أسئلة الطالب ================= */
 function authorList(){const p=prof();if(!p)return[];if(!Array.isArray(p.myQuestions))p.myQuestions=[];return p.myQuestions}
 function renderAuthor(){
@@ -3956,6 +4057,13 @@ else if(a==="trace-step"){traceStep()}
 else if(a==="trace-reset"){traceReset()}
 else if(a==="qgan-step"){ganStepQ()}
 else if(a==="qgan-reset"){ganResetQ()}
+/* ---------- v3.8: مصنّف · محاكي try/except ---------- */
+else if(a==="sort-pick"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="sort")return;const k=Number(el.dataset.k);q.selItem=q.selItem===k?-1:k;refreshSort();if(DB.settings.sound)beep(640,.05)}
+else if(a==="sort-remove"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="sort")return;const k=Number(el.dataset.k);q.placed[k]=-1;q.selItem=-1;refreshSort();if(DB.settings.sound)beep(540,.05)}
+else if(a==="sort-drop"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="sort")return;if(q.selItem<0){toast("اختار عنصر من فوق الأول 🧺");return}q.placed[q.selItem]=Number(el.dataset.b);q.selItem=-1;refreshSort();if(DB.settings.sound)beep(760,.06)}
+else if(a==="sort-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="sort")return;const ok=(q.items||[]).every((it,k)=>q.placed[k]===it.b);submitAnswer(ok,(q.items||[]).map((it,k)=>it.txt+" → "+((q.buckets||[])[q.placed[k]]||"?")).join(" · "),false)}
+else if(a==="trysim-run"){trysimRun()}
+else if(a==="trysim-chip"){const q0=Q?Q.list[Q.idx]:null;trysimRun(((q0&&q0.cases||[])[Number(el.dataset.k)]||{}).val)}
 /* ---------- v3.8: محقق التزييف ---------- */
 else if(a==="df-pick"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="inspect")return;const k=Number(el.dataset.k);const ix=q.sel.indexOf(k);if(ix>=0)q.sel.splice(ix,1);else q.sel.push(k);el.classList.toggle("sel");refreshInspectLegend();if(DB.settings.sound)beep(660,.05)}
 else if(a==="df-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="inspect")return;
@@ -4050,6 +4158,9 @@ else if(q.t==="inspect"){let picked=-1;(q.spots||[]).forEach((s,k)=>{if(picked<0
  else toast("💡 كل العلامات المشبوهة متحددة — راجعها واضغط «أكّد الفحص»")}
 else if(q.t==="trace"){const nx=(q.steps||[])[q.stepIdx+1];if(nx){traceStep();toast("💡 "+((nx.note)||"خطوة اتقدمت لك"))}else toast("💡 خلصت كل الخطوات — بص على قيم المتغيرات الأخيرة قبل ما تختار")}
 else if(q.t==="gan"){ganStepQ();toast("💡 جولة اتقدمت لك — كمّل وشوف دقة التزييف بتزيد")}
+else if(q.t==="sort"){const k=(q.placed||[]).findIndex(v=>v<0);if(k>=0){q.placed[k]=(q.items[k]||{}).b;refreshSort();toast("💡 عنصر اتحط في خانته الصح.. كمّل الباقي")}else toast("💡 كل العناصر اتحطت — راجعها واضغط تأكيد")}
+else if(q.t==="trysim"){const bad=(q.cases||[]).find(c=>c.err);if(bad){trysimRun(bad.val);toast("💡 جرّبنا «"+bad.val+"» وشوف إيه اللي حصل")}else toast("💡 جرّب القيم المتاحة وشوف الفرق")}
+else if(q.t==="linlab"){const A=(q.points||[])[0],B=(q.points||[])[1];if(A&&B&&B.x!==A.x){const w=(B.y-A.y)/(B.x-A.x);const b=A.y-w*A.x;const bs=$("linB");if(bs&&b>=0&&b<=Number(bs.max)){bs.value=b;bs.dispatchEvent(new Event("input"))}toast("💡 ظبطت b صح — دلوقتي ظبط w (الميل): كل ما w زاد الخط بيميل أكتر")}else toast("💡 b هي الدرجة عند x=0، و w هي الزيادة لكل وحدة x")}
 else if(q.t==="wcode"){const ta=$("wcodeEd");if(ta)ta.value=q.sol||"";const wo=$("wcodeOut");if(wo)wo.innerHTML='<span class="lsys">💡 الكود الصح اتحط في المحرر — اضغط «شغّل» وشوف ناتجه.</span>';toast("💡 الكود الصح ظهر في المحرر — شغّله وشوف الناتج")}
 else if(q.t==="schedule"){toast("💡 الجدول الصح: الأسبوع ≤ 180 دقيقة، ونهاية الأسبوع ≤ 60 دقيقة، ونشاط بديل واحد على الأقل")}
 toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص");codySay(pickCody(CODY_HINT),"think",3600)}
@@ -4778,15 +4889,64 @@ const TRACE_QS_EN={
   ],opts:['"abc"',"not a number","10","Error and the program stops"],a:1,
   why:'int("abc") raises ValueError, so except ValueError catches it and runs print("not a number") instead of stopping.'}]
 };
+/* 🧺 مصنّف: عناصر بتتحط في خانات — بيخدم دروس التفكير الحاسوبي والملكية الفكرية والألعاب الخطرة */
+const SORT_QS_AR={
+ 1:[{t:"sort",story:"من درس التفكير الحاسوبي: كل مهارة ليها دور مختلف.",q:"حط كل خطوة في مهارتها الصح:",buckets:["تفكيك المشكلة","التعرف على الأنماط","التجريد","تصميم الخوارزمية"],
+  items:[{txt:"تقسيم مشكلة كبيرة لأجزاء أصغر",b:0},{txt:"ملاحظة إن نفس الحل بيتكرر في مسائل مشابهة",b:1},{txt:"التركيز على المهم وإلغاء التفاصيل الزيادة (زي لون النافذة)",b:2},{txt:"كتابة الخطوات المرتبة لحل المشكلة",b:3}],
+  why:"التفكيك = تقسيم المشكلة · الأنماط = ملاحظة التكرار والتشابه · التجريد = التركيز على المهم · الخوارزمية = خطوات مرتبة للحل."}],
+ 7:[{t:"sort",story:"راجع أنواع حماية المحتوى الرقمي من درس الملكية الفكرية.",q:"صنّف كل مثال تحت نوع الحماية الصح:",buckets:["حقوق الطبع (Copyright)","العلامة التجارية (Trademark)","براءة الاختراع (Patent)","المشاع الإبداعي (Creative Commons)"],
+  items:[{txt:"كتاب أو أغنية أو كود كتبته بنفسك",b:0},{txt:"اسم أو شعار أو لوجو شركة",b:1},{txt:"اختراع جديد لجهاز",b:2},{txt:"محتوى مسموح استخدامه بشرط ذكر المصدر",b:3}],
+  why:"حقوق الطبع بتحمي الأعمال الإبداعية، والعلامة التجارية للاسم/الشعار، وبراءة الاختراع للاختراعات، والمشاع الإبداعي رخصة بتحفظ الحق مع السماح بالاستخدام بشروط."}],
+ 8:[{t:"sort",story:"راجع حيل الألعاب من درس الوعي السيبراني.",q:"حط كل جملة تحت الحيلة اللي فيها:",buckets:["Loot Boxes","FOMO","Pay to Win","Dark Patterns"],
+  items:[{txt:"«افتح الصندوق… وجائزة عشوائية جواها»",b:0},{txt:"«العرض بينتهي بعد دقيقتين!»",b:1},{txt:"«ادفع عشان تبقى أقوى من أصحابك»",b:2},{txt:"«جولات بلا توقف ولا زر خروج واضح»",b:3}],
+  why:"الصندوق المدفوع بجائزة عشوائية = Loot Box · عدّاد الوقت = FOMO · الدفع للقوة = Pay to Win · الجولات بلا توقف = Dark Patterns."}]
+};
+const SORT_QS_EN={
+ 1:[{t:"sort",story:"Computational thinking: each skill has a different role.",q:"Put each step into its correct skill:",buckets:["Problem Decomposition","Pattern Recognition","Abstraction","Algorithm Design"],
+  items:[{txt:"Breaking a big problem into smaller parts",b:0},{txt:"Noticing the same solution repeats in similar problems",b:1},{txt:"Focusing on what matters and ignoring extra details (like the window colour)",b:2},{txt:"Writing ordered steps to solve the problem",b:3}],
+  why:"Decomposition splits the problem, Pattern Recognition spots repetition, Abstraction focuses on what matters, and Algorithm Design writes ordered steps."}],
+ 7:[{t:"sort",story:"Review the types of digital content protection.",q:"Classify each example under the right protection:",buckets:["Copyright","Trademark","Patent","Creative Commons"],
+  items:[{txt:"A book, song or code you wrote yourself",b:0},{txt:"A company name, logo or brand",b:1},{txt:"A new invention of a device",b:2},{txt:"Content you may reuse if you credit the source",b:3}],
+  why:"Copyright protects creative works, trademark protects names/logos, patent protects inventions, and Creative Commons licenses allow reuse with conditions."}],
+ 8:[{t:"sort",story:"Review game tricks from the cyber-awareness lesson.",q:"Put each sentence under the trick inside it:",buckets:["Loot Boxes","FOMO","Pay to Win","Dark Patterns"],
+  items:[{txt:"“Open the box… a random prize is inside”",b:0},{txt:"“The offer ends in two minutes!”",b:1},{txt:"“Pay to become stronger than your friends”",b:2},{txt:"“Endless rounds with no clear exit button”",b:3}],
+  why:"A paid box with a random prize = Loot Box, a countdown = FOMO, paying for power = Pay to Win, endless rounds = Dark Patterns."}]
+};
+/* 🖥️ محاكي try/except — درس معالجة الأخطاء */
+const TRYSIM_QS_AR=[{t:"trysim",story:"جرّب بنفسك: إدخال غلط واحد مش هيوقف البرنامج لو عالجته صح.",q:"جرّب القيم 10 و abc و 0… وبعدين: لو المستخدم دخل كلمة زي «سالم» هيمسكها أنهي except؟",
+ code:'try:\n    num = int(input("Enter a number: "))\n    result = 10 / num\n    print("Result =", result)\nexcept ValueError:\n    print("Please enter numbers only!")\nexcept ZeroDivisionError:\n    print("You cannot divide by zero!")',
+ cases:[{val:"10",err:"",out:"Result = 1.0"},{val:"abc",err:"ValueError",caught:"except ValueError",out:"Please enter numbers only!"},{val:"0",err:"ZeroDivisionError",caught:"except ZeroDivisionError",out:"You cannot divide by zero!"},{val:"-5",err:"",out:"Result = -2.0"}],
+ opts:["except ValueError → يطبع: Please enter numbers only!","except ZeroDivisionError → يطبع: You cannot divide by zero!","مفيش خطأ والبرنامج يطبع الناتج","البرنامج بيتوقف خالص"],
+ a:0,why:"int(«سالم») مش ممكن تتحول لرقم فبترفع ValueError، فـ except ValueError بتمسكها وتطبع الرسالة بدل ما البرنامج يتوقف."}];
+const TRYSIM_QS_EN=[{t:"trysim",story:"Try it yourself: one bad input will not stop the program if it is handled well.",q:"Try 10, abc and 0… then: if the user types a word like \"salem\", which except will catch it?",
+ code:'try:\n    num = int(input("Enter a number: "))\n    result = 10 / num\n    print("Result =", result)\nexcept ValueError:\n    print("Please enter numbers only!")\nexcept ZeroDivisionError:\n    print("You cannot divide by zero!")',
+ cases:[{val:"10",err:"",out:"Result = 1.0"},{val:"abc",err:"ValueError",caught:"except ValueError",out:"Please enter numbers only!"},{val:"0",err:"ZeroDivisionError",caught:"except ZeroDivisionError",out:"You cannot divide by zero!"},{val:"-5",err:"",out:"Result = -2.0"}],
+ opts:["except ValueError → prints: Please enter numbers only!","except ZeroDivisionError → prints: You cannot divide by zero!","No error and the program prints the result","The program stops completely"],
+ a:0,why:"int(\"salem\") cannot be converted to a number, so ValueError is raised and except ValueError catches it."}];
+/* 📈 مختبر النموذج الخطي — درس التنبؤ */
+const LINLAB_QS_AR=[{t:"linlab",story:"من درس التنبؤ: النموذج الخطي y = w × x + b.",q:"حرّك w و b لحد ما الخط يعدّي على النقط التلاتة، وبعدها اختار المعادلة الصح:",
+ points:[{x:1,y:50},{x:2,y:60},{x:3,y:70}],w0:0,b0:0,
+ opts:["y = 10x + 40","y = 5x + 10","y = 20x + 0","y = 8x + 20"],a:0,
+ why:"من النقط: عند x=1 الدرجة 50 وعند x=2 الدرجة 60 → كل ساعة مذاكرة بتزوّد 10 (w = 10)، والدرجة قبل المذاكرة 40 (b = 40)."}];
+const LINLAB_QS_EN=[{t:"linlab",story:"From the prediction lesson: the linear model y = w × x + b.",q:"Move w and b until the line passes through all three points, then choose the correct equation:",
+ points:[{x:1,y:50},{x:2,y:60},{x:3,y:70}],w0:0,b0:0,
+ opts:["y = 10x + 40","y = 5x + 10","y = 20x + 0","y = 8x + 20"],a:0,
+ why:"From the points: x=1 gives 50 and x=2 gives 60 → each extra hour adds 10 (w = 10), and before studying the grade is 40 (b = 40)."}];
 /* ضم بنوك v3.8 للمهام المناسبة */
 try{
  if(typeof MISSIONS_AR!=="undefined"){
   const dfm=MISSIONS_AR.find(m=>m&&m.id===9);if(dfm)dfm.qs.push(...DF_QS_AR);
   Object.keys(TRACE_QS_AR).forEach(id=>{const m=MISSIONS_AR.find(x=>x&&x.id===Number(id));if(m)m.qs.push(...TRACE_QS_AR[id])});
+  Object.keys(SORT_QS_AR).forEach(id=>{const m=MISSIONS_AR.find(x=>x&&x.id===Number(id));if(m)m.qs.push(...SORT_QS_AR[id])});
+  const tsm=MISSIONS_AR.find(x=>x&&x.id===5);if(tsm)tsm.qs.push(...TRYSIM_QS_AR);
+  const llm=MISSIONS_AR.find(x=>x&&x.id===6);if(llm)llm.qs.push(...LINLAB_QS_AR);
  }
  if(typeof MISSIONS_EN!=="undefined"){
   const dfm=MISSIONS_EN.find(m=>m&&m.id===9);if(dfm)dfm.qs.push(...DF_QS_EN);
   Object.keys(TRACE_QS_EN).forEach(id=>{const m=MISSIONS_EN.find(x=>x&&x.id===Number(id));if(m)m.qs.push(...TRACE_QS_EN[id])});
+  Object.keys(SORT_QS_EN).forEach(id=>{const m=MISSIONS_EN.find(x=>x&&x.id===Number(id));if(m)m.qs.push(...SORT_QS_EN[id])});
+  const tsm=MISSIONS_EN.find(x=>x&&x.id===5);if(tsm)tsm.qs.push(...TRYSIM_QS_EN);
+  const llm=MISSIONS_EN.find(x=>x&&x.id===6);if(llm)llm.qs.push(...LINLAB_QS_EN);
  }
 }catch(_){}
 /* Expose for inline action handler scope (same script) */
