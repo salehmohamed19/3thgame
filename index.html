@@ -717,6 +717,29 @@ body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)
 .lincontrols input[type=range]{accent-color:var(--cyan);width:100%}
 .linchart{min-width:0}
 @media(max-width:640px){.linwrap{grid-template-columns:1fr}}
+/* ---- ✉️ بنّاء عنوان البريد الإلكتروني ---- */
+.emailbuild{background:#ffffff08;border:1px dashed #53658e;border-radius:14px;padding:12px}
+.ebrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ebrow input{flex:1;min-width:140px}
+.ebrow select{max-width:170px}
+.ebat{font-weight:900;font-size:20px;color:var(--gold)}
+.ebprev{direction:ltr;text-align:left;font-family:Consolas,monospace;background:#0b142c;border:1px solid #39507e;border-radius:10px;padding:8px 11px;margin:9px 0;color:#aef3ff;font-size:14px;word-break:break-all}
+.ebchecks{display:grid;gap:5px;margin-bottom:9px}
+.ebcheck{font-size:12.5px;display:flex;gap:7px;align-items:center;color:var(--muted);line-height:1.7}
+.ebcheck.ok{color:#c9ffde}.ebcheck.no{color:#ffd3e2}
+/* ---- 🏠 مختبر الحساسات ---- */
+.sensorlab{display:grid;gap:9px;background:#ffffff08;border:1px dashed #53658e;border-radius:14px;padding:12px}
+.srow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:#ffffff09;border:1px solid #ffffff14;border-radius:11px;padding:8px 11px}
+.srow .sic{font-size:22px}
+.srow .stxt{flex:1;min-width:150px;line-height:1.65;font-size:13px}
+.srow .stxt small{display:block;color:var(--muted);font-size:11.5px}
+.sstat{font-size:12px;font-weight:900;color:var(--muted);min-width:104px;text-align:center;border-radius:8px;padding:3px 8px;background:#ffffff10}
+.sstat.on{color:#c9ffde;background:#78e6a71f;border:1px solid #78e6a755}
+.sstat.off{color:#ffd3e2;background:#ff75a814;border:1px solid #ff75a844}
+.drip{font-size:18px;opacity:.15;transition:.3s}
+.drip.on{opacity:1;animation:drip 1s infinite}
+@keyframes drip{50%{transform:translateY(6px)}}
+.srow input[type=range]{flex:1;min-width:120px;accent-color:var(--cyan)}
 /* ---- ⌨️ اكتب الكود وشغّله: محرر داخل السؤال ---- */
 #wcodeEd{min-height:140px;height:170px;font-size:14.5px}
 #wcodeOut{min-height:64px;height:88px;margin-top:9px}
@@ -2327,6 +2350,8 @@ else if(c.t==="gan"){c.ganRound=-1;if(Array.isArray(c.opts))c.displayOpts=shuffl
 else if(c.t==="sort"){c.placed=Array((c.items||[]).length).fill(-1);c.selItem=-1}
 else if(c.t==="trysim"){c.lastCase=null;if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 else if(c.t==="linlab"){c.w=c.w0||0;c.b=c.b0||0;if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
+else if(c.t==="emailbuild"){c.ebUser="";c.ebDomain=(c.domains||[])[0]||"gmail.com"}
+else if(c.t==="sensorlab"){c.sensorState={hand:false,smoke:false,present:false,temp:24};if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 else if(c.t==="wcode"){c.outText="";c.ranOk=false}
 else if(Array.isArray(c.opts)){c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 return c})}
@@ -2347,6 +2372,7 @@ if(q.t==="trap"){const tr=(q.sentences||[]).filter(s=>s.trap).map(s=>s.text);ret
 if(q.t==="inspect"){const b=(q.spots||[]).filter(s=>s.bad).map(s=>s.txt);return b.length?b.join(" · "):"الفيديو سليم — مفيش علامة مشبوهة"}
 if(q.t==="trace")return q.opts[q.a];
 if(q.t==="sort")return (q.items||[]).map(it=>(q.buckets||[])[it.b]+" ← "+it.txt).join("؛ ");
+if(q.t==="emailbuild")return q.user?(q.user+"@"+q.domain):"أي عنوان صحيح زي name@gmail.com";
 if(q.t==="wcode")return String(Array.isArray(q.expect)?q.expect[0]:q.expect||"").split("\n").join(" · ");
 return q.opts[q.a]}
 function normAns(v){return String(v==null?"":v).trim().toLowerCase().replace(/[“”"'‘’]/g,"").replace(/\s+/g," ")}
@@ -2411,7 +2437,7 @@ function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("
  const picked=shuffle(pool).slice(0,BOSS_QS).map(x=>{const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c});
  while(picked.length<BOSS_QS){const x=pool[Math.floor(Math.random()*pool.length)];const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;picked.push(c)}
  startQuiz({kind:"boss",bossUnit:u,questions:picked,label:BOSSES[u].name,replayFactor:bossBeaten(p,u)?0.25:1})}
-function qTimeLimit(q){return q.t==="wcode"?150:q.t==="trace"?90:(q.t==="order"||q.t==="match"||q.t==="sort")?90:q.t==="trap"?60:q.t==="inspect"?60:q.t==="gan"?60:q.t==="trysim"?70:q.t==="linlab"?70:45}
+function qTimeLimit(q){return q.t==="wcode"?150:q.t==="trace"?90:(q.t==="order"||q.t==="match"||q.t==="sort")?90:q.t==="trap"?60:q.t==="inspect"?60:q.t==="gan"?60:q.t==="trysim"?70:q.t==="linlab"?70:q.t==="emailbuild"?70:q.t==="sensorlab"?60:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;if(Q.kind==="calm"){const t0=$("timerText"),b0=$("timerFill");if(t0)t0.textContent="🧘 بدون مؤقت";if(b0)b0.style.width="100%";Q.qStart=Date.now();Q.deadline=0;return}const isExam=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
 const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
 Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound();haptic(16)}const wrap=$("timerWrap");
@@ -2496,6 +2522,12 @@ else if(q.t==="trysim"){
 else if(q.t==="linlab"){
  body+=linlabHTML(q);
 }
+else if(q.t==="emailbuild"){
+ body+=emailBuildHTML(q);
+}
+else if(q.t==="sensorlab"){
+ body+=sensorLabHTML(q);
+}
 else if(q.t==="wcode"){
  body+=`<div class="muted" style="margin-bottom:7px">⌨️ ${esc(q.prompt||"اكتب كود بايثون وشغّله، والناتج المطلوب:")}</div>
  <div class="code" style="margin-bottom:8px">🎯 المطلوب: <b dir="ltr">${esc(String(Array.isArray(q.expect)?q.expect[0]:q.expect||""))}</b></div>
@@ -2509,7 +2541,7 @@ $("gameCard").innerHTML=`
 <div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
 ${Q.kind==="speed"||Q.kind==="rush"?`<div class="rushclock" id="rushClock">⏱️ ${Math.max(0,Math.ceil((Q.examDeadline-Date.now())/1000))}</div><div class="rushscore">✅ <b>${Q.correct}</b> صح · 🔥 كومبو <b>${Q.combo}</b> · ${esc(Q.rushLabel||"تحدي السرعة")}</div>`:""}
 ${Q.kind==="boss"?bossBarHTML():""}
-${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${typedModeOn()&&!["wcode","trap","inspect","trace","gan","sort","trysim","linlab"].includes(q.t)?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(typedModeOn()&&!["wcode","trap","inspect","trace","gan","sort","trysim","linlab"].includes(q.t)?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
+${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${typedModeOn()&&!["wcode","trap","inspect","trace","gan","sort","trysim","linlab","emailbuild","sensorlab"].includes(q.t)?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(typedModeOn()&&!["wcode","trap","inspect","trace","gan","sort","trysim","linlab","emailbuild","sensorlab"].includes(q.t)?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
 ${COOP.on?`<div class="guidebar" style="border-color:#78e6a766;background:#78e6a712"><span class="gav">👥</span><span><b>دور ${Q.idx%2===0?esc(p?p.name:"البطل"):esc(COOP.partner)}:</b> ${Q.idx%2===0?"اقرأ السؤال واتوقّع بصوت عالي، وبعدين اختار":"توقّع بصوت عالي الأول، وبعدين اختاروا مع بعض"} · بدّلوا الجهاز بعد كل سؤال</span></div>`:""}
 <div class="timerwrap" id="timerWrap"><svg class="tring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tringbg" cx="18" cy="18" r="15.9155"/><circle class="tringfg" id="timerRing" cx="18" cy="18" r="15.9155"/></svg><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 ${Q.kind==="speed"||Q.kind==="rush"?"":`<div class="stepdots">${dots}</div>`}
@@ -2518,7 +2550,7 @@ ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
 <div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 للاختيار · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">⏸ حفظ وعودة</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
 startTimerIfNeeded();Q._nagged=false;saveSessionProgress();
-if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);if(q.t==="gan")ganApply("qgan",q.ganRound==null?-1:q.ganRound);if(q.t==="linlab")linlabSetup();const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
+if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);if(q.t==="gan")ganApply("qgan",q.ganRound==null?-1:q.ganRound);if(q.t==="linlab")linlabSetup();if(q.t==="emailbuild")emailSetup();if(q.t==="sensorlab")sensorSetup();const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
 function startTimerIfNeeded(){startTimer()}
 function bossBarHTML(){const b=BOSSES[Q.bossUnit];const hp=Math.max(0,Q.bossHp);const w=Math.round(hp/Q.bossMax*100);
 return `<div class="bossbar ${hp<=Q.bossMax*.3?"rage":""}" id="bossBar"><span class="bossface">${b.icon}</span><div style="flex:1;min-width:0"><div class="bosstop"><b>${esc(b.name)}</b><span id="bossHpTxt">${hp} / ${Q.bossMax} HP</span></div><div class="bosshp"><i id="bossHpFill" style="width:${w}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:4px">كل إجابة صح = ${BOSS_DMG} ضرر · محتاج ${Math.ceil(BOSS_HP/BOSS_DMG)} إجابات صح من ${BOSS_QS}</div></div><div class="bosstaunt" id="bossTaunt"></div></div>`}
@@ -2543,6 +2575,8 @@ document.querySelectorAll('[data-action="trace-step"],[data-action="trace-reset"
 document.querySelectorAll('[data-action="qgan-step"],[data-action="qgan-reset"]').forEach(b=>b.disabled=true);
 document.querySelectorAll('[data-action="sort-pick"],[data-action="sort-drop"],[data-action="sort-remove"],[data-action="sort-check"],[data-action="trysim-run"],[data-action="trysim-chip"]').forEach(b=>b.disabled=true);
 const tsi0=$("trysimInput");if(tsi0)tsi0.disabled=true;
+document.querySelectorAll("#ebUser,#ebDomain,#sTemp").forEach(x=>{x.disabled=true});
+document.querySelectorAll('[data-action="email-check"],[data-action="sensor-toggle"]').forEach(b=>b.disabled=true);
 document.querySelectorAll("#linW,#linB").forEach(r=>{r.disabled=true});
 document.querySelectorAll(".sortbwrap .chip").forEach(ch=>{ch.disabled=true;if(q.t==="sort"){const k=Number(ch.dataset.k);const it=(q.items||[])[k]||{};ch.classList.add(q.placed[k]===it.b?"sort-ok":"sort-bad")}});
 const dfex=$("dfExplain");
@@ -3942,6 +3976,61 @@ function linlabSetup(){
  if(w)w.addEventListener("input",upd);
  if(b)b.addEventListener("input",upd);
 }
+/* ================= v3.8: ✉️ بنّاء عنوان البريد الإلكتروني ================= */
+function emailBuildHTML(q){
+ const domains=q.domains||["gmail.com","yahoo.com","outlook.com"];
+ return '<div class="emailbuild"><div class="muted" style="margin-bottom:7px">✉️ ركّب عنوان البريد: اكتب اسم المستخدم واختار الدومين.</div><div class="ebrow"><input id="ebUser" class="inputname" dir="ltr" placeholder="username" autocomplete="off" maxlength="24"><span class="ebat">@</span><select id="ebDomain" class="inputname">'+domains.map(d=>'<option value="'+esc(d)+'">'+esc(d)+'</option>').join("")+'</select></div><div class="ebprev" id="ebPreview">username@'+esc(domains[0])+'</div><div class="ebchecks" id="ebChecks"></div><button class="btn small" data-action="email-check">تحقق من العنوان ✓</button></div>';
+}
+function emailParts(){
+ const u=$("ebUser"),d=$("ebDomain");
+ return {user:u?u.value.trim():"",domain:d?d.value:""};
+}
+function emailChecks(user,domain){
+ const okUser=/^[a-zA-Z0-9._-]+$/.test(user);
+ const valid=!!user&&okUser&&/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(domain||"");
+ return [{ok:!!user,msg:"فيه اسم مستخدم"},{ok:!!user&&okUser,msg:"اسم المستخدم حروف إنجليزي/أرقام بدون مسافات أو @"},{ok:!!domain&&domain.indexOf(".")>=0,msg:"الدومين فيه نقطة زي gmail.com"},{ok:valid,msg:"العنوان كامل وشكله صحيح"}];
+}
+function emailPreview(){
+ const pr=emailParts();
+ const pv=$("ebPreview");if(pv)pv.textContent=(pr.user||"username")+"@"+pr.domain;
+ const box=$("ebChecks");if(box)box.innerHTML=emailChecks(pr.user,pr.domain).map(c=>'<div class="ebcheck '+(c.ok?"ok":"no")+'">'+(c.ok?"✅":"❌")+" "+esc(c.msg)+"</div>").join("");
+}
+function emailSetup(){
+ const u=$("ebUser"),d=$("ebDomain");
+ if(u)u.addEventListener("input",emailPreview);
+ if(d)d.addEventListener("change",emailPreview);
+ emailPreview();
+}
+/* ================= v3.8: 🏠 مختبر الحساسات ================= */
+function sensorLabHTML(q){
+ const s=q.sensorState||{};
+ const opts=(q.displayOpts||[]).map((o,j)=>'<button class="option" data-action="opt" data-j="'+j+'"><span class="letter">'+(["أ","ب","ج","د"][j]||"•")+"</span>"+esc(o.txt)+"</button>").join("");
+ return '<div class="sensorlab" id="sensorLab">'+
+ '<div class="srow"><span class="sic">🚰</span><div class="stxt"><b>صنبور المياه الذكي</b><small>حساس بيحس بوجود إيدك</small></div><button class="btn small" data-action="sensor-toggle" data-k="hand">🤚 '+(s.hand?"شيل إيدك":"حط إيدك")+'</button><span class="drip '+(s.hand?"on":"")+'" id="drip">💧</span><span class="sstat '+(s.hand?"on":"off")+'" id="sTapStat">'+(s.hand?"المياه مفتوحة":"المياه مقفولة")+'</span></div>'+
+ '<div class="srow"><span class="sic">💡</span><div class="stxt"><b>لمبة ذكية</b><small>بتشتغل بس لو في حد في الأوضة</small></div><button class="btn small" data-action="sensor-toggle" data-k="present">🚶 '+(s.present?"اخرج":"ادخل")+'</button><span class="sstat '+(s.present?"on":"off")+'" id="sLightStat">'+(s.present?"اللمبة شغالة":"اللمبة مقفولة")+'</span></div>'+
+ '<div class="srow"><span class="sic">🚨</span><div class="stxt"><b>حساس الدخان</b><small>بيكتشف الدخان ويطلّع إنذار</small></div><button class="btn small" data-action="sensor-toggle" data-k="smoke">🔥 '+(s.smoke?"شيل الدخان":"شعل دخان")+'</button><span class="sstat '+(s.smoke?"off":"on")+'" id="sSmokeStat">'+(s.smoke?"إنذار! 🚨":"كل حاجة آمنة")+'</span></div>'+
+ '<div class="srow"><span class="sic">🌡️</span><div class="stxt"><b>حساس الحرارة</b><small>بيشغّل المروحة لما الجو يسخن</small></div><input type="range" id="sTemp" min="10" max="45" step="1" value="'+(s.temp==null?24:s.temp)+'"><span class="sstat '+(s.temp>30?"on":"off")+'" id="sTempStat">'+(s.temp>30?"المروحة شغالة ❄️":"الجو لطيف")+'</span><b id="sTempVal" style="font-size:12.5px">'+(s.temp==null?24:s.temp)+'°</b></div>'+
+ '</div><div class="options" style="margin-top:9px">'+opts+"</div>";
+}
+function sensorSetup(){
+ const r=$("sTemp");
+ if(r)r.addEventListener("input",()=>{const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="sensorlab")return;q.sensorState.temp=Number(r.value);refreshSensors()});
+}
+function sensorToggle(k){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="sensorlab"||Q.locked)return;
+ q.sensorState[k]=!q.sensorState[k];refreshSensors();haptic(12);
+}
+function refreshSensors(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="sensorlab")return;const s=q.sensorState||{};
+ const stat=(id,txt,cls)=>{const e=$(id);if(e){e.textContent=txt;e.className="sstat "+cls}};
+ const btn=(k,txt)=>{document.querySelectorAll('[data-action="sensor-toggle"][data-k="'+k+'"]').forEach(b=>b.textContent=txt)};
+ btn("hand",s.hand?"🤚 شيل إيدك":"🤚 حط إيدك");stat("sTapStat",s.hand?"المياه مفتوحة":"المياه مقفولة",s.hand?"on":"off");
+ btn("present",s.present?"🚶 اخرج":"🚶 ادخل");stat("sLightStat",s.present?"اللمبة شغالة":"اللمبة مقفولة",s.present?"on":"off");
+ btn("smoke",s.smoke?"🔥 شيل الدخان":"🔥 شعل دخان");stat("sSmokeStat",s.smoke?"إنذار! 🚨":"كل حاجة آمنة",s.smoke?"off":"on");
+ const drip=$("drip");if(drip)drip.classList.toggle("on",!!s.hand);
+ const tv=$("sTempVal");if(tv)tv.textContent=(s.temp==null?24:s.temp)+"°";
+ stat("sTempStat",s.temp>30?"المروحة شغالة ❄️":"الجو لطيف",s.temp>30?"on":"off");
+}
 /* ================= v3.7: اكتب سؤالك — بنك أسئلة الطالب ================= */
 function authorList(){const p=prof();if(!p)return[];if(!Array.isArray(p.myQuestions))p.myQuestions=[];return p.myQuestions}
 function renderAuthor(){
@@ -4064,6 +4153,12 @@ else if(a==="sort-drop"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="
 else if(a==="sort-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="sort")return;const ok=(q.items||[]).every((it,k)=>q.placed[k]===it.b);submitAnswer(ok,(q.items||[]).map((it,k)=>it.txt+" → "+((q.buckets||[])[q.placed[k]]||"?")).join(" · "),false)}
 else if(a==="trysim-run"){trysimRun()}
 else if(a==="trysim-chip"){const q0=Q?Q.list[Q.idx]:null;trysimRun(((q0&&q0.cases||[])[Number(el.dataset.k)]||{}).val)}
+else if(a==="email-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="emailbuild")return;const pr=emailParts();
+ let ok;
+ if(q.user)ok=pr.user.toLowerCase()===String(q.user).toLowerCase()&&pr.domain===q.domain;
+ else ok=emailChecks(pr.user,pr.domain)[3].ok;
+ submitAnswer(ok,(pr.user||"?")+"@"+pr.domain,false)}
+else if(a==="sensor-toggle"){sensorToggle(el.dataset.k)}
 /* ---------- v3.8: محقق التزييف ---------- */
 else if(a==="df-pick"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="inspect")return;const k=Number(el.dataset.k);const ix=q.sel.indexOf(k);if(ix>=0)q.sel.splice(ix,1);else q.sel.push(k);el.classList.toggle("sel");refreshInspectLegend();if(DB.settings.sound)beep(660,.05)}
 else if(a==="df-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="inspect")return;
@@ -4161,6 +4256,8 @@ else if(q.t==="gan"){ganStepQ();toast("💡 جولة اتقدمت لك — كم�
 else if(q.t==="sort"){const k=(q.placed||[]).findIndex(v=>v<0);if(k>=0){q.placed[k]=(q.items[k]||{}).b;refreshSort();toast("💡 عنصر اتحط في خانته الصح.. كمّل الباقي")}else toast("💡 كل العناصر اتحطت — راجعها واضغط تأكيد")}
 else if(q.t==="trysim"){const bad=(q.cases||[]).find(c=>c.err);if(bad){trysimRun(bad.val);toast("💡 جرّبنا «"+bad.val+"» وشوف إيه اللي حصل")}else toast("💡 جرّب القيم المتاحة وشوف الفرق")}
 else if(q.t==="linlab"){const A=(q.points||[])[0],B=(q.points||[])[1];if(A&&B&&B.x!==A.x){const w=(B.y-A.y)/(B.x-A.x);const b=A.y-w*A.x;const bs=$("linB");if(bs&&b>=0&&b<=Number(bs.max)){bs.value=b;bs.dispatchEvent(new Event("input"))}toast("💡 ظبطت b صح — دلوقتي ظبط w (الميل): كل ما w زاد الخط بيميل أكتر")}else toast("💡 b هي الدرجة عند x=0، و w هي الزيادة لكل وحدة x")}
+else if(q.t==="emailbuild"){const d=$("ebDomain");if(d&&q.domain)d.value=q.domain;emailPreview();toast("💡 الدومين الصح اتحدد — اكتب اسم المستخدم بنفسك")}
+else if(q.t==="sensorlab"){sensorToggle("hand");toast("💡 جرّبنا نحط إيدنا تحت الصنبور وشوف إيه اللي بيحصل")}
 else if(q.t==="wcode"){const ta=$("wcodeEd");if(ta)ta.value=q.sol||"";const wo=$("wcodeOut");if(wo)wo.innerHTML='<span class="lsys">💡 الكود الصح اتحط في المحرر — اضغط «شغّل» وشوف ناتجه.</span>';toast("💡 الكود الصح ظهر في المحرر — شغّله وشوف الناتج")}
 else if(q.t==="schedule"){toast("💡 الجدول الصح: الأسبوع ≤ 180 دقيقة، ونهاية الأسبوع ≤ 60 دقيقة، ونشاط بديل واحد على الأقل")}
 toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص");codySay(pickCody(CODY_HINT),"think",3600)}
@@ -4954,7 +5051,8 @@ const PREP1_EXTRA={
  1:[
   {t:"sort",story:"راجع مجالات التكنولوجيا الخضراء من الدرس.",q:"حط كل مثال تحت مجاله الصح:",buckets:["الطاقة المتجددة","ترشيد الطاقة","معالجة المياه","إعادة التدوير"],
    items:[{txt:"ألواح شمسية بتحول ضوء الشمس لكهرباء",b:0},{txt:"توربينات هواء بتولّد كهرباء من الرياح",b:0},{txt:"حساس في الصنبور بيفتح المياه وقت الحاجة بس",b:1},{txt:"لمبات موفرة للكهرباء وأجهزة عالية الكفاءة",b:1},{txt:"إصلاح تسريبات المياه والري بالتنقيط",b:2},{txt:"تنقية المياه الملوثة لإعادة استخدامها",b:2},{txt:"تحويل النفايات العضوية لسماد",b:3},{txt:"تدوير الورق والبلاستيك والمعدن لمنتجات جديدة",b:3}],
-   why:"الطاقة المتجددة بتولّد كهرباء من الشمس والرياح · ترشيد الطاقة بيقلل الاستهلاك بالحساسات والأجهزة الموفرة · معالجة المياه بتحافظ على المياه وتنقيها · وإعادة التدوير بتحوّل النفايات لمنتجات جديدة."}
+   why:"الطاقة المتجددة بتولّد كهرباء من الشمس والرياح · ترشيد الطاقة بيقلل الاستهلاك بالحساسات والأجهزة الموفرة · معالجة المياه بتحافظ على المياه وتنقيها · وإعادة التدوير بتحوّل النفايات لمنتجات جديدة."},
+  {t:"sensorlab",story:"جرّب بنفسك الحساسات اللي في الأوضة الذكية.",q:"جرّبت الحساسات… إيه اللي خلى الصنبور يفتح المياه؟",opts:["حساس بيكتشف وجود الجسم (إيدك)","حساس الحرارة","حساس الدخان","مفيش حساس خالص"],a:0,why:"الحساس بيكتشف وجود الجسم (إيدك) فيفتح المياه وقت الحاجة بس، وبعد ما تشيل إيدك بيقفلها تلقائياً — وده ترشيد حقيقي للمياه."}
  ],
  2:[
   {t:"sort",story:"الدرس فيه خدمات رقمية كتير… صنّف كل واحدة.",q:"حط كل خدمة تحت نوعها:",buckets:["خدمات حكومية","دفع إلكتروني","تواصل وتعلم"],
@@ -4976,7 +5074,9 @@ const PREP1_EXTRA={
   {t:"order",story:"عايز تفهم مكونات عنوان البريد الإلكتروني.",q:"رتّب أجزاء عنوان islam@gmail.com:",steps:["اسم المستخدم User name (islam)","رمز @ (at sign)","اسم الدومين Domain name (gmail.com)"],why:"العنوان = اسم المستخدم + رمز @ + اسم الدومين (خادم البريد اللي بيستضيف حسابك)."},
   {t:"sort",story:"راجع مميزات وعيوب البريد الإلكتروني.",q:"صنّف كل نقطة:",buckets:["من المميزات","من العيوب"],
    items:[{txt:"السرعة في الإرسال والاستقبال",b:0},{txt:"غالباً مجاني",b:0},{txt:"مشاركة نصوص وملفات وصور",b:0},{txt:"ممكن يجيله فيروسات أو برامج ضارة",b:1},{txt:"رسائل مزعجة (Spam)",b:1},{txt:"احتمال الاختراق من الهاكرز",b:1}],
-   why:"السرعة والتكلفة والتعدد مميزات، أما الفيروسات والرسائل المزعجة والاختراق فعيوب لازم ناخد بالنا منها."}
+   why:"السرعة والتكلفة والتعدد مميزات، أما الفيروسات والرسائل المزعجة والاختراق فعيوب لازم ناخد بالنا منها."},
+  {t:"emailbuild",story:"هتنشئ حساب بريدك الأول.",q:"ركّب عنوان البريد: اسم المستخدم islam والدومين gmail.com.",user:"islam",domain:"gmail.com",domains:["gmail.com","yahoo.com","outlook.com","hotmail.com"],why:"عنوان البريد = اسم المستخدم + @ + اسم الدومين، يعني islam@gmail.com."},
+  {t:"emailbuild",story:"تحب يكون عندك عنوان واضح تبعت منه مشروعك.",q:"ركّب أي عنوان بريد صحيح (أي اسم تحبه) على أي دومين.",anyValid:true,domains:["gmail.com","yahoo.com","outlook.com","hotmail.com"],why:"أي عنوان صحيح لازم فيه اسم مستخدم من غير مسافات ولا @، وبعده @ مرة واحدة، ودومين فيه نقطة زي gmail.com."}
  ],
  6:[
   {t:"order",story:"من الدرس: خطوات معالجة البيانات وتخزينها في الحوسبة السحابية.",q:"رتّب الخطوات:",steps:["جمع البيانات من مصادر مختلفة","نقل البيانات لمراكز البيانات السحابية","معالجة البيانات عن طريق خوادم قوية","تخزين البيانات على وحدات عالية السعة","إدارة البيانات بأنظمة إدارة قواعد البيانات","الوصول للبيانات عن طريق الإنترنت"],why:"جمع ← نقل ← معالجة ← تخزين ← إدارة ← وصول من أي مكان فيه إنترنت."},
