@@ -2304,6 +2304,7 @@ else if(c.t==="flow"){c.stepIdx=-1;c.vars={};c.out=[];if(Array.isArray(c.opts))c
 else if(c.t==="trap"){c.sel=[]}
 else if(c.t==="inspect"){c.sel=[]}
 else if(c.t==="trace"){c.stepIdx=-1;c.vars={};c.out=[];if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
+else if(c.t==="gan"){c.ganRound=-1;if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 else if(c.t==="wcode"){c.outText="";c.ranOk=false}
 else if(Array.isArray(c.opts)){c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 return c})}
@@ -2387,7 +2388,7 @@ function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("
  const picked=shuffle(pool).slice(0,BOSS_QS).map(x=>{const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c});
  while(picked.length<BOSS_QS){const x=pool[Math.floor(Math.random()*pool.length)];const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;picked.push(c)}
  startQuiz({kind:"boss",bossUnit:u,questions:picked,label:BOSSES[u].name,replayFactor:bossBeaten(p,u)?0.25:1})}
-function qTimeLimit(q){return q.t==="wcode"?150:q.t==="trace"?90:(q.t==="order"||q.t==="match")?70:q.t==="trap"?60:q.t==="inspect"?60:45}
+function qTimeLimit(q){return q.t==="wcode"?150:q.t==="trace"?90:(q.t==="order"||q.t==="match")?70:q.t==="trap"?60:q.t==="inspect"?60:q.t==="gan"?60:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;if(Q.kind==="calm"){const t0=$("timerText"),b0=$("timerFill");if(t0)t0.textContent="🧘 بدون مؤقت";if(b0)b0.style.width="100%";Q.qStart=Date.now();Q.deadline=0;return}const isExam=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
 const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
 Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound();haptic(16)}const wrap=$("timerWrap");
@@ -2460,6 +2461,9 @@ else if(q.t==="inspect"){
 else if(q.t==="trace"){
  body+=traceHTML(q);
 }
+else if(q.t==="gan"){
+ body+=ganQuestionHTML(q);
+}
 else if(q.t==="wcode"){
  body+=`<div class="muted" style="margin-bottom:7px">⌨️ ${esc(q.prompt||"اكتب كود بايثون وشغّله، والناتج المطلوب:")}</div>
  <div class="code" style="margin-bottom:8px">🎯 المطلوب: <b dir="ltr">${esc(String(Array.isArray(q.expect)?q.expect[0]:q.expect||""))}</b></div>
@@ -2482,7 +2486,7 @@ ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
 <div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 للاختيار · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">⏸ حفظ وعودة</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
 startTimerIfNeeded();Q._nagged=false;saveSessionProgress();
-if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
+if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);if(q.t==="gan")ganApply("qgan",q.ganRound==null?-1:q.ganRound);const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
 function startTimerIfNeeded(){startTimer()}
 function bossBarHTML(){const b=BOSSES[Q.bossUnit];const hp=Math.max(0,Q.bossHp);const w=Math.round(hp/Q.bossMax*100);
 return `<div class="bossbar ${hp<=Q.bossMax*.3?"rage":""}" id="bossBar"><span class="bossface">${b.icon}</span><div style="flex:1;min-width:0"><div class="bosstop"><b>${esc(b.name)}</b><span id="bossHpTxt">${hp} / ${Q.bossMax} HP</span></div><div class="bosshp"><i id="bossHpFill" style="width:${w}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:4px">كل إجابة صح = ${BOSS_DMG} ضرر · محتاج ${Math.ceil(BOSS_HP/BOSS_DMG)} إجابات صح من ${BOSS_QS}</div></div><div class="bosstaunt" id="bossTaunt"></div></div>`}
@@ -2504,6 +2508,7 @@ document.querySelectorAll(".trapsent").forEach((b,k)=>{b.disabled=true;if(q.t===
 document.querySelectorAll(".dfspot").forEach((b,k)=>{b.disabled=true;if(q.t==="inspect"){const s=(q.spots||[])[k]||{};if(s.bad)b.classList.add("df-reveal");else if(q.sel&&q.sel.includes(k))b.classList.add("df-bad")}});
 const dfc0=$("dfCheck");if(dfc0)dfc0.disabled=true;
 document.querySelectorAll('[data-action="trace-step"],[data-action="trace-reset"]').forEach(b=>b.disabled=true);
+document.querySelectorAll('[data-action="qgan-step"],[data-action="qgan-reset"]').forEach(b=>b.disabled=true);
 const dfex=$("dfExplain");
 if(dfex&&q.t==="inspect"){dfex.innerHTML=(q.spots||[]).map((s,k)=>{const picked=(q.sel||[]).includes(k);const good=s.bad?picked:!picked;return '<div class="dfex '+(good?"ok":"no")+'"><span class="eic">'+(s.icon||"•")+'</span><div><b>'+esc(s.txt)+"</b>"+(picked?" · اخترتها":" · ما اخترتهاش")+'<br><span class="muted">'+esc(s.why||"")+"</span></div></div>"}).join("")}
 const wce=$("wcodeEd");if(wce)wce.disabled=true;document.querySelectorAll('[data-action="wcode-run"],[data-action="wcode-check"],[data-action="wcode-solve"]').forEach(b=>b.disabled=true);
@@ -3760,18 +3765,7 @@ function renderDetect(){
  <button type="button" class="dropzone" id="dropZone" style="width:100%"><span class="dzic">🖼️</span><b>اسحب الصورة هنا</b> أو اضغط للاختيار<br><span class="muted" style="font-size:12.5px">من هاتفك أو جهازك · الفحص جوّه جهازك</span></button>
  <input type="file" accept="image/*" id="detectFile" class="detectfile">
  <div id="detectOut"></div>
- <div class="ganbox" id="ganBox">
-  <div class="eyebrow">🧬 إزاي بيتصنع التزييف؟ المولد × المميز (GANs)</div>
-  <p class="muted" style="font-size:13px;margin:4px 0 10px">من درس التزييف العميق: <b>المولد (Generator)</b> زي «المزوّر» بيصنع بيانات مزيفة ويحاول تبقى واقعية، و<b>المميز (Discriminator)</b> زي «المحقق» بيحاول يكشفها. دوس جولة وشوف المنافسة بتطوّرهم.</p>
-  <div class="ganstage">
-   <div class="ganpanel gen"><b>🎨 المولد (المزوّر)</b><div id="ganGenNote" class="muted">لسه ما بدأش…</div></div>
-   <div class="ganfacewrap"><div class="ganface"><span class="emo" id="ganEmoji">🧑</span><span class="noise" id="ganNoise"></span></div><div class="muted" style="font-size:11.5px;margin-top:5px;text-align:center" id="ganRound">الجولة ٠ من ٦</div></div>
-   <div class="ganpanel disc"><b>🕵️ المميز (المحقق)</b><div id="ganDiscNote" class="muted">مستني أول محاولة…</div></div>
-  </div>
-  <div style="display:flex;align-items:center;gap:9px;margin-top:10px;flex-wrap:wrap"><span style="font-size:12.5px;color:var(--muted)">دقة التزييف</span><div class="progressline" style="flex:1;min-width:120px"><i id="ganFill" style="width:0%"></i></div><b id="ganPct" style="font-size:12.5px">0%</b><span class="tag" id="ganVerdict" style="font-size:11.5px">لسه</span></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" data-action="gan-step" id="ganBtn">▶ ابدأ المنافسة</button><button class="btn secondary small" data-action="gan-reset" id="ganReset" disabled>🔁 من الأول</button></div>
-  <div id="ganConclusion"></div>
- </div>
+ ${ganWidgetHTML("gan")}
  <div class="learnpt" style="margin-top:14px"><span class="ck">🤝</span><div><b>بصراحة:</b> مفيش أداة كشف بتضمن ١٠٠٪. الكاشف ده بيدور على أدلة حقيقية في الملف (بيانات مخفية وآثار مولّدات)، وبيقولك دايماً إن غياب الدليل مش دليل على إن الصورة حقيقية. القرار النهائي لمصادر موثوقة وخبير.</div></div>`;
  const dz=$("dropZone"),fi=$("detectFile"),out=$("detectOut");
  if(fi)fi.addEventListener("change",()=>{if(fi.files&&fi.files[0])detectScan(fi.files[0])});
@@ -3793,30 +3787,60 @@ const GAN_ROUNDS=[
  {q:95,gen:"آخر جولة: شكلي شبه الحقيقي تماماً.",disc:"مش قادر أحدد من العين لوحدها! لازم أدور على أدلة تانية في الملف.",verdict:"مش قادر أحدد",caught:false}
 ];
 const GAN={round:-1};
-function ganUpdate(){
- const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
- const r=GAN.round>=0?GAN_ROUNDS[GAN.round]:null;
+function ganWidgetHTML(pre){
+ const id=s=>pre+"-"+s;
+ return `<div class="ganbox" id="${id("box")}">
+  <div class="eyebrow">🧬 إزاي بيتصنع التزييف؟ المولد × المميز (GANs)</div>
+  <p class="muted" style="font-size:13px;margin:4px 0 10px">من درس التزييف العميق: <b>المولد (Generator)</b> زي «المزوّر» بيصنع بيانات مزيفة ويحاول تبقى واقعية، و<b>المميز (Discriminator)</b> زي «المحقق» بيحاول يكشفها. دوس جولة وشوف المنافسة بتطوّرهم.</p>
+  <div class="ganstage">
+   <div class="ganpanel gen"><b>🎨 المولد (المزوّر)</b><div id="${id("gen")}" class="muted">لسه ما بدأش…</div></div>
+   <div class="ganfacewrap"><div class="ganface"><span class="emo" id="${id("emoji")}">🧑</span><span class="noise" id="${id("noise")}"></span></div><div class="muted" style="font-size:11.5px;margin-top:5px;text-align:center" id="${id("round")}">الجولة ٠ من ${GAN_ROUNDS.length}</div></div>
+   <div class="ganpanel disc"><b>🕵️ المميز (المحقق)</b><div id="${id("disc")}" class="muted">مستني أول محاولة…</div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:9px;margin-top:10px;flex-wrap:wrap"><span style="font-size:12.5px;color:var(--muted)">دقة التزييف</span><div class="progressline" style="flex:1;min-width:120px"><i id="${id("fill")}" style="width:0%"></i></div><b id="${id("pct")}" style="font-size:12.5px">0%</b><span class="tag" id="${id("verdict")}" style="font-size:11.5px">لسه</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" data-action="${pre}-step" id="${id("btn")}">▶ ابدأ المنافسة</button><button class="btn secondary small" data-action="${pre}-reset" id="${id("reset")}" disabled>🔁 من الأول</button></div>
+  <div id="${id("conc")}"></div>
+ </div>`;
+}
+function ganApply(pre,round){
+ const id=s=>pre+"-"+s;
+ const set=(s,v)=>{const e=$(id(s));if(e)e.textContent=v};
+ const r=round>=0?GAN_ROUNDS[round]:null;
  if(!r){
-  set("ganGenNote","لسه ما بدأش…");set("ganDiscNote","مستني أول محاولة…");set("ganRound","الجولة ٠ من "+GAN_ROUNDS.length);set("ganPct","0%");set("ganVerdict","لسه");
-  const f0=$("ganFill");if(f0)f0.style.width="0%";
-  const em0=$("ganEmoji");if(em0)em0.style.filter="blur(5px) contrast(.5) saturate(.6)";
-  const nz0=$("ganNoise");if(nz0)nz0.style.opacity=".85";
-  const b0=$("ganBtn");if(b0){b0.textContent="▶ ابدأ المنافسة";b0.disabled=false}
-  const rb0=$("ganReset");if(rb0)rb0.disabled=true;
-  const cc0=$("ganConclusion");if(cc0)cc0.innerHTML="";
+  set("gen","لسه ما بدأش…");set("disc","مستني أول محاولة…");set("round","الجولة ٠ من "+GAN_ROUNDS.length);set("pct","0%");set("verdict","لسه");
+  const f0=$(id("fill"));if(f0)f0.style.width="0%";
+  const em0=$(id("emoji"));if(em0)em0.style.filter="blur(5px) contrast(.5) saturate(.6)";
+  const nz0=$(id("noise"));if(nz0)nz0.style.opacity=".85";
+  const b0=$(id("btn"));if(b0){b0.textContent="▶ ابدأ المنافسة";b0.disabled=false}
+  const rb0=$(id("reset"));if(rb0)rb0.disabled=true;
+  const cc0=$(id("conc"));if(cc0)cc0.innerHTML="";
   return;
  }
- set("ganGenNote",r.gen);set("ganDiscNote",r.disc);set("ganRound","الجولة "+(GAN.round+1)+" من "+GAN_ROUNDS.length);set("ganPct",r.q+"%");
- const f=$("ganFill");if(f)f.style.width=r.q+"%";
- const vd=$("ganVerdict");if(vd){vd.textContent=r.verdict;vd.className="tag "+(r.caught?"pink":"gold")}
- const em=$("ganEmoji");if(em)em.style.filter="blur("+Math.max(0,(100-r.q)/24).toFixed(2)+"px) contrast("+(0.5+r.q/180).toFixed(2)+") saturate("+(0.6+r.q/150).toFixed(2)+")";
- const nz=$("ganNoise");if(nz)nz.style.opacity=String(Math.max(.06,(100-r.q)/100));
- const b=$("ganBtn");if(b){const last=GAN.round>=GAN_ROUNDS.length-1;b.textContent=last?"✓ خلصت المنافسة":"▶ جولة جديدة";b.disabled=last}
- const rb=$("ganReset");if(rb)rb.disabled=false;
- if(GAN.round>=GAN_ROUNDS.length-1){const cc=$("ganConclusion");if(cc)cc.innerHTML='<div class="learnpt" style="margin-top:10px"><span class="ck">💡</span><div><b>الخلاصة:</b> كل جولة المولد بقى أدق والمميز بقى أذكى… وفي الآخر التزييف بقى شبه الحقيقي لدرجة إن العين وحدها مش كفاية. عشان كده الكاشف بيدور على <b>أدلة في الملف</b> (بيانات مخفية وبصمة) مش على شكل الصورة بس — والأهم إنك تتحقق من المصدر قبل ما تصدّق أو تشارك.</div></div>'}
+ set("gen",r.gen);set("disc",r.disc);set("round","الجولة "+(round+1)+" من "+GAN_ROUNDS.length);set("pct",r.q+"%");
+ const f=$(id("fill"));if(f)f.style.width=r.q+"%";
+ const vd=$(id("verdict"));if(vd){vd.textContent=r.verdict;vd.className="tag "+(r.caught?"pink":"gold")}
+ const em=$(id("emoji"));if(em)em.style.filter="blur("+Math.max(0,(100-r.q)/24).toFixed(2)+"px) contrast("+(0.5+r.q/180).toFixed(2)+") saturate("+(0.6+r.q/150).toFixed(2)+")";
+ const nz=$(id("noise"));if(nz)nz.style.opacity=String(Math.max(.06,(100-r.q)/100));
+ const b=$(id("btn"));if(b){const last=round>=GAN_ROUNDS.length-1;b.textContent=last?"✓ خلصت المنافسة":"▶ جولة جديدة";b.disabled=last}
+ const rb=$(id("reset"));if(rb)rb.disabled=false;
+ if(round>=GAN_ROUNDS.length-1){const cc=$(id("conc"));if(cc)cc.innerHTML='<div class="learnpt" style="margin-top:10px"><span class="ck">💡</span><div><b>الخلاصة:</b> كل جولة المولد بقى أدق والمميز بقى أذكى… وفي الآخر التزييف بقى شبه الحقيقي لدرجة إن العين وحدها مش كفاية. عشان كده الكاشف بيدور على <b>أدلة في الملف</b> (بيانات مخفية وبصمة) مش على شكل الصورة بس — والأهم إنك تتحقق من المصدر قبل ما تصدّق أو تشارك.</div></div>'}
 }
+function ganUpdate(){ganApply("gan",GAN.round)}
 function ganStep(){if(GAN.round>=GAN_ROUNDS.length-1)return;GAN.round++;ganUpdate();haptic(12)}
 function ganReset(){GAN.round=-1;ganUpdate()}
+function ganQuestionHTML(q){
+ const opts=Array.isArray(q.displayOpts)?'<div class="options" style="margin-top:9px">'+q.displayOpts.map((o,j)=>'<button class="option" data-action="opt" data-j="'+j+'"><span class="letter">'+(["أ","ب","ج","د"][j]||"•")+"</span>"+esc(o.txt)+"</button>").join("")+"</div>":"";
+ return ganWidgetHTML("qgan")+opts;
+}
+function ganStepQ(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="gan"||Q.locked)return;
+ if(q.ganRound>=GAN_ROUNDS.length-1)return;
+ q.ganRound=(q.ganRound==null?-1:q.ganRound)+1;ganApply("qgan",q.ganRound);haptic(12);
+}
+function ganResetQ(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="gan"||Q.locked)return;
+ q.ganRound=-1;ganApply("qgan",-1);
+}
 /* ================= v3.7: اكتب سؤالك — بنك أسئلة الطالب ================= */
 function authorList(){const p=prof();if(!p)return[];if(!Array.isArray(p.myQuestions))p.myQuestions=[];return p.myQuestions}
 function renderAuthor(){
@@ -3930,6 +3954,8 @@ else if(a==="hotspot"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="ho
 else if(a==="flow-step"){flowStep()}
 else if(a==="trace-step"){traceStep()}
 else if(a==="trace-reset"){traceReset()}
+else if(a==="qgan-step"){ganStepQ()}
+else if(a==="qgan-reset"){ganResetQ()}
 /* ---------- v3.8: محقق التزييف ---------- */
 else if(a==="df-pick"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="inspect")return;const k=Number(el.dataset.k);const ix=q.sel.indexOf(k);if(ix>=0)q.sel.splice(ix,1);else q.sel.push(k);el.classList.toggle("sel");refreshInspectLegend();if(DB.settings.sound)beep(660,.05)}
 else if(a==="df-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="inspect")return;
@@ -4023,6 +4049,7 @@ else if(q.t==="inspect"){let picked=-1;(q.spots||[]).forEach((s,k)=>{if(picked<0
  if(picked>=0){q.sel.push(picked);refreshInspectLegend();const pin=document.querySelectorAll(".dfspot")[picked];if(pin)pin.classList.add("sel");toast("💡 علامة مشبوهة اتحددت لك تلقائياً.. كمّل الباقي")}
  else toast("💡 كل العلامات المشبوهة متحددة — راجعها واضغط «أكّد الفحص»")}
 else if(q.t==="trace"){const nx=(q.steps||[])[q.stepIdx+1];if(nx){traceStep();toast("💡 "+((nx.note)||"خطوة اتقدمت لك"))}else toast("💡 خلصت كل الخطوات — بص على قيم المتغيرات الأخيرة قبل ما تختار")}
+else if(q.t==="gan"){ganStepQ();toast("💡 جولة اتقدمت لك — كمّل وشوف دقة التزييف بتزيد")}
 else if(q.t==="wcode"){const ta=$("wcodeEd");if(ta)ta.value=q.sol||"";const wo=$("wcodeOut");if(wo)wo.innerHTML='<span class="lsys">💡 الكود الصح اتحط في المحرر — اضغط «شغّل» وشوف ناتجه.</span>';toast("💡 الكود الصح ظهر في المحرر — شغّله وشوف الناتج")}
 else if(q.t==="schedule"){toast("💡 الجدول الصح: الأسبوع ≤ 180 دقيقة، ونهاية الأسبوع ≤ 60 دقيقة، ونشاط بديل واحد على الأقل")}
 toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص");codySay(pickCody(CODY_HINT),"think",3600)}
@@ -4668,7 +4695,8 @@ const DF_QS_AR=[
    {icon:"👄",txt:"الكلام متزامن مع حركة الشفاه",x:50,y:76,bad:false,why:"التزامن بين الصوت والشفاه علامة طبيعية."},
    {icon:"🖼️",txt:"خلفية واضحة ومستقرة",x:88,y:14,bad:false,why:"خلفية واضحة ومستقرة علامة طبيعية."},
    {icon:"🙂",txt:"حواف الوجه واضحة من غير تشوه",x:26,y:60,bad:false,why:"مفيش تشوه ملحوظ — فمتعلّمهاش."}
-  ],why:"الفيديو ده مفيهوش أي علامة مشبوهة. اتهام فيديو سليم ظلم برضه — متعلّمش على حاجة إلا لو فيها دليل."}
+  ],why:"الفيديو ده مفيهوش أي علامة مشبوهة. اتهام فيديو سليم ظلم برضه — متعلّمش على حاجة إلا لو فيها دليل."},
+ {t:"gan",story:"المولد والمميز بيتنافسوا جولات ورا بعض… جرّبهم بنفسك قبل ما تجاوب.",q:"بعد ما تخلّص جولات المنافسة الستة: إيه اللي بيحصل لدقة التزييف؟",opts:["بتفضل زي ما هي","بتقل كل جولة","بتزيد كل جولة لأن المولد بيتحسن من كشف المميز","بتختفي لما المميز يكشفها"],a:2,why:"كل جولة المميز بيكشف العيوب فيصححها المولد، فدقة التزييف بتزيد — لدرجة إن العين لوحدها صعب تفرّق، عشان كده بنتحقق من المصدر."}
 ];
 const DF_QS_EN=[
  {t:"inspect",story:"A viral video of a famous person saying something strange, shared fast without checking.",q:"Inspect the video: click only the suspicious signs that suggest it may be fake.",
@@ -4689,7 +4717,8 @@ const DF_QS_EN=[
    {icon:"👄",txt:"Speech matches lip movement",x:50,y:76,bad:false,why:"Sound and lips in sync is normal."},
    {icon:"🖼️",txt:"Clear, stable background",x:88,y:14,bad:false,why:"A clear stable background is normal."},
    {icon:"🙂",txt:"Clear face edges without distortion",x:26,y:60,bad:false,why:"No visible distortion here — leave it unmarked."}
-  ],why:"This video has no suspicious signs. Falsely accusing a real video is also wrong — only mark something with evidence."}
+  ],why:"This video has no suspicious signs. Falsely accusing a real video is also wrong — only mark something with evidence."},
+ {t:"gan",story:"The generator and discriminator compete round after round… try it yourself before answering.",q:"After finishing the six GAN rounds: what happens to the fake's quality?",opts:["It stays the same","It drops every round","It rises every round because the generator learns from the discriminator","It disappears once the discriminator catches it"],a:2,why:"Each round the discriminator exposes flaws and the generator fixes them, so the fake gets better — until the eye alone cannot tell, which is why we verify the source."}
 ];
 /* 🧵 تتبع الكود خطوة بخطوة — دروس بايثون (النصوص والقوائم · الدوال · معالجة الأخطاء) */
 const TRACE_QS_AR={
