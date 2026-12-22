@@ -671,7 +671,8 @@ body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)
 .dropzone:hover,.dropzone.over{border-color:var(--cyan);background:#62e9ed10}
 .dropzone .dzic{font-size:38px;display:block;margin-bottom:7px}
 .detectfile{display:none}
-.imgprev{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);display:block;margin:12px auto 4px;box-shadow:0 10px 24px #0006}
+.imgprev{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);display:block;margin:12px auto 4px;box-shadow:0 10px 24px #0006;cursor:zoom-in}
+.imgprev.zoomed{max-height:none;cursor:zoom-out}
 .metarow{display:flex;gap:9px;align-items:flex-start;background:#ffffff09;border:1px solid #ffffff14;border-radius:11px;padding:8px 11px;font-size:13px;line-height:1.8;margin-top:7px;text-align:right}
 .metarow .eic{flex:none;font-size:17px}
 .metarow.hit{border-color:#ff75a855;background:#ff75a812}
@@ -3569,30 +3570,135 @@ function renderMemory(){
  show("memory");
 }
 /* ================= v3.8: 🔎 كاشف التزييف — فحص صورة بدون رفعها لأي سيرفر ================= */
-const DETECT={hash:"",url:""};
+const DETECT={hash:"",url:"",report:""};
 const DETECT_VC=["👀 العينين والرمش: شكل غريب أو غير متماثل","🖐️ الأيدي والأصابع: عدد غريب أو أصابع ملتحية","🔤 النص والكتابة: حروف مش واضحة أو غريبة","💡 الإضاءة والظلال: مش متسقة مع بعضها","🖼️ الخلفية: تفاصيل مش مفهومة أو مشوهة","🪞 الانعكاسات: مش منطقية","🦷 الأسنان والأذن: تفاصيل غريبة","🧩 تفاصيل صغيرة: أكسسوار أو ملابس فيها لخبطة"];
-function detectReadText(buf){
- const b=new Uint8Array(buf);let s="";const CH=0x8000;
- for(let i=0;i<b.length;i+=CH)s+=String.fromCharCode.apply(null,b.subarray(i,i+CH));
- return s;
+const DETECT_GENS=["Stable Diffusion","SDXL","Midjourney","DALL·E","DALL-E","Adobe Firefly","Automatic1111","AUTOMATIC1111","InvokeAI","Fooocus","Leonardo","Ideogram","Craiyon","NightCafe","Bing Image Creator","Microsoft Designer","Black Forest Labs","Krea AI","Recraft","Imagen","Grok","Runway","Luma","Sora","Seedream","Nano Banana","Hunyuan","Qwen-Image","Kolors","DeepFloyd","Playground","Diffusers","Draw Things","ComfyUI"];
+function detectLatin1(b){let s="";const CH=0x8000;for(let i=0;i<b.length;i+=CH)s+=String.fromCharCode.apply(null,b.subarray(i,i+CH));return s}
+function detectReadText(buf){return detectLatin1(new Uint8Array(buf))}
+function detectAscii(b,o,n){let s="";for(let i=0;i<n&&o+i<b.length;i++)s+=String.fromCharCode(b[o+i]);return s}
+async function detectInflate(b){
+ try{if(typeof DecompressionStream!=="function")return "";const ds=new DecompressionStream("deflate");const st=new Blob([b]).stream().pipeThrough(ds);return await new Response(st).text()}catch(_){return ""}
+}
+async function detectParsePNG(b){
+ const out={texts:[],exif:"",xmp:"",chunks:[]};
+ let p=8;const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
+ while(p+8<=b.length){
+  const len=dv.getUint32(p);const type=detectAscii(b,p+4,4);
+  const d=b.subarray(p+8,p+8+len);
+  out.chunks.push(type);
+  if(type==="tEXt"){const z=d.indexOf(0);if(z>=0)out.texts.push({key:detectLatin1(d.subarray(0,z)),val:detectLatin1(d.subarray(z+1))})}
+  else if(type==="iTXt"){const z=d.indexOf(0);if(z>=0){let q=z+1;const comp=d[q];q+=2;const l1=d.indexOf(0,q);q=l1+1;const l2=d.indexOf(0,q);q=l2+1;const val=detectLatin1(d.subarray(q));if(comp===0)out.texts.push({key:detectLatin1(d.subarray(0,z)),val})}}
+  else if(type==="zTXt"){const z=d.indexOf(0);if(z>=0){const txt=await detectInflate(d.subarray(z+2));if(txt)out.texts.push({key:detectLatin1(d.subarray(0,z)),val:txt})}}
+  else if(type==="eXIf"){out.exif=detectLatin1(d)}
+  p+=12+len;if(type==="IEND")break;
+ }
+ out.texts.forEach(t=>{if(/xmp/i.test(t.key))out.xmp=t.val});
+ return out;
+}
+function detectParseJPEG(b){
+ const out={texts:[],exif:"",xmp:""};
+ let p=2;
+ while(p+4<=b.length){
+  if(b[p]!==255){p++;continue}
+  const marker=b[p+1];
+  if(marker===0xD8||marker===0x01||(marker>=0xD0&&marker<=0xD7)){p+=2;continue}
+  if(marker===0xDA)break;
+  const len=(b[p+2]<<8)|b[p+3];if(len<2)break;
+  const seg=b.subarray(p+4,p+2+len);
+  if(marker===0xE1){
+   if(detectAscii(seg,0,6)==="Exif\u0000\u0000")out.exif=detectLatin1(seg.subarray(6));
+   else if(detectLatin1(seg.subarray(0,28))==="http://ns.adobe.com/xap/1.0/")out.xmp=detectLatin1(seg.subarray(29));
+  }
+  p+=2+len;
+ }
+ return out;
+}
+function detectParseWebp(b){
+ const out={texts:[],exif:"",xmp:""};
+ if(detectAscii(b,0,4)!=="RIFF")return out;
+ let p=12;
+ while(p+8<=b.length){
+  const type=detectAscii(b,p,4);const len=b[p+4]|(b[p+5]<<8)|(b[p+6]<<16)|(b[p+7]<<24);
+  const d=b.subarray(p+8,p+8+len);
+  if(type==="EXIF")out.exif=detectLatin1(d);
+  else if(type==="XMP ")out.xmp=detectLatin1(d);
+  p+=8+len+(len&1);
+ }
+ return out;
+}
+async function detectParse(buf){
+ const b=new Uint8Array(buf);const out={texts:[],exif:"",xmp:"",format:"unknown"};
+ if(b[0]===137&&b[1]===80&&b[2]===78){out.format="PNG";Object.assign(out,await detectParsePNG(b))}
+ else if(b[0]===255&&b[1]===216){out.format="JPEG";Object.assign(out,detectParseJPEG(b))}
+ else if(detectAscii(b,0,4)==="RIFF"&&detectAscii(b,8,4)==="WEBP"){out.format="WebP";Object.assign(out,detectParseWebp(b))}
+ else if(detectAscii(b,0,3)==="GIF"){out.format="GIF";out.texts.push({key:"raw",val:detectLatin1(b.subarray(0,Math.min(b.length,200000)))})}
+ else {out.format="raw";out.texts.push({key:"raw",val:detectLatin1(b.subarray(0,Math.min(b.length,200000)))})}
+ return out;
+}
+function detectExifFields(exif){
+ const out={};
+ try{
+  if(!exif||exif.length<14)return out;
+  const le=exif.substr(0,2)==="II";
+  const u16=o=>le?(exif.charCodeAt(o))|(exif.charCodeAt(o+1)<<8):(exif.charCodeAt(o)<<8)|(exif.charCodeAt(o+1));
+  const u32=o=>le?((exif.charCodeAt(o))|(exif.charCodeAt(o+1)<<8)|(exif.charCodeAt(o+2)<<16)|(exif.charCodeAt(o+3)<<24))>>>0:((exif.charCodeAt(o)<<24)|(exif.charCodeAt(o+1)<<16)|(exif.charCodeAt(o+2)<<8)|(exif.charCodeAt(o+3)))>>>0;
+  if(u16(2)!==0x2A)return out;
+  const str=(o,n)=>exif.substr(o,n).replace(/\u0000[\s\S]*$/,"").trim();
+  const readIFD=o=>{const res={};const n=u16(o);for(let i=0;i<n;i++){const e=o+2+i*12;const tag=u16(e),type=u16(e+2),count=u32(e+4);const sz={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8}[type]||1;const total=sz*count;const pos=total<=4?e+8:u32(e+8);if(type===2)res[tag]=str(pos,count);else if(type===3||type===4)res[tag]=u32(e+8)}return res};
+  const ifd0=readIFD(u32(4));
+  if(ifd0[0x010F])out.Make=ifd0[0x010F];
+  if(ifd0[0x0110])out.Model=ifd0[0x0110];
+  if(ifd0[0x0131])out.Software=ifd0[0x0131];
+  if(ifd0[0x0132])out.DateTime=ifd0[0x0132];
+  if(ifd0[0x8769]){const ex=readIFD(ifd0[0x8769]);if(ex[0x9003])out.DateTimeOriginal=ex[0x9003]}
+ }catch(_){}
+ return out;
+}
+function detectXmpFields(xmp){
+ const out={};
+ if(!xmp)return out;
+ const g=re=>{const m=re.exec(xmp);return m?String(m[1]).trim():""};
+ out.CreatorTool=g(/<xmp:CreatorTool>([^<]*)</i)||g(/<tiff:Software>([^<]*)</i)||g(/CreatorTool="([^"]*)"/i);
+ out.SourceType=g(/digitalSourceType="?([^">\s]*)/i)||g(/<Iptc4xmpExt:DigitalSourceType>([^<]*)</i)||g(/<photoshop:DigitalSourceType>([^<]*)</i);
+ out.Creator=g(/<dc:creator>\s*<rdf:Seq>\s*<rdf:li>([^<]*)</i);
+ return out;
 }
 function detectSize(n){return n>=1048576?(n/1048576).toFixed(2)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
-function detectFind(raw,name){
+function detectFind(scan,name){
  const found=[];
  const push=(ic,cls,title,detail)=>{if(!found.some(f=>f.title===title))found.push({ic,cls,title,detail})};
+ const texts=scan.texts||[];
+ const exifF=detectExifFields(scan.exif||"");
+ const xmpF=detectXmpFields(scan.xmp||"");
+ const blob=texts.map(t=>t.key+"\n"+t.val).join("\n")+"\n"+(scan.exif||"")+"\n"+(scan.xmp||"");
  const ai=[];
- if(/trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia/.test(raw))ai.push("بيانات C2PA بتقول إن المحتوى متولّد بالذكاء الاصطناعي (trainedAlgorithmicMedia)");
- if(/Negative prompt:/.test(raw)||/Steps:\s*\d+[^\n]{0,120}Sampler:/.test(raw))ai.push("إعدادات توليد مكتوبة جوّه الملف (Steps · Sampler · Negative prompt) — بصمة مولّدات زي Stable Diffusion");
- if(/class_type/.test(raw)||/ComfyUI/.test(raw))ai.push("بيانات واجهة ComfyUI (workflow)");
- ["Stable Diffusion","Midjourney","DALL·E","DALL-E","Adobe Firefly","Automatic1111","InvokeAI","Fooocus","Leonardo","Ideogram","Craiyon","NightCafe","Bing Image Creator","Microsoft Designer","Black Forest Labs","Krea AI","Recraft"].forEach(k=>{try{if(new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(raw))ai.push("اسم مولّد AI ظاهر في البيانات: "+k)}catch(_){}});
- if(ai.length)push("🚩","hit","دليل على توليد أو تعديل بالذكاء الاصطناعي",ai.join(" · ")+". خد بالك إن البيانات دي ممكن تتشال من الصور لما تتنشر على السوشيال ميديا.");
- const cam=/iPhone|iPad|Galaxy [A-Z]\d|Xiaomi|HUAWEI|Canon|NIKON|SONY ILCE|Pixel \d|Redmi|OPPO|vivo [A-Z]/.exec(raw);
- if(cam)push("📷","ok","بيانات كاميرا موجودة","لقينا أثر لجهاز تصوير ("+cam[0]+") في البيانات المخفية. ده مؤشر إنها متصوّرة بجهاز حقيقي — لكنه مش ضمان إنها مش معدّلة بعد كده.");
- const sw=/Adobe Photoshop|Lightroom|GIMP/.exec(raw);
+ const addAi=t=>{if(t&&!ai.includes(t))ai.push(t)};
+ if(/trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia/.test(blob))addAi("بيانات C2PA (Content Credentials) بتقول إن المحتوى متولّد أو معدّل بالذكاء الاصطناعي (trainedAlgorithmicMedia)");
+ const param=texts.find(t=>/^parameters$/i.test(t.key)||(/Steps:\s*\d+/.test(t.val)&&/Sampler:/.test(t.val)));
+ if(param){
+  const last=(param.val.split("\n").filter(l=>/Steps:/.test(l))[0]||param.val);
+  const pick=k=>{const m=new RegExp(k+"[:=]\\s*([^,\\n]+)","i").exec(last);return m?m[1].trim():""};
+  const paramLine=[pick("Model")&&("الموديل: "+pick("Model")),pick("Steps")&&("الخطوات: "+pick("Steps")),pick("Sampler")&&("Sampler: "+pick("Sampler")),pick("Size")&&("المقاس: "+pick("Size"))].filter(Boolean).join(" · ");
+  addAi("إعدادات توليد Stable Diffusion جوّه الملف"+(paramLine?" ("+paramLine+")":""));
+ }
+ const wf=texts.find(t=>/^(workflow|prompt)$/i.test(t.key)&&/class_type/.test(t.val));
+ if(wf){let ck="",ks="";try{const j=JSON.parse(wf.val);Object.values(j||{}).forEach(n=>{const ct=(n&&n.class_type)||"";if(/CheckpointLoader/.test(ct)&&n.inputs&&n.inputs.ckpt_name&&!ck)ck=n.inputs.ckpt_name;if(/KSampler/.test(ct)&&n.inputs&&!ks)ks=[n.inputs.sampler_name,n.inputs.steps!=null&&("خطوات "+n.inputs.steps)].filter(Boolean).join(" · ")})}catch(_){}
+  addAi("بيانات ComfyUI (workflow)"+(ck?" · الموديل: "+ck:"")+(ks?" · "+ks:""))}
+ DETECT_GENS.forEach(k=>{try{if(new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(blob))addAi("اسم مولّد AI ظاهر في البيانات: "+k)}catch(_){}});
+ if(ai.length)push("🚩","hit","دليل على توليد أو تعديل بالذكاء الاصطناعي",ai.join(" · ")+". البيانات دي ممكن تتشال من الصور لما تتنشر على السوشيال ميديا.");
+ if(texts.length||scan.exif||scan.xmp)push("📦","","بيانات مخفية موجودة","الملف فيه "+(scan.format&&scan.format!=="unknown"?scan.format+" ":"")+"بيانات: "+[texts.length?texts.length+" حقل نصي":"",scan.exif?"EXIF":"",scan.xmp?"XMP":""].filter(Boolean).join(" · ")+".");
+ const camMake=((exifF.Make||"")+" "+(exifF.Model||"")).trim();
+ const camStrict=/iPhone|iPad|Galaxy [A-Z]\d|Xiaomi|HUAWEI|Canon|NIKON|SONY ILCE|Pixel \d|Redmi|OPPO|vivo [A-Z]/.exec(blob);
+ const camLabel=camMake||(camStrict?camStrict[0]:"");
+ if(camLabel)push("📷","ok","بيانات كاميرا موجودة",(camMake?"الجهاز: "+camMake+" — ":"")+"مؤشر إنها متصوّرة بجهاز حقيقي، لكنه مش ضمان إنها مش معدّلة بعد كده.");
+ const swStr=[exifF.Software,xmpF.CreatorTool].filter(Boolean).join(" · ");
+ const sw=/Adobe Photoshop|Lightroom|GIMP|Snapseed|Picsart|Canva/i.exec(swStr)||/Adobe Photoshop|Lightroom|GIMP/.exec(blob);
  if(sw)push("✏️","","برنامج تعديل صور","اسم برنامج تعديل ظاهر ("+sw[0]+") — يعني الصورة اتعدلت، وده مش بالضرورة ذكاء اصطناعي.");
+ const dt=exifF.DateTimeOriginal||exifF.DateTime;
+ if(dt)push("🕓","","تاريخ مسجّل في البيانات","التاريخ: "+dt+" — بيانات زي دي بتيجي عادة من كاميرا، بس ممكن تتزوّر بسهولة.");
  if(/chatgpt|dall.?e|gemini|midjourney|firefly|stable.?diffusion|comfy|leonardo|ideogram|copilot|bing|flux|krea|recraft/i.test(name||""))push("🏷️","","اسم الملف فيه كلمة مشبوهة","اسم الملف نفسه فيه كلمة زي اسم مولّد AI — ده مؤشر خفيف جداً (أي حد يقدر يغيّر اسم الملف).");
  if(!found.length)push("❓","","مفيش بيانات معروفة","مفيش أي أثر معروف لمولّد AI ولا بيانات كاميرا. ده مش دليل على حاجة — الفحص اللي بعد كده بيكمّله بعينك.");
- return found;
+ return {found,exifF,xmpF};
 }
 function detectDims(url){
  return new Promise(res=>{const img=new Image();img.onload=()=>res(img.naturalWidth+"×"+img.naturalHeight);img.onerror=()=>res("");img.src=url});
@@ -3601,12 +3707,12 @@ async function detectScan(file){
  if(!file)return;
  const out=$("detectOut");if(!out)return;
  if(DETECT.url){try{URL.revokeObjectURL(DETECT.url)}catch(_){}}
- DETECT.url=URL.createObjectURL(file);DETECT.hash="";
+ DETECT.url=URL.createObjectURL(file);DETECT.hash="";DETECT.report="";
  out.innerHTML='<div class="muted" style="margin-top:12px">⏳ بيفحص الصورة جوّه جهازك…</div>';
  let buf=null;
  try{buf=await file.arrayBuffer()}catch(_){out.innerHTML='<div class="verdict warm">⚠️ مقدرتش أقرا الملف ده. جرّب صورة تانية.</div>';return}
- const raw=detectReadText(buf);
- const found=detectFind(raw,file.name||"");
+ let scan={texts:[],exif:"",xmp:"",format:"unknown"};try{scan=await detectParse(buf)}catch(_){}
+ let found=[];try{found=detectFind(scan,file.name||"").found||[]}catch(_){}
  const dim=await detectDims(DETECT.url);
  let hash="";
  try{if(window.crypto&&crypto.subtle){const d=await crypto.subtle.digest("SHA-256",buf);hash=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")}}catch(_){}
@@ -3615,17 +3721,21 @@ async function detectScan(file){
  const v=hasAI?{cls:"hot",ic:"🚩",txt:"فيه دليل قوي في البيانات المخفية إن الصورة دي متولدة أو معدّلة بالذكاء الاصطناعي. برضه راجعها بعينك وبمصادر تانية."}
   :hasCam?{cls:"cool",ic:"📷",txt:"مفيش آثار مولّد AI، وفيها بيانات كاميرا… مؤشر إنها متصوّرة، لكنه مش ضمان إنها مش معدّلة."}
   :{cls:"cool",ic:"❓",txt:"مفيش دليل واضح في البيانات المخفية. ده مش معناه إنها حقيقية — أغلب الصور بتفقد بياناتها لما تتنشر أو تتحفظ من السوشيال ميديا."};
+ DETECT.report=["أبطال العالم الرقمي — تقرير فحص صورة","الملف: "+(file.name||"صورة"),"النوع: "+(file.type||"غير معروف")+" · "+detectSize(file.size)+(dim?" · "+dim+" بكسل":""),"تاريخ الفحص: "+todayStr(),"النتيجة: "+v.txt,"","البيانات المخفية:",...(found.length?found.map(f=>"- "+f.title+": "+f.detail):["- مفيش"]),"",hash?("SHA-256: "+hash):"","ملاحظة: الفحص بيدور على أدلة في الملف — وغياب الدليل مش دليل على إن الصورة حقيقية. القرار النهائي لمصادر موثوقة وخبير."].join("\n");
  out.innerHTML=`
- <img src="${DETECT.url}" class="imgprev" alt="الصورة اللي رفعتها">
- <div class="metarow"><span class="eic">📄</span><div><b>${esc(file.name||"صورة")}</b><br><span class="muted">${esc(file.type||"نوع غير معروف")} · ${detectSize(file.size)}${dim?" · "+esc(dim)+" بكسل":""}${file.lastModified?" · آخر تعديل "+todayStr(new Date(file.lastModified)):""}</span></div></div>
+ <img src="${DETECT.url}" class="imgprev" alt="الصورة اللي رفعتها" data-action="detect-zoom" title="اضغط للتكبير/التصغير">
+ <div class="metarow"><span class="eic">📄</span><div><b>${esc(file.name||"صورة")}</b><br><span class="muted">${scan.format&&scan.format!=="unknown"?esc("صيغة "+scan.format)+" · ":""}${esc(file.type||"نوع غير معروف")} · ${detectSize(file.size)}${dim?" · "+esc(dim)+" بكسل":""}${file.lastModified?" · آخر تعديل "+todayStr(new Date(file.lastModified)):""}</span></div></div>
  <div class="verdict ${v.cls}">${v.ic} ${v.txt}</div>
  <div class="eyebrow">🔬 البيانات المخفية (Metadata)</div>
  ${found.map(f=>`<div class="metarow ${f.cls}"><span class="eic">${f.ic}</span><div><b>${esc(f.title)}</b><br><span class="muted">${esc(f.detail)}</span></div></div>`).join("")}
  <div class="field" style="margin-top:12px"><label>🔑 بصمة الملف (SHA-256) — بتتغير لو اتحرف فيها بكسل واحد</label><div class="hashbox">${hash||"مش متاحة في المتصفح ده"}</div></div>
- ${hash?`<button class="btn secondary small" data-action="copy-hash" style="margin-top:7px">📋 انسخ البصمة</button>`:""}
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:7px">${hash?`<button class="btn secondary small" data-action="copy-hash">📋 انسخ البصمة</button>`:""}<button class="btn secondary small" data-action="save-report">📄 نزّل تقرير الفحص</button></div>
  <div class="eyebrow" style="margin-top:16px">👁️ افحص بعينك — علّم على اللي تلاحظه</div>
  <div class="vclist">${DETECT_VC.map((t,i)=>`<label class="vcitem"><input type="checkbox" data-vc="${i}"> ${esc(t)}</label>`).join("")}</div>
- <div class="muted" style="font-size:12.5px">العلامات دي مؤشرات — مش دليل قاطع. صورة شكلها غريب مش بالضرورة AI، وصورة شكلها مثالي ممكن تكون AI. الأهم: متشاركش محتوى مش متأكد منه.</div>
+ <div class="muted" id="vcNote" style="font-size:12.5px">العلامات دي مؤشرات — مش دليل قاطع. صورة شكلها غريب مش بالضرورة AI، وصورة شكلها مثالي ممكن تكون AI. الأهم: متشاركش محتوى مش متأكد منه.</div>
+ <div class="eyebrow" style="margin-top:16px">🔗 دوّر على أصل الصورة</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn secondary small" href="https://lens.google.com" target="_blank" rel="noopener">Google Lens</a><a class="btn secondary small" href="https://tineye.com" target="_blank" rel="noopener">TinEye</a></div>
+ <div class="muted" style="font-size:12px;margin-top:6px">⚠️ دي مواقع خارجية: لو رفعت الصورة هناك، هتطلع من جهازك للشركة دي. متعملهاش لصورة شخصية أو حساسة.</div>
  <div class="learnpt" style="margin-top:12px"><span class="ck">🧭</span><div><b>قاعدة المصادر الثلاثة (من الكتاب):</b> ١) الذكاء الاصطناعي للفكرة الأولية بس · ٢) محرك بحث/موسوعة موثوقة · ٣) كتاب أو رأي خبير. ولو الصورة فيها شخص أو بيانات شخصية: متشاركاهاش مع تطبيقات مش معروفة.</div></div>
  <button class="btn secondary small" data-action="detect-reset" style="margin-top:12px">🔄 امسح وارفع صورة تانية</button>`;
 }
@@ -3634,7 +3744,7 @@ function renderDetect(){
  el.innerHTML=`
  <div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag">🔎 كاشف التزييف</span></div>
  <h2 style="margin:4px 0;font-size:24px">🔎 كاشف التزييف</h2>
- <p class="muted" style="line-height:1.9">ارفع صورة (JPG · PNG · WebP · GIF) والكاشف يفحص البيانات المخفية جواها ويدور على آثار مولّدات الذكاء الاصطناعي، ويديك بصمة الملف. <b>الفحص كله بيحصل جوّه جهازك — الصورة نفسها مش بتترفع لأي سيرفر.</b></p>
+ <p class="muted" style="line-height:1.9">ارفع صورة (JPG · PNG · WebP · GIF) والكاشف يقرا بياناتها المخفية بجد: EXIF و XMP وتوقيع C2PA وإعدادات التوليد، ويدور على آثار مولّدات الذكاء الاصطناعي، ويديك بصمة الملف وتقرير تنزّله. <b>الفحص كله بيحصل جوّه جهازك — الصورة نفسها مش بتترفع لأي سيرفر.</b></p>
  <button type="button" class="dropzone" id="dropZone" style="width:100%"><span class="dzic">🖼️</span><b>اسحب الصورة هنا</b> أو اضغط للاختيار<br><span class="muted" style="font-size:12.5px">من هاتفك أو جهازك · الفحص جوّه جهازك</span></button>
  <input type="file" accept="image/*" id="detectFile" class="detectfile">
  <div id="detectOut"></div>
@@ -3646,7 +3756,7 @@ function renderDetect(){
   ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over")}));
   dz.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)detectScan(f)});
  }
- if(out)out.addEventListener("change",e=>{const cb=e.target&&e.target.closest?e.target.closest("input[data-vc]"):null;if(cb){const lab=cb.closest(".vcitem");if(lab)lab.classList.toggle("on",cb.checked)}});
+ if(out)out.addEventListener("change",e=>{const cb=e.target&&e.target.closest?e.target.closest("input[data-vc]"):null;if(cb){const lab=cb.closest(".vcitem");if(lab)lab.classList.toggle("on",cb.checked);const n=out.querySelectorAll("input[data-vc]:checked").length;const note=$("vcNote");if(note)note.textContent=n?("علّمت على "+n+" علامة — "+(n>=3?"علامات كتير: خد رأي خبير أو مصدر تاني قبل الحكم.":"كمّل الفحص بعينك.")):"العلامات دي مؤشرات — مش دليل قاطع. صورة شكلها غريب مش بالضرورة AI، وصورة شكلها مثالي ممكن تكون AI. الأهم: متشاركش محتوى مش متأكد منه."}});
  show("detect");
 }
 /* ================= v3.7: اكتب سؤالك — بنك أسئلة الطالب ================= */
@@ -3805,7 +3915,9 @@ else if(a==="wcode-solve"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=
 /* ---------- v3.7: ذاكرة المصطلحات ---------- */
 else if(a==="memory"){if(!p)return;renderMemory()}
 else if(a==="detect"){if(!p)return;renderDetect()}
-else if(a==="detect-reset"){renderDetect()}
+else if(a==="detect-reset"){if(DETECT.url){try{URL.revokeObjectURL(DETECT.url)}catch(_){}}DETECT.url="";DETECT.hash="";DETECT.report="";renderDetect()}
+else if(a==="detect-zoom"){el.classList.toggle("zoomed")}
+else if(a==="save-report"){if(DETECT.report)downloadFile("detect-report.txt",DETECT.report)}
 else if(a==="copy-hash"){if(DETECT.hash)copyText(DETECT.hash,"✓ اتنسخت بصمة الملف")}
 else if(a==="memory-new"){if(!p)return;memoryReset();renderMemory();toast("🔀 بطاقات جديدة — بالتوفيق!")}
 else if(a==="mem-flip"){if(!p||MEM.lock)return;const i=Number(el.dataset.i);const c=MEM.cards[i];if(!c||c.matched||c.up)return;
