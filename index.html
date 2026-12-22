@@ -628,6 +628,63 @@ body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)
 .trapsent:disabled{cursor:default}
 .trapsent.trap-reveal{border-color:var(--green)!important;background:#78e6a71f;color:#c9ffde}
 .trapsent.trap-bad{border-color:var(--pink)!important;background:#ff75a81f;color:#ffd3e2;text-decoration:line-through}
+/* ---- 🧵 تتبع تنفيذ الكود خطوة بخطوة ---- */
+.tracewrap{background:#ffffff08;border:1px dashed #53658e;border-radius:14px;padding:12px}
+.tracecode{direction:ltr;text-align:left;background:#0b142c;border:1px solid #39507e;border-radius:12px;padding:8px 0;font-family:Consolas,'Courier New',monospace;font-size:14.5px;line-height:1.8;overflow-x:auto}
+.trline{display:flex;gap:12px;padding:2px 13px;white-space:pre;color:#c7d6ff;border-inline-start:3px solid transparent;transition:.2s}
+.trline .num{color:#5d709e;min-width:22px;text-align:right;user-select:none}
+.trline.done{color:#8ea3d6}
+.trline.on{background:#62e9ed1f;border-inline-start-color:var(--cyan);color:#eafcff}
+.trline.on .num{color:var(--cyan)}
+.trvars{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;min-height:30px}
+.trvar{background:#23336b;border:1px solid #54679b;border-radius:9px;padding:4px 10px;font-size:13px;font-family:Consolas,monospace;color:#ffd166}
+.trvar.out{color:#c9ffde;border-color:#78e6a755}
+.trnote{font-size:13px;color:var(--muted);line-height:1.8;margin:4px 0 8px;min-height:23px}
+/* ---- 🕵️ محقق التزييف: فحص الفيديو ---- */
+.dfclip{background:#ffffff08;border:1px dashed #53658e;border-radius:14px;padding:12px}
+.dfvideo{position:relative;border-radius:13px;overflow:hidden;border:1px solid #39507e;background:radial-gradient(ellipse 60% 80% at 50% 42%,#27407d 0,#0b142c 72%);min-height:190px;aspect-ratio:16/9;max-height:280px;margin-bottom:9px;touch-action:manipulation}
+.dfvideo:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#62e9ed12 1px,transparent 1px),linear-gradient(90deg,#62e9ed12 1px,transparent 1px);background-size:34px 34px;opacity:.6}
+.dfscan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#62e9ed88,transparent);animation:dfScan 4.2s linear infinite;pointer-events:none}
+@keyframes dfScan{0%{top:8%}50%{top:88%}100%{top:8%}}
+.dfface{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(58px,12vw,92px);filter:drop-shadow(0 12px 20px #0009);animation:dfBlink 4.6s infinite}
+@keyframes dfBlink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.92)}}
+.dfmeta{position:absolute;bottom:8px;inset-inline-start:10px;background:#0007;border:1px solid #ffffff2b;border-radius:9px;padding:3px 10px;font-size:12px;color:#e6edff;pointer-events:none}
+.dfrec{position:absolute;top:8px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;background:#0007;border-radius:9px;padding:3px 10px;font-size:12px;color:#ffd9e7;pointer-events:none}
+.dfrec i{width:8px;height:8px;border-radius:50%;background:#ff5f7e;animation:pulseRed 1.1s infinite}
+.dfspot{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;border:2px solid #62e9ed88;background:#0c1a3aee;color:#fff;font-size:19px;display:grid;place-items:center;box-shadow:0 6px 16px #0008;transition:.16s;z-index:2}
+.dfspot:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.12);border-color:var(--cyan)}
+.dfspot.sel{border-color:var(--gold);background:#5a4600ee;box-shadow:0 0 0 3px #ffd16666}
+.dfspot:disabled{cursor:default}
+.dfspot.df-reveal{border-color:var(--green);background:#0f5f3fee;box-shadow:0 0 0 3px #78e6a766}
+.dfspot.df-bad{border-color:var(--pink);background:#6b1233ee;box-shadow:0 0 0 3px #ff75a866;text-decoration:line-through}
+.dflegend{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0}
+.dfchip{background:#ffffff10;border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12.5px;line-height:1.7}
+.dfchip.sel{border-color:var(--gold);background:#ffd1661c;color:#ffe9b8}
+.dfexplain{display:grid;gap:7px;margin-top:9px}
+.dfex{display:flex;gap:9px;align-items:flex-start;background:#ffffff09;border:1px solid #ffffff14;border-radius:11px;padding:8px 11px;font-size:13px;line-height:1.8}
+.dfex .eic{flex:none;font-size:17px}
+.dfex.ok{border-color:#78e6a755;background:#78e6a712}
+.dfex.no{border-color:#ff75a855;background:#ff75a812}
+@media(max-width:640px){.dfspot{width:34px;height:34px;font-size:15px}.dfvideo{min-height:150px}}
+/* ---- 🔎 كاشف التزييف: فحص صورة ---- */
+.dropzone{border:2px dashed #53658e;border-radius:16px;padding:24px 16px;text-align:center;background:#ffffff08;transition:.18s;cursor:pointer;line-height:1.9}
+.dropzone:hover,.dropzone.over{border-color:var(--cyan);background:#62e9ed10}
+.dropzone .dzic{font-size:38px;display:block;margin-bottom:7px}
+.detectfile{display:none}
+.imgprev{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);display:block;margin:12px auto 4px;box-shadow:0 10px 24px #0006}
+.metarow{display:flex;gap:9px;align-items:flex-start;background:#ffffff09;border:1px solid #ffffff14;border-radius:11px;padding:8px 11px;font-size:13px;line-height:1.8;margin-top:7px;text-align:right}
+.metarow .eic{flex:none;font-size:17px}
+.metarow.hit{border-color:#ff75a855;background:#ff75a812}
+.metarow.ok{border-color:#78e6a755;background:#78e6a712}
+.verdict{border-radius:14px;padding:13px 15px;line-height:1.9;margin:12px 0;font-weight:800;font-size:14.5px}
+.verdict.hot{background:#ff75a81a;border:1px solid #ff75a866;color:#ffd9e7}
+.verdict.warm{background:#ffd16614;border:1px solid #ffd16655;color:#ffe9b8}
+.verdict.cool{background:#62e9ed12;border:1px solid #62e9ed55;color:#d7f6ff}
+.hashbox{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:12px;background:#0b142c;border:1px solid #39507e;border-radius:10px;padding:8px 11px;word-break:break-all;color:#aef3ff}
+.vclist{display:grid;gap:7px;margin:9px 0}
+.vcitem{display:flex;gap:9px;align-items:center;background:#ffffff08;border:1px solid #ffffff14;border-radius:10px;padding:7px 11px;font-size:13.5px;cursor:pointer;line-height:1.7;transition:.15s}
+.vcitem input{accent-color:var(--cyan);width:17px;height:17px;flex:none}
+.vcitem.on{border-color:#ffd16666;background:#ffd16610}
 /* ---- ⌨️ اكتب الكود وشغّله: محرر داخل السؤال ---- */
 #wcodeEd{min-height:140px;height:170px;font-size:14.5px}
 #wcodeOut{min-height:64px;height:88px;margin-top:9px}
@@ -662,7 +719,7 @@ body.projector .muted{font-size:15px}
 body.projector .feedback{font-size:18px}
 body.projector .matchbtn,body.projector .chip{font-size:16px;padding:13px 16px}
 body.projector .guidebar{font-size:15.5px}
-@media (prefers-reduced-motion:reduce){.memcard,.trapsent,.memcard.matched{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.memcard,.trapsent,.memcard.matched,.dfscan,.dfface{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -768,6 +825,7 @@ body.projector .guidebar{font-size:15.5px}
 <div class="bigcard"><div><div class="eyebrow" style="color:#ffa8c8">⏱️ صحح الكود بسرعة · جديد</div><h3>90 ثانية · اكتشف الغلطة في كل كود</h3><p>أكواد فيها غلطة واحدة مستخبية في كل واحد — دوس على السطر الغلط قبل ما الوقت يخلص.</p></div><button class="btn pink" data-action="rush">ابدأ التحدي ⏱️</button></div>
 <div class="bigcard alt"><div><div class="eyebrow" style="color:var(--gold)">🎯 اصطد الحيلة · جديد</div><h3>شوف الإعلان… ودوّس على الجمل اللي فيها حيلة!</h3><p>إعلانات ألعاب وهمية قدامك: Loot Boxes وFOMO وPay to Win مخبّيين جواها. دوّس على الجمل المشبوهة وأكّد — ولو الإعلان نضيف سبّب كله واضغط تأكيد. أول مرة تكمّلها: <b>+100 XP ثابتة ومعروفة</b> (مفيش صندوق عشوائي ولا مفاجآت).</p></div><button class="btn" data-action="trap">اصطد الحيلة 🎯</button></div>
 <div class="bigcard"><div><div class="eyebrow" style="color:var(--green)">🧠 ذاكرة المصطلحات · جديد</div><h3>اقلب البطاقات… ووصل المصطلح بتعريفه</h3><p>12 بطاقة مقلوبة: نص وتعريف من قاموس منهجك. اقلب بطاقتين، لو طابقوا يفضلوا مفتوحين — مفيش مؤقت ولا ضغط، خد وقتك لحد ما تطابق الستة. أول مرة تكمّلها: <b>+150 XP ثابتة ومعروفة</b>.</p></div><button class="btn" data-action="memory">العب الذاكرة 🧠</button></div>
+<div class="bigcard alt"><div><div class="eyebrow" style="color:#8fe9ff">🔎 كاشف التزييف · جديد</div><h3>ارفع صورة… وشوف هل فيها دليل إنها معمولة بالـ AI؟</h3><p>فحص البيانات المخفية (Metadata) وآثار مولّدات الذكاء الاصطناعي + بصمة الملف SHA-256 + قائمة علامات بصرية تتأكد منها بعينك. الفحص كله جوّه جهازك — الصورة مش بتترفع لأي سيرفر.</p></div><button class="btn" data-action="detect">افتح الكاشف 🔎</button></div>
 <div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">✍️ اكتب سؤالك · جديد</div><h3>ابنِ سؤالك وابعته لزميلك بكود</h3><p>اكتب سؤالاً واختياراتك والإجابة الصح، وولّد كود تبعته لزميلك (واتساب/تليجرام) — وهو يستورده ويحله. أعلى مستوى من التفاعل: من مستهلك للمحتوى لصانِعه!</p></div><button class="btn" data-action="author">افتح بنك الأسئلة ✍️</button></div>
 </div>
 </section>
@@ -789,6 +847,7 @@ body.projector .guidebar{font-size:15.5px}
 <section class="view" id="view-glossary"><div class="panel" id="glossaryCard" style="max-width:920px;margin:auto"></div></section>
 <section class="view" id="view-story"><div class="panel" id="storyCard" style="max-width:920px;margin:auto"></div></section>
 <section class="view" id="view-memory"><div class="panel" id="memoryCard" style="max-width:780px;margin:auto"></div></section>
+<section class="view" id="view-detect"><div class="panel" id="detectCard" style="max-width:840px;margin:auto"></div></section>
 <section class="view" id="view-author"><div class="panel" id="authorCard" style="max-width:860px;margin:auto"></div></section>
 
 <!-- ADMIN -->
@@ -2230,6 +2289,8 @@ else if(c.t==="fill"){c.selected=Array((c.answers||[]).length).fill("");c.pool=s
 else if(c.t==="schedule"){c.mins=(c.days||[]).map(()=>0);c.alt=""}
 else if(c.t==="flow"){c.stepIdx=-1;c.vars={};c.out=[];if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 else if(c.t==="trap"){c.sel=[]}
+else if(c.t==="inspect"){c.sel=[]}
+else if(c.t==="trace"){c.stepIdx=-1;c.vars={};c.out=[];if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 else if(c.t==="wcode"){c.outText="";c.ranOk=false}
 else if(Array.isArray(c.opts)){c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 return c})}
@@ -2247,6 +2308,8 @@ if(q.t==="fill")return (q.answers||[]).join(" · ");
 if(q.t==="hotspot")return (q.shapes&&q.shapes[q.a])?q.shapes[q.a].label:"";
 if(q.t==="flow")return q.opts[q.a];
 if(q.t==="trap"){const tr=(q.sentences||[]).filter(s=>s.trap).map(s=>s.text);return tr.length?tr.join(" · "):"الإعلان نضيف — مفيش أي جملة فيها حيلة"}
+if(q.t==="inspect"){const b=(q.spots||[]).filter(s=>s.bad).map(s=>s.txt);return b.length?b.join(" · "):"الفيديو سليم — مفيش علامة مشبوهة"}
+if(q.t==="trace")return q.opts[q.a];
 if(q.t==="wcode")return String(Array.isArray(q.expect)?q.expect[0]:q.expect||"").split("\n").join(" · ");
 return q.opts[q.a]}
 function normAns(v){return String(v==null?"":v).trim().toLowerCase().replace(/[“”"'‘’]/g,"").replace(/\s+/g," ")}
@@ -2311,7 +2374,7 @@ function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("
  const picked=shuffle(pool).slice(0,BOSS_QS).map(x=>{const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c});
  while(picked.length<BOSS_QS){const x=pool[Math.floor(Math.random()*pool.length)];const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;picked.push(c)}
  startQuiz({kind:"boss",bossUnit:u,questions:picked,label:BOSSES[u].name,replayFactor:bossBeaten(p,u)?0.25:1})}
-function qTimeLimit(q){return q.t==="wcode"?150:(q.t==="order"||q.t==="match")?70:q.t==="trap"?60:45}
+function qTimeLimit(q){return q.t==="wcode"?150:q.t==="trace"?90:(q.t==="order"||q.t==="match")?70:q.t==="trap"?60:q.t==="inspect"?60:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;if(Q.kind==="calm"){const t0=$("timerText"),b0=$("timerFill");if(t0)t0.textContent="🧘 بدون مؤقت";if(b0)b0.style.width="100%";Q.qStart=Date.now();Q.deadline=0;return}const isExam=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
 const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
 Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound();haptic(16)}const wrap=$("timerWrap");
@@ -2378,6 +2441,12 @@ else if(q.t==="trap"){
  <div class="trapad">${(q.sentences||[]).map((s,k)=>`<button class="trapsent ${q.sel.includes(k)?"sel":""}" data-action="trap-pick" data-k="${k}" ${Q.locked?"disabled":""}>${esc(s.text)}</button>`).join("")}</div>
  <div style="margin-top:10px;display:flex;gap:9px;align-items:center;flex-wrap:wrap"><button class="btn small" data-action="trap-check">أكّد اختيارك ✅</button><span class="muted" style="font-size:12.5px">اختارت <b id="trapCount">${q.sel.length}</b> من ${q.sentences.length} جمل${trapsN===0?" · الإعلان ممكن يكون نضيف":""}</span></div>`;
 }
+else if(q.t==="inspect"){
+ body+=inspectHTML(q);
+}
+else if(q.t==="trace"){
+ body+=traceHTML(q);
+}
 else if(q.t==="wcode"){
  body+=`<div class="muted" style="margin-bottom:7px">⌨️ ${esc(q.prompt||"اكتب كود بايثون وشغّله، والناتج المطلوب:")}</div>
  <div class="code" style="margin-bottom:8px">🎯 المطلوب: <b dir="ltr">${esc(String(Array.isArray(q.expect)?q.expect[0]:q.expect||""))}</b></div>
@@ -2391,7 +2460,7 @@ $("gameCard").innerHTML=`
 <div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
 ${Q.kind==="speed"||Q.kind==="rush"?`<div class="rushclock" id="rushClock">⏱️ ${Math.max(0,Math.ceil((Q.examDeadline-Date.now())/1000))}</div><div class="rushscore">✅ <b>${Q.correct}</b> صح · 🔥 كومبو <b>${Q.combo}</b> · ${esc(Q.rushLabel||"تحدي السرعة")}</div>`:""}
 ${Q.kind==="boss"?bossBarHTML():""}
-${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${typedModeOn()&&q.t!=="wcode"&&q.t!=="trap"?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(typedModeOn()&&q.t!=="wcode"&&q.t!=="trap"?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
+${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${typedModeOn()&&!["wcode","trap","inspect","trace"].includes(q.t)?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(typedModeOn()&&!["wcode","trap","inspect","trace"].includes(q.t)?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
 ${COOP.on?`<div class="guidebar" style="border-color:#78e6a766;background:#78e6a712"><span class="gav">👥</span><span><b>دور ${Q.idx%2===0?esc(p?p.name:"البطل"):esc(COOP.partner)}:</b> ${Q.idx%2===0?"اقرأ السؤال واتوقّع بصوت عالي، وبعدين اختار":"توقّع بصوت عالي الأول، وبعدين اختاروا مع بعض"} · بدّلوا الجهاز بعد كل سؤال</span></div>`:""}
 <div class="timerwrap" id="timerWrap"><svg class="tring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tringbg" cx="18" cy="18" r="15.9155"/><circle class="tringfg" id="timerRing" cx="18" cy="18" r="15.9155"/></svg><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 ${Q.kind==="speed"||Q.kind==="rush"?"":`<div class="stepdots">${dots}</div>`}
@@ -2419,6 +2488,11 @@ document.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;const corre
 document.querySelectorAll(".chip,.matchbtn,.schedbtn").forEach(b=>{b.disabled=true});const scb=$("schedCheck");if(scb)scb.disabled=true;
 document.querySelectorAll(".codeline,.fillblank").forEach(b=>{b.disabled=true});
 document.querySelectorAll(".trapsent").forEach((b,k)=>{b.disabled=true;if(q.t==="trap"){if((q.sentences[k]||{}).trap)b.classList.add("trap-reveal");else if(q.sel&&q.sel.includes(k))b.classList.add("trap-bad")}});
+document.querySelectorAll(".dfspot").forEach((b,k)=>{b.disabled=true;if(q.t==="inspect"){const s=(q.spots||[])[k]||{};if(s.bad)b.classList.add("df-reveal");else if(q.sel&&q.sel.includes(k))b.classList.add("df-bad")}});
+const dfc0=$("dfCheck");if(dfc0)dfc0.disabled=true;
+document.querySelectorAll('[data-action="trace-step"],[data-action="trace-reset"]').forEach(b=>b.disabled=true);
+const dfex=$("dfExplain");
+if(dfex&&q.t==="inspect"){dfex.innerHTML=(q.spots||[]).map((s,k)=>{const picked=(q.sel||[]).includes(k);const good=s.bad?picked:!picked;return '<div class="dfex '+(good?"ok":"no")+'"><span class="eic">'+(s.icon||"•")+'</span><div><b>'+esc(s.txt)+"</b>"+(picked?" · اخترتها":" · ما اخترتهاش")+'<br><span class="muted">'+esc(s.why||"")+"</span></div></div>"}).join("")}
 const wce=$("wcodeEd");if(wce)wce.disabled=true;document.querySelectorAll('[data-action="wcode-run"],[data-action="wcode-check"],[data-action="wcode-solve"]').forEach(b=>b.disabled=true);
 document.querySelectorAll(".codeline").forEach((b,k)=>{if(q.t!=="bug")return;if(k===q.bugLine)b.classList.add("reveal-ok");if(b.dataset.picked==="1")b.classList.add(k===q.bugLine?"picked-ok":"picked-bad")});
 document.querySelectorAll(".fillblank").forEach((b,k)=>{if(q.t==="fill")b.classList.add((q.selected[k]||"")===q.answers[k]?"ok":"bad")});
@@ -3494,6 +3568,87 @@ function renderMemory(){
  <div id="memMsg" class="muted" style="margin-top:12px;min-height:26px">${MEM.done?"🎉 كل الأزواج اتطابقت! برافو يا بطل 🎉":""}</div>`;
  show("memory");
 }
+/* ================= v3.8: 🔎 كاشف التزييف — فحص صورة بدون رفعها لأي سيرفر ================= */
+const DETECT={hash:"",url:""};
+const DETECT_VC=["👀 العينين والرمش: شكل غريب أو غير متماثل","🖐️ الأيدي والأصابع: عدد غريب أو أصابع ملتحية","🔤 النص والكتابة: حروف مش واضحة أو غريبة","💡 الإضاءة والظلال: مش متسقة مع بعضها","🖼️ الخلفية: تفاصيل مش مفهومة أو مشوهة","🪞 الانعكاسات: مش منطقية","🦷 الأسنان والأذن: تفاصيل غريبة","🧩 تفاصيل صغيرة: أكسسوار أو ملابس فيها لخبطة"];
+function detectReadText(buf){
+ const b=new Uint8Array(buf);let s="";const CH=0x8000;
+ for(let i=0;i<b.length;i+=CH)s+=String.fromCharCode.apply(null,b.subarray(i,i+CH));
+ return s;
+}
+function detectSize(n){return n>=1048576?(n/1048576).toFixed(2)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function detectFind(raw,name){
+ const found=[];
+ const push=(ic,cls,title,detail)=>{if(!found.some(f=>f.title===title))found.push({ic,cls,title,detail})};
+ const ai=[];
+ if(/trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia/.test(raw))ai.push("بيانات C2PA بتقول إن المحتوى متولّد بالذكاء الاصطناعي (trainedAlgorithmicMedia)");
+ if(/Negative prompt:/.test(raw)||/Steps:\s*\d+[^\n]{0,120}Sampler:/.test(raw))ai.push("إعدادات توليد مكتوبة جوّه الملف (Steps · Sampler · Negative prompt) — بصمة مولّدات زي Stable Diffusion");
+ if(/class_type/.test(raw)||/ComfyUI/.test(raw))ai.push("بيانات واجهة ComfyUI (workflow)");
+ ["Stable Diffusion","Midjourney","DALL·E","DALL-E","Adobe Firefly","Automatic1111","InvokeAI","Fooocus","Leonardo","Ideogram","Craiyon","NightCafe","Bing Image Creator","Microsoft Designer","Black Forest Labs","Krea AI","Recraft"].forEach(k=>{try{if(new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(raw))ai.push("اسم مولّد AI ظاهر في البيانات: "+k)}catch(_){}});
+ if(ai.length)push("🚩","hit","دليل على توليد أو تعديل بالذكاء الاصطناعي",ai.join(" · ")+". خد بالك إن البيانات دي ممكن تتشال من الصور لما تتنشر على السوشيال ميديا.");
+ const cam=/iPhone|iPad|Galaxy [A-Z]\d|Xiaomi|HUAWEI|Canon|NIKON|SONY ILCE|Pixel \d|Redmi|OPPO|vivo [A-Z]/.exec(raw);
+ if(cam)push("📷","ok","بيانات كاميرا موجودة","لقينا أثر لجهاز تصوير ("+cam[0]+") في البيانات المخفية. ده مؤشر إنها متصوّرة بجهاز حقيقي — لكنه مش ضمان إنها مش معدّلة بعد كده.");
+ const sw=/Adobe Photoshop|Lightroom|GIMP/.exec(raw);
+ if(sw)push("✏️","","برنامج تعديل صور","اسم برنامج تعديل ظاهر ("+sw[0]+") — يعني الصورة اتعدلت، وده مش بالضرورة ذكاء اصطناعي.");
+ if(/chatgpt|dall.?e|gemini|midjourney|firefly|stable.?diffusion|comfy|leonardo|ideogram|copilot|bing|flux|krea|recraft/i.test(name||""))push("🏷️","","اسم الملف فيه كلمة مشبوهة","اسم الملف نفسه فيه كلمة زي اسم مولّد AI — ده مؤشر خفيف جداً (أي حد يقدر يغيّر اسم الملف).");
+ if(!found.length)push("❓","","مفيش بيانات معروفة","مفيش أي أثر معروف لمولّد AI ولا بيانات كاميرا. ده مش دليل على حاجة — الفحص اللي بعد كده بيكمّله بعينك.");
+ return found;
+}
+function detectDims(url){
+ return new Promise(res=>{const img=new Image();img.onload=()=>res(img.naturalWidth+"×"+img.naturalHeight);img.onerror=()=>res("");img.src=url});
+}
+async function detectScan(file){
+ if(!file)return;
+ const out=$("detectOut");if(!out)return;
+ if(DETECT.url){try{URL.revokeObjectURL(DETECT.url)}catch(_){}}
+ DETECT.url=URL.createObjectURL(file);DETECT.hash="";
+ out.innerHTML='<div class="muted" style="margin-top:12px">⏳ بيفحص الصورة جوّه جهازك…</div>';
+ let buf=null;
+ try{buf=await file.arrayBuffer()}catch(_){out.innerHTML='<div class="verdict warm">⚠️ مقدرتش أقرا الملف ده. جرّب صورة تانية.</div>';return}
+ const raw=detectReadText(buf);
+ const found=detectFind(raw,file.name||"");
+ const dim=await detectDims(DETECT.url);
+ let hash="";
+ try{if(window.crypto&&crypto.subtle){const d=await crypto.subtle.digest("SHA-256",buf);hash=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")}}catch(_){}
+ DETECT.hash=hash;
+ const hasAI=found.some(f=>f.cls==="hit"),hasCam=found.some(f=>f.title.indexOf("كاميرا")>=0);
+ const v=hasAI?{cls:"hot",ic:"🚩",txt:"فيه دليل قوي في البيانات المخفية إن الصورة دي متولدة أو معدّلة بالذكاء الاصطناعي. برضه راجعها بعينك وبمصادر تانية."}
+  :hasCam?{cls:"cool",ic:"📷",txt:"مفيش آثار مولّد AI، وفيها بيانات كاميرا… مؤشر إنها متصوّرة، لكنه مش ضمان إنها مش معدّلة."}
+  :{cls:"cool",ic:"❓",txt:"مفيش دليل واضح في البيانات المخفية. ده مش معناه إنها حقيقية — أغلب الصور بتفقد بياناتها لما تتنشر أو تتحفظ من السوشيال ميديا."};
+ out.innerHTML=`
+ <img src="${DETECT.url}" class="imgprev" alt="الصورة اللي رفعتها">
+ <div class="metarow"><span class="eic">📄</span><div><b>${esc(file.name||"صورة")}</b><br><span class="muted">${esc(file.type||"نوع غير معروف")} · ${detectSize(file.size)}${dim?" · "+esc(dim)+" بكسل":""}${file.lastModified?" · آخر تعديل "+todayStr(new Date(file.lastModified)):""}</span></div></div>
+ <div class="verdict ${v.cls}">${v.ic} ${v.txt}</div>
+ <div class="eyebrow">🔬 البيانات المخفية (Metadata)</div>
+ ${found.map(f=>`<div class="metarow ${f.cls}"><span class="eic">${f.ic}</span><div><b>${esc(f.title)}</b><br><span class="muted">${esc(f.detail)}</span></div></div>`).join("")}
+ <div class="field" style="margin-top:12px"><label>🔑 بصمة الملف (SHA-256) — بتتغير لو اتحرف فيها بكسل واحد</label><div class="hashbox">${hash||"مش متاحة في المتصفح ده"}</div></div>
+ ${hash?`<button class="btn secondary small" data-action="copy-hash" style="margin-top:7px">📋 انسخ البصمة</button>`:""}
+ <div class="eyebrow" style="margin-top:16px">👁️ افحص بعينك — علّم على اللي تلاحظه</div>
+ <div class="vclist">${DETECT_VC.map((t,i)=>`<label class="vcitem"><input type="checkbox" data-vc="${i}"> ${esc(t)}</label>`).join("")}</div>
+ <div class="muted" style="font-size:12.5px">العلامات دي مؤشرات — مش دليل قاطع. صورة شكلها غريب مش بالضرورة AI، وصورة شكلها مثالي ممكن تكون AI. الأهم: متشاركش محتوى مش متأكد منه.</div>
+ <div class="learnpt" style="margin-top:12px"><span class="ck">🧭</span><div><b>قاعدة المصادر الثلاثة (من الكتاب):</b> ١) الذكاء الاصطناعي للفكرة الأولية بس · ٢) محرك بحث/موسوعة موثوقة · ٣) كتاب أو رأي خبير. ولو الصورة فيها شخص أو بيانات شخصية: متشاركاهاش مع تطبيقات مش معروفة.</div></div>
+ <button class="btn secondary small" data-action="detect-reset" style="margin-top:12px">🔄 امسح وارفع صورة تانية</button>`;
+}
+function renderDetect(){
+ const el=$("detectCard");if(!el)return;
+ el.innerHTML=`
+ <div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag">🔎 كاشف التزييف</span></div>
+ <h2 style="margin:4px 0;font-size:24px">🔎 كاشف التزييف</h2>
+ <p class="muted" style="line-height:1.9">ارفع صورة (JPG · PNG · WebP · GIF) والكاشف يفحص البيانات المخفية جواها ويدور على آثار مولّدات الذكاء الاصطناعي، ويديك بصمة الملف. <b>الفحص كله بيحصل جوّه جهازك — الصورة نفسها مش بتترفع لأي سيرفر.</b></p>
+ <button type="button" class="dropzone" id="dropZone" style="width:100%"><span class="dzic">🖼️</span><b>اسحب الصورة هنا</b> أو اضغط للاختيار<br><span class="muted" style="font-size:12.5px">من هاتفك أو جهازك · الفحص جوّه جهازك</span></button>
+ <input type="file" accept="image/*" id="detectFile" class="detectfile">
+ <div id="detectOut"></div>
+ <div class="learnpt" style="margin-top:14px"><span class="ck">🤝</span><div><b>بصراحة:</b> مفيش أداة كشف بتضمن ١٠٠٪. الكاشف ده بيدور على أدلة حقيقية في الملف (بيانات مخفية وآثار مولّدات)، وبيقولك دايماً إن غياب الدليل مش دليل على إن الصورة حقيقية. القرار النهائي لمصادر موثوقة وخبير.</div></div>`;
+ const dz=$("dropZone"),fi=$("detectFile"),out=$("detectOut");
+ if(fi)fi.addEventListener("change",()=>{if(fi.files&&fi.files[0])detectScan(fi.files[0])});
+ if(dz){dz.addEventListener("click",()=>{if(fi)fi.click()});
+  ["dragover","dragenter"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over")}));
+  ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over")}));
+  dz.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)detectScan(f)});
+ }
+ if(out)out.addEventListener("change",e=>{const cb=e.target&&e.target.closest?e.target.closest("input[data-vc]"):null;if(cb){const lab=cb.closest(".vcitem");if(lab)lab.classList.toggle("on",cb.checked)}});
+ show("detect");
+}
 /* ================= v3.7: اكتب سؤالك — بنك أسئلة الطالب ================= */
 function authorList(){const p=prof();if(!p)return[];if(!Array.isArray(p.myQuestions))p.myQuestions=[];return p.myQuestions}
 function renderAuthor(){
@@ -3605,6 +3760,15 @@ else if(a==="sched-alt"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="
 else if(a==="sched-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="schedule")return;const tot=q.mins.reduce((x,y)=>x+y,0);const wknd=q.days.reduce((x,d,k)=>x+(d.weekend?q.mins[k]:0),0);const maxS=q.max||180,wkMaxS=q.wkndMax||60;if(!tot){toast("📅 اختار وقت لعب الأول بالأزرار +");return}if(tot>maxS){toast("⚠️ الأسبوع كله "+tot+" دقيقة — الحد الأقصى "+maxS+" دقيقة (3 ساعات) زي الكتاب");shakeCard();return}if(wknd>wkMaxS){toast("⚠️ نهاية الأسبوع "+wknd+" دقيقة — الحد "+wkMaxS+" دقيقة بس زي الكتاب");shakeCard();return}if(!q.alt){toast("🎨 اختار نشاط بديل واحد على الأقل (رياضة/قراءة/رسم)");return}submitAnswer(true,q.days.map((d,k)=>d.label.split(" ")[0]+": "+q.mins[k]+"د").join(" · ")+" | بديل: "+q.alt,false)}
 else if(a==="hotspot"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="hotspot")return;const k=Number(el.dataset.k);q.chosen=k;submitAnswer(k===q.a,(q.shapes[k]||{}).label||"",false)}
 else if(a==="flow-step"){flowStep()}
+else if(a==="trace-step"){traceStep()}
+else if(a==="trace-reset"){traceReset()}
+/* ---------- v3.8: محقق التزييف ---------- */
+else if(a==="df-pick"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="inspect")return;const k=Number(el.dataset.k);const ix=q.sel.indexOf(k);if(ix>=0)q.sel.splice(ix,1);else q.sel.push(k);el.classList.toggle("sel");refreshInspectLegend();if(DB.settings.sound)beep(660,.05)}
+else if(a==="df-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="inspect")return;
+ const want=[];(q.spots||[]).forEach((s,k)=>{if(s.bad)want.push(k)});
+ const got=q.sel.slice().sort((x,y)=>x-y);
+ const ok=want.length===got.length&&want.every((v,i)=>v===got[i]);
+ submitAnswer(ok,got.map(k=>((q.spots||[])[k]||{}).txt).join(" · ")||"مفيش علامة مختارة (الفيديو سليم)",false)}
 else if(a==="flip-card"){if(!el.classList.contains("locked"))el.classList.toggle("flipped")}
 else if(a==="flip-badge"){el.classList.toggle("flipped")}
 else if(a==="flowbuild"){renderFlowBuild()}
@@ -3640,6 +3804,9 @@ else if(a==="wcode-check"){wcodeRun(true)}
 else if(a==="wcode-solve"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="wcode")return;const ta=$("wcodeEd");if(ta){ta.value=q.sol||"";ta.focus()}const wo=$("wcodeOut");if(wo)wo.innerHTML='<span class="lsys">💡 الكود الصح اتحط في المحرر — اضغط «شغّل» وشوف ناتجه.</span>';toast("💡 الكود الصح ظهر في المحرر — شغّله وشوف الناتج")}
 /* ---------- v3.7: ذاكرة المصطلحات ---------- */
 else if(a==="memory"){if(!p)return;renderMemory()}
+else if(a==="detect"){if(!p)return;renderDetect()}
+else if(a==="detect-reset"){renderDetect()}
+else if(a==="copy-hash"){if(DETECT.hash)copyText(DETECT.hash,"✓ اتنسخت بصمة الملف")}
 else if(a==="memory-new"){if(!p)return;memoryReset();renderMemory();toast("🔀 بطاقات جديدة — بالتوفيق!")}
 else if(a==="mem-flip"){if(!p||MEM.lock)return;const i=Number(el.dataset.i);const c=MEM.cards[i];if(!c||c.matched||c.up)return;
  if(MEM.first<0){c.up=true;MEM.first=i;renderMemory();if(DB.settings.sound)beep(700,.06);return}
@@ -3680,6 +3847,10 @@ else if(q.t==="flow"){flowStep()}
 else if(q.t==="trap"){let picked=-1;(q.sentences||[]).forEach((s,k)=>{if(picked<0&&s.trap&&!q.sel.includes(k))picked=k});
  if(picked>=0){q.sel.push(picked);renderQuestionKeepHint();toast("💡 جملة فيها حيلة اتمسكت تلقائياً.. كمّل الباقي")}
  else toast("💡 الإعلان كله نضيف — مفيش أي جملة فيها حيلة، اضغط «أكّد» من غير أي اختيار")}
+else if(q.t==="inspect"){let picked=-1;(q.spots||[]).forEach((s,k)=>{if(picked<0&&s.bad&&!q.sel.includes(k))picked=k});
+ if(picked>=0){q.sel.push(picked);refreshInspectLegend();const pin=document.querySelectorAll(".dfspot")[picked];if(pin)pin.classList.add("sel");toast("💡 علامة مشبوهة اتحددت لك تلقائياً.. كمّل الباقي")}
+ else toast("💡 كل العلامات المشبوهة متحددة — راجعها واضغط «أكّد الفحص»")}
+else if(q.t==="trace"){const nx=(q.steps||[])[q.stepIdx+1];if(nx){traceStep();toast("💡 "+((nx.note)||"خطوة اتقدمت لك"))}else toast("💡 خلصت كل الخطوات — بص على قيم المتغيرات الأخيرة قبل ما تختار")}
 else if(q.t==="wcode"){const ta=$("wcodeEd");if(ta)ta.value=q.sol||"";const wo=$("wcodeOut");if(wo)wo.innerHTML='<span class="lsys">💡 الكود الصح اتحط في المحرر — اضغط «شغّل» وشوف ناتجه.</span>';toast("💡 الكود الصح ظهر في المحرر — شغّله وشوف الناتج")}
 else if(q.t==="schedule"){toast("💡 الجدول الصح: الأسبوع ≤ 180 دقيقة، ونهاية الأسبوع ≤ 60 دقيقة، ونشاط بديل واحد على الأقل")}
 toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص");codySay(pickCody(CODY_HINT),"think",3600)}
@@ -4050,6 +4221,55 @@ function refreshFlow(){
   btn.textContent=done?"✓ المخطط خلص":(q.stepIdx<0?"▶ ابدأ التشغيل":"▶ خطوة تانية");
   if(done)btn.disabled=true}
 }
+/* ================= v3.8: تتبع الكود خطوة بخطوة (trace) ================= */
+function traceRowsHTML(q){
+ const lines=String(q.code||"").split("\n");
+ const last=q.stepIdx>=0?(q.steps[q.stepIdx]||{}).line:-1;
+ const done={};(q.steps||[]).slice(0,q.stepIdx+1).forEach(s=>{if(s&&s.line!=null)done[s.line]=1});
+ return lines.map((ln,k)=>'<div class="trline '+(k===last?"on":done[k]?"done":"")+'"><span class="num">'+(k+1)+'</span><span>'+esc(ln)+"</span></div>").join("");
+}
+function traceVarsHTML(q){
+ const vars=Object.keys(q.vars||{}).map(k=>'<span class="trvar">'+esc(k)+" = "+esc(String(q.vars[k]))+"</span>").join("");
+ const out=(q.out||[]).map(o=>'<span class="trvar out">🖨️ '+esc(o)+"</span>").join("");
+ return vars+out;
+}
+function traceNoteOf(q){return q.stepIdx>=0?((q.steps[q.stepIdx]||{}).note||""):"اضغط «خطوة» عشان البرنامج يمشي سطر سطر وأنت شايف قيم المتغيرات بتتغير."}
+function traceHTML(q){
+ const opts=Array.isArray(q.displayOpts)?'<div class="options" style="margin-top:9px">'+q.displayOpts.map((o,j)=>'<button class="option" data-action="opt" data-j="'+j+'"><span class="letter">'+(["أ","ب","ج","د"][j]||"•")+"</span>"+esc(o.txt)+"</button>").join("")+"</div>":"";
+ return '<div class="tracewrap"><div class="tracecode" id="traceCode">'+traceRowsHTML(q)+'</div><div class="trvars" id="traceVars">'+traceVarsHTML(q)+'</div><div class="trnote" id="traceNote">'+esc(traceNoteOf(q))+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><button class="btn small" id="traceBtn" data-action="trace-step">▶ خطوة</button><button class="btn secondary small" data-action="trace-reset" '+(q.stepIdx<0?"disabled":"")+'>🔁 من الأول</button></div></div>'+opts;
+}
+function traceStep(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="trace")return;
+ if(q.stepIdx>=(q.steps||[]).length-1)return;
+ q.stepIdx++;const st=q.steps[q.stepIdx]||{};
+ if(st.vars)Object.assign(q.vars,st.vars);
+ if(st.out!=null)q.out.push(st.out);
+ refreshTrace();haptic(12);
+}
+function traceReset(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="trace")return;
+ q.stepIdx=-1;q.vars={};q.out=[];refreshTrace();
+}
+function refreshTrace(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="trace")return;
+ const code=$("traceCode");if(code)code.innerHTML=traceRowsHTML(q);
+ const vs=$("traceVars");if(vs)vs.innerHTML=traceVarsHTML(q);
+ const nt=$("traceNote");if(nt)nt.textContent=traceNoteOf(q);
+ const btn=$("traceBtn");if(btn){const done=q.stepIdx>=(q.steps||[]).length-1;btn.textContent=done?"✓ خلصت الخطوات":"▶ خطوة";if(done)btn.disabled=true}
+ const rb=document.querySelector('[data-action="trace-reset"]');if(rb)rb.disabled=q.stepIdx<0;
+}
+/* ================= v3.8: محقق التزييف (inspect) ================= */
+function inspectHTML(q){
+ const clip=q.clip||{};const spots=q.spots||[];
+ const legend=q.sel.length?q.sel.map(k=>'<span class="dfchip sel">'+esc((spots[k]||{}).icon||"")+" "+esc((spots[k]||{}).txt||"")+"</span>").join(""):'<span class="muted" style="font-size:12.5px">لسه محددتش أي علامة — دوّس على الدواير اللي فوق.</span>';
+ return '<div class="dfclip"><div class="muted" style="margin-bottom:7px">🎬 '+esc(clip.title||"فيديو قصير")+(clip.sub?" · "+esc(clip.sub):"")+'</div><div class="dfvideo"><span class="dfrec"><i></i>REC</span><div class="dfscan"></div><div class="dfface">'+(clip.face||"🧑")+'</div><div class="dfmeta">▶ '+esc(clip.meta||"00:12 · بدون صوت")+'</div>'+spots.map((s,k)=>'<button class="dfspot '+(q.sel.includes(k)?"sel":"")+'" style="left:'+(s.x==null?50:s.x)+'%;top:'+(s.y==null?50:s.y)+'%" title="'+esc(s.txt)+'" aria-label="'+esc(s.txt)+'" data-action="df-pick" data-k="'+k+'" '+(Q&&Q.locked?"disabled":"")+'>'+(s.icon||"❓")+"</button>").join("")+'</div><div class="dflegend" id="dfLegend">'+legend+'</div><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><button class="btn small" id="dfCheck" data-action="df-check">أكّد الفحص 🔍</button><span class="muted" style="font-size:12.5px">اختارت <b id="dfCount">'+q.sel.length+'</b> من '+spots.length+' علامة</span></div><div class="dfexplain" id="dfExplain"></div></div>';
+}
+function refreshInspectLegend(){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="inspect")return;
+ const lg=$("dfLegend");const spots=q.spots||[];
+ if(lg)lg.innerHTML=q.sel.length?q.sel.map(k=>'<span class="dfchip sel">'+esc((spots[k]||{}).icon||"")+" "+esc((spots[k]||{}).txt||"")+"</span>").join(""):'<span class="muted" style="font-size:12.5px">لسه محددتش أي علامة — دوّس على الدواير اللي فوق.</span>';
+ const c=$("dfCount");if(c)c.textContent=q.sel.length;
+}
 function refreshSchedule(){const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="schedule")return;const maxS=q.max||180,wkMaxS=q.wkndMax||60;const tot=q.mins.reduce((a,b)=>a+b,0);const wknd=q.days.reduce((a,d,k)=>a+(d.weekend?q.mins[k]:0),0);const over=tot>maxS||wknd>wkMaxS;q.mins.forEach((m,k)=>{const el=$("schedVal"+k);if(el)el.textContent=m+" دقيقة"});const fill=$("schedFill");if(fill){fill.style.width=Math.min(100,tot/maxS*100)+"%";fill.style.background=over?"linear-gradient(90deg,#ff5f7e,#ff75a8)":"linear-gradient(90deg,var(--cyan),var(--green))"}const tt=$("schedTotal");if(tt)tt.innerHTML="المجموع: "+tot+" من "+maxS+" دقيقة · نهاية الأسبوع: "+wknd+" من "+wkMaxS+" دقيقة "+(over?"⚠️ عدّيت حد الكتاب — قلّل شوية":"");document.querySelectorAll('[data-action="sched-alt"]').forEach(b=>b.classList.toggle("inans",b.dataset.v===q.alt));const chk=$("schedCheck");if(chk)chk.disabled=!tot}
 function refreshFill(){
  const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="fill")return;
@@ -4253,6 +4473,118 @@ try{
   MISSIONS_EN[4].qs.push(...WCODE_QS.slice(8));
   if(MISSIONS_EN[1])MISSIONS_EN[1].qs.push(...HOTSPOT_QS);
   if(MISSIONS_EN[7]&&MISSIONS_EN[7].id===8)MISSIONS_EN[7].qs.push(...TRAP_QS_EN);
+ }
+}catch(_){}
+/* ================= v3.8: بنوك أسئلة تفاعلية جديدة ================= */
+/* 🕵️ محقق التزييف — الدرس الأخير: الذكاء الاصطناعي والتزييف العميق */
+const DF_QS_AR=[
+ {t:"inspect",story:"فيديو متداول لشخصية مشهورة بتقول كلام غريب، والناس بتشاركه بسرعة من غير ما تتحقق.",q:"افحص الفيديو: دوّس على العلامات المشبوهة اللي بتدل إنه ممكن يكون متزيّف.",
+  clip:{title:"فيديو متداول: تصريح لشخصية مشهورة",sub:"شكله حقيقي… بس ركّز في التفاصيل",face:"🧑‍💼",meta:"00:12 · جودة متوسطة"},
+  spots:[
+   {icon:"👁️",txt:"رمش بطيء جداً أو مش بيرمش خالص",x:78,y:28,bad:true,why:"من أشهر علامات التزييف العميق: رمش العين غير الطبيعي أو البطيء جداً."},
+   {icon:"💡",txt:"إضاءة الوجه مش متسقة مع إضاءة الخلفية",x:20,y:22,bad:true,why:"ظل الوجه لازم يطابق إضاءة المكان — عدم الاتساق علامة مشبوهة."},
+   {icon:"👄",txt:"الصوت مش متطابق مع حركة الشفاه",x:50,y:78,bad:true,why:"لو الكلمات مش متزامنة مع حركة الشفاه بدقة، الفيديو غالباً مزيف."},
+   {icon:"🌫️",txt:"ضبابية أو تشوه حول حواف الوجه",x:24,y:62,bad:true,why:"التشوه والضبابية حول حواف الوجه أثناء الحركة من العلامات الشائعة."},
+   {icon:"🖼️",txt:"الخلفية واضحة وطبيعية",x:88,y:12,bad:false,why:"الخلفية الواضحة علامة طبيعية مش مشبوهة."},
+   {icon:"👀",txt:"حركة العين منتظمة وطبيعية",x:12,y:76,bad:false,why:"حركة العين الطبيعية حاجة كويسة — مش دليل تزييف."}
+  ],why:"الرمش الشاذ + الإضاءة غير المتسقة + عدم تطابق الصوت مع الشفاه + التشوه حول الحواف = فيديو مشبوه جداً. تحقق من المصدر قبل أي مشاركة."},
+ {t:"inspect",story:"فيديو تاني وصلك… شكله عادي، بس خد وقتك قبل ما تحكم.",q:"افحص الفيديو: علّم على العلامات المشبوهة بس — ولو الفيديو سليم، اضغط «أكّد الفحص» من غير أي اختيار.",
+  clip:{title:"فيديو: شرح دراسي قصير من زميلك",sub:"سليم؟ ولا فيه حاجة غريبة؟",face:"🧑‍🎓",meta:"00:20 · جودة عادية"},
+  spots:[
+   {icon:"👁️",txt:"رمش طبيعي منتظم",x:78,y:30,bad:false,why:"الرمش الطبيعي علامة كويسة — مش مشبوهة."},
+   {icon:"💡",txt:"إضاءة الوجه متسقة مع الخلفية",x:20,y:24,bad:false,why:"اتساق الإضاءة علامة طبيعية."},
+   {icon:"👄",txt:"الكلام متزامن مع حركة الشفاه",x:50,y:76,bad:false,why:"التزامن بين الصوت والشفاه علامة طبيعية."},
+   {icon:"🖼️",txt:"خلفية واضحة ومستقرة",x:88,y:14,bad:false,why:"خلفية واضحة ومستقرة علامة طبيعية."},
+   {icon:"🙂",txt:"حواف الوجه واضحة من غير تشوه",x:26,y:60,bad:false,why:"مفيش تشوه ملحوظ — فمتعلّمهاش."}
+  ],why:"الفيديو ده مفيهوش أي علامة مشبوهة. اتهام فيديو سليم ظلم برضه — متعلّمش على حاجة إلا لو فيها دليل."}
+];
+const DF_QS_EN=[
+ {t:"inspect",story:"A viral video of a famous person saying something strange, shared fast without checking.",q:"Inspect the video: click only the suspicious signs that suggest it may be fake.",
+  clip:{title:"Viral video: statement by a famous person",sub:"It looks real… but watch the details",face:"🧑‍💼",meta:"00:12 · medium quality"},
+  spots:[
+   {icon:"👁️",txt:"Very slow blinking or no blinking at all",x:78,y:28,bad:true,why:"Unnatural or very slow eye blinking is one of the most famous deepfake signs."},
+   {icon:"💡",txt:"Face lighting does not match the background",x:20,y:22,bad:true,why:"The face shadow must match the room lighting — a mismatch is suspicious."},
+   {icon:"👄",txt:"Sound does not match lip movement",x:50,y:78,bad:true,why:"If words are not in sync with the lips, the video is likely fake."},
+   {icon:"🌫️",txt:"Blur or distortion around the face edges",x:24,y:62,bad:true,why:"Distortion and blur around face edges during movement is a common sign."},
+   {icon:"🖼️",txt:"Clear, natural background",x:88,y:12,bad:false,why:"A clear background is normal, not suspicious."},
+   {icon:"👀",txt:"Natural, steady eye movement",x:12,y:76,bad:false,why:"Natural eye movement is good — not evidence of faking."}
+  ],why:"Unnatural blinking + inconsistent lighting + lip-sync mismatch + edge distortion = very suspicious video. Verify the source before sharing."},
+ {t:"inspect",story:"Another video arrived… it looks normal, but take your time.",q:"Inspect the video: mark only the suspicious signs — if it is clean, press Confirm with nothing selected.",
+  clip:{title:"Video: a short study explanation from a classmate",sub:"Clean? Or is something off?",face:"🧑‍🎓",meta:"00:20 · normal quality"},
+  spots:[
+   {icon:"👁️",txt:"Natural regular blinking",x:78,y:30,bad:false,why:"Natural blinking is a good sign, not suspicious."},
+   {icon:"💡",txt:"Face lighting matches the background",x:20,y:24,bad:false,why:"Consistent lighting is a healthy sign."},
+   {icon:"👄",txt:"Speech matches lip movement",x:50,y:76,bad:false,why:"Sound and lips in sync is normal."},
+   {icon:"🖼️",txt:"Clear, stable background",x:88,y:14,bad:false,why:"A clear stable background is normal."},
+   {icon:"🙂",txt:"Clear face edges without distortion",x:26,y:60,bad:false,why:"No visible distortion here — leave it unmarked."}
+  ],why:"This video has no suspicious signs. Falsely accusing a real video is also wrong — only mark something with evidence."}
+];
+/* 🧵 تتبع الكود خطوة بخطوة — دروس بايثون (النصوص والقوائم · الدوال · معالجة الأخطاء) */
+const TRACE_QS_AR={
+ 3:[{t:"trace",story:"شغّل الكود سطر بسطر وشوف قيم المتغيرات قبل ما تختار.",q:"إيه اللي هيطبع في الآخر؟",
+  code:'text = "hello"\nprint(text[0])\nprint(text[-1])',
+  steps:[
+   {line:0,note:'text = "hello" — النص كله اتخزن في متغير واحد.',vars:{text:'"hello"'}},
+   {line:1,note:"text[0] = أول حرف = h",vars:{text:'"hello"'},out:"h"},
+   {line:2,note:"text[-1] = آخر حرف (الفهرس السالب يعد من اليمين) = o",vars:{text:'"hello"'},out:"o"}
+  ],opts:["h ثم h","h ثم o","o ثم h","خطأ في البرنامج"],a:1,
+  why:"الفهرس 0 يرجّع أول حرف h، والفهرس -1 يرجّع آخر حرف o."}],
+ 4:[{t:"trace",story:"الدالة بتتنفذ بس لما نستدعيها.",q:"إيه اللي هيطبع البرنامج؟",
+  code:'def add(a, b):\n    return a + b\nresult = add(3, 4)\nprint(result)',
+  steps:[
+   {line:0,note:"تعريف الدالة add: الكود جواها مش بيتنفذ دلوقتي، بس الاسم اتحفظ.",vars:{}},
+   {line:2,note:"استدعاء add(3, 4): a = 3 و b = 4 جوا الدالة.",vars:{a:"3",b:"4"}},
+   {line:1,note:"return 3 + 4 = 7 — الناتج رجع واتخزن في result.",vars:{result:"7"}},
+   {line:3,note:"print(result) هيطبع 7",vars:{result:"7"},out:"7"}
+  ],opts:["34","7","12","خطأ في البرنامج"],a:1,
+  why:"المعاملات 3 و4 تدخل الدالة، وa + b = 7، فـ result = 7 وبتتطبع."}],
+ 5:[{t:"trace",story:"افتكر درس معالجة الأخطاء: try بيجرّب، وexcept بيمسك الخطأ.",q:"إيه اللي هيطبع البرنامج؟",
+  code:'try:\n    num = int("abc")\nexcept ValueError:\n    print("مش رقم")',
+  steps:[
+   {line:0,note:"try: جرّب الكود اللي جواه.",vars:{}},
+   {line:1,note:'int("abc") مستحيل تتحول لرقم → ValueError!',vars:{}},
+   {line:2,note:"except ValueError: اتمسك نوع الخطأ بالظبط.",vars:{}},
+   {line:3,note:"جسم except بيتنفذ ويطبع الرسالة.",vars:{},out:"مش رقم"}
+  ],opts:['"abc"',"مش رقم","10","خطأ والبرنامج يتوقف"],a:1,
+  why:'int("abc") بترفع ValueError، فـ except ValueError بتمسكها وبتنفذ print("مش رقم") بدل ما البرنامج يتوقف.'}]
+};
+const TRACE_QS_EN={
+ 3:[{t:"trace",story:"Run the code line by line and watch the variables before choosing.",q:"What will be printed at the end?",
+  code:'text = "hello"\nprint(text[0])\nprint(text[-1])',
+  steps:[
+   {line:0,note:'text = "hello" — the whole text is stored in one variable.',vars:{text:'"hello"'}},
+   {line:1,note:"text[0] = first character = h",vars:{text:'"hello"'},out:"h"},
+   {line:2,note:"text[-1] = last character (negative index counts from the right) = o",vars:{text:'"hello"'},out:"o"}
+  ],opts:["h then h","h then o","o then h","Program error"],a:1,
+  why:"Index 0 returns the first character h, and index -1 returns the last character o."}],
+ 4:[{t:"trace",story:"A function runs only when we call it.",q:"What will the program print?",
+  code:'def add(a, b):\n    return a + b\nresult = add(3, 4)\nprint(result)',
+  steps:[
+   {line:0,note:"Defining add: the body does not run now, only the name is saved.",vars:{}},
+   {line:2,note:"Calling add(3, 4): a = 3 and b = 4 inside the function.",vars:{a:"3",b:"4"}},
+   {line:1,note:"return 3 + 4 = 7 — the result goes back into result.",vars:{result:"7"}},
+   {line:3,note:"print(result) prints 7",vars:{result:"7"},out:"7"}
+  ],opts:["34","7","12","Program error"],a:1,
+  why:"Arguments 3 and 4 enter the function, a + b = 7, so result = 7 and it is printed."}],
+ 5:[{t:"trace",story:"Remember error handling: try attempts, except catches.",q:"What will the program print?",
+  code:'try:\n    num = int("abc")\nexcept ValueError:\n    print("not a number")',
+  steps:[
+   {line:0,note:"try: attempt the code inside.",vars:{}},
+   {line:1,note:'int("abc") cannot become a number → ValueError!',vars:{}},
+   {line:2,note:"except ValueError: catches exactly this error type.",vars:{}},
+   {line:3,note:"The except body runs and prints the message.",vars:{},out:"not a number"}
+  ],opts:['"abc"',"not a number","10","Error and the program stops"],a:1,
+  why:'int("abc") raises ValueError, so except ValueError catches it and runs print("not a number") instead of stopping.'}]
+};
+/* ضم بنوك v3.8 للمهام المناسبة */
+try{
+ if(typeof MISSIONS_AR!=="undefined"){
+  const dfm=MISSIONS_AR.find(m=>m&&m.id===9);if(dfm)dfm.qs.push(...DF_QS_AR);
+  Object.keys(TRACE_QS_AR).forEach(id=>{const m=MISSIONS_AR.find(x=>x&&x.id===Number(id));if(m)m.qs.push(...TRACE_QS_AR[id])});
+ }
+ if(typeof MISSIONS_EN!=="undefined"){
+  const dfm=MISSIONS_EN.find(m=>m&&m.id===9);if(dfm)dfm.qs.push(...DF_QS_EN);
+  Object.keys(TRACE_QS_EN).forEach(id=>{const m=MISSIONS_EN.find(x=>x&&x.id===Number(id));if(m)m.qs.push(...TRACE_QS_EN[id])});
  }
 }catch(_){}
 /* Expose for inline action handler scope (same script) */
