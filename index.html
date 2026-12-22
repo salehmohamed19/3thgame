@@ -740,6 +740,19 @@ body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)
 .drip.on{opacity:1;animation:drip 1s infinite}
 @keyframes drip{50%{transform:translateY(6px)}}
 .srow input[type=range]{flex:1;min-width:120px;accent-color:var(--cyan)}
+/* ---- 🧰 محاكي التثبيت والإزالة ---- */
+.instlab{background:#ffffff08;border:1px dashed #53658e;border-radius:14px;padding:12px}
+.instmeter{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.instbar{flex:1;min-width:140px;height:14px;border-radius:99px;background:#ffffff19;overflow:hidden}
+.instbar i{display:block;height:100%;transition:width .4s}
+.instmsg{font-size:13px;border-radius:10px;padding:8px 11px;background:#ffffff09;border:1px solid #ffffff14;line-height:1.8;margin-bottom:9px}
+.instmsg.ok{border-color:#78e6a755;background:#78e6a712;color:#c9ffde}
+.instmsg.warn{border-color:#ff75a855;background:#ff75a812;color:#ffd3e2}
+.instcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.instcols{grid-template-columns:1fr}}
+.instrow{display:flex;gap:7px;align-items:center;background:#ffffff09;border:1px solid #ffffff14;border-radius:10px;padding:6px 9px;margin-top:6px;font-size:13px;flex-wrap:wrap}
+.instrow .sic{font-size:17px}
+.instrow .stxt{flex:1;min-width:90px;line-height:1.6}
 /* ---- ⌨️ اكتب الكود وشغّله: محرر داخل السؤال ---- */
 #wcodeEd{min-height:140px;height:170px;font-size:14.5px}
 #wcodeOut{min-height:64px;height:88px;margin-top:9px}
@@ -2352,6 +2365,7 @@ else if(c.t==="trysim"){c.lastCase=null;if(Array.isArray(c.opts))c.displayOpts=s
 else if(c.t==="linlab"){c.w=c.w0||0;c.b=c.b0||0;if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 else if(c.t==="emailbuild"){c.ebUser="";c.ebDomain=(c.domains||[])[0]||"gmail.com"}
 else if(c.t==="sensorlab"){c.sensorState={hand:false,smoke:false,present:false,temp:24};if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
+else if(c.t==="installlab"){c.instState={installed:(c.start||[]).map(x=>Object.assign({},x)),msg:"",msgKind:""};if(Array.isArray(c.opts))c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 else if(c.t==="wcode"){c.outText="";c.ranOk=false}
 else if(Array.isArray(c.opts)){c.displayOpts=shuffle(c.opts.map((txt,idx)=>({txt,correct:idx===c.a})),seedRng)}
 return c})}
@@ -2437,7 +2451,7 @@ function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("
  const picked=shuffle(pool).slice(0,BOSS_QS).map(x=>{const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c});
  while(picked.length<BOSS_QS){const x=pool[Math.floor(Math.random()*pool.length)];const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;picked.push(c)}
  startQuiz({kind:"boss",bossUnit:u,questions:picked,label:BOSSES[u].name,replayFactor:bossBeaten(p,u)?0.25:1})}
-function qTimeLimit(q){return q.t==="wcode"?150:q.t==="trace"?90:(q.t==="order"||q.t==="match"||q.t==="sort")?90:q.t==="trap"?60:q.t==="inspect"?60:q.t==="gan"?60:q.t==="trysim"?70:q.t==="linlab"?70:q.t==="emailbuild"?70:q.t==="sensorlab"?60:45}
+function qTimeLimit(q){return q.t==="wcode"?150:q.t==="trace"?90:(q.t==="order"||q.t==="match"||q.t==="sort")?90:q.t==="trap"?60:q.t==="inspect"?60:q.t==="gan"?60:q.t==="trysim"?70:q.t==="linlab"?70:q.t==="emailbuild"?70:q.t==="sensorlab"?60:q.t==="installlab"?70:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;if(Q.kind==="calm"){const t0=$("timerText"),b0=$("timerFill");if(t0)t0.textContent="🧘 بدون مؤقت";if(b0)b0.style.width="100%";Q.qStart=Date.now();Q.deadline=0;return}const isExam=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
 const bar=$("timerFill"),txt=$("timerText");if(!bar)return;
 Q.timerId=setInterval(()=>{if(!Q||Q.locked)return;const remain=Math.max(0,Q.deadline-Date.now());const secLeft=Math.ceil(remain/1000);if(secLeft<=5&&secLeft>0&&Q._tick!==secLeft){Q._tick=secLeft;tickSound();haptic(16)}const wrap=$("timerWrap");
@@ -2528,6 +2542,9 @@ else if(q.t==="emailbuild"){
 else if(q.t==="sensorlab"){
  body+=sensorLabHTML(q);
 }
+else if(q.t==="installlab"){
+ body+=installLabHTML(q);
+}
 else if(q.t==="wcode"){
  body+=`<div class="muted" style="margin-bottom:7px">⌨️ ${esc(q.prompt||"اكتب كود بايثون وشغّله، والناتج المطلوب:")}</div>
  <div class="code" style="margin-bottom:8px">🎯 المطلوب: <b dir="ltr">${esc(String(Array.isArray(q.expect)?q.expect[0]:q.expect||""))}</b></div>
@@ -2541,7 +2558,7 @@ $("gameCard").innerHTML=`
 <div class="gamebar"><span class="tag">${esc(title)}</span><span>التحدي ${Q.idx+1} من ${total}</span><span class="comboflame" id="comboTxt">${Q.combo>=2?"🔥 كومبو ×"+Q.combo:""}</span></div>
 ${Q.kind==="speed"||Q.kind==="rush"?`<div class="rushclock" id="rushClock">⏱️ ${Math.max(0,Math.ceil((Q.examDeadline-Date.now())/1000))}</div><div class="rushscore">✅ <b>${Q.correct}</b> صح · 🔥 كومبو <b>${Q.combo}</b> · ${esc(Q.rushLabel||"تحدي السرعة")}</div>`:""}
 ${Q.kind==="boss"?bossBarHTML():""}
-${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${typedModeOn()&&!["wcode","trap","inspect","trace","gan","sort","trysim","linlab","emailbuild","sensorlab"].includes(q.t)?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(typedModeOn()&&!["wcode","trap","inspect","trace","gan","sort","trysim","linlab","emailbuild","sensorlab"].includes(q.t)?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
+${g?`<div class="guidebar"><span class="gav">${g.emoji}</span><b>${esc(g.name)}:</b> <span>${esc(Q.idx===0?g.line:g.tag)}</span>${typedModeOn()&&!["wcode","trap","inspect","trace","gan","sort","trysim","linlab","emailbuild","sensorlab","installlab"].includes(q.t)?'<span class="tag" style="margin-inline-start:auto">✍️ اكتب الإجابة</span>':""}</div>`:(typedModeOn()&&!["wcode","trap","inspect","trace","gan","sort","trysim","linlab","emailbuild","sensorlab","installlab"].includes(q.t)?'<div class="guidebar"><span class="gav">✍️</span><b>وضع الكتابة شغال:</b> <span>اكتب إجابتك بنفسك من غير اختيارات.</span></div>':"")}
 ${COOP.on?`<div class="guidebar" style="border-color:#78e6a766;background:#78e6a712"><span class="gav">👥</span><span><b>دور ${Q.idx%2===0?esc(p?p.name:"البطل"):esc(COOP.partner)}:</b> ${Q.idx%2===0?"اقرأ السؤال واتوقّع بصوت عالي، وبعدين اختار":"توقّع بصوت عالي الأول، وبعدين اختاروا مع بعض"} · بدّلوا الجهاز بعد كل سؤال</span></div>`:""}
 <div class="timerwrap" id="timerWrap"><svg class="tring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tringbg" cx="18" cy="18" r="15.9155"/><circle class="tringfg" id="timerRing" cx="18" cy="18" r="15.9155"/></svg><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 ${Q.kind==="speed"||Q.kind==="rush"?"":`<div class="stepdots">${dots}</div>`}
@@ -2576,7 +2593,7 @@ document.querySelectorAll('[data-action="qgan-step"],[data-action="qgan-reset"]'
 document.querySelectorAll('[data-action="sort-pick"],[data-action="sort-drop"],[data-action="sort-remove"],[data-action="sort-check"],[data-action="trysim-run"],[data-action="trysim-chip"]').forEach(b=>b.disabled=true);
 const tsi0=$("trysimInput");if(tsi0)tsi0.disabled=true;
 document.querySelectorAll("#ebUser,#ebDomain,#sTemp").forEach(x=>{x.disabled=true});
-document.querySelectorAll('[data-action="email-check"],[data-action="sensor-toggle"]').forEach(b=>b.disabled=true);
+document.querySelectorAll('[data-action="email-check"],[data-action="sensor-toggle"],[data-action="inst-install"],[data-action="inst-remove"]').forEach(b=>b.disabled=true);
 document.querySelectorAll("#linW,#linB").forEach(r=>{r.disabled=true});
 document.querySelectorAll(".sortbwrap .chip").forEach(ch=>{ch.disabled=true;if(q.t==="sort"){const k=Number(ch.dataset.k);const it=(q.items||[])[k]||{};ch.classList.add(q.placed[k]===it.b?"sort-ok":"sort-bad")}});
 const dfex=$("dfExplain");
@@ -4031,6 +4048,37 @@ function refreshSensors(){
  const tv=$("sTempVal");if(tv)tv.textContent=(s.temp==null?24:s.temp)+"°";
  stat("sTempStat",s.temp>30?"المروحة شغالة ❄️":"الجو لطيف",s.temp>30?"on":"off");
 }
+/* ================= v3.8: 🧰 محاكي التثبيت والإزالة ================= */
+function installLabHTML(q){
+ const opts=(q.displayOpts||[]).map((o,j)=>'<button class="option" data-action="opt" data-j="'+j+'"><span class="letter">'+(["أ","ب","ج","د"][j]||"•")+"</span>"+esc(o.txt)+"</button>").join("");
+ return '<div class="instlab" id="instBox">'+instBoxHTML(q)+'</div><div class="options" style="margin-top:9px">'+opts+"</div>";
+}
+function instBoxHTML(q){
+ const st=q.instState||{installed:[],msg:"",msgKind:""};
+ const cap=q.capacity||32;
+ const used=st.installed.reduce((s,a)=>s+(a.size||0),0);
+ const free=Math.max(0,cap-used);
+ const pct=Math.min(100,used/cap*100);
+ const installed=st.installed.map((a,k)=>'<div class="instrow"><span class="sic">'+(a.icon||"📦")+'</span><span class="stxt">'+esc(a.name)+'</span><span class="muted">'+a.size+' جيجا</span><button class="btn secondary small" data-action="inst-remove" data-k="'+k+'">🗑️ إزالة</button></div>').join("")||'<div class="muted" style="margin-top:6px">مفيش برامج مثبتة</div>';
+ const catalog=(q.catalog||[]).map((a,k)=>'<div class="instrow"><span class="sic">'+(a.icon||"📦")+'</span><span class="stxt">'+esc(a.name)+'</span><span class="muted">'+a.size+' جيجا</span><button class="btn small" data-action="inst-install" data-k="'+k+'">⬇️ تثبيت</button></div>').join("");
+ return '<div class="instmeter"><div class="instbar"><i style="width:'+pct+'%;background:'+(pct>85?"linear-gradient(90deg,#ff5f7e,#ff75a8)":"linear-gradient(90deg,var(--cyan),var(--green))")+'"></i></div><b style="font-size:12.5px">'+used+' / '+cap+' جيجا · الفاضي: '+free+' جيجا</b></div><div class="instmsg '+(st.msgKind||"")+'" id="instMsg">'+esc(st.msg||"المساحة الفاضية قليلة… جرّب تثبت برنامج كبير الأول وشوف إيه اللي هيحصل.")+'</div><div class="instcols"><div><div class="eyebrow">📲 مثبت على الجهاز</div>'+installed+'</div><div><div class="eyebrow">🛒 متاح للتثبيت</div>'+catalog+"</div></div>";
+}
+function installToggle(kind,k){
+ const q=Q?Q.list[Q.idx]:null;if(!q||q.t!=="installlab"||Q.locked)return;
+ const st=q.instState||{installed:[]};
+ const cap=q.capacity||32;
+ if(kind==="install"){
+  const app=(q.catalog||[])[k];if(!app)return;
+  const used=st.installed.reduce((s,a)=>s+(a.size||0),0);
+  if(used+(app.size||0)>cap){st.msg="⚠️ المساحة مش كفاية! شيل برنامج مش مستخدم الأول وحرر مساحة.";st.msgKind="warn";haptic([25,50,25])}
+  else{st.installed.push({name:app.name,icon:app.icon,size:app.size});st.msg="✅ اتثبت "+app.name+" (+"+app.size+" جيجا).";st.msgKind="ok";haptic(12)}
+ } else {
+  const app=st.installed[k];if(!app)return;
+  st.installed.splice(k,1);st.msg="🗑️ اتشال "+app.name+" واتحررت "+app.size+" جيجا من المساحة.";st.msgKind="ok";haptic(12);
+ }
+ q.instState=st;
+ const box=$("instBox");if(box)box.innerHTML=instBoxHTML(q);
+}
 /* ================= v3.7: اكتب سؤالك — بنك أسئلة الطالب ================= */
 function authorList(){const p=prof();if(!p)return[];if(!Array.isArray(p.myQuestions))p.myQuestions=[];return p.myQuestions}
 function renderAuthor(){
@@ -4159,6 +4207,8 @@ else if(a==="email-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=
  else ok=emailChecks(pr.user,pr.domain)[3].ok;
  submitAnswer(ok,(pr.user||"?")+"@"+pr.domain,false)}
 else if(a==="sensor-toggle"){sensorToggle(el.dataset.k)}
+else if(a==="inst-install"){installToggle("install",Number(el.dataset.k))}
+else if(a==="inst-remove"){installToggle("remove",Number(el.dataset.k))}
 /* ---------- v3.8: محقق التزييف ---------- */
 else if(a==="df-pick"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="inspect")return;const k=Number(el.dataset.k);const ix=q.sel.indexOf(k);if(ix>=0)q.sel.splice(ix,1);else q.sel.push(k);el.classList.toggle("sel");refreshInspectLegend();if(DB.settings.sound)beep(660,.05)}
 else if(a==="df-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="inspect")return;
@@ -4258,6 +4308,7 @@ else if(q.t==="trysim"){const bad=(q.cases||[]).find(c=>c.err);if(bad){trysimRun
 else if(q.t==="linlab"){const A=(q.points||[])[0],B=(q.points||[])[1];if(A&&B&&B.x!==A.x){const w=(B.y-A.y)/(B.x-A.x);const b=A.y-w*A.x;const bs=$("linB");if(bs&&b>=0&&b<=Number(bs.max)){bs.value=b;bs.dispatchEvent(new Event("input"))}toast("💡 ظبطت b صح — دلوقتي ظبط w (الميل): كل ما w زاد الخط بيميل أكتر")}else toast("💡 b هي الدرجة عند x=0، و w هي الزيادة لكل وحدة x")}
 else if(q.t==="emailbuild"){const d=$("ebDomain");if(d&&q.domain)d.value=q.domain;emailPreview();toast("💡 الدومين الصح اتحدد — اكتب اسم المستخدم بنفسك")}
 else if(q.t==="sensorlab"){sensorToggle("hand");toast("💡 جرّبنا نحط إيدنا تحت الصنبور وشوف إيه اللي بيحصل")}
+else if(q.t==="installlab"){const st=q.instState;if(st&&st.installed.length){const rm=st.installed.pop();st.msg="💡 شيلنا «"+rm.name+"» وحررنا مساحة — جرّب تثبت دلوقتي.";st.msgKind="ok";const ib=$("instBox");if(ib)ib.innerHTML=instBoxHTML(q);toast("💡 شوف المساحة بتتحرر لما تشيل برنامج مش مستخدم")}else toast("💡 جرّب تثبت برنامج كبير وشوف رسالة المساحة")}
 else if(q.t==="wcode"){const ta=$("wcodeEd");if(ta)ta.value=q.sol||"";const wo=$("wcodeOut");if(wo)wo.innerHTML='<span class="lsys">💡 الكود الصح اتحط في المحرر — اضغط «شغّل» وشوف ناتجه.</span>';toast("💡 الكود الصح ظهر في المحرر — شغّله وشوف الناتج")}
 else if(q.t==="schedule"){toast("💡 الجدول الصح: الأسبوع ≤ 180 دقيقة، ونهاية الأسبوع ≤ 60 دقيقة، ونشاط بديل واحد على الأقل")}
 toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص");codySay(pickCody(CODY_HINT),"think",3600)}
@@ -5069,7 +5120,12 @@ const PREP1_EXTRA={
   {t:"order",story:"هتثبت برنامج من قرص CD/DVD زي ما شرح الدرس.",q:"رتّب خطوات التثبيت من قرص:",steps:["أدخل قرص البرنامج في محرك الأقراص","يظهر مربع التشغيل التلقائي AutoPlay","اضغط Run SETUP.EXE","اتبع تعليمات التثبيت اللي بيوفرها البرنامج"],why:"القرص ← AutoPlay ← تشغيل SETUP.EXE ← اتباع التعليمات."},
   {t:"sort",story:"أجهزة ملحقة مختلفة… إيه اللي بيتثبت لوحده وإيه اللي محتاج إعداد يدوي؟",q:"صنّف كل حالة:",buckets:["التوصيل والتشغيل Plug and Play","محتاج إعداد يدوي"],
    items:[{txt:"طابعة حديثة بتتوصل بمنفذ USB",b:0},{txt:"كاميرا ويب جديدة",b:0},{txt:"طابعة قديمة على منفذ LPT1",b:1},{txt:"جهاز النظام مش لاقي له Driver مناسب",b:1}],
-   why:"الأجهزة الحديثة بتتعرف تلقائياً (Plug and Play)، أما القديمة أو اللي مش لاقي لها برنامج تشغيل فمحتاجة إعداد يدوي من لوحة التحكم."}
+   why:"الأجهزة الحديثة بتتعرف تلقائياً (Plug and Play)، أما القديمة أو اللي مش لاقي لها برنامج تشغيل فمحتاجة إعداد يدوي من لوحة التحكم."},
+  {t:"installlab",story:"من درس التثبيت والإزالة: المساحة بتتملى والجهاز بيبطأ… جرّب بنفسك.",q:"جرّبت تثبت برامج على جهاز مساحته محدودة… إيه اللي بيحصل للمساحة لما تشيل برنامج مش مستخدم؟",
+   capacity:32,start:[{name:"متصفح الإنترنت",icon:"🌐",size:2},{name:"لعبة كبيرة",icon:"🎮",size:8},{name:"معالج نصوص",icon:"📝",size:3}],
+   catalog:[{name:"برنامج رسم",icon:"🎨",size:5},{name:"لعبة تانية",icon:"🕹️",size:10},{name:"تطبيق مكالمات",icon:"📞",size:2},{name:"برنامج مونتاج",icon:"🎬",size:6}],
+   opts:["المساحة بتقل أكتر","المساحة بتتحرر وتبقى فاضية أكتر والجهاز أسرع","مفيش فرق خالص","البرامج التانية بتتمسح لوحدها"],a:1,
+   why:"إزالة البرامج غير المستخدمة بتحرر مساحة على القرص، وده بيخلي الجهاز أسرع وأسهل في الاستخدام زي ما شرح الدرس."}
  ],
  5:[
   {t:"order",story:"عايز تفهم مكونات عنوان البريد الإلكتروني.",q:"رتّب أجزاء عنوان islam@gmail.com:",steps:["اسم المستخدم User name (islam)","رمز @ (at sign)","اسم الدومين Domain name (gmail.com)"],why:"العنوان = اسم المستخدم + رمز @ + اسم الدومين (خادم البريد اللي بيستضيف حسابك)."},
