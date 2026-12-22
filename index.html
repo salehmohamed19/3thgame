@@ -686,6 +686,18 @@ body[data-time="night"] .hero{background:linear-gradient(115deg,#182948,#2b1b44)
 .vcitem{display:flex;gap:9px;align-items:center;background:#ffffff08;border:1px solid #ffffff14;border-radius:10px;padding:7px 11px;font-size:13.5px;cursor:pointer;line-height:1.7;transition:.15s}
 .vcitem input{accent-color:var(--cyan);width:17px;height:17px;flex:none}
 .vcitem.on{border-color:#ffd16666;background:#ffd16610}
+/* ---- 🧬 محاكي GANs: المولد × المميز ---- */
+.ganbox{background:#ffffff08;border:1px dashed #53658e;border-radius:14px;padding:13px;margin-top:14px}
+.ganstage{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.ganpanel{background:#ffffff09;border:1px solid #ffffff14;border-radius:12px;padding:10px 11px;line-height:1.8;font-size:13px;min-height:104px}
+.ganpanel b{display:block;margin-bottom:4px;font-size:13.5px}
+.ganpanel.gen{border-color:#62e9ed55}
+.ganpanel.disc{border-color:#ffd16655}
+.ganfacewrap{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ganface{position:relative;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2a4a8c,#0c1a3a 72%);display:grid;place-items:center;font-size:54px;border:2px solid #62e9ed66;overflow:hidden;line-height:1}
+.ganface span.emo{transition:filter .5s}
+.ganface .noise{position:absolute;inset:0;background-image:radial-gradient(#ffffff44 1px,transparent 1.4px);background-size:7px 7px;opacity:.6;pointer-events:none;transition:opacity .5s}
+@media(max-width:640px){.ganstage{grid-template-columns:1fr}.ganfacewrap{order:-1}}
 /* ---- ⌨️ اكتب الكود وشغّله: محرر داخل السؤال ---- */
 #wcodeEd{min-height:140px;height:170px;font-size:14.5px}
 #wcodeOut{min-height:64px;height:88px;margin-top:9px}
@@ -3748,6 +3760,18 @@ function renderDetect(){
  <button type="button" class="dropzone" id="dropZone" style="width:100%"><span class="dzic">🖼️</span><b>اسحب الصورة هنا</b> أو اضغط للاختيار<br><span class="muted" style="font-size:12.5px">من هاتفك أو جهازك · الفحص جوّه جهازك</span></button>
  <input type="file" accept="image/*" id="detectFile" class="detectfile">
  <div id="detectOut"></div>
+ <div class="ganbox" id="ganBox">
+  <div class="eyebrow">🧬 إزاي بيتصنع التزييف؟ المولد × المميز (GANs)</div>
+  <p class="muted" style="font-size:13px;margin:4px 0 10px">من درس التزييف العميق: <b>المولد (Generator)</b> زي «المزوّر» بيصنع بيانات مزيفة ويحاول تبقى واقعية، و<b>المميز (Discriminator)</b> زي «المحقق» بيحاول يكشفها. دوس جولة وشوف المنافسة بتطوّرهم.</p>
+  <div class="ganstage">
+   <div class="ganpanel gen"><b>🎨 المولد (المزوّر)</b><div id="ganGenNote" class="muted">لسه ما بدأش…</div></div>
+   <div class="ganfacewrap"><div class="ganface"><span class="emo" id="ganEmoji">🧑</span><span class="noise" id="ganNoise"></span></div><div class="muted" style="font-size:11.5px;margin-top:5px;text-align:center" id="ganRound">الجولة ٠ من ٦</div></div>
+   <div class="ganpanel disc"><b>🕵️ المميز (المحقق)</b><div id="ganDiscNote" class="muted">مستني أول محاولة…</div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:9px;margin-top:10px;flex-wrap:wrap"><span style="font-size:12.5px;color:var(--muted)">دقة التزييف</span><div class="progressline" style="flex:1;min-width:120px"><i id="ganFill" style="width:0%"></i></div><b id="ganPct" style="font-size:12.5px">0%</b><span class="tag" id="ganVerdict" style="font-size:11.5px">لسه</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" data-action="gan-step" id="ganBtn">▶ ابدأ المنافسة</button><button class="btn secondary small" data-action="gan-reset" id="ganReset" disabled>🔁 من الأول</button></div>
+  <div id="ganConclusion"></div>
+ </div>
  <div class="learnpt" style="margin-top:14px"><span class="ck">🤝</span><div><b>بصراحة:</b> مفيش أداة كشف بتضمن ١٠٠٪. الكاشف ده بيدور على أدلة حقيقية في الملف (بيانات مخفية وآثار مولّدات)، وبيقولك دايماً إن غياب الدليل مش دليل على إن الصورة حقيقية. القرار النهائي لمصادر موثوقة وخبير.</div></div>`;
  const dz=$("dropZone"),fi=$("detectFile"),out=$("detectOut");
  if(fi)fi.addEventListener("change",()=>{if(fi.files&&fi.files[0])detectScan(fi.files[0])});
@@ -3759,6 +3783,40 @@ function renderDetect(){
  if(out)out.addEventListener("change",e=>{const cb=e.target&&e.target.closest?e.target.closest("input[data-vc]"):null;if(cb){const lab=cb.closest(".vcitem");if(lab)lab.classList.toggle("on",cb.checked);const n=out.querySelectorAll("input[data-vc]:checked").length;const note=$("vcNote");if(note)note.textContent=n?("علّمت على "+n+" علامة — "+(n>=3?"علامات كتير: خد رأي خبير أو مصدر تاني قبل الحكم.":"كمّل الفحص بعينك.")):"العلامات دي مؤشرات — مش دليل قاطع. صورة شكلها غريب مش بالضرورة AI، وصورة شكلها مثالي ممكن تكون AI. الأهم: متشاركش محتوى مش متأكد منه."}});
  show("detect");
 }
+/* ---- 🧬 محاكي GANs: المولد بيحاول يقلّد والمميز بيحاول يكشف ---- */
+const GAN_ROUNDS=[
+ {q:12,gen:"أول محاولة: رسمت الوجه — بس العيون في مكان غلط خالص.",disc:"ساهل! عيوب واضحة قدامي → مزيف.",verdict:"مزيف",caught:true},
+ {q:32,gen:"ظبّطت العيون والرمش… بس الإضاءة لسه غريبة.",disc:"الإضاءة مش متسقة مع الخلفية → مزيف.",verdict:"مزيف",caught:true},
+ {q:55,gen:"حسّنت الصوت وخليت الشفاه تتحرك معاه… تقريباً.",disc:"الشفاه مش متزامنة مع الكلام → مزيف.",verdict:"مزيف",caught:true},
+ {q:72,gen:"اظبطت الحواف والتفاصيل… بقيت أقرب للحقيقي.",disc:"مش متأكد… في تشوّه بسيط حوالين الوجه.",verdict:"شاكك",caught:true},
+ {q:86,gen:"الرمش والإضاءة بقوا طبيعيين أكتر.",disc:"صعب جداً أفرّق… بس لسه في حاجة في الخلفية.",verdict:"شاكك",caught:true},
+ {q:95,gen:"آخر جولة: شكلي شبه الحقيقي تماماً.",disc:"مش قادر أحدد من العين لوحدها! لازم أدور على أدلة تانية في الملف.",verdict:"مش قادر أحدد",caught:false}
+];
+const GAN={round:-1};
+function ganUpdate(){
+ const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+ const r=GAN.round>=0?GAN_ROUNDS[GAN.round]:null;
+ if(!r){
+  set("ganGenNote","لسه ما بدأش…");set("ganDiscNote","مستني أول محاولة…");set("ganRound","الجولة ٠ من "+GAN_ROUNDS.length);set("ganPct","0%");set("ganVerdict","لسه");
+  const f0=$("ganFill");if(f0)f0.style.width="0%";
+  const em0=$("ganEmoji");if(em0)em0.style.filter="blur(5px) contrast(.5) saturate(.6)";
+  const nz0=$("ganNoise");if(nz0)nz0.style.opacity=".85";
+  const b0=$("ganBtn");if(b0){b0.textContent="▶ ابدأ المنافسة";b0.disabled=false}
+  const rb0=$("ganReset");if(rb0)rb0.disabled=true;
+  const cc0=$("ganConclusion");if(cc0)cc0.innerHTML="";
+  return;
+ }
+ set("ganGenNote",r.gen);set("ganDiscNote",r.disc);set("ganRound","الجولة "+(GAN.round+1)+" من "+GAN_ROUNDS.length);set("ganPct",r.q+"%");
+ const f=$("ganFill");if(f)f.style.width=r.q+"%";
+ const vd=$("ganVerdict");if(vd){vd.textContent=r.verdict;vd.className="tag "+(r.caught?"pink":"gold")}
+ const em=$("ganEmoji");if(em)em.style.filter="blur("+Math.max(0,(100-r.q)/24).toFixed(2)+"px) contrast("+(0.5+r.q/180).toFixed(2)+") saturate("+(0.6+r.q/150).toFixed(2)+")";
+ const nz=$("ganNoise");if(nz)nz.style.opacity=String(Math.max(.06,(100-r.q)/100));
+ const b=$("ganBtn");if(b){const last=GAN.round>=GAN_ROUNDS.length-1;b.textContent=last?"✓ خلصت المنافسة":"▶ جولة جديدة";b.disabled=last}
+ const rb=$("ganReset");if(rb)rb.disabled=false;
+ if(GAN.round>=GAN_ROUNDS.length-1){const cc=$("ganConclusion");if(cc)cc.innerHTML='<div class="learnpt" style="margin-top:10px"><span class="ck">💡</span><div><b>الخلاصة:</b> كل جولة المولد بقى أدق والمميز بقى أذكى… وفي الآخر التزييف بقى شبه الحقيقي لدرجة إن العين وحدها مش كفاية. عشان كده الكاشف بيدور على <b>أدلة في الملف</b> (بيانات مخفية وبصمة) مش على شكل الصورة بس — والأهم إنك تتحقق من المصدر قبل ما تصدّق أو تشارك.</div></div>'}
+}
+function ganStep(){if(GAN.round>=GAN_ROUNDS.length-1)return;GAN.round++;ganUpdate();haptic(12)}
+function ganReset(){GAN.round=-1;ganUpdate()}
 /* ================= v3.7: اكتب سؤالك — بنك أسئلة الطالب ================= */
 function authorList(){const p=prof();if(!p)return[];if(!Array.isArray(p.myQuestions))p.myQuestions=[];return p.myQuestions}
 function renderAuthor(){
@@ -3917,6 +3975,8 @@ else if(a==="memory"){if(!p)return;renderMemory()}
 else if(a==="detect"){if(!p)return;renderDetect()}
 else if(a==="detect-reset"){if(DETECT.url){try{URL.revokeObjectURL(DETECT.url)}catch(_){}}DETECT.url="";DETECT.hash="";DETECT.report="";renderDetect()}
 else if(a==="detect-zoom"){el.classList.toggle("zoomed")}
+else if(a==="gan-step"){ganStep()}
+else if(a==="gan-reset"){ganReset()}
 else if(a==="save-report"){if(DETECT.report)downloadFile("detect-report.txt",DETECT.report)}
 else if(a==="copy-hash"){if(DETECT.hash)copyText(DETECT.hash,"✓ اتنسخت بصمة الملف")}
 else if(a==="memory-new"){if(!p)return;memoryReset();renderMemory();toast("🔀 بطاقات جديدة — بالتوفيق!")}
