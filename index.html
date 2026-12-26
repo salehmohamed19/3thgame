@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="أبطال الرقمي">
-<title>أبطال العالم الرقمي | لعبة منهج ICT للمرحلة الإعدادية</title>
+<title>أبطال العالم الرقمي | لعبة منهج ICT للمرحلتين الابتدائية والإعدادية</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 :root{--bg:#0a1026;--panel:#141f42;--panel2:#1e2b57;--cyan:#62e9ed;--gold:#ffd166;--pink:#ff75a8;--green:#78e6a7;--violet:#a18cff;--text:#f5f7ff;--muted:#afbce4;--line:#3d4e7d;--danger:#ff7b9c}
@@ -222,6 +222,16 @@ table.mini th{background:#62e9ed1c;color:var(--cyan)}
 .avatarpick.sel{border-color:var(--gold);background:#ffd1661c;box-shadow:0 0 0 3px #ffd16644}
 .onboard{max-width:640px;margin:26px auto}
 .onboard h2{font-size:clamp(24px,4vw,33px);margin:8px 0}.onboard .sub{color:var(--muted);line-height:1.95}
+/* ---- اختيارات المرحلة/الترم/الصف: كروت كبيرة سهلة اللمس للأطفال ---- */
+.pickgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pickgrid.grades{grid-template-columns:repeat(3,1fr)}
+.pickcard{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:right;padding:13px 15px;border-radius:15px;border:2px solid var(--line);background:#ffffff0b;color:var(--text);transition:.15s;min-height:56px}
+.pickcard .pic{font-size:24px;line-height:1.2}
+.pickcard:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.pickcard.sel{border-color:var(--gold);background:#ffd1661c;box-shadow:0 0 0 3px #ffd16644}
+.pickgrid.grades .pickcard{align-items:center;text-align:center;justify-content:center}
+.obsummary{margin:4px 0 16px;padding:11px 14px;border-radius:13px;border:1.5px dashed #53658e;background:#62e9ed0d;font-size:14px;line-height:1.9;text-align:center}
+@media(max-width:480px){.pickgrid.grades{grid-template-columns:repeat(3,1fr)}.pickcard{padding:11px 9px;font-size:13px}.pickcard .pic{font-size:21px}}
 .profilehead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .bigav{width:96px;height:96px;border-radius:27px;background:linear-gradient(135deg,#2a3d75,#43265f);border:2px solid #62e9ed66;display:grid;place-items:center;font-size:54px;box-shadow:0 0 26px #62e9ed33}
 .statgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
@@ -842,13 +852,31 @@ body.projector .guidebar{font-size:15.5px}
 <section class="view" id="view-onboard"><div class="panel onboard">
 <div class="eyebrow">🚀 أهلاً بك في مركز القيادة الرقمية</div>
 <h2 id="onboardTitle">أنشئ ملف البطل بتاعك</h2>
-<p class="sub">اكتب اسمك واختار الأفاتار بتاعك وصفك الدراسي، وهنحتفظ بنقاطك ومستواك وكل إنجازاتك على جهازك. تقدر تعمل أكتر من ملف لأخواتك أو زمايلك.</p>
-<div class="field"><label for="obName">اسم البطل</label><input id="obName" class="inputname" maxlength="20" placeholder="مثال: عمر، سارة، أحمد..." autocomplete="name"></div>
+<p class="sub">اختار مرحلتك وترمك وصفك الأول بالترتيب، وبعدين اكتب اسمك واختار الأفاتار بتاعك. هنحتفظ بنقاطك ومستواك وكل إنجازاتك على جهازك، وتقدر تعمل أكتر من ملف لأخواتك أو زمايلك.</p>
+<div class="field"><label>🎒 ١) المرحلة الدراسية</label>
+<div class="pickgrid" id="obStage">
+<button type="button" class="pickcard" data-action="pick-stage" data-picker="ob" data-kind="stage" data-stage="primary"><span class="pic">🎒</span><b>المرحلة الابتدائية</b><span class="muted">رابعة · خامسة · سادسة ابتدائي</span></button>
+<button type="button" class="pickcard" data-action="pick-stage" data-picker="ob" data-kind="stage" data-stage="prep"><span class="pic">🎓</span><b>المرحلة الإعدادية</b><span class="muted">أولى · ثانية · ثالثة إعدادي — عام أو لغات</span></button>
+</div></div>
+<div class="field"><label>📚 ٢) الترم</label>
+<div class="pickgrid" id="obTerm">
+<button type="button" class="pickcard" data-action="pick-term" data-picker="ob" data-kind="term" data-term="1"><span class="pic">📘</span><b>الترم الأول</b></button>
+<button type="button" class="pickcard" data-action="pick-term" data-picker="ob" data-kind="term" data-term="2"><span class="pic">📗</span><b>الترم الثاني</b></button>
+</div></div>
+<div class="field"><label>🎓 ٣) الصف الدراسي</label>
+<div class="pickgrid grades" id="obGrades"></div>
+<p class="muted" id="obGradeHint" style="margin:7px 0 0">اختار المرحلة والترم الأول 👆 وهيظهرلك صفوف مرحلتك هنا</p></div>
+<div class="field" id="obTrackField" style="display:none"><label>🌍 نوع الدراسة</label>
+<div class="pickgrid" id="obTrack">
+<button type="button" class="pickcard" data-action="pick-track" data-picker="ob" data-kind="track" data-track="arabic"><b>عام (عربي)</b><span class="muted">المنهج بالعربي</span></button>
+<button type="button" class="pickcard" data-action="pick-track" data-picker="ob" data-kind="track" data-track="languages"><b>لغات</b><span class="muted">ICT بالإنجليزي — الشرح بالعربي</span></button>
+</div></div>
+<div id="obSummary" class="obsummary">👆 ابدأ باختيار <b>المرحلة الدراسية</b></div>
+<div class="field"><label for="obName">✏️ اسم البطل</label><input id="obName" class="inputname" maxlength="20" placeholder="مثال: عمر، سارة، أحمد..." autocomplete="name"></div>
 <div class="field"><label>اختار الأفاتار</label><div class="avatargrid" id="obAvatars"></div></div>
-<div class="field"><label for="obGrade">الصف الدراسي</label><select id="obGrade" class="inputname">
-<option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثانية إعدادي لغات</option><option selected>ثالثة إعدادي</option><option>ثالثة إعدادي لغات</option>
-</select></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
 <div class="field"><label for="obSchool">المدرسة (اختياري)</label><input id="obSchool" class="inputname" maxlength="40" placeholder="اسم مدرستك"></div>
+<div class="field"><label for="obClass">الفصل (اختياري)</label><input id="obClass" class="inputname" maxlength="20" placeholder="مثال: ٤/١ أو أولى/٢"></div></div>
 <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" data-action="create-profile" style="flex:1">ابدأ المغامرة ⚡</button><button class="btn secondary" data-action="home" id="obCancel" style="display:none">رجوع</button></div>
 <div style="margin-top:14px;text-align:center"><button class="btn secondary small" data-action="admin">🔐 دخول لوحة المعلم / الأدمن</button></div>
 </div></section>
@@ -1825,7 +1853,7 @@ const UNITS_META=new Map([
  [MISSIONS_PREP1,[{icon:"💻",name:"البرامج والتطبيقات الرقمية"},{icon:"☁️",name:"الحوسبة والمشروعات الرقمية"}]]
 ]);
 function unitMeta(u){const arr=UNITS_META.get(MISSIONS)||UNITS_META.get(MISSIONS_AR);return arr[u-1]||arr[0]}
-function gradeLabelOf(p){return isPrep1Profile(p)?"للصف الأول الإعدادي":isPrep2LangsProfile(p)?"للصف الثاني الإعدادي لغات":isPrep2Profile(p)?"للصف الثاني الإعدادي":isLangsProfile(p)?"للصف الثالث الإعدادي لغات":"للصف الثالث الإعدادي"}
+function gradeLabelOf(p){if(isPrimaryProfile(p))return "للصف "+GRADE_WORDS[gradeNumOf(p)]+" الابتدائي ("+termLabel(termOf(p))+")";return (isPrep1Profile(p)?"للصف الأول الإعدادي":isPrep2LangsProfile(p)?"للصف الثاني الإعدادي لغات":isPrep2Profile(p)?"للصف الثاني الإعدادي":isLangsProfile(p)?"للصف الثالث الإعدادي لغات":"للصف الثالث الإعدادي")+" ("+termLabel(termOf(p))+")"}
 /* ---- extra "type the answer" questions (one per lesson) ---- */
 const TYPING_EXTRA={
 ar:[
@@ -2151,12 +2179,23 @@ function shareLink(){const url=gameLink();const data={title:"أبطال العا
 function confetti(n){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const colors=["#62e9ed","#ffd166","#ff75a8","#78e6a7","#a18cff"];for(let i=0;i<(n||36);i++){const el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%5];el.style.animationDuration=(1.6+Math.random()*1.4)+"s";el.style.animationDelay=(Math.random()*.4)+"s";el.style.transform="rotate("+Math.random()*180+"deg)";document.body.appendChild(el);setTimeout(()=>el.remove(),3800)}}
 /* ================= Storage & Profile ================= */
 const DB_KEY="digitalHeroes_v3";
-function blankProfile(name,avatar,grade,school){return{id:"p"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name:name||"بطل",avatar:avatar||"🤖",grade:grade||"ثالثة إعدادي",school:school||"",createdAt:todayStr(),xp:0,missions:{},examBest:0,examsTaken:0,finalBest:0,finalAttempts:0,dailyDone:{},dailyDate:"",dailyScore:0,dailyRewardDone:false,stats:{answered:0,correct:0,bestCombo:0},streakDays:0,activeDays:0,lastPlayed:"",freePlay:false,mistakes:[],frame:"none",bosses:{},session:null,weeklyPlay:{key:"",sec:0},playLimitMin:0,coopDone:0,storyChoices:{},flowBuilt:false,modelDone:false,rulesDone:false,seenBadges:[]}}
+/* المرحلة والترم والصف: primary=ابتدائية (4-6) · prep=إعدادية (1-3، عام/لغات) — p.grade يفضل نص العرض المتوافق مع الخرائط والمناهج القديمة */
+const GRADE_WORDS={1:"أولى",2:"ثانية",3:"ثالثة",4:"رابعة",5:"خامسة",6:"سادسة"};
+function gradeNumFromLabel(g){g=g||"";if(/رابعة|رابع/.test(g))return 4;if(/خامسة|خامس/.test(g))return 5;if(/سادسة|سادس/.test(g))return 6;if(/أولى|اولى/.test(g))return 1;if(/ثانية/.test(g))return 2;if(/ثالثة/.test(g))return 3;return 3}
+function stageOf(p){return p&&p.stage?p.stage:(p&&/ابتدائي/.test(p.grade||"")?"primary":"prep")}
+function termOf(p){return p&&p.term===2?2:1}
+function trackOf(p){return p&&(p.track==="languages"||p.track==="arabic")?p.track:(p&&/لغات/.test(p.grade||"")?"languages":"arabic")}
+function gradeNumOf(p){return p&&p.gradeNum?p.gradeNum:gradeNumFromLabel(p?p.grade:"")}
+function termLabel(t){return t===2?"الترم الثاني":"الترم الأول"}
+function gradeStringFor(stage,gn,track){if(stage==="primary")return (GRADE_WORDS[gn]||"رابعة")+" ابتدائي";return (GRADE_WORDS[gn]||"أولى")+" إعدادي"+(track==="languages"?" لغات":"")}
+function gradeFullLabel(p){if(!p)return"";return (p.grade||"")+" · "+termLabel(termOf(p))}
+function isPrimaryProfile(p){return stageOf(p)==="primary"}
+function blankProfile(name,avatar,grade,school,extra){const ex=extra||{};return{id:"p"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name:name||"بطل",avatar:avatar||"🤖",grade:grade||"ثالثة إعدادي",stage:ex.stage||(/ابتدائي/.test(grade||"")?"primary":"prep"),term:ex.term===2?2:1,gradeNum:ex.gradeNum||gradeNumFromLabel(grade||""),track:ex.track||(/لغات/.test(grade||"")?"languages":"arabic"),className:ex.className||"",school:school||"",createdAt:todayStr(),xp:0,missions:{},examBest:0,examsTaken:0,finalBest:0,finalAttempts:0,dailyDone:{},dailyDate:"",dailyScore:0,dailyRewardDone:false,stats:{answered:0,correct:0,bestCombo:0},streakDays:0,activeDays:0,lastPlayed:"",freePlay:false,mistakes:[],frame:"none",bosses:{},session:null,weeklyPlay:{key:"",sec:0},playLimitMin:0,coopDone:0,storyChoices:{},flowBuilt:false,modelDone:false,rulesDone:false,seenBadges:[]}}
 let DB={profiles:[],activeId:null,attempts:[],settings:{sound:true,music:true,musicVol:55,examType:"mixed",adminPin:"1234"}};
 function loadDB(){try{const raw=localStorage.getItem(DB_KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.profiles)){DB=d}}}catch(e){}
 if(!DB.settings)DB.settings={};if(DB.settings.sound===undefined)DB.settings.sound=true;if(DB.settings.music===undefined)DB.settings.music=true;if(!DB.settings.examType)DB.settings.examType="mixed";if(!DB.settings.adminPinHash)DB.settings.adminPinHash=pinHash(DB.settings.adminPin||"1234");if(DB.settings.adminPin!==undefined)delete DB.settings.adminPin;if(DB.settings.musicVol==null)DB.settings.musicVol=55;if(DB.settings.typedMode===undefined)DB.settings.typedMode=false;
 if(!Array.isArray(DB.attempts))DB.attempts=[];
-DB.profiles.forEach(p=>{if(p.finalBest===undefined)p.finalBest=0;if(p.finalAttempts===undefined)p.finalAttempts=0;if(!Array.isArray(p.mistakes))p.mistakes=[];if(!p.frame)p.frame="none";if(p.frame==="rainbow")p.frame="turquoise";if(!p.bosses||typeof p.bosses!=="object")p.bosses={};if(p.activeDays==null)p.activeDays=p.streakDays||0;if(!p.weeklyPlay||typeof p.weeklyPlay!=="object")p.weeklyPlay={key:"",sec:0};if(p.session===undefined)p.session=null;if(p.playLimitMin==null)p.playLimitMin=0;if(p.coopDone==null)p.coopDone=0;if(!p.storyChoices||typeof p.storyChoices!=="object")p.storyChoices={};if(p.dailyRewardDone===undefined)p.dailyRewardDone=!!(p.dailyDone&&Object.keys(p.dailyDone).length);if(p.rulesDone===undefined)p.rulesDone=false;if(p.flowBuilt===undefined)p.flowBuilt=false;if(p.modelDone===undefined)p.modelDone=false})}
+DB.profiles.forEach(p=>{if(p.finalBest===undefined)p.finalBest=0;if(p.finalAttempts===undefined)p.finalAttempts=0;if(!Array.isArray(p.mistakes))p.mistakes=[];if(!p.frame)p.frame="none";if(p.frame==="rainbow")p.frame="turquoise";if(!p.bosses||typeof p.bosses!=="object")p.bosses={};if(p.activeDays==null)p.activeDays=p.streakDays||0;if(!p.weeklyPlay||typeof p.weeklyPlay!=="object")p.weeklyPlay={key:"",sec:0};if(p.session===undefined)p.session=null;if(p.playLimitMin==null)p.playLimitMin=0;if(p.coopDone==null)p.coopDone=0;if(!p.storyChoices||typeof p.storyChoices!=="object")p.storyChoices={};if(p.dailyRewardDone===undefined)p.dailyRewardDone=!!(p.dailyDone&&Object.keys(p.dailyDone).length);if(p.rulesDone===undefined)p.rulesDone=false;if(p.flowBuilt===undefined)p.flowBuilt=false;if(p.modelDone===undefined)p.modelDone=false;if(!p.stage)p.stage=/ابتدائي/.test(p.grade||"")?"primary":"prep";if(p.term!==2)p.term=1;if(!p.gradeNum)p.gradeNum=gradeNumFromLabel(p.grade||"");if(p.track!=="languages"&&p.track!=="arabic")p.track=/لغات/.test(p.grade||"")?"languages":"arabic";if(p.className===undefined)p.className=""})}
 let saveWarned=false;
 function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(DB))}catch(e){if(!saveWarned){saveWarned=true;toast("تنبيه: التقدم محفوظ خلال الجلسة الحالية فقط في هذا المتصفح.")}}queueStudentSync()}
 function prof(){return DB.profiles.find(p=>p.id===DB.activeId)||DB.profiles[0]||null}
@@ -2204,7 +2243,7 @@ return[
 {id:"coop",icon:"👨‍👩‍👧",name:"شريك اللعب",desc:"أكمل جولة كاملة بالتناوب مع ولي أمرك أو صديقك",got:(p.coopDone||0)>=1}]}
 /* ================= Navigation ================= */
 function show(view){if(view!=="game")setMood("hype");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));const el=$("view-"+view);if(el)el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});updateZeroBuddy();if(view==="home")setTimeout(decorateJourney,80)}
-function renderHeader(){const p=prof();$("topbar").style.display=p?"flex":"none";if(!p)return;document.title="أبطال العالم الرقمي | منهج ICT · "+p.grade;const lv=levelOf(p.xp);const bs=$("brandSub");if(bs)bs.textContent="منهج ICT · "+p.grade+" · الترم الأول";const mg=$("makerGrade");if(mg)mg.textContent="لعبة منهج ICT · "+p.grade;$("hXp").textContent=p.xp;$("hStars").textContent=totalStars(p);$("hStreak").textContent=p.streakDays||0;$("hAvatar").textContent=p.avatar;$("hAvatar").className="av "+frameClass(p);$("hName").textContent=p.name;$("hLevel").textContent=lv.title;$("soundBtn").textContent=DB.settings.sound?"🔊":"🔇";const mb=$("musicBtn");if(mb){mb.textContent=DB.settings.music?"🎵":"🔇";mb.classList.toggle("off",!DB.settings.music)}const pending=(DB.attempts||[]).filter(a=>!a.reviewed).length;const ab=$("adminBadge");if(ab){ab.textContent=pending;ab.style.display=pending?"grid":"none"}const ft=$("freeToggle");if(ft)ft.checked=!!p.freePlay}
+function renderHeader(){const p=prof();$("topbar").style.display=p?"flex":"none";if(!p)return;document.title="أبطال العالم الرقمي | منهج ICT · "+p.grade;const lv=levelOf(p.xp);const bs=$("brandSub");if(bs)bs.textContent="منهج ICT · "+gradeFullLabel(p);const mg=$("makerGrade");if(mg)mg.textContent="لعبة منهج ICT · "+gradeFullLabel(p);$("hXp").textContent=p.xp;$("hStars").textContent=totalStars(p);$("hStreak").textContent=p.streakDays||0;$("hAvatar").textContent=p.avatar;$("hAvatar").className="av "+frameClass(p);$("hName").textContent=p.name;$("hLevel").textContent=lv.title;$("soundBtn").textContent=DB.settings.sound?"🔊":"🔇";const mb=$("musicBtn");if(mb){mb.textContent=DB.settings.music?"🎵":"🔇";mb.classList.toggle("off",!DB.settings.music)}const pending=(DB.attempts||[]).filter(a=>!a.reviewed).length;const ab=$("adminBadge");if(ab){ab.textContent=pending;ab.style.display=pending?"grid":"none"}const ft=$("freeToggle");if(ft)ft.checked=!!p.freePlay}
 function unlocked(p,i){if(i===0)return true;if(p.freePlay)return true;return !!p.missions[i-1]}
 function finalUnlocked(p){return !!(p&&(p.freePlay||doneCount(p)>=curriculumFor(p).length))}
 function qCategory(q){return q&&q.code?"عملي":"نظري"}
@@ -2220,6 +2259,7 @@ $("heroTitle").textContent="أهلاً يا "+p.name+"! مستعد تكمل؟ �
  document.body.dataset.time=(hr<6||hr>=18)?"night":"day";
  const langs=isLangsProfile(p),prep2=isPrep2Profile(p),prep2langs=isPrep2LangsProfile(p),prep1=isPrep1Profile(p);
 $("heroText").textContent=prep1?"10 مهمات من منهج الكمبيوتر للصف الأول الإعدادي: التكنولوجيا الخضراء، التحول الرقمي، أنظمة التشغيل، البريد الإلكتروني، الحوسبة السحابية، قواعد البيانات، ومشروعك الرقمي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2langs?"8 مهمات من منهج ICT للصف الثاني الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2?"8 مهمات من منهج الكمبيوتر للصف الثاني الإعدادي: أنظمة ذكية وتغيرات مناخية، تهديدات سيبرانية، بيانات ضخمة وذكاء اصطناعي، وتصميم مواقع إنترنت. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":langs?"9 مهمات من منهج ICT للصف الثالث الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":"9 مهمات من منهج الكمبيوتر للصف الثالث الإعدادي: تفكير حاسوبي، خوارزميات، Python، ذكاء اصطناعي وأمن سيبراني. اتعلم الأول، بعدين العب واجمع النجوم والشارات!";
+if(stageOf(p)==="primary"||termOf(p)===2||(prep1&&trackOf(p)==="languages")){$("heroText").textContent="🎒 اخترت "+gradeFullLabel(p)+" — منهج المرحلة والترم ده لسه بيجهز، ودلوقتي تقدر تتدرب على المهام الموجودة لحد ما منهجك ينزل. "+$("heroText").textContent}
 const lnBtn=document.querySelector('[data-action="learn-next"]');if(lnBtn)lnBtn.textContent=langs?"📘 مصطلحات قبل ما تلعب":"📘 اتعلم قبل ما تلعب";
 const done=doneCount(p),pct=Math.round(done/MISSIONS.length*100);
 $("overallBar").style.width=pct+"%";$("overallPct").textContent=pct+"%";
@@ -2753,7 +2793,7 @@ $("profileCard").innerHTML=`
 <div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag gold">👤 ملف البطل</span></div>
 <div class="profilehead"><div class="bigav ${frameClass(p)}">${esc(p.avatar)}</div>
 <div style="flex:1;min-width:230px"><h2 style="margin:0 0 2px;font-size:26px">${esc(p.name)}${codeTag(p.id)}</h2>
-<div class="muted">🎒 ${esc(p.grade)}${p.school?" · 🏫 "+esc(p.school):""}<br>عضو منذ ${esc(p.createdAt)} · آخر لعب: ${p.lastPlayed||"لسه"}</div>
+<div class="muted">🎒 ${esc(gradeFullLabel(p))}${p.school?" · 🏫 "+esc(p.school):""}${p.className?" · 🧑‍🤝‍🧑 فصل "+esc(p.className):""}<br>عضو منذ ${esc(p.createdAt)} · آخر لعب: ${p.lastPlayed||"لسه"}</div>
 <div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>${esc(lv.title)}</b><span class="muted">${lv.next?("المستوى الجاي عند "+lv.next+" XP"):("أعلى مستوى!")}</span></div><div class="levelbar" style="margin-top:5px"><i style="width:${lv.pct}%"></i></div></div></div></div>
 <div class="codyrow"><div class="codyStage" data-mood="happy"><span class="codyHero">${zeroRobotSVG("prof")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> ${esc(profLine)}</div></div>
 <div class="statgrid2">
@@ -2772,9 +2812,23 @@ ${missionsRows}
 <div class="field"><label for="edName">الاسم</label><input id="edName" class="inputname" maxlength="20" value="${esc(p.name)}"></div>
 <div class="field"><label>الأفاتار</label><div class="avatargrid" id="edAvatars"></div></div>
 <div class="field"><label>إطار الأفاتار (سكنات تتفتح بشهادات التكريم)</label><div class="typechips" id="edFrames" style="margin-top:2px"></div></div>
+<div class="field"><label>🎒 المرحلة الدراسية</label><div class="pickgrid" id="edStage">
+<button type="button" class="pickcard" data-action="pick-stage" data-picker="ed" data-kind="stage" data-stage="primary"><span class="pic">🎒</span><b>المرحلة الابتدائية</b><span class="muted">رابعة · خامسة · سادسة ابتدائي</span></button>
+<button type="button" class="pickcard" data-action="pick-stage" data-picker="ed" data-kind="stage" data-stage="prep"><span class="pic">🎓</span><b>المرحلة الإعدادية</b><span class="muted">أولى · ثانية · ثالثة إعدادي — عام أو لغات</span></button>
+</div></div>
+<div class="field"><label>📚 الترم</label><div class="pickgrid" id="edTerm">
+<button type="button" class="pickcard" data-action="pick-term" data-picker="ed" data-kind="term" data-term="1"><span class="pic">📘</span><b>الترم الأول</b></button>
+<button type="button" class="pickcard" data-action="pick-term" data-picker="ed" data-kind="term" data-term="2"><span class="pic">📗</span><b>الترم الثاني</b></button>
+</div></div>
+<div class="field"><label>🎓 الصف الدراسي</label><div class="pickgrid grades" id="edGrades"></div></div>
+<div class="field" id="edTrackField" style="display:none"><label>🌍 نوع الدراسة</label><div class="pickgrid">
+<button type="button" class="pickcard" data-action="pick-track" data-picker="ed" data-kind="track" data-track="arabic"><b>عام (عربي)</b><span class="muted">المنهج بالعربي</span></button>
+<button type="button" class="pickcard" data-action="pick-track" data-picker="ed" data-kind="track" data-track="languages"><b>لغات</b><span class="muted">ICT بالإنجليزي — الشرح بالعربي</span></button>
+</div></div>
+<div id="edSummary" class="obsummary"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="field"><label for="edGrade">الصف الدراسي</label><select id="edGrade" class="inputname">${["أولى إعدادي","ثانية إعدادي","ثانية إعدادي لغات","ثالثة إعدادي","ثالثة إعدادي لغات"].map(g=>`<option ${g===p.grade?"selected":""}>${g}</option>`).join("")}</select></div>
-<div class="field"><label for="edSchool">المدرسة (اختياري)</label><input id="edSchool" class="inputname" maxlength="40" value="${esc(p.school)}"></div></div>
+<div class="field"><label for="edSchool">المدرسة (اختياري)</label><input id="edSchool" class="inputname" maxlength="40" value="${esc(p.school)}"></div>
+<div class="field"><label for="edClass">الفصل (اختياري)</label><input id="edClass" class="inputname" maxlength="20" value="${esc(p.className||"")}" placeholder="مثال: ٤/١"></div></div>
 <button class="btn" data-action="save-edit">حفظ التعديلات ✓</button>
 </div>
 <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px">
@@ -2819,7 +2873,7 @@ updateInstallUI();show("profile")}
 let editAvatar=null,editFrame="none";
 function renderFramePickers(){const p=prof();const el=$("edFrames");if(!el||!p)return;editFrame=frameUnlocked(p,p.frame||"none")?(p.frame||"none"):"none";
 el.innerHTML=FRAMES.map(f=>{const un=frameUnlocked(p,f.id);return `<button type="button" class="typechip ${f.id===editFrame?"sel":""}" data-action="pick-frame" data-frame="${f.id}" style="${un?"":"opacity:.55"}">${f.icon} ${esc(f.name)}${un?"":" 🔒 "+esc(f.reqText||"")}</button>`}).join("")}
-function renderAvatarPickers(){const p=prof();editAvatar=p?p.avatar:"🤖";renderFramePickers();
+function renderAvatarPickers(){const p=prof();editAvatar=p?p.avatar:"🤖";if(p){edSel={stage:stageOf(p),term:termOf(p),gradeNum:gradeNumOf(p),track:trackOf(p)}}renderFramePickers();refreshPickers("ed");
 const ob=$("obAvatars");if(ob)ob.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===(obAvatarSel||"🤖")?"sel":""}" data-action="pick-avatar" data-role="ob" data-av="${a}">${a}</button>`).join("");
 const ed=$("edAvatars");if(ed)ed.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===editAvatar?"sel":""}" data-action="pick-avatar" data-role="ed" data-av="${a}">${a}</button>`).join("")}
 let obAvatarSel="🤖";
@@ -3000,8 +3054,8 @@ $("certWrap").innerHTML=html;$("certPrint").innerHTML=html;show("cert")}
 function renderCert(kind){const p=prof();if(!p)return;const cert=certsOf(p).find(c=>c.id===(kind||"curriculum"));if(!cert||!cert.got){toast("🔒 الشهادة دي لسه مش مفتوحة — كمّل المهمات أو الامتحان الأول");return}
 const lv=levelOf(p.xp);const um=UNITS_META.get(curriculumFor(p))||UNITS_META.get(MISSIONS_AR);
 const best=Math.max(p.finalBest||0,p.examBest||0);
-const line=(cert.id==="unit1"||cert.id==="unit2")?`${cert.line} من منهج الكمبيوتر وتكنولوجيا المعلومات والاتصالات ${gradeLabelOf(p)} (الترم الأول).`
- :cert.id==="curriculum"?`${cert.line} ${gradeLabelOf(p)} (الترم الأول)، وجمع <b>${p.xp} XP</b> و<b>${totalStars(p)} نجمة</b> ووصل إلى مستوى <b>${esc(lv.title)}</b>.`
+const line=(cert.id==="unit1"||cert.id==="unit2")?`${cert.line} من منهج الكمبيوتر وتكنولوجيا المعلومات والاتصالات ${gradeLabelOf(p)}.`
+ :cert.id==="curriculum"?`${cert.line} ${gradeLabelOf(p)}، وجمع <b>${p.xp} XP</b> و<b>${totalStars(p)} نجمة</b> ووصل إلى مستوى <b>${esc(lv.title)}</b>.`
  :cert.id==="final"?`${cert.line} <b>${p.finalBest||0}%</b> في <b>الامتحان النهائي الشامل</b> لمنهج ICT ${gradeLabelOf(p)}.`
  :`${cert.line} <b>${best}%</b> في التقييم الشامل لمنهج ICT ${gradeLabelOf(p)}.`;
 const unitLine=(cert.id==="unit1"||cert.id==="unit2")?` · ${esc(um[cert.id==="unit1"?0:1].name)}`:"";
@@ -3649,7 +3703,17 @@ function renderLab(){
 }
 /* ================= Actions ================= */
 let onboardingReturn=false;
-function fillOnboard(fromProfile){obAvatarSel="🤖";const ob=$("obAvatars");if(ob)ob.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===obAvatarSel?"sel":""}" data-action="pick-avatar" data-role="ob" data-av="${a}">${a}</button>`).join("");$("obName").value="";$("obSchool").value="";$("obGrade").value="ثالثة إعدادي";$("obCancel").style.display=fromProfile?"inline-block":"none";$("onboardTitle").textContent=fromProfile?"أنشئ ملف بطل جديد":"أنشئ ملف البطل بتاعك";$("topbar").style.display="none";show("onboard")}
+/* حالة اختيارات المرحلة/الترم/الصف — ob لدخول أول مرة، ed لتعديل البروفايل */
+let obSel={stage:"",term:0,gradeNum:0,track:"arabic"};
+let edSel={stage:"",term:0,gradeNum:0,track:"arabic"};
+function pickState(role){return role==="ed"?edSel:obSel}
+function refreshPickers(role){const s=pickState(role);const pre=role==="ed"?"ed":"ob";
+document.querySelectorAll(`[data-picker="${pre}"]`).forEach(b=>{const k=b.dataset.kind;let on=false;if(k==="stage")on=b.dataset.stage===s.stage;else if(k==="term")on=Number(b.dataset.term)===s.term;else if(k==="track")on=s.stage==="prep"&&b.dataset.track===s.track;else if(k==="grade")on=Number(b.dataset.grade)===s.gradeNum;b.classList.toggle("sel",on)});
+const gc=$(pre+"Grades");if(gc){if(s.stage&&s.term){const opts=s.stage==="primary"?[4,5,6]:[1,2,3];gc.innerHTML=opts.map(n=>`<button type="button" class="pickcard ${n===s.gradeNum?"sel":""}" data-action="pick-grade" data-picker="${pre}" data-kind="grade" data-grade="${n}"><b>${GRADE_WORDS[n]} ${s.stage==="primary"?"ابتدائي":"إعدادي"}</b></button>`).join("")}else gc.innerHTML=""}
+const hint=$(pre+"GradeHint");if(hint)hint.style.display=(s.stage&&s.term)?"none":"block";
+const tf=$(pre+"TrackField");if(tf)tf.style.display=(s.stage==="prep"&&s.gradeNum)?"block":"none";
+const sm=$(pre+"Summary");if(sm){sm.innerHTML=!s.stage?"👆 ابدأ باختيار <b>المرحلة الدراسية</b>":!s.term?"👆 دلوقتي اختار <b>الترم</b>":!s.gradeNum?"👆 دلوقتي اختار <b>الصف الدراسي</b>":"✅ اختيارك: <b>"+esc(gradeStringFor(s.stage,s.gradeNum,s.track))+" · "+termLabel(s.term)+"</b>"}}
+function fillOnboard(fromProfile){obAvatarSel="🤖";obSel={stage:"",term:0,gradeNum:0,track:"arabic"};const ob=$("obAvatars");if(ob)ob.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===obAvatarSel?"sel":""}" data-action="pick-avatar" data-role="ob" data-av="${a}">${a}</button>`).join("");$("obName").value="";$("obSchool").value="";const oc=$("obClass");if(oc)oc.value="";refreshPickers("ob");$("obCancel").style.display=fromProfile?"inline-block":"none";$("onboardTitle").textContent=fromProfile?"أنشئ ملف بطل جديد":"أنشئ ملف البطل بتاعك";$("topbar").style.display="none";show("onboard")}
 /* ================= v3.7: محرر الكود داخل سؤال wcode ================= */
 let _wcodeBusy=false;
 function wcodeRun(submit){
@@ -4203,19 +4267,21 @@ else if(a==="story-choice"){if(!p)return;const key=el.dataset.key,ok=el.dataset.
 else if(a==="story"){renderStory()}
 else if(a==="boss"){startBoss(Number(el.dataset.unit))}
 else if(a==="print-cert"){window.print()}
+else if(a==="pick-stage"||a==="pick-term"||a==="pick-grade"||a==="pick-track"){const role=el.dataset.picker==="ed"?"ed":"ob";const s=pickState(role);if(a==="pick-stage"){s.stage=el.dataset.stage;s.gradeNum=0;if(s.stage==="primary")s.track="arabic"}else if(a==="pick-term"){s.term=Number(el.dataset.term)}else if(a==="pick-grade"){s.gradeNum=Number(el.dataset.grade)}else{s.track=el.dataset.track}refreshPickers(role);if(DB.settings.sound)beep(a==="pick-stage"?520:a==="pick-grade"?760:640,.06)}
 else if(a==="pick-avatar"){const role=el.dataset.role,av=el.dataset.av;
 document.querySelectorAll(`[data-role="${role}"]`).forEach(b=>b.classList.toggle("sel",b.dataset.av===av));
 if(role==="ob")obAvatarSel=av;else editAvatar=av;beep(600,.07)}
-else if(a==="create-profile"){let name=$("obName").value.trim().slice(0,20);if(!name)name="بطل رقمي";
-const np=blankProfile(name,obAvatarSel||"🤖",$("obGrade").value,$("obSchool").value.trim());
+else if(a==="create-profile"){if(!obSel.stage||!obSel.term||!obSel.gradeNum){toast("🎒 اختار المرحلة والترم والصف الدراسي الأول 👆");window.scrollTo({top:0,behavior:"smooth"});return}
+let name=$("obName").value.trim().slice(0,20);if(!name)name="بطل رقمي";
+const np=blankProfile(name,obAvatarSel||"🤖",gradeStringFor(obSel.stage,obSel.gradeNum,obSel.track),$("obSchool").value.trim(),{stage:obSel.stage,term:obSel.term,gradeNum:obSel.gradeNum,track:obSel.track,className:($("obClass")?$("obClass").value.trim():"")});
 DB.profiles.push(np);DB.activeId=np.id;saveDB();Q=null;renderHome();show("home");toast("أهلاً يا "+np.name+"! كودي مستنيك في أول مهمة 🚀");confetti(30);melody()}
 else if(a==="new-profile"){onboardingReturn=true;fillOnboard(true)}
 else if(a==="toggle-edit"){const b=$("editBox");const open=b.style.display!=="none";b.style.display=open?"none":"block";if(!open)renderAvatarPickers();if(!open)$("edName").focus()}
-else if(a==="save-edit"){if(!p)return;let name=$("edName").value.trim().slice(0,20);if(name)p.name=name;p.avatar=editAvatar||p.avatar;if(editFrame&&frameUnlocked(p,editFrame))p.frame=editFrame;p.grade=$("edGrade").value;p.school=$("edSchool").value.trim();saveDB();renderProfile();toast("✓ تم حفظ تعديلات البروفايل")}
+else if(a==="save-edit"){if(!p)return;let name=$("edName").value.trim().slice(0,20);if(name)p.name=name;p.avatar=editAvatar||p.avatar;if(editFrame&&frameUnlocked(p,editFrame))p.frame=editFrame;if(edSel.stage&&edSel.term&&edSel.gradeNum){p.stage=edSel.stage;p.term=edSel.term;p.gradeNum=edSel.gradeNum;p.track=edSel.track;p.grade=gradeStringFor(edSel.stage,edSel.gradeNum,edSel.track)}p.school=$("edSchool").value.trim();p.className=$("edClass")?$("edClass").value.trim():(p.className||"");saveDB();renderProfile();toast("✓ تم حفظ تعديلات البروفايل")}
 else if(a==="switch-profile"){DB.activeId=el.dataset.id;saveDB();renderHome();show("home");toast("تم التبديل إلى ملف "+(prof()?prof().name:""))}
 else if(a==="delete-profile"){const id=el.dataset.id;const target=DB.profiles.find(x=>x.id===id);if(!target)return;if(DB.profiles.length<=1){toast("لازم يكون في ملف واحد على الأقل");return}
 confirmModal("حذف الملف","هل أنت متأكد من حذف ملف «"+target.name+"» بكل تقدمه؟ لا يمكن التراجع.","حذف نهائي",()=>{DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.activeId===id)DB.activeId=DB.profiles[0].id;saveDB();renderProfile();toast("تم حذف الملف")})}
-else if(a==="reset-progress"){confirmModal("إعادة تعيين التقدم","سيتم تصفير نقاط XP والمهام المكتملة والشارات لهذا الملف فقط، مع الاحتفاظ بالاسم والأفاتار والصف.","إعادة تعيين",()=>{const keep={name:p.name,avatar:p.avatar,grade:p.grade,school:p.school,freePlay:p.freePlay};const fresh=blankProfile(keep.name,keep.avatar,keep.grade,keep.school);fresh.freePlay=keep.freePlay;fresh.id=p.id;fresh.createdAt=p.createdAt;const idx=DB.profiles.findIndex(x=>x.id===p.id);DB.profiles[idx]=fresh;saveDB();renderProfile();toast("تم تصفير التقدم.. ابدأ من جديد يا بطل 💪")})}
+else if(a==="reset-progress"){confirmModal("إعادة تعيين التقدم","سيتم تصفير نقاط XP والمهام المكتملة والشارات لهذا الملف فقط، مع الاحتفاظ بالاسم والأفاتار والصف.","إعادة تعيين",()=>{const keep={name:p.name,avatar:p.avatar,grade:p.grade,school:p.school,freePlay:p.freePlay};const fresh=blankProfile(keep.name,keep.avatar,keep.grade,keep.school);fresh.freePlay=keep.freePlay;fresh.stage=p.stage;fresh.term=p.term;fresh.gradeNum=p.gradeNum;fresh.track=p.track;fresh.className=p.className;fresh.id=p.id;fresh.createdAt=p.createdAt;const idx=DB.profiles.findIndex(x=>x.id===p.id);DB.profiles[idx]=fresh;saveDB();renderProfile();toast("تم تصفير التقدم.. ابدأ من جديد يا بطل 💪")})}
 else if(a==="opt"){if(!Q||Q.locked)return;const j=Number(el.dataset.j);const q=Q.list[Q.idx];el.dataset.chosen="1";const o=q.displayOpts[j];submitAnswer(!!o.correct,o.txt,false)}
 else if(a==="code-pick"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="bug")return;const k=Number(el.dataset.k);el.dataset.picked="1";submitAnswer(k===q.bugLine,"السطر "+(k+1)+": "+String(q.code||"").split("\n")[k],false)}
 else if(a==="fill-token"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];if(q.t!=="fill")return;const k=Number(el.dataset.k);q.selToken=(q.selToken===k)?null:k;refreshFill()}
@@ -4375,7 +4441,7 @@ else if(a==="stud-del"){const id=el.dataset.id;const target=DB.profiles.find(x=>
 confirmModal("حذف الطالب","حذف «"+target.name+"» نهائياً؟ هيتحذف ملفه وكل محاولاته من الجهاز، وهيتشال من لوحة الشرف، ومحاولاته السحابية (لو السحابة مفعّلة) هتتحذف كمان. مفيش رجوع.","حذف نهائي",()=>{DB.profiles=DB.profiles.filter(x=>x.id!==id);DB.attempts=(DB.attempts||[]).filter(x=>x.profileId!==id&&!(x.name===target.name&&(x.school||"")===(target.school||"")));if(DB.activeId===id)DB.activeId=DB.profiles[0].id;saveDB();renderHeader();renderStudentsList();renderAdminStats();renderPending();renderAttemptList();deleteCloudStudent(id).finally(()=>renderCloudStudentsList());deleteCloudAttempts(target.name,target.school);toast("تم حذف الطالب وكل بياناته")})}
 else if(a==="stud-details"){const box=$("studdet-"+el.dataset.id);if(box)box.style.display=box.style.display==="none"?"block":"none"}
 else if(a==="stud-reset"){const id=el.dataset.id;const target=DB.profiles.find(x=>x.id===id);if(!target)return;
-confirmModal("إعادة تعيين تقدم الطالب","تصفير XP والمهام والشارات لملف «"+target.name+"»؟ الاسم والأفاتار والصف هيفضلوا زي ما هم.","إعادة تعيين",()=>{const keep={name:target.name,avatar:target.avatar,grade:target.grade,school:target.school,freePlay:target.freePlay};const fresh=blankProfile(keep.name,keep.avatar,keep.grade,keep.school);fresh.freePlay=keep.freePlay;fresh.id=target.id;fresh.createdAt=target.createdAt;const idx=DB.profiles.findIndex(x=>x.id===target.id);DB.profiles[idx]=fresh;saveDB();syncStudent(fresh);renderStudentsList();renderHeader();toast("تم تصفير تقدم الطالب")})}
+confirmModal("إعادة تعيين تقدم الطالب","تصفير XP والمهام والشارات لملف «"+target.name+"»؟ الاسم والأفاتار والصف هيفضلوا زي ما هم.","إعادة تعيين",()=>{const keep={name:target.name,avatar:target.avatar,grade:target.grade,school:target.school,freePlay:target.freePlay};const fresh=blankProfile(keep.name,keep.avatar,keep.grade,keep.school);fresh.freePlay=keep.freePlay;fresh.stage=target.stage;fresh.term=target.term;fresh.gradeNum=target.gradeNum;fresh.track=target.track;fresh.className=target.className;fresh.id=target.id;fresh.createdAt=target.createdAt;const idx=DB.profiles.findIndex(x=>x.id===target.id);DB.profiles[idx]=fresh;saveDB();syncStudent(fresh);renderStudentsList();renderHeader();toast("تم تصفير تقدم الطالب")})}
 else if(a==="cloud-stud-details"){const box=$("clouddet-"+el.dataset.pid);if(box)box.style.display=box.style.display==="none"?"block":"none"}
 else if(a==="cloud-stud-del"){const pid=el.dataset.pid,nm=el.dataset.name||"الطالب";
 confirmModal("حذف الطالب من السحابة","حذف «"+nm+"» من لوحة الشرف السحابية وكل محاولاته من سجل الامتحانات السحابي؟ مفيش رجوع.","حذف",()=>{const sch=el.dataset.school||"";el.disabled=true;DB.attempts=(DB.attempts||[]).filter(x=>!(x.name===nm&&(String(x.profileId||"").startsWith("cloud-")||(sch&&(x.school||"")===sch))));saveDB();Promise.all([deleteCloudStudent(pid),deleteCloudAttempts(nm,sch)]).then(([ok])=>{toast(ok?"✓ اتحذف من لوحة الشرف والسجل السحابي":"⚠️ تعذر الحذف.. جرّب تاني");renderCloudStudentsList(true);renderAttemptList();renderAdminStats();renderPending()})})}
