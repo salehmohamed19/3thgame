@@ -106,6 +106,29 @@ button,input,select{font:inherit}button{cursor:pointer}
 .bigcard{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:20px;border-radius:22px;border:1px solid #6b5a8e;background:linear-gradient(115deg,#2b2350,#57264d)}
 .bigcard h3{margin:4px 0 6px;font-size:20px}.bigcard p{margin:0;color:#e3dcff;line-height:1.9;font-size:14px;max-width:620px}
 .bigcard.alt{border-color:#4c6a8e;background:linear-gradient(115deg,#1c2f5e,#173f4e)}
+/* compact mini-game hub */
+.hubgroup{margin-top:12px;border:1px solid #ffffff1c;border-radius:18px;background:linear-gradient(180deg,#ffffff0a,#ffffff03);overflow:hidden}
+.hubgroup[open]{background:linear-gradient(180deg,#1f2548d8,#181d3ccc)}
+.hubsum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:900;font-size:16px;user-select:none}
+.hubsum::-webkit-details-marker{display:none}
+.hubsum::after{content:"▾";margin-right:auto;margin-left:0;color:#d8d2ef;font-size:14px;transition:transform .2s}
+.hubgroup:not([open]) .hubsum::after{transform:rotate(90deg)}
+.hubsum-ic{font-size:20px}
+.hubsum-t{flex:1}
+.hubsum-n{font-size:12px;font-weight:800;color:#d8d2ef;background:#ffffff14;padding:3px 9px;border-radius:999px}
+.minigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:0 14px 14px}
+.minicard{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;border:1px solid #6b5a8e;background:linear-gradient(160deg,#2a234acc,#1d1a3ccc);min-width:0}
+.minicard-top{display:flex;gap:10px;align-items:flex-start}
+.minicard-ic{font-size:26px;line-height:1;flex-shrink:0;margin-top:2px}
+.minicard h4{margin:3px 0 0;font-size:15px;line-height:1.5}
+.minicard p{margin:0;color:#ddd7f8;font-size:12.8px;line-height:1.75}
+.minicard .btn{align-self:flex-start;margin-top:auto}
+.minicard.arena{border-color:#8a4a72;background:linear-gradient(160deg,#3a1d3ccc,#251735cc)}
+.arena-bar{height:10px;background:#ffffff18;border-radius:999px;overflow:hidden;margin-top:4px}
+.arena-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#ff7aa8,#ffd36e,#79f0b2);border-radius:999px;transition:width .4s ease}
+.arena-meta{font-size:12px;margin-top:2px;min-height:1.2em}
+@media(max-width:640px){.minigrid{grid-template-columns:1fr;padding:0 10px 10px}.hubsum{padding:12px 12px;font-size:15px}.minicard{padding:12px}}
+
 .toggle{display:inline-flex;align-items:center;gap:9px;background:#ffffff10;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:13px;color:var(--text)}
 .switch{width:46px;height:25px;border-radius:99px;background:#ffffff22;border:1px solid var(--line);position:relative;flex:none}
 .switch:after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:19px;height:19px;border-radius:50%;background:#cdd8ff;transition:.2s}
@@ -873,29 +896,40 @@ body.projector .guidebar{font-size:15.5px}
 <div class="sectionhead"><h3>🏆 لوحة الشرف</h3><span class="muted" id="leaderHint">ترتيب أبطال صفك على الجهاز ده حسب نقاط الخبرة</span></div>
 <div id="leaderWrap"></div>
 
-<div class="sectionhead"><h3>⚔️ أوضاع إضافية</h3><span class="muted">غيّر سرعتك ونافس نفسك</span></div>
-<div style="display:grid;gap:13px">
-<div class="bigcard"><div><div class="eyebrow" style="color:var(--gold)">📝 امتحان تدريبي</div><h3 id="examTitle">امتحان السرعة: 20 سؤالاً من المنهج كله</h3><p id="examDesc">أسئلة عشوائية من كل الدروس بدرجات الاستعداد للامتحان. في مؤقّت 15 دقيقة، وبعدها هتشوف تقديرك ومراجعة أخطاءك.</p>
-<div class="typechips" id="examTypeChips">
-<button type="button" class="typechip" data-action="exam-type" data-type="mixed">📚 مختلط (نظري + عملي)</button>
-<button type="button" class="typechip" data-action="exam-type" data-type="theory">📖 نظري فقط</button>
-<button type="button" class="typechip" data-action="exam-type" data-type="practical">💻 عملي (كود بايثون)</button>
-</div></div><button class="btn pink" data-action="exam">ابدأ الامتحان ⏱️</button></div>
-<div class="bigcard alt"><div><div class="eyebrow">🌟 تحدي الجلسة</div><h3 id="dailyTitle">تحدي الجلسة: 5 أسئلة + مكافأة أول مرة 200 XP</h3><p id="dailyDesc">متاح في أي وقت — مفيش حاجة بتفوتك لو ملعبتش النهاردة. أول مرة تكمّله تاخد المكافأة، والإعادة بعدها تدريب.</p></div><button class="btn" data-action="daily" id="dailyBtn">العب تحدي الجلسة ⚡</button></div>
-<div class="bigcard"><div><div class="eyebrow" style="color:#ffa8c8">📓 دفتر الأخطاء</div><h3 id="mistakesTitle">راجع أسئلتك اللي غلطت فيها</h3><p id="mistakesDesc">كل سؤال تغلط فيه بيتحفظ هنا. العبهم تاني لحد ما تجاوبهم صح ويتشالوا من الدفتر — دي أسرع طريقة تقفل بيها المنهج قبل الامتحان!</p></div><button class="btn pink" data-action="review-start" id="mistakesBtn">افتح الدفتر 📓</button></div>
-<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">📖 قاموس المصطلحات</div><h3>كل المصطلحات في مكان واحد</h3><p>ابحث عن أي مصطلح إنجليزي من دروس المنهج واعرف معناه في ثانية.</p></div><button class="btn" data-action="glossary">افتح القاموس 📖</button></div>
-<div class="bigcard"><div><div class="eyebrow" style="color:var(--green)">🧪 معمل بايثون</div><h3>اكتب كود بايثون وشغّله بنفسك فعلاً</h3><p>محرر كود حقيقي جوّه اللعبة: اكتب، اضغط تشغيل، وشوف الناتج الحي — مع أمثلة جاهزة وكمان كود من دروس منهجك، ورسائل خطأ بالعربي بتقولك غلطتك فين بالظبط.</p></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn secondary" data-action="lab-selftest-home">🧠 اختبر بنفسك</button><button class="btn" data-action="lab">افتح المعمل 🧪</button></div></div>
-<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">🧭 ابنِ خريطة التدفق وشغّلها · جديد</div><h3>ابنِ خوارزمية وتمشي كودي للكنز</h3><p>اسحب بلوكات خريطة التدفق بالترتيب الصح (إدخال، عملية، قرار، إخراج)، وبعدين شغّله خطوة بخطوة وشوف الروبوت والقيم بيتحركوا قدامك.</p></div><button class="btn" data-action="flowbuild">افتح منشئ خريطة التدفق 🧭</button></div>
-<div class="bigcard"><div><div class="eyebrow" style="color:var(--gold)">🕹️ مختبر التفاعل الجديد</div><h3>أنواع أسئلة جديدة: اسحب الكود · اكتشف الغلطة · شغّل المخطط</h3><p>جرّب التحديات الجديدة: املا الكود الفاضي ببلوكات جاهزة، دوس على السطر الغلط، شغّل خريطة تدفق خطوة بخطوة، وطابِق بين الأشكال بخطوط بتتوصل لوحدها.</p></div><button class="btn pink" data-action="interactive-lab">افتح المختبر 🕹️</button></div>
-<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--green)">👨‍👩‍👧 العبوا مع بعض · على نفس الجهاز</div><h3 id="coopTitle">وضع تعاوني: بدّلوا الجهاز سؤال بسؤال</h3><p>زي ما الكتاب بيقول: لعب الأهل مع الطفل بيبني لغة حوار مشتركة وبيخلي المتابعة طبيعية. واحد يقرأ السؤال ويتوقع بصوت عالي، والتاني يختار ويناقش «ليه؟» — وبدّلوا الأدوار كل سؤال. من غير نت ولا شات ولا بيانات شخصية.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px"><input id="coopName" class="inputname" style="flex:1;min-width:160px" maxlength="20" placeholder="اسم الشريك (ولي الأمر/صديق)…"><button class="btn" data-action="coop-toggle" id="coopBtn">شغّل الوضع التعاوني 👥</button></div></div></div>
-<div class="bigcard"><div><div class="eyebrow" style="color:#ff9db8">🛡️ مختبر حماية اللعب · تفاعلي</div><h3>اكشف الحيل وابنِ جدولك بنفسك</h3><p>مش أسئلة حفظ: صّنف إعلانات الألعاب والحيل اللي جواها، ورتّب خطوات الرقابة الأبوية، وابنِ جدول أسبوعك بعدّاد حقيقي على قاعدة الكتاب (3 ساعات أسبوعياً كحد أقصى) — مع نشاط بديل.</p></div><button class="btn pink" data-action="rules-lab">افتح مختبر الحماية 🛡️</button></div>
-<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">⚡ تحدي السرعة · اختياري</div><h3>60 ثانية · أكبر عدد أسئلة صح — وبعدها راحتك</h3><p>جولة قصيرة ومحدودة من المنهج كله. ولو مش في مود السباق، فيه جنبها جولة هادية من غير مؤقت خالص — اختار اللي يناسبك، وبعد أي جولة تقدر تاخد استراحة.</p></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn secondary" data-action="calm">🧘 جولة هادية (بدون مؤقت)</button><button class="btn" data-action="speed">ابدأ السباق ⚡</button></div></div>
-<div class="bigcard"><div><div class="eyebrow" style="color:#ffa8c8">⏱️ صحح الكود بسرعة · جديد</div><h3>90 ثانية · اكتشف الغلطة في كل كود</h3><p>أكواد فيها غلطة واحدة مستخبية في كل واحد — دوس على السطر الغلط قبل ما الوقت يخلص.</p></div><button class="btn pink" data-action="rush">ابدأ التحدي ⏱️</button></div>
-<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--gold)">🎯 اصطد الحيلة · جديد</div><h3>شوف الإعلان… ودوّس على الجمل اللي فيها حيلة!</h3><p>إعلانات ألعاب وهمية قدامك: Loot Boxes وFOMO وPay to Win مخبّيين جواها. دوّس على الجمل المشبوهة وأكّد — ولو الإعلان نضيف سبّب كله واضغط تأكيد. أول مرة تكمّلها: <b>+100 XP ثابتة ومعروفة</b> (مفيش صندوق عشوائي ولا مفاجآت).</p></div><button class="btn" data-action="trap">اصطد الحيلة 🎯</button></div>
-<div class="bigcard"><div><div class="eyebrow" style="color:var(--green)">🧠 ذاكرة المصطلحات · جديد</div><h3>اقلب البطاقات… ووصل المصطلح بتعريفه</h3><p>12 بطاقة مقلوبة: نص وتعريف من قاموس منهجك. اقلب بطاقتين، لو طابقوا يفضلوا مفتوحين — مفيش مؤقت ولا ضغط، خد وقتك لحد ما تطابق الستة. أول مرة تكمّلها: <b>+150 XP ثابتة ومعروفة</b>.</p></div><button class="btn" data-action="memory">العب الذاكرة 🧠</button></div>
-<div class="bigcard alt"><div><div class="eyebrow" style="color:#8fe9ff">🔎 كاشف التزييف · جديد</div><h3>ارفع صورة… وشوف هل فيها دليل إنها معمولة بالـ AI؟</h3><p>فحص البيانات المخفية (Metadata) وآثار مولّدات الذكاء الاصطناعي + بصمة الملف SHA-256 + قائمة علامات بصرية تتأكد منها بعينك. الفحص كله جوّه جهازك — الصورة مش بتترفع لأي سيرفر.</p></div><button class="btn" data-action="detect">افتح الكاشف 🔎</button></div>
-<div class="bigcard alt"><div><div class="eyebrow" style="color:var(--cyan)">✍️ اكتب سؤالك · جديد</div><h3>ابنِ سؤالك وابعته لزميلك بكود</h3><p>اكتب سؤالاً واختياراتك والإجابة الصح، وولّد كود تبعته لزميلك (واتساب/تليجرام) — وهو يستورده ويحله. أعلى مستوى من التفاعل: من مستهلك للمحتوى لصانِعه!</p></div><button class="btn" data-action="author">افتح بنك الأسئلة ✍️</button></div>
+<div class="sectionhead"><h3>⚔️ أوضاع إضافية</h3><span class="muted">اختار اللي يناسبك — اتدرّب، جرّب، أو العب</span></div>
+
+<details class="hubgroup" open>
+<summary class="hubsum"><span class="hubsum-ic">📚</span><span class="hubsum-t">اتدرّب وراجع</span><span class="hubsum-n">4</span></summary>
+<div class="minigrid">
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">📝</span><div><div class="eyebrow" style="color:var(--gold)">امتحان تدريبي</div><h4 id="examTitle">امتحان السرعة: 20 سؤالاً من المنهج كله</h4></div></div><p id="examDesc">أسئلة عشوائية من كل الدروس + مؤقّت 15 دقيقة، وبعدين تقديرك ومراجعة أخطاءك.</p><div class="typechips" id="examTypeChips" style="margin:6px 0 8px"><button type="button" class="typechip" data-action="exam-type" data-type="mixed">📚 مختلط</button><button type="button" class="typechip" data-action="exam-type" data-type="theory">📖 نظري</button><button type="button" class="typechip" data-action="exam-type" data-type="practical">💻 عملي</button></div><button class="btn pink small" data-action="exam">ابدأ الامتحان ⏱️</button></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🌟</span><div><div class="eyebrow">تحدي الجلسة</div><h4 id="dailyTitle">5 أسئلة + مكافأة أول مرة 200 XP</h4></div></div><p id="dailyDesc">جولة سريعة متاحة في أي وقت. أول مرة تكملها تاخد المكافأة.</p><button class="btn small" data-action="daily" id="dailyBtn">العب تحدي الجلسة ⚡</button></div>
+  <div class="minicard arena"><div class="minicard-top"><span class="minicard-ic">📓</span><div><div class="eyebrow" style="color:#ffa8c8">ساحة الغلطات</div><h4 id="mistakesTitle">حوّل غلطاتك لنقاط قوة</h4></div></div><p id="mistakesDesc">كل سؤال تغلط فيه بيتحفظ هنا. جاوبه صح ويتشال — لحد ما الدفتر يفضى!</p><div class="arena-bar" id="mistakesBarWrap" style="display:none"><div class="arena-bar-fill" id="mistakesBar"></div></div><div class="arena-meta muted" id="mistakesMeta"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn pink small" data-action="review-start" id="mistakesBtn">افتح الدفتر 📓</button><button class="btn secondary small" data-action="review-5" id="mistakes5Btn" style="display:none">تحدي 5 غلطات 🎯</button></div></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">📖</span><div><div class="eyebrow" style="color:var(--cyan)">قاموس المصطلحات</div><h4>كل المصطلحات في مكان واحد</h4></div></div><p>ابحث عن أي مصطلح إنجليزي واعرف معناه في ثانية.</p><button class="btn small" data-action="glossary">افتح القاموس 📖</button></div>
 </div>
+</details>
+
+<details class="hubgroup" open>
+<summary class="hubsum"><span class="hubsum-ic">🧪</span><span class="hubsum-t">جرّب وابدع</span><span class="hubsum-n">5</span></summary>
+<div class="minigrid">
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🧪</span><div><div class="eyebrow" style="color:var(--green)">معمل بايثون</div><h4>اكتب كود وشغّله فعلاً</h4></div></div><p>محرر حقيقي: اكتب، شغّل، وشوف الناتج — مع أمثلة من منهجك.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn secondary small" data-action="lab-selftest-home">🧠 اختبر بنفسك</button><button class="btn small" data-action="lab">افتح المعمل 🧪</button></div></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🧭</span><div><div class="eyebrow" style="color:var(--cyan)">خريطة التدفق</div><h4>ابنِ الخوارزمية وامشّي كودي</h4></div></div><p>رتّب بلوكات (إدخال/عملية/قرار/إخراج) وشغّلها خطوة بخطوة.</p><button class="btn small" data-action="flowbuild">افتح المنشئ 🧭</button></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🕹️</span><div><div class="eyebrow" style="color:var(--gold)">مختبر التفاعل</div><h4>اسحب الكود · اكتشف الغلطة · شغّل المخطط</h4></div></div><p>تحديات إيدك فيها: املا الفراغ، دوس على الغلط، ووصّل الخطوط.</p><button class="btn pink small" data-action="interactive-lab">افتح المختبر 🕹️</button></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🔎</span><div><div class="eyebrow" style="color:#8fe9ff">كاشف التزييف</div><h4>افحص صورة… هل هي AI؟</h4></div></div><p>فحص Metadata وبصمة SHA-256 داخل جهازك — الصورة مش بتترفع.</p><button class="btn small" data-action="detect">افتح الكاشف 🔎</button></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">✍️</span><div><div class="eyebrow" style="color:var(--cyan)">ابنِ سؤالك</div><h4>اصنع سؤال وابعته لزميلك</h4></div></div><p>اكتب سؤال + اختيارات وولّد كود تشاركه على واتساب/تليجرام.</p><button class="btn small" data-action="author">افتح بنك الأسئلة ✍️</button></div>
+</div>
+</details>
+
+<details class="hubgroup">
+<summary class="hubsum"><span class="hubsum-ic">🎮</span><span class="hubsum-t">العب وتحدّى</span><span class="hubsum-n">6</span></summary>
+<div class="minigrid">
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🎯</span><div><div class="eyebrow" style="color:var(--gold)">اصطد الحيلة</div><h4>دوّس على الجمل المخادعة في الإعلان</h4></div></div><p>اكتشف Loot Boxes وFOMO وPay to Win. +100 XP أول مرة.</p><button class="btn small" data-action="trap">اصطد الحيلة 🎯</button></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🧠</span><div><div class="eyebrow" style="color:var(--green)">ذاكرة المصطلحات</div><h4>اقلب البطاقات وطابق المصطلح بتعريفه</h4></div></div><p>لعبة ذاكرة هادية من غير مؤقت. +150 XP أول مرة.</p><button class="btn small" data-action="memory">العب الذاكرة 🧠</button></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">⏱️</span><div><div class="eyebrow" style="color:#ffa8c8">صحح الكود بسرعة</div><h4>90 ثانية — لاقي الغلطة</h4></div></div><p>دوس على السطر الغلط في كل كود قبل ما الوقت يخلص.</p><button class="btn pink small" data-action="rush">ابدأ التحدي ⏱️</button></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">⚡</span><div><div class="eyebrow" style="color:var(--cyan)">تحدي السرعة</div><h4>60 ثانية — أكبر عدد صح</h4></div></div><p>جولة سريعة، أو اختار الجولة الهادية من غير مؤقت.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn secondary small" data-action="calm">🧘 جولة هادية</button><button class="btn small" data-action="speed">ابدأ السباق ⚡</button></div></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🛡️</span><div><div class="eyebrow" style="color:#ff9db8">مختبر حماية اللعب</div><h4>اكشف الحيل وابنِ جدولك</h4></div></div><p>صنّف حيل الألعاب وابنِ جدول أسبوعك على قاعدة الكتاب.</p><button class="btn pink small" data-action="rules-lab">افتح المختبر 🛡️</button></div>
+  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">👨‍👩‍👧</span><div><div class="eyebrow" style="color:var(--green)">العبوا مع بعض</div><h4 id="coopTitle">بدّلوا الجهاز سؤال بسؤال</h4></div></div><p>وضع على نفس الجهاز: واحد يتوقع والتاني يختار، وبدّلوا الأدوار.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="coopName" class="inputname" style="flex:1;min-width:120px" maxlength="20" placeholder="اسم الشريك…"><button class="btn small" data-action="coop-toggle" id="coopBtn">شغّل 👥</button></div></div>
+</div>
+</details>
 </section>
 
 <!-- LEARN -->
@@ -2229,7 +2263,9 @@ $("dailyBtn").textContent=dailyRewardDone?("العب تحدي الجلسة تا�
 $("dailyBtn").disabled=false;
 renderResumeWrap(p);COOP.on=!!DB.settings.coopOn;COOP.partner=DB.settings.coopPartner||"شريكي";{const cb=$("coopBtn"),cn=$("coopName");if(cb)cb.textContent=COOP.on?("اقفل الوضع التعاوني (شغال مع "+COOP.partner+")"):"شغّل الوضع التعاوني 👥";if(cn&&document.activeElement!==cn)cn.value=COOP.on?"":cn.value}
 const mc=(p.mistakes||[]).length;const mb=$("mistakesBtn");if(mb){mb.disabled=mc===0;mb.textContent=mc?("افتح الدفتر 📓 ("+mc+")"):"الدفتر فاضي ✓"}
-const md=$("mistakesDesc");if(md&&mc)md.innerHTML="عندك <b>"+mc+"</b> سؤالاً في الدفتر من الأسئلة اللي غلطت فيها. جاوبهم صح ويتشالوا واحد واحد لحد ما الدفتر يفضى!";
+const md=$("mistakesDesc");const mt=$("mistakesTitle");const bw=$("mistakesBarWrap");const bf=$("mistakesBar");const mm=$("mistakesMeta");const b5=$("mistakes5Btn");
+if(mc>0){if(md)md.innerHTML="في <b>"+mc+"</b> غلطات مستنية تتصلّح. كل ما تجاوب واحدة صح بتختفي — فضّي الدفتر!";if(mt)mt.textContent="وحوش الغلطات: "+mc+" لسه موجودين";if(bw)bw.style.display="block";if(bf){const pct=Math.max(8,Math.min(100,mc*10));bf.style.width=pct+"%";bf.style.background=mc>6?"linear-gradient(90deg,#ff6f91,#ffb36b)":mc>3?"linear-gradient(90deg,#ffb36b,#ffd36e)":"linear-gradient(90deg,#79f0b2,#6be7ff)"}if(mm)mm.textContent=mc<=3?"قريب جداً… كمّلها! 💪":mc<=8?"تقدر عليهم واحد واحد 👊":"ابدأ بـ 5 غلطات بس — خطوة خطوة 🙂";if(b5){b5.style.display="inline-flex";b5.disabled=false;b5.textContent=mc>=5?"تحدي 5 غلطات 🎯":"صلّح الباقي 🎯"}}
+else{if(md)md.innerHTML="مفيش ولا غلطة دلوقتي. ده معناه إنك ماشي جامد — ولو غلطت في سؤال هيتحفظ هنا عشان تصلّحه.";if(mt)mt.textContent="الدفتر فاضي… بطل! 🌟";if(bw)bw.style.display="none";if(mm)mm.textContent="";if(b5)b5.style.display="none";}
 $("freeToggle").checked=!!p.freePlay;
 updateInstallUI();
 playPendingWalk();
@@ -2426,7 +2462,7 @@ if(et==="theory")pool=pool.filter(x=>!x.q.code);else if(et==="practical")pool=po
 const size=et==="practical"?15:20;questions=tagOrigins(shuffle(pool).slice(0,size))}
 else if(cfg.kind==="final"){const all=allQuestionPool();const theory=shuffle(all.filter(x=>!x.q.code&&x.q.t!=="wcode")).slice(0,18);const practical=shuffle(all.filter(x=>!!x.q.code||x.q.t==="wcode")).slice(0,12);let picked=theory.concat(practical);if(picked.length<30){const rest=shuffle(all.filter(x=>!picked.includes(x))).slice(0,30-picked.length);picked=picked.concat(rest)}questions=tagOrigins(shuffle(picked))}
 else if(cfg.kind==="daily"){const pool=shuffle(questionPool(),rng).slice(0,5);questions=tagOrigins(pool)}
-else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi]&&MISSIONS[mk.mi].qs[mk.qi]);questions=shuffle(ms).slice(0,20).map(mk=>{const c=clone(MISSIONS[mk.mi].qs[mk.qi]);c._mi=mk.mi;c._qi=mk.qi;return c});if(!questions.length){toast("📓 دفتر الأخطاء فاضي دلوقتي.. اغلط في أي مهمة وارجع راجعها هنا");return}}
+else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi]&&MISSIONS[mk.mi].qs[mk.qi]);questions=shuffle(ms).slice(0,cfg.limit||20).map(mk=>{const c=clone(MISSIONS[mk.mi].qs[mk.qi]);c._mi=mk.mi;c._qi=mk.qi;return c});if(!questions.length){toast("📓 دفتر الأخطاء فاضي دلوقتي.. اغلط في أي مهمة وارجع راجعها هنا");return}}
  else if(cfg.kind==="boss"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
  else if(cfg.kind==="custom"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
  else if(cfg.kind==="calm"){questions=tagOrigins(shuffle(questionPool()).slice(0,20))}
@@ -2565,7 +2601,7 @@ ${Q.kind==="speed"||Q.kind==="rush"?"":`<div class="stepdots">${dots}</div>`}
 <div class="codyrow"><div class="codyStage" id="codyStage" data-mood="ask" data-action="cody-tip" title="اضغط على كودي وهيدّيك نصيحة"><span class="codyHero">${zeroRobotSVG("game")}</span></div><div class="story codybubble" id="mascotLine"><span class="who">🤖 كودي:</span> <span id="codyText"></span></div></div>
 ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
-<div class="actionsrow2"><span class="muted" id="qHintTxt">💡 التلميح بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 للاختيار · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 تلميح</button><button class="btn secondary small" data-action="quit">⏸ حفظ وعودة</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
+<div class="actionsrow2"><span class="muted" id="qHintTxt">💡 زر "ساعدني" بيشيل اختيارات غلط بس بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="hint" id="hintBtn">💡 ساعدني</button><button class="btn secondary small" data-action="quit">⏸ حفظ وعودة</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
 startTimerIfNeeded();Q._nagged=false;saveSessionProgress();
 if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);if(q.t==="gan")ganApply("qgan",q.ganRound==null?-1:q.ganRound);if(q.t==="linlab")linlabSetup();if(q.t==="emailbuild")emailSetup();if(q.t==="sensorlab")sensorSetup();const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
 function startTimerIfNeeded(){startTimer()}
@@ -4287,7 +4323,7 @@ else if(a==="author-playall"){if(!p)return;const list=authorList().slice();if(!l
 else if(a==="hint"){if(!Q||Q.locked||Q.hintUsed)return;const q=Q.list[Q.idx];Q.hintUsed=true;el.disabled=true;el.classList.add("hintpulse");setTimeout(()=>el.classList.remove("hintpulse"),650);
 if(q.t==="mcq"||q.t==="tf"){
  if(typedModeOn()){const inp=$("typeAnswer");const ans=correctTextOf(q);const first=String(ans).split(/\s+/)[0]||"";if(inp){inp.value=first?first+" ":"";inp.focus()}toast("💡 أول كلمة من الإجابة ظهرت.. كمّلها")}
- else{let doneEliminate=false;document.querySelectorAll(".option").forEach((b,j)=>{if(!doneEliminate&&q.displayOpts[j]&&!q.displayOpts[j].correct){b.classList.add("eliminated");b.disabled=true;doneEliminate=true}});toast("💡 اتشال اختيار غلط واحد.. ركز!")}}
+ else{const wrongBtns=[];document.querySelectorAll(".option").forEach((b,j)=>{if(q.displayOpts[j]&&!q.displayOpts[j].correct&&!b.disabled)wrongBtns.push(b)});const toRemove=Math.min(wrongBtns.length>=3?2:1,wrongBtns.length);shuffle(wrongBtns).slice(0,toRemove).forEach(b=>{b.classList.add("eliminated");b.disabled=true});toast(toRemove>1?"💡 شلتلك "+toRemove+" اختيارات غلط.. بقي الأسهل!":"💡 شلتلك اختيار غلط.. ركّز!")}}
 else if(q.t==="order"){const nxt=q.steps[q.selected.length];const k=q.pool.indexOf(nxt);if(k>=0){q.pool.splice(k,1);q.selected.push(nxt)}renderQuestionKeepHint()}
 else if(q.t==="match"){const pair=q.pairs.find(pr=>!q.matched[pr[0]]);if(pair){q.matched[pair[0]]=pair[1];if(Object.keys(q.matched).length===q.pairs.length){finishMatch()}else renderQuestionKeepHint()}else renderQuestionKeepHint()}
 else if(q.t==="input"){const inp=$("typeAnswer");const ans=Array.isArray(q.a)?String(q.a[0]):String(q.a);if(inp){inp.value=ans.slice(0,1);inp.focus()}toast("💡 بداية الإجابة ظهرت.. كمّلها")}
@@ -4346,6 +4382,7 @@ confirmModal("حذف الطالب من السحابة","حذف «"+nm+"» من �
 else if(a==="att-pending-filter"){adminReviewF="pending";const s=$("adminReviewSel");if(s)s.value="pending";renderAttemptList();toast("🔔 دي المحاولات اللي لسه متراجعتش")}
 else if(a==="exam-type"){DB.settings.examType=el.dataset.type;saveDB();renderHome();beep(620,.08);toast(el.dataset.type==="theory"?"📖 امتحان نظري: 20 سؤال مفاهيم":el.dataset.type==="practical"?"💻 امتحان عملي: 15 تحدي كود":"📚 امتحان مختلط: 20 سؤال")}
 else if(a==="review-start"){if(!p)return;if(!(p.mistakes||[]).length){toast("📓 الدفتر فاضي! اغلط في أي سؤال وهيتحفظ هنا عشان تراجعه");return}startQuiz({kind:"review"})}
+else if(a==="review-5"){if(!p)return;const m5=(p.mistakes||[]).length;if(!m5){toast("📓 الدفتر فاضي! مفيش غلطات تصلّحها");return}startQuiz({kind:"review",limit:5,label:"تحدي 5 غلطات 🎯"})}
 else if(a==="reward"){if(!lastRewardCtx.available||lastRewardCtx.claimed||!p){toast("🎁 مكافأة الإتمام اتاخدت خلاص أو لسه مفيش مهمة مكتملة");return}lastRewardCtx.claimed=true;
 /* مكافأة إتمام ثابتة ومعروفة من البداية (+100 XP) — بدون أي عشوائية، احتراماً لضوابط درس الألعاب */
 const rw={amt:100,label:"🎁 +100 XP مكافأة إتمام المهمة"};
