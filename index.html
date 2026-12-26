@@ -124,6 +124,9 @@ button,input,select{font:inherit}button{cursor:pointer}
 .minicard p{margin:0;color:#ddd7f8;font-size:12.8px;line-height:1.75}
 .minicard .btn{align-self:flex-start;margin-top:auto}
 .minicard.arena{border-color:#8a4a72;background:linear-gradient(160deg,#3a1d3ccc,#251735cc)}
+/* أوضاع بتاعة صفوف أكبر: ظاهرة لطالب ابتدائي بس مقفولة بلشارة لطيفة "لما تكبر" بدل ما يحاول فيها ويتعقد */
+.minicard.grownlocked{opacity:.62;filter:grayscale(.55)}
+.grownbadge{font-size:12px;font-weight:800;line-height:1.7;color:#ffe1a8;background:#ffd16614;border:1.5px dashed #ffd16666;border-radius:11px;padding:6px 10px}
 .arena-bar{height:10px;background:#ffffff18;border-radius:999px;overflow:hidden;margin-top:4px}
 .arena-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#ff7aa8,#ffd36e,#79f0b2);border-radius:999px;transition:width .4s ease}
 .arena-meta{font-size:12px;margin-top:2px;min-height:1.2em}
@@ -231,6 +234,30 @@ table.mini th{background:#62e9ed1c;color:var(--cyan)}
 .pickcard.sel{border-color:var(--gold);background:#ffd1661c;box-shadow:0 0 0 3px #ffd16644}
 .pickgrid.grades .pickcard{align-items:center;text-align:center;justify-content:center}
 .obsummary{margin:4px 0 16px;padding:11px 14px;border-radius:13px;border:1.5px dashed #53658e;background:#62e9ed0d;font-size:14px;line-height:1.9;text-align:center}
+/* ---- تسجيل الدخول خطوة بخطوة: اختيار واحد ظاهر بس عشان الطالب الصغير ميتلخبطش ---- */
+.obstep{display:none}
+.obstep.active{display:block;animation:appear .3s ease}
+.obstep>label{font-size:clamp(18px,4.4vw,21px);margin-bottom:10px}
+.obstep .pickcard{min-height:74px;justify-content:center;padding:16px}
+.obstep .pickcard b{font-size:17px}
+.obprogress{margin:14px 0 4px}
+.obdots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.obdot{min-width:44px;height:44px;padding:0 10px;border-radius:14px;border:2px solid var(--line);background:#ffffff0b;color:var(--muted);font-size:19px;display:inline-grid;place-items:center;transition:.15s}
+.obdot.now{border-color:var(--gold);background:#ffd1661c;color:var(--gold);box-shadow:0 0 0 3px #ffd16633}
+.obdot.done{border-color:var(--green);background:#78e6a71a;color:var(--green);cursor:pointer}
+.obdot.locked{opacity:.45;cursor:not-allowed}
+.obstep-text{text-align:center;margin-top:7px;font-size:13px;font-weight:800;color:var(--cyan)}
+.obnav{display:flex;gap:9px;align-items:center;margin-top:16px}
+.obnav .btn{min-height:52px;font-size:16px}
+#obNextBtn{flex:1}
+#obBackBtn{flex:none}
+.obmore{margin-top:14px;border:1px dashed #53658e;border-radius:14px;padding:11px 13px;background:#ffffff06}
+.obmore summary{cursor:pointer;font-weight:800;font-size:14px;list-style:none}
+.obmore summary::-webkit-details-marker{display:none}
+.obmore summary:after{content:" ▾";color:var(--gold)}
+.obmore[open] summary:after{content:" ▴"}
+.obmore .obmore-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+@media(max-width:480px){.obmore .obmore-grid{grid-template-columns:1fr}.obstep .pickcard{min-height:68px}}
 @media(max-width:480px){.pickgrid.grades{grid-template-columns:repeat(3,1fr)}.pickcard{padding:11px 9px;font-size:13px}.pickcard .pic{font-size:21px}}
 .profilehead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .bigav{width:96px;height:96px;border-radius:27px;background:linear-gradient(135deg,#2a3d75,#43265f);border:2px solid #62e9ed66;display:grid;place-items:center;font-size:54px;box-shadow:0 0 26px #62e9ed33}
@@ -848,36 +875,45 @@ body.projector .guidebar{font-size:15.5px}
 </div>
 </header>
 
-<!-- ONBOARD -->
+<!-- ONBOARD: خطوة بخطوة — سؤال واحد في كل مرة (أسهل للطلبة الصغيرين من نموذج طويل كله ظاهر) -->
 <section class="view" id="view-onboard"><div class="panel onboard">
 <div class="eyebrow">🚀 أهلاً بك في مركز القيادة الرقمية</div>
 <h2 id="onboardTitle">أنشئ ملف البطل بتاعك</h2>
-<p class="sub">اختار مرحلتك وترمك وصفك الأول بالترتيب، وبعدين اكتب اسمك واختار الأفاتار بتاعك. هنحتفظ بنقاطك ومستواك وكل إنجازاتك على جهازك، وتقدر تعمل أكتر من ملف لأخواتك أو زمايلك.</p>
-<div class="field"><label>🎒 ١) المرحلة الدراسية</label>
+<p class="sub">سؤال واحد في كل مرة 👇 اختار إجابتك وهتتنقل للسؤال اللي بعده لوحده. وتقدر ترجع للي قبله في أي وقت. تقدمك ونقاطك هيتحفظوا على جهازك.</p>
+<div class="obprogress"><div class="obdots" id="obDots" aria-label="خطوات إنشاء الملف"></div><div class="obstep-text" id="obStepText" aria-live="polite"></div></div>
+<div id="obSummary" class="obsummary">👆 ابدأ باختيار <b>المرحلة الدراسية</b></div>
+<div class="field obstep" id="obStageField" data-obstep="stage"><label>🎒 أنت في مرحلة إيه؟</label>
 <div class="pickgrid" id="obStage">
 <button type="button" class="pickcard" data-action="pick-stage" data-picker="ob" data-kind="stage" data-stage="primary"><span class="pic">🎒</span><b>المرحلة الابتدائية</b><span class="muted">رابعة · خامسة · سادسة ابتدائي</span></button>
 <button type="button" class="pickcard" data-action="pick-stage" data-picker="ob" data-kind="stage" data-stage="prep"><span class="pic">🎓</span><b>المرحلة الإعدادية</b><span class="muted">أولى · ثانية · ثالثة إعدادي — عام أو لغات</span></button>
 </div></div>
-<div class="field"><label>📚 ٢) الترم</label>
+<div class="field obstep" id="obTermField" data-obstep="term"><label>📚 الترم الأول ولا التاني؟</label>
 <div class="pickgrid" id="obTerm">
 <button type="button" class="pickcard" data-action="pick-term" data-picker="ob" data-kind="term" data-term="1"><span class="pic">📘</span><b>الترم الأول</b></button>
 <button type="button" class="pickcard" data-action="pick-term" data-picker="ob" data-kind="term" data-term="2"><span class="pic">📗</span><b>الترم الثاني</b></button>
 </div></div>
-<div class="field"><label>🎓 ٣) الصف الدراسي</label>
+<div class="field obstep" id="obGradeField" data-obstep="grade"><label>🎓 أنت في صف إيه؟</label>
 <div class="pickgrid grades" id="obGrades"></div>
 <p class="muted" id="obGradeHint" style="margin:7px 0 0">اختار المرحلة والترم الأول 👆 وهيظهرلك صفوف مرحلتك هنا</p></div>
-<div class="field" id="obTrackField" style="display:none"><label>🌍 نوع الدراسة</label>
+<div class="field obstep" id="obTrackField" data-obstep="track"><label>🌍 بتدرس عام ولا لغات؟</label>
 <div class="pickgrid" id="obTrack">
-<button type="button" class="pickcard" data-action="pick-track" data-picker="ob" data-kind="track" data-track="arabic"><b>عام (عربي)</b><span class="muted">المنهج بالعربي</span></button>
-<button type="button" class="pickcard" data-action="pick-track" data-picker="ob" data-kind="track" data-track="languages"><b>لغات</b><span class="muted">ICT بالإنجليزي — الشرح بالعربي</span></button>
+<button type="button" class="pickcard" data-action="pick-track" data-picker="ob" data-kind="track" data-track="arabic"><span class="pic">📖</span><b>عام (عربي)</b><span class="muted">المنهج بالعربي</span></button>
+<button type="button" class="pickcard" data-action="pick-track" data-picker="ob" data-kind="track" data-track="languages"><span class="pic">🌍</span><b>لغات</b><span class="muted">ICT بالإنجليزي — الشرح بالعربي</span></button>
 </div></div>
-<div id="obSummary" class="obsummary">👆 ابدأ باختيار <b>المرحلة الدراسية</b></div>
-<div class="field"><label for="obName">✏️ اسم البطل</label><input id="obName" class="inputname" maxlength="20" placeholder="مثال: عمر، سارة، أحمد..." autocomplete="name"></div>
-<div class="field"><label>اختار الأفاتار</label><div class="avatargrid" id="obAvatars"></div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="field"><label for="obSchool">المدرسة (اختياري)</label><input id="obSchool" class="inputname" maxlength="40" placeholder="اسم مدرستك"></div>
-<div class="field"><label for="obClass">الفصل (اختياري)</label><input id="obClass" class="inputname" maxlength="20" placeholder="مثال: ٤/١ أو أولى/٢"></div></div>
-<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" data-action="create-profile" style="flex:1">ابدأ المغامرة ⚡</button><button class="btn secondary" data-action="home" id="obCancel" style="display:none">رجوع</button></div>
+<div class="obstep" id="obWhoField" data-obstep="who">
+<div class="field"><label for="obName" style="font-size:18px">✏️ اسم البطل إيه؟</label><input id="obName" class="inputname" maxlength="20" placeholder="مثال: عمر، سارة، أحمد..." autocomplete="name"></div>
+<div class="field"><label style="font-size:18px">🤖 اختار شكلك</label><div class="avatargrid" id="obAvatars"></div></div>
+<details class="obmore" id="obMore"><summary>🏫 معلومات إضافية — المدرسة والفصل (اختياري)</summary>
+<div class="obmore-grid">
+<div class="field" style="margin:0"><label for="obSchool">المدرسة (اختياري)</label><input id="obSchool" class="inputname" maxlength="40" placeholder="اسم مدرستك"></div>
+<div class="field" style="margin:0"><label for="obClass">الفصل (اختياري)</label><input id="obClass" class="inputname" maxlength="20" placeholder="مثال: ٤/١ أو أولى/٢"></div></div></details>
+</div>
+<div class="obnav">
+<button type="button" class="btn secondary" id="obBackBtn" data-action="ob-back" style="display:none">→ اللي قبله</button>
+<button type="button" class="btn" id="obNextBtn" data-action="ob-next">التالي ←</button>
+<button type="button" class="btn" id="obStartBtn" data-action="create-profile" style="display:none;flex:1">ابدأ المغامرة ⚡</button>
+</div>
+<div style="margin-top:10px;text-align:center"><button class="btn secondary small" data-action="home" id="obCancel" style="display:none">رجوع للخريطة</button></div>
 <div style="margin-top:14px;text-align:center"><button class="btn secondary small" data-action="admin">🔐 دخول لوحة المعلم / الأدمن</button></div>
 </div></section>
 
@@ -939,10 +975,10 @@ body.projector .guidebar{font-size:15.5px}
 <details class="hubgroup" open>
 <summary class="hubsum"><span class="hubsum-ic">🧪</span><span class="hubsum-t">جرّب وابدع</span><span class="hubsum-n">5</span></summary>
 <div class="minigrid">
-  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🧪</span><div><div class="eyebrow" style="color:var(--green)">معمل بايثون</div><h4>اكتب كود وشغّله فعلاً</h4></div></div><p>محرر حقيقي: اكتب، شغّل، وشوف الناتج — مع أمثلة من منهجك.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn secondary small" data-action="lab-selftest-home">🧠 اختبر بنفسك</button><button class="btn small" data-action="lab">افتح المعمل 🧪</button></div></div>
-  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🧭</span><div><div class="eyebrow" style="color:var(--cyan)">خريطة التدفق</div><h4>ابنِ الخوارزمية وامشّي كودي</h4></div></div><p>رتّب بلوكات (إدخال/عملية/قرار/إخراج) وشغّلها خطوة بخطوة.</p><button class="btn small" data-action="flowbuild">افتح المنشئ 🧭</button></div>
-  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🕹️</span><div><div class="eyebrow" style="color:var(--gold)">مختبر التفاعل</div><h4>اسحب الكود · اكتشف الغلطة · شغّل المخطط</h4></div></div><p>تحديات إيدك فيها: املا الفراغ، دوس على الغلط، ووصّل الخطوط.</p><button class="btn pink small" data-action="interactive-lab">افتح المختبر 🕹️</button></div>
-  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🔎</span><div><div class="eyebrow" style="color:#8fe9ff">كاشف التزييف</div><h4>افحص صورة… هل هي AI؟</h4></div></div><p>فحص Metadata وبصمة SHA-256 داخل جهازك — الصورة مش بتترفع.</p><button class="btn small" data-action="detect">افتح الكاشف 🔎</button></div>
+  <div class="minicard" data-for="الصف الثاني والثالث الإعدادي"><div class="minicard-top"><span class="minicard-ic">🧪</span><div><div class="eyebrow" style="color:var(--green)">معمل بايثون</div><h4>اكتب كود وشغّله فعلاً</h4></div></div><p>محرر حقيقي: اكتب، شغّل، وشوف الناتج — مع أمثلة من منهجك.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn secondary small" data-action="lab-selftest-home">🧠 اختبر بنفسك</button><button class="btn small" data-action="lab">افتح المعمل 🧪</button></div></div>
+  <div class="minicard" data-for="الصف الثالث الإعدادي"><div class="minicard-top"><span class="minicard-ic">🧭</span><div><div class="eyebrow" style="color:var(--cyan)">خريطة التدفق</div><h4>ابنِ الخوارزمية وامشّي كودي</h4></div></div><p>رتّب بلوكات (إدخال/عملية/قرار/إخراج) وشغّلها خطوة بخطوة.</p><button class="btn small" data-action="flowbuild">افتح المنشئ 🧭</button></div>
+  <div class="minicard" data-for="الصف الثالث الإعدادي"><div class="minicard-top"><span class="minicard-ic">🕹️</span><div><div class="eyebrow" style="color:var(--gold)">مختبر التفاعل</div><h4>اسحب الكود · اكتشف الغلطة · شغّل المخطط</h4></div></div><p>تحديات إيدك فيها: املا الفراغ، دوس على الغلط، ووصّل الخطوط.</p><button class="btn pink small" data-action="interactive-lab">افتح المختبر 🕹️</button></div>
+  <div class="minicard" data-for="المرحلة الإعدادية"><div class="minicard-top"><span class="minicard-ic">🔎</span><div><div class="eyebrow" style="color:#8fe9ff">كاشف التزييف</div><h4>افحص صورة… هل هي AI؟</h4></div></div><p>فحص Metadata وبصمة SHA-256 داخل جهازك — الصورة مش بتترفع.</p><button class="btn small" data-action="detect">افتح الكاشف 🔎</button></div>
   <div class="minicard"><div class="minicard-top"><span class="minicard-ic">✍️</span><div><div class="eyebrow" style="color:var(--cyan)">ابنِ سؤالك</div><h4>اصنع سؤال وابعته لزميلك</h4></div></div><p>اكتب سؤال + اختيارات وولّد كود تشاركه على واتساب/تليجرام.</p><button class="btn small" data-action="author">افتح بنك الأسئلة ✍️</button></div>
 </div>
 </details>
@@ -950,9 +986,9 @@ body.projector .guidebar{font-size:15.5px}
 <details class="hubgroup">
 <summary class="hubsum"><span class="hubsum-ic">🎮</span><span class="hubsum-t">العب وتحدّى</span><span class="hubsum-n">6</span></summary>
 <div class="minigrid">
-  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🎯</span><div><div class="eyebrow" style="color:var(--gold)">اصطد الحيلة</div><h4>دوّس على الجمل المخادعة في الإعلان</h4></div></div><p>اكتشف Loot Boxes وFOMO وPay to Win. +100 XP أول مرة.</p><button class="btn small" data-action="trap">اصطد الحيلة 🎯</button></div>
+  <div class="minicard" data-for="الصف الثالث الإعدادي"><div class="minicard-top"><span class="minicard-ic">🎯</span><div><div class="eyebrow" style="color:var(--gold)">اصطد الحيلة</div><h4>دوّس على الجمل المخادعة في الإعلان</h4></div></div><p>اكتشف Loot Boxes وFOMO وPay to Win. +100 XP أول مرة.</p><button class="btn small" data-action="trap">اصطد الحيلة 🎯</button></div>
   <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🧠</span><div><div class="eyebrow" style="color:var(--green)">ذاكرة المصطلحات</div><h4>اقلب البطاقات وطابق المصطلح بتعريفه</h4></div></div><p>لعبة ذاكرة هادية من غير مؤقت. +150 XP أول مرة.</p><button class="btn small" data-action="memory">العب الذاكرة 🧠</button></div>
-  <div class="minicard"><div class="minicard-top"><span class="minicard-ic">⏱️</span><div><div class="eyebrow" style="color:#ffa8c8">صحح الكود بسرعة</div><h4>90 ثانية — لاقي الغلطة</h4></div></div><p>دوس على السطر الغلط في كل كود قبل ما الوقت يخلص.</p><button class="btn pink small" data-action="rush">ابدأ التحدي ⏱️</button></div>
+  <div class="minicard" data-for="الصف الثالث الإعدادي"><div class="minicard-top"><span class="minicard-ic">⏱️</span><div><div class="eyebrow" style="color:#ffa8c8">صحح الكود بسرعة</div><h4>90 ثانية — لاقي الغلطة</h4></div></div><p>دوس على السطر الغلط في كل كود قبل ما الوقت يخلص.</p><button class="btn pink small" data-action="rush">ابدأ التحدي ⏱️</button></div>
   <div class="minicard"><div class="minicard-top"><span class="minicard-ic">⚡</span><div><div class="eyebrow" style="color:var(--cyan)">تحدي السرعة</div><h4>60 ثانية — أكبر عدد صح</h4></div></div><p>جولة سريعة، أو اختار الجولة الهادية من غير مؤقت.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn secondary small" data-action="calm">🧘 جولة هادية</button><button class="btn small" data-action="speed">ابدأ السباق ⚡</button></div></div>
   <div class="minicard"><div class="minicard-top"><span class="minicard-ic">🛡️</span><div><div class="eyebrow" style="color:#ff9db8">مختبر حماية اللعب</div><h4>اكشف الحيل وابنِ جدولك</h4></div></div><p>صنّف حيل الألعاب وابنِ جدول أسبوعك على قاعدة الكتاب.</p><button class="btn pink small" data-action="rules-lab">افتح المختبر 🛡️</button></div>
   <div class="minicard"><div class="minicard-top"><span class="minicard-ic">👨‍👩‍👧</span><div><div class="eyebrow" style="color:var(--green)">العبوا مع بعض</div><h4 id="coopTitle">بدّلوا الجهاز سؤال بسؤال</h4></div></div><p>وضع على نفس الجهاز: واحد يتوقع والتاني يختار، وبدّلوا الأدوار.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="coopName" class="inputname" style="flex:1;min-width:120px" maxlength="20" placeholder="اسم الشريك…"><button class="btn small" data-action="coop-toggle" id="coopBtn">شغّل 👥</button></div></div>
@@ -1844,13 +1880,474 @@ const TYPING_EXTRA_PREP2_EN=[
 {mi:7,q:"Write the word that means the text command we give to an AI tool (one word).",a:["prompt","Prompt"],why:"الـ prompt هو وصفك النصي اللي الأداة بتحوله لموقع أو تصميم."}
 ];
 
+/* ================= منهج الصف الرابع الابتدائي (الترم الأول) — لغة بسيطة وقصص قصيرة تناسب طفل 8 سنين ================= */
+const MISSIONS_P4=[
+{id:1,unit:1,icon:"🗺️",color:"#62e9ed",title:"أدوات المستكشفين",en:"Scientific Discovery Tools",desc:"تخيّل نفسك مستكشف كنوز! اتعلم الأدوات الذكية اللي بتساعد العلماء يلاقوا الكنوز والمعادن المدفونة تحت الأرض.",
+learn:[
+"تخيّل نفسك مستكشف كنوز! العلماء بيستخدموا أجهزة ذكية عشان يلاقوا المعادن والآثار المدفونة تحت الأرض من غير ما يحفروا في كل مكان.",
+"نظام تحديد المواقع العالمي GPS: بيقولنا «أنت فين بالظبط؟» باستخدام أقمار صناعية فوق الأرض. زي الخريطة الذكية اللي في موبايل بابا.",
+"الرادار المخترق للأرض: أداة بتبص جوه الأرض بالموجات وتلاقي الأجسام المدفونة وتقولنا مكانها وعمقها قد إيه.",
+"مقياس المغناطيسية: جهاز بيحس بالمجال المغناطيسي حوالين الأرض. المعادن بتغيّر المجال ده، فبنعرف مكان المعدن المدفون.",
+"جهاز 4C Rover: روبوت مستكشف بيكشف المعادن والأجسام المدفونة ويرسم صورة ثلاثية الأبعاد للأرض، عشان نعرف مكان الهدف وعمقه.",
+"والأقمار الصناعية والطائرات بدون طيّار بتصوّر الأرض من فوق، فالعلماء يشوفوا المنطقة الكبيرة كلها مرة واحدة."
+],
+terms:[["GPS","نظام تحديد المواقع العالمي: يعرفنا مكاننا بالأقمار الصناعية"],["الرادار المخترق للأرض","يلاقي الأجسام المدفونة تحت الأرض"],["مقياس المغناطيسية","يحس بتغيّر المجال المغناطيسي عند المعادن"],["4C Rover","روبوت مستكشف يرسم صورة ثلاثية الأبعاد للأرض"]],
+qs:[
+{t:"mcq",story:"لقيت في الكتاب جهازًا بيكشف الأجسام والمعادن المدفونة ويرسم صورة ثلاثية الأبعاد للأرض.",q:"أي جهاز يكشف الأجسام المدفونة ويرسم صورة ثلاثية الأبعاد؟",opts:["طائرات بدون طيّار","نظام GPS","الأقمار الصناعية","جهاز 4C Rover"],a:3,why:"جهاز 4C Rover بيكشف المعادن والأجسام المدفونة ويرسم صورة ثلاثية الأبعاد للمكان وعمق الأهداف."},
+{t:"mcq",story:"معاك جهاز صغير بيقولك مكانك بالظبط على الخريطة وانت ماشي في الصحرا.",q:"الجهاز ده بيعتمد على إيه عشان يحدد مكانك؟",opts:["مقياس المغناطيسية","طائرات بدون طيّار","نظام تحديد المواقع العالمي GPS","الرادار المخترق للأرض"],a:2,why:"الـ GPS بيعتمد على الأقمار الصناعية عشان يوصلك للمكان اللي عايز تروحه ويعرفك مكانك."},
+{t:"mcq",story:"الـ GPS بيشتغل بإشارات جاية من فوق السما من أجهزة كبيرة بتلف حوالين الأرض.",q:"نظام GPS يعتمد على… لتحديد الأماكن والمواقع.",opts:["قياس المجال المغناطيسي","الأقمار الصناعية","الرادار المخترق للأرض","طائرات بدون طيّار"],a:1,why:"الـ GPS بيتصل بالأقمار الصناعية اللي فوق الأرض عشان يحدد المواقع بدقة."},
+{t:"mcq",story:"العلماء عايزين يلاقوا معدنًا مخفيًا جوه باطن الأرض من غير حفر.",q:"بيعتمدوا على إيه للبحث عن المعادن تحت الأرض؟",opts:["الصور الفوتوغرافية","الطائرات","نظام تحديد المواقع GPS","مقياس المغناطيسية"],a:3,why:"مقياس المغناطيسية بيحس بتغيّر المجال المغناطيسي عند المعادن، فبنعرف مكانها تحت الأرض."},
+{t:"tf",story:"المستكشف فتح خريطته وقال: «القمر الصناعي هيقولنا إحنا فين بالظبط».",q:"الـ GPS يستخدم الأقمار الصناعية للوصول إلى الأماكن التي نريد الذهاب إليها.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الـ GPS بيتصل بالأقمار الصناعية عشان يحدد مكانك ويوصلك للي انت عايزه."},
+{t:"match",story:"وصّل كل أداة من أدوات المستكشفين بوظيفتها:",q:"طابِق بين الأداة ووظيفتها:",pairs:[["GPS","يعرفنا مكاننا باستخدام الأقمار الصناعية"],["الرادار المخترق للأرض","يلاقي الأجسام المدفونة تحت الأرض"],["مقياس المغناطيسية","يحس بمعدن مخفي جوه الأرض"],["4C Rover","يرسم صورة ثلاثية الأبعاد للأرض وعمق الأجسام"]],why:"الـ GPS للأماكن، والرادار للأجسام المدفونة، ومقياس المغناطيسية للمعادن، و4C Rover بيرسم خريطة ثلاثية الأبعاد."},
+{t:"sort",story:"المستكشف عنده أدوات بتشوف من فوق وأدوات بتشوف تحت الأرض.",q:"حط كل أداة في مكانها الصح:",buckets:["أدوات تشوف من فوق","أدوات تبحث تحت الأرض"],items:[{txt:"الأقمار الصناعية",b:0},{txt:"طائرات بدون طيّار",b:0},{txt:"الرادار المخترق للأرض",b:1},{txt:"مقياس المغناطيسية",b:1}],why:"الأقمار والطائرات بتصوّر من فوق، أما الرادار ومقياس المغناطيسية فبيبحثوا جوه الأرض."}
+]},
+{id:2,unit:1,icon:"💻",color:"#a18cff",title:"أجزاء الكمبيوتر",en:"Computer Parts: Input & Output",desc:"اعرف الكمبيوتر بيتكلم معانا إزاي: حاجات بندخّل بيها المعلومات، وحاجات بنشوف بيها النتيجة.",
+learn:[
+"الحاسب الآلي جهاز إلكتروني ذكي بيحفظ البيانات ويفهمها ويطلعها لنا تاني. تقدر تكتب عليه وتلعب وتتصفح وتعمل عروض وفيديوهات.",
+"رحلة المعلومة في الكمبيوتر ٣ خطوات: ندخّل البيانات (زي حرف تكتبه) ← الكمبيوتر يعالجها (يفكّر فيها) ← تطلع لنا معلومات (النتيجة). مثال: تكتب ٢ + ٢ يطلع لك ٤.",
+"أجهزة الإدخال: حاجات بندخّل بيها المعلومات للكمبيوتر، زي لوحة المفاتيح والفأرة والميكروفون والكاميرا وشاشة اللمس.",
+"أجهزة الإخراج: حاجات الكمبيوتر بيطلع لنا بيها النتيجة، زي الشاشة والطابعة ومكبرات الصوت والسماعات.",
+"الحاسب بيجي بأشكال كتير: كمبيوتر مكتبي على المكتب، ولابتوب محمول، وتابلت، وأجهزة بشاشة لمس.",
+"أهم جزء في النظام كله هو أنت! أنت المستخدم user. لو دخلت بيانات صح، هتطلع لك نتيجة صح."
+],
+terms:[["أجهزة الإدخال Input","بندخّل بيها المعلومات للكمبيوتر"],["أجهزة الإخراج Output","بتطلع لنا النتيجة من الكمبيوتر"],["البيانات Data","الحاجات اللي بندخّلها زي الحروف والأرقام"],["المعلومات Information","النتيجة اللي بتطلع بعد المعالجة"]],
+qs:[
+{t:"mcq",story:"الكمبيوتر عايز يطلع لك صوت أغنية حلوة تسمعها.",q:"بتستخدم إيه لإخراج الأصوات من جهاز الكمبيوتر؟",opts:["الميكروفون","الطابعة","مكبرات الصوت","لوحة المفاتيح"],a:2,why:"مكبرات الصوت جهاز إخراج بيطلع لنا الصوت، أما الميكروفون ولوحة المفاتيح فهما أجهزة إدخال."},
+{t:"mcq",story:"عايز تشوف صور وفيديو على الكمبيوتر.",q:"إيه اللي بنستخدمه لعرض البيانات والصور ومقاطع الفيديو؟",opts:["السماعات","الشاشة","الطابعة","لوحة المفاتيح"],a:1,why:"الشاشة جهاز إخراج بنعرض عليها البيانات والصور والفيديو."},
+{t:"mcq",story:"زميلك بيقول: «الميكروفون بيطلعلي الصوت».",q:"العبارة دي غلط، الميكروفون يعدّ من…",opts:["وحدات الإدخال","وحدات الإخراج","أدوات الطباعة","أجزاء الشاشة"],a:0,why:"الميكروفون جهاز إدخال، بندخّل بيه صوتنا للكمبيوتر مش بنسمع منه."},
+{t:"mcq",story:"صاحبك من أصحاب الهمم مش بيقدر ينطق، لكنه بيكتب كلامه في الكمبيوتر فيطلع صوت يسمعه كل الناس.",q:"الجهاز اللي بيساعده اسمه…",opts:["مكبر الصوت","الميكروفون","مركّب الكلام","الطابعة"],a:2,why:"مركّب الكلام بيحوّل الكلام المكتوب لصوت، ويساعد غير الناطقين يستخدموا الكمبيوتر."},
+{t:"tf",story:"كودي بيشرح رحلة المعلومة: «ندخّل، نفكّر، نطلّع النتيجة».",q:"الحاسب يستقبل البيانات ثم يعالجها ثم يعرض المعلومات.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. دي أهم ٣ خطوات: استقبال البيانات، معالجتها، ثم عرض المعلومات (النتيجة)."},
+{t:"sort",story:"عندك أجهزة كتير على المكتب، صنّفها صح.",q:"حط كل جهاز تحت نوعه:",buckets:["جهاز إدخال","جهاز إخراج"],items:[{txt:"لوحة المفاتيح",b:0},{txt:"الميكروفون",b:0},{txt:"الكاميرا",b:0},{txt:"الشاشة",b:1},{txt:"الطابعة",b:1},{txt:"مكبر الصوت",b:1}],why:"الإدخال بندخّل بيه للكمبيوتر، والإخراج الكمبيوتر بيطلع لنا بيه النتيجة."},
+{t:"order",story:"ركّب كلماتك على الشاشة بالترتيب الصح.",q:"رتب رحلة المعلومة في الكمبيوتر:",steps:["نكتب الحرف على لوحة المفاتيح (إدخال البيانات)","الكمبيوتر يفكّر في البيانات ويعالجها","تظهر النتيجة على الشاشة (عرض المعلومات)"],why:"ندخّل البيانات ← يعالجها الكمبيوتر ← يعرض المعلومات على الشاشة. وانتَ (المستخدم) أهم جزء في القصة كلها!"}
+]},
+{id:3,unit:1,icon:"🧭",color:"#ff9f68",title:"نظام التشغيل: مدير الكمبيوتر",en:"Operating System",desc:"قابل مدير الكمبيوتر! اعرف مين اللي بيفتح البرامج وبيشغّل الجهاز كله من غير ما نحس بيه.",
+learn:[
+"تخيّل الكمبيوتر مدينة كبيرة، ونظام التشغيل هو المدير. نظام التشغيل Operating System برنامج مهم بيشغّل الجهاز كله وبيفتح لك البرامج. أشهر مثال: Windows.",
+"البرامج Software حاجات بنشتغل بيها ومش بنمسكها بإيدينا: Word للكتابة، وExcel للجداول والحسابات، وPowerPoint للعروض التقديمية.",
+"أما الأجهزة Hardware فهي الحاجات اللي بنمسكها بإيدينا: الشاشة ولوحة المفاتيح والفأرة.",
+"وحدة المعالجة المركزية CPU هي عقل الكمبيوتر. نظام التشغيل بيبعت لها البيانات وهي تعالجها (تفكّر فيها)، وبعدين النتيجة ترجع وتظهر على الشاشة.",
+"من غير نظام التشغيل الكمبيوتر مش هيشتغل خالص ولا هيفتح أي برنامج. عشان كده هو من أهم البرامج الضرورية."
+],
+terms:[["نظام التشغيل Operating System","مدير الجهاز اللي بيشغّل كل حاجة"],["Windows","أشهر نظام تشغيل لأجهزة الكمبيوتر"],["البرامج Software","حاجات بنشتغل بيها زي Word وExcel"],["وحدة المعالجة CPU","عقل الكمبيوتر اللي بيعالج البيانات"]],
+qs:[
+{t:"mcq",story:"في البرامج اللي على جهازك، فيه برنامج واحد هو المدير الكبير.",q:"أي برنامج يعدّ من برامج أنظمة التشغيل؟",opts:["Windows","PowerPoint","Word","Google"],a:0,why:"Windows هو نظام التشغيل، أما Word وPowerPoint فهي برامج عادية بنشتغل بيها داخله."},
+{t:"mcq",story:"الكتاب بيقول إن العقل بتاع الكمبيوتر هو اللي بيعالج البيانات.",q:"وحدة المعالجة المركزية CPU تقوم بمعالجة…",opts:["الشاشة","لوحة المفاتيح","فأرة التحكم","البيانات"],a:3,why:"الـ CPU هو عقل الكمبيوتر، بيعالج البيانات اللي نظام التشغيل بيبعتها ليه."},
+{t:"mcq",story:"عايز تكتب موضوعًا للمدرسة وتضيف له صورة.",q:"تستخدم برنامج… لكتابة النصوص وتنسيقها وإدراج الصور.",opts:["Google","PowerPoint","Windows","Word"],a:3,why:"برنامج Word مخصص لمعالجة النصوص: كتابة وتنسيق وإدراج صور."},
+{t:"mcq",story:"لو الكمبيوتر من غير نظام تشغيل، محدش هيقدر يفتح أي حاجة.",q:"من البرمجيات الضرورية لتشغيل الكمبيوتر…",opts:["متصفح جوجل كروم","برنامج مايكروسوفت وورد","نظام التشغيل","برنامج العروض التقديمية"],a:2,why:"نظام التشغيل هو المدير الضروري؛ من غيره الجهاز مش هيشتغل ولا أي برنامج هيفتح."},
+{t:"mcq",story:"بعد ما الـ CPU يعالج البيانات، النتيجة بترجع وتظهر قدام عينينا.",q:"يستقبل نظام التشغيل… من وحدة المعالجة المركزية CPU ثم يعرضها على الشاشة.",opts:["لوحة المفاتيح","الطابعة","المعلومات","الشاشة"],a:2,why:"الـ CPU بيعالج البيانات وبيرجع لنا المعلومات، ونظام التشغيل يعرضها على الشاشة."},
+{t:"tf",story:"لو المدير غاب عن المدينة، كل حاجة هتقف مكانها.",q:"نظام التشغيل هو برنامج مهم يفتح البرامج الأخرى ويشغّل الجهاز كله.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. نظام التشغيل زي المدير: بيفتح البرامج ويوزع الشغل وبيشغّل الجهاز."},
+{t:"sort",story:"صنّف البرامج اللي شفتها في الدرس.",q:"حط كل برنامج تحت نوعه:",buckets:["برنامج نشتغل بيه","نظام التشغيل المدير"],items:[{txt:"Word لكتابة النصوص",b:0},{txt:"Excel للجداول والحسابات",b:0},{txt:"PowerPoint للعروض",b:0},{txt:"Windows",b:1}],why:"Word وExcel وPowerPoint برامج بنشتغل بيها، أما Windows فنظام تشغيل يدير الجهاز كله."}
+]},
+{id:4,unit:1,icon:"🤝",color:"#78e6a7",title:"التكنولوجيا المساعدة",en:"Assistive Technology",desc:"اكتشف أدوات ذكية بتساعد أصحابنا على اللعب والتعلم والتواصل وممارسة الرياضة زيهم زي أي حد.",
+learn:[
+"كلنا بنستخدم التكنولوجيا في حياتنا اليومية، وهناك نوع خاص اسمه «التكنولوجيا المساعدة» بيساعد ذوي الاحتياجات الخاصة يعملوا حاجات كانوا بيجدوا صعوبة فيها.",
+"برمجيات تكبير الشاشة: برامج بتكبّر كل اللي ظاهر على الشاشة من كلمات وصور، فتساعد ضعاف البصر يتفاعلوا مع الكمبيوتر.",
+"برمجيات التواصل البديلة: بتساعد اللي عندهم صعوبة في النطق واللغة يتواصلوا مع الآخرين. من أمثلتها برامج تحوّل النص إلى كلام أو الكلام إلى نص.",
+"سماعات الأذن: بتساعد اللي عندهم صعوبة في السمع، وفي الإصدارات الحديثة يمكن توصيلها بالهواتف الذكية.",
+"الأدوات الرياضية المساعدة: مثل الأطراف الصناعية لممارسة رياضة تسلق الجبال لأصحابها، فهي تمكّنهم من ممارسة الرياضة والأنشطة اليومية."
+],
+terms:[["التكنولوجيا المساعدة","أدوات ذكية تساعد ذوي الاحتياجات الخاصة"],["برمجيات تكبير الشاشة","تكبّر الشاشة لضعاف البصر"],["برمجيات التواصل البديلة","تحوّل النص لكلام أو الكلام لنص"],["سماعات الأذن","تساعد ضعاف السمع"]],
+qs:[
+{t:"tf",story:"واحد من أصحابك قال إن سماعات الأذن بتساعد ضعاف البصر.",q:"سماعات الأذن من الوسائل المساعدة للأشخاص ضعاف البصر.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. سماعات الأذن بتساعد ضعاف السمع، أما ضعاف البصر فتساعدهم برمجيات تكبير الشاشة."},
+{t:"tf",story:"صاحبك بيلبس طرفًا صناعيًا وبيتسلق الجبل معاك.",q:"تمكّن التكنولوجيا المساعدة وذوي الاحتياجات الخاصة من استكشاف الأماكن حول العالم.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. التكنولوجيا المساعدة بتفتح أبواب كتير: لعب وتعلم واستكشاف ورياضة."},
+{t:"tf",story:"زميلك بيستخدم برنامج يحوّل الكلام المكتوب لصوت عشان أصحابه يفهموه.",q:"تساعد برمجيات التواصل البديلة ذوي الاحتياجات الخاصة من التواصل الشفهي واللغوي.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. هي تحوّل النص إلى كلام أو الكلام إلى نص لذوي صعوبات النطق واللغة."},
+{t:"tf",story:"سمعت جملة غريبة: «برمجيات تكبير الشاشة لضعاف السمع».",q:"برمجيات تكبير الشاشة تمكّن الأشخاص ضعاف السمع من التفاعل مع جهاز الكمبيوتر.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. تكبير الشاشة لضعاف البصر؛ أما ضعاف السمع فتساعدهم سماعات الأذن."},
+{t:"mcq",story:"صاحبك مش شايف الحروف صغيرة على الشاشة.",q:"تساعد… ضعاف البصر على التفاعل مع شاشة الكمبيوتر وتكبيرها.",opts:["أدوات التواصل","سماعات الأذن","الأدوات الرياضية","برمجيات تكبير الشاشة"],a:3,why:"برمجيات تكبير الشاشة تكبّر الكلمات والصور لضعاف البصر."},
+{t:"mcq",story:"صاحبتك بتحب تسمع الأغاني لكن صوتها ضعيف عليها.",q:"تساعد… الأشخاص ضعاف السمع.",opts:["سماعات الأذن","برمجيات تكبير الشاشة","لوحة المفاتيح","أدوات التواصل"],a:0,why:"سماعات الأذن بتساعد ضعاف السمع يسمعوا أحسن، والحديثة منها بتتوصل بالموبايل."},
+{t:"sort",story:"كل وسيلة مساعدة ليها صاحبها اللي بتساعده.",q:"حط كل وسيلة تحت اللي بتساعده:",buckets:["تساعد النظر","تساعد السمع","تساعد النطق والتواصل","تساعد الحركة والرياضة"],items:[{txt:"برمجيات تكبير الشاشة",b:0},{txt:"سماعات الأذن",b:1},{txt:"برنامج يحول النص إلى كلام",b:2},{txt:"أطراف صناعية لتسلق الجبال",b:3}],why:"تكبير الشاشة للنظر، والسماعات للسمع، والتواصل البديل للنطق، والأطراف الصناعية للحركة والرياضة."}
+]},
+{id:5,unit:1,icon:"🔧",color:"#ffd166",title:"لما الجهاز يعمل مشكلة",en:"Common Tech Problems & Solutions",desc:"الجهاز عمل مشكلة؟ متخافش! اتعلم خطوات ذكية تحل بيها المشاكل بنفسك، واعرف إمتى تطلب مساعدة كبير.",
+learn:[
+"أحيانًا أثناء استخدام الأجهزة الإلكترونية يحدث عطل مؤقت يمنعنا من تشغيلها أو الكتابة عليها. المهم نفكّر خطوة خطوة.",
+"التطبيق لا يفتح؟ أعد تشغيل جهازك وحاول مرة أخرى. لو لم يفتح، تأكد أن برنامجك محدّث لآخر إصدار. لو استمرت المشكلة، ألغِ تثبيت التطبيق وأعد تثبيته (بمساعدة كبير).",
+"الفأرة لا تعمل؟ تأكد من توصيل الكابل في المكان الصحيح باللوحة الأم، ثم أعد تشغيل الجهاز. لو لم تُحل، فقد يكون العطل في الفأرة نفسها وتحتاج استبدالها.",
+"لا تجد ملفك؟ ابحث حسب نوعه: الملفات المنزّلة في مجلد التنزيلات Downloads، وملفات Word في المستندات Documents، والصور في الصور Pictures، أو استخدم مربع البحث بجانب زر البدء Start.",
+"لوحة المفاتيح لا تكتب؟ تأكد من توصيل الكابل باللوحة الأم وأعد تشغيل الجهاز. لو استمر العطل، قد تحتاج لوحة جديدة.",
+"الشاشة تجمّدت؟ اضغط معًا على Ctrl + Alt + Del. لو لم ينجح، أوقف تشغيل الجهاز ثم أعد تشغيله.",
+"ولو لم تستطع حل المشكلة، اطلب المساعدة من معلمك أو من أحد أفراد أسرتك. طلب المساعدة تصرّف شاطر!"
+],
+terms:[["إعادة التشغيل Restart","نقفل الجهاز ونفتحه من جديد"],["المستندات Documents","مكان ملفات Word على الجهاز"],["التنزيلات Downloads","مكان الملفات اللي نزّلناها"],["Ctrl + Alt + Del","مفاتيح بنيوقف بيها الشاشة المجمدة"]],
+qs:[
+{t:"mcq",story:"الشاشة وقفت ومش بتستجيب لأي حاجة.",q:"يمكنك حل مشكلة توقف الشاشة عن عرض المعلومات بالضغط على مفاتيح… معًا.",opts:["Alt + Ctrl + Del","Alt + F8","Alt + Shift","F10 + Del"],a:0,why:"الضغط على Ctrl + Alt + Del معًا يساعدنا نوقف الشاشة المجمدة ونتعامل مع المشكلة."},
+{t:"mcq",story:"بتكتب على لوحة المفاتيح ومفيش حروف بتظهر.",q:"من الحلول المقترحة لهذه المشكلة…",opts:["توصيل سماعات الأذن","تغيير فأرة التحكم","التأكد من توصيل كابل لوحة المفاتيح","التأكد من توصيل الطابعة"],a:2,why:"لازم نتأكد أن كابل لوحة المفاتيح موصول صح باللوحة الأم، وبعدها نعيد تشغيل الجهاز."},
+{t:"mcq",story:"برنامجك فيه عطل ومش راضي يشتغل خالص.",q:"في حالة استمرار العطل في البرامج يمكنك…",opts:["ترك الجهاز مفتوحًا طول اليوم","طلب المساعدة من أحد أفراد أسرتك","استبدال لوحة المفاتيح","استبدال الفأرة"],a:1,why:"لو المشكلة استمرت، أذكى خطوة هي طلب المساعدة من معلمك أو أحد أفراد أسرتك."},
+{t:"tf",story:"زميلك بيقول: «دوس على التلات مفاتيح مع بعض وهتتحل».",q:"لحل مشكلة توقف الشاشة، يتم الضغط على مفاتيح Ctrl + Alt + Del معًا لفترة قصيرة.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح، وإذا لم تنجح نوقف الجهاز ونعيد تشغيله، أو نطلب مساعدة كبير."},
+{t:"tf",story:"الفأرة مش شغالة، وصاحبك بيقولك اشترِ لوحة مفاتيح جديدة.",q:"لحل مشكلة عطل فأرة التحكم يتم شراء لوحة مفاتيح جديدة.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. نتأكد أولًا من توصيل كابل الفأرة، ولو استمر العطل قد تحتاج استبدال الفأرة نفسها."},
+{t:"match",story:"وصّل كل مشكلة بالحل الذكي المناسب ليها:",q:"طابِق بين المشكلة والحل:",pairs:[["التطبيق لا يفتح","أعد التشغيل وتأكد من التحديث"],["الفأرة لا تعمل","تأكد من توصيل الكابل صح"],["لا أجد صورة نزّلتها","ابحث في مجلد الصور Pictures"],["الشاشة تجمّدت","Ctrl + Alt + Del معًا"]],why:"لكل مشكلة حل: إعادة تشغيل، توصيل كابل، بحث في المجلد الصحيح، أو مفاتيح إيقاف التجميد."},
+{t:"order",story:"الشاشة تجمّدت أثناء اللعب!",q:"رتب خطوات الحل بالترتيب:",steps:["اضغط Ctrl + Alt + Del معًا","إذا لم تنجح، أوقف تشغيل الجهاز","شغّل الجهاز مرة أخرى","لو استمرت المشكلة، اطلب مساعدة معلمك أو أسرتك"],why:"نبدأ بالمفاتيح الثلاثة، وبعدها إعادة التشغيل، وآخر حل هو طلب مساعدة كبير."}
+]},
+{id:6,unit:1,icon:"📊",color:"#ff75a8",title:"نجمع البيانات ونفهمها",en:"Data Sources & Analysis",desc:"بصفة محقق صغير: اجمع معلومات من كتب وتجارب واستطلاعات، وبعدين اعرضها في رسم بياني واضح.",
+learn:[
+"العلماء في كل العلوم بيجمعوا البيانات. البيانات دي ممكن تيجي من الكتب أو السجلات أو الاستبيانات (أسئلة بنسألها للناس) أو التجارب. لكن مهما كان مصدرها، يجب أن تكون من مصدر موثوق.",
+"استطلاعات الرأي من المصادر الأكثر شيوعًا لجمع البيانات: بنسأل ناس كتير سؤالًا ونعدّ إجاباتهم.",
+"انتبه! الفيديوهات الترفيهية والأحاديث الصحفية ليست دائمًا مصادر موثوقة. دائمًا تأكد من صحة المعلومات قبل أن تصدقها أو تنشرها.",
+"تحليل البيانات يعني مراجعة النتائج وتفسير معناها: نفهم الأرقام دي بتقول إيه؟",
+"أحلى طريقة لعرض البيانات هي الرسم البياني بالأعمدة، فبيظهر الفرق بسهولة. وبرنامج Excel (الجداول الحسابية) يساعدنا نرتّب البيانات ونعمل رسومات واضحة وموجزة.",
+"المجلات والكتب والمقالات من المصادر الموثوقة التي نثق فيها عند جمع البيانات."
+],
+terms:[["البيانات Data","أرقام ومعلومات بنجمعها ونفهمها"],["مصدر موثوق","مكان نثق في معلوماته زي الكتب والمجلات"],["استطلاع الرأي","نسأل ناس كتير ونعد إجاباتهم"],["تحليل البيانات","نراجع النتائج ونفهم معناها"]],
+qs:[
+{t:"tf",story:"سألنا ناس كتير: «ما لونك المفضل؟» وعدّينا الإجابات.",q:"تعتبر استطلاعات الرأي من المصادر الأكثر شيوعًا لجمع البيانات.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الاستطلاع نسأل فيه ناس كتير ونعدّ إجاباتهم، وهو من أكثر الطرق شيوعًا."},
+{t:"tf",story:"شفت فيديو مضحك على الإنترنت بيقول معلومة عن التاريخ.",q:"الفيديوهات الترفيهية والأحاديث الصحفية من المصادر الموثوقة لجمع البيانات.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. الفيديوهات الترفيهية ليست مصدرًا موثوقًا دائمًا؛ لازم نتأكد من صحة المعلومة من مصدر موثوق."},
+{t:"tf",story:"قبل ما تصدق معلومة جديدة، فكّر ودوّر على مصدرها.",q:"يجب التأكد من صحة المعلومات التي يتم جمعها عن أي ظاهرة أو مشكلة.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. المصدر الموثوق هو أول خطوة؛ كتب ومجلات ومقالات نثق فيها."},
+{t:"tf",story:"زميلك بيقول إن برنامج الرسام Paint بيحلل البيانات ويرسمها.",q:"برنامج الرسام Paint من الأدوات الرقمية المفيدة في تحليل البيانات والتعبير عنها.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. الأداة المفيدة هي Excel (الجداول الحسابية) لأنه يرتّب البيانات ويعمل رسومًا بيانية واضحة."},
+{t:"tf",story:"معلمك قال: «الكتاب والمجلة صديقاك الموثوقان».",q:"المجلات والكتب والمقالات من المصادر الموثوقة في جمع البيانات.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح، وهي من أهم المصادر الموثوقة التي نثق فيها."},
+{t:"tf",story:"بعد ما جمعت أعداد الزوار، عملت أعمدة ملونة قبل ما تفسر النتيجة.",q:"يفضل التعبير عن البيانات التي تم جمعها بالرسم البياني قبل عملية تحليل البيانات.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الرسم بالأعمدة يوضح البيانات بسهولة، وبعدها نحلل النتائج ونفهم معناها."},
+{t:"match",story:"وصّل كل مصدر بطريقته:",q:"طابِق بين المصدر ووصفه:",pairs:[["الكتب والمجلات","مصدر موثوق نقرأ منه المعلومات"],["استطلاع الرأي","نسأل ناس كتير ونعدّ إجاباتهم"],["التجربة","نجرّب ونلاحظ النتيجة بنفسنا"],["برنامج Excel","يعمل رسمًا بيانيًا بالأعمدة"]],why:"للمعلومات مصادر كتير: كتب موثوقة، واستطلاعات، وتجارب، وExcel يعرضها في رسم واضح."}
+]},
+{id:7,unit:2,icon:"🛡️",color:"#62e9ed",title:"كن حذرًا على الإنترنت",en:"Stay Safe Online",desc:"الإنترنت مكان جميل للعب والتعلم، لكن لازم تحمي معلوماتك الخاصة زي ما تحمي لعبتك المفضلة.",
+learn:[
+"هناك طرق كثيرة للتواصل عبر الإنترنت بأجهزة الحاسب أو الهواتف أو الأجهزة اللوحية، برسائل فورية أو بريد إلكتروني أو منتديات. لكن كن حذرًا!",
+"بعض الأشخاص يتواصلون عبر الإنترنت ليسرقوا بياناتك الشخصية، مثل: اسمك وعنوانك واسم مدرستك. معلوماتك كنز خاص لا تشاركه أبدًا مع الغرباء.",
+"احمِ بياناتك بحجب الشخص block، وتجاهل الرسائل المزعجة spam التي تصلك من عناوين غريبة وتحتوي على إعلانات. ولا تشارك أي بيانات شخصية إلا بعد سؤال معلمك أو أحد أفراد عائلتك أولًا.",
+"كن حذرًا عند النقر على الروابط: لا تضغط عليها إذا لم تكن متأكدًا. ولو دخلت بالخطأ إلى موقع غير آمن، اتركه فورًا واخبر معلمك أو عائلتك.",
+"تأكد من إعدادات الخصوصية: أصدقاؤك وعائلتك فقط هم من يمكنهم رؤية معلوماتك. وفكّر جيدًا قبل نشر أي شيء، خاصة الصور ومقاطع الفيديو: هل هو مناسب؟ هل يمكن أن يسبب لك ضررًا؟",
+"قبل تنزيل أي ملف فكّر جيدًا: بعض الملفات تحتوي على فيروسات قد تتلف جهازك أو تتتبع معلوماتك. تحقق أن الموقع موثوق أولًا. تذكّر: التعلم قوة!"
+],
+terms:[["الرسائل المزعجة Spam","رسائل غريبة من عناوين مجهولة"],["الحجب Block","نمنع شخصًا مزعجًا من التواصل معنا"],["الخصوصية","معلوماتي انتشرت لعائلتي وأصدقائي فقط"],["الفيروسات","برامج ضارة تتلف الأجهزة"]],
+qs:[
+{t:"tf",story:"بتكلم أصحابك من الكمبيوتر والموبايل على الإنترنت.",q:"تستخدم أجهزة الكمبيوتر والهواتف الذكية للتواصل عبر شبكة الإنترنت.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. نقدر نتواصل بالحاسب أو الهاتف أو التابلت برسائل وبريد ومنتديات."},
+{t:"tf",story:"زميلك بيقول: «اكتب عنوانك واسم مدرستك لكل الناس يشوفوها».",q:"يجب إتاحة بياناتك الشخصية لجميع المستخدمين لرؤيتها والاحتفاظ بها.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. بياناتك الشخصية كنز خاص؛ لا نشاركها إلا مع العائلة وبعد سؤال كبير نثق فيه."},
+{t:"tf",story:"قبل ما تكلم حد جديد على الإنترنت، اقرأ اسمه وصورته بتركيز.",q:"من الضروري معرفة هوية الشخص الذي تجري معه المحادثة عبر شبكة الإنترنت.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. لازم نعرف مين بنكلمه على الإنترنت، ولو حسينا بخطر نحجب الشخص ونخبر أهلنا."},
+{t:"tf",story:"بتبعت رسائل لأصدقائك وتلعب معاهم في منتدى الألعاب.",q:"تستخدم الرسائل النصية والرسائل الإلكترونية والمنتديات للتواصل مع الأصدقاء.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح، وهي طرق تواصل كثيرة عبر الإنترنت… بس بحذر ومسؤولية."},
+{t:"tf",story:"شخص غريب طلب منك اسمك وعنوانك على الإنترنت.",q:"يفضل مشاركة بياناتك الشخصية مع أشخاص مجهولين بالنسبة لك.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. لا نشارك معلوماتنا مع مجهولين أبدًا؛ اسأل معلمك أو عائلتك أولًا."},
+{t:"mcq",story:"وصلك ملف فيديو من شخص لا تعرفه على حسابك.",q:"ماذا تفعل؟",opts:["تخبر ولي أمرك ولا تفتح الملف","تخبر جميع زملائك","تنزّل الملف لمشاهدته","تفتح الملف ثم تخبر ولي أمرك"],a:0,why:"الأذكى: لا نفتح ملفات الغرباء، ونخبر ولي أمرنا فورًا."},
+{t:"mcq",story:"صديق أرسل لك صورة غريبة أو مخيفة.",q:"ماذا تفعل؟",opts:["تنسخ الصورة على جهازك","ترسل شكرًا للمرسل","ترسل الصورة لجميع أصدقائك","تخبر ولي أمرك لمساعدتك"],a:3,why:"الصورة الغريبة قد تكون مزعجة أو غير مناسبة؛ الأفضل إخبار ولي الأمر ليساعدك بهدوء."}
+]},
+{id:8,unit:2,icon:"⚖️",color:"#a18cff",title:"استخدم التكنولوجيا بأخلاق",en:"Ethical & Correct Use of ICT",desc:"كن بطلًا رقميًا محترمًا: استأذن قبل ما تنشر، واذكر مصدر معلوماتك، وحافظ على صحتك.",
+learn:[
+"أدوات تكنولوجيا المعلومات رائعة، لكن كيف نستخدمها بطريقة صحيحة وأخلاقية؟ ببساطة: نتصرف على الإنترنت بنفس احترامنا في الحقيقة.",
+"عندما تنشر شيئًا على الإنترنت فكّر: هل تحترم الأشخاص الذين تشير إليهم؟ الـ Tag (الإشارة) تعني أنك تحدّد شخصًا في منشور أو صورة أو فيديو، وأي شخص يصل لحسابك يمكنه رؤيته. لذلك اسأل صديقك أولًا إذا كان موافقًا قبل النشر.",
+"تأكد أنك تنسب المعلومات إلى مصادرها: سواء بحثت عن معلومة لتشاركها أو لتضعها في عرض تقديمي، من المهم أن يعرف الآخرون من أين حصلت عليها. اذكر المصدر دائمًا!",
+"هناك قوانين تجرّم الأفعال غير المسؤولة على الإنترنت، مثل اختراق الحسابات والمواقع والاعتداء على البيانات ونشر الشائعات والأخبار الكاذبة. وقانون حماية البيانات الشخصية يلزم الجهات بعدم جمع بيانات الناس أو استخدامها دون موافقتهم.",
+"قبل الدخول إلى أي موقع جديد استشر معلمك أو أحد أفراد عائلتك. وقد تعاني من إجهاد العين بسبب الإفراط في استخدام الأجهزة.",
+"استخدم أدواتك بحكمة وبأخلاق: اعرف متى تأخذ استراحة، وابقَ نشيطًا واجتماعيًا… كُن مسؤولًا."
+],
+terms:[["الإشارة Tag","تحديد صديقك في منشور أو صورة"],["نسب المعلومة لمصدرها","نقول من أين أخذنا المعلومة"],["الاحترام الرقمي","نتصرف على الإنترنت بأخلاق واحترام"],["الخصوصية","لا نستخدم بيانات الناس دون موافقتهم"]],
+qs:[
+{t:"tf",story:"عملت إشارة لصاحبك في صورتكم الجديدة.",q:"يمكنك الإشارة لصديقك على مواقع التواصل الاجتماعي عن طريق استخدام خاصية Tag.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح، لكن دائمًا اسأله أولًا هل هو موافق على النشر."},
+{t:"tf",story:"أخذت معلومة من موقع ونشرتها في عرضك من غير ما تقول منين.",q:"ليس من الضروري ذكر مصدر المعلومات عند نشرها على مواقع التواصل الاجتماعي.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. يجب أن ننسب المعلومات إلى مصادرها؛ هذا من الأمانة والاستخدام الأخلاقي."},
+{t:"tf",story:"قعدت قدام الشاشة وقتًا طويلًا جدًا وبدأت عينك تؤلمك.",q:"الإفراط في استخدام الأجهزة الإلكترونية قد يسبب إجهاد العينين وصداعًا في الرأس.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. عشان كده لازم نعرف متى نأخذ استراحة ونلعب ونخرج."},
+{t:"tf",story:"صورتك مع أصحابك حلوة، وقلت تنشرها فورًا.",q:"يمكنك نشر معلومات عن أصدقائك على مواقع التواصل الاجتماعي دون الاستئذان منهم.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. لازم نسأل أصدقاءنا أولًا إذا كانوا موافقين على أن يتم الإشارة إليهم قبل النشر."},
+{t:"tf",story:"كودي بيقول: «البطل الرقمي بيحترم القانون والناس».",q:"يجب استخدام أدوات تكنولوجيا المعلومات والاتصالات بطريقة أخلاقية.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الاستخدام الصحيح والأخلاقي يعني الاحترام ومراعاة القانون والخصوصية."},
+{t:"tf",story:"في نهاية عرضك كتبت: «المعلومات من كتاب الصف الرابع».",q:"عند نشر معلومات على شبكة الإنترنت يجب ذكر مصدر المعلومات.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. نسب المعلومة لمصدرها يجعل الآخرين يعرفون من أين حصلت عليها."},
+{t:"mcq",story:"صورتك مع صاحبك جاهزة، وعايز تعمل له Tag وتنشرها.",q:"إيه أول حاجة تعملها؟",opts:["أنشرها على طول","أسأل صديقي أولًا هل هو موافق","أمسح الصورة","أخفي الصورة عن الكل"],a:1,why:"الـ Tag تعني أن أي شخص يصل لحسابك يراه؛ لذلك اسأل صديقك أولًا واحترم خصوصيته."}
+]},
+{id:9,unit:2,icon:"🔎",color:"#62e9ed",title:"ابحث بذكاء وأمان",en:"Safe & Smart Searching",desc:"اتعلم تدور على المعلومة الصح من غير ما تتوه: متصفح آمن، كلمات مفتاحية ذكية، ووقت محدد للبحث.",
+learn:[
+"البحث بأمان: استفد من ميزات الأمان في المتصفح. اختر متصفحًا ينبّهك إذا كان دخولك موقعًا غير آمن أو هناك ضرر من تنزيل تطبيق من هذا الموقع.",
+"لو ظهرت رسالة تحذير، تحدث مع معلمك أو أحد أفراد أسرتك لحمايتك، وتجنب التعامل مرة أخرى مع هذا الموقع.",
+"بعض المتصفحات فيها محركات بحث مخصصة للأطفال تعرض نتائج مناسبة لعمرنا، وفيها تطبيق للرقابة الأبوية ونصائح أمان مفيدة.",
+"مشاهدة الفيديوهات ممتعة، لكن اختر مواقع مناسبة لك، واستخدم خاصية الفلاتر (المرشحات) لتتجنب الفيديوهات غير اللائقة.",
+"البحث بذكاء: إذا بحثت عن معلومة (صورة) يمكنك استخدام الصورة نفسها بدل الكلمات بزر الكاميرا، واكتب كلمات مفتاحية دقيقة وواضحة لنتائج أفضل.",
+"حيل بحث سحرية: علامة (+) قبل كلمة لتضمينها دائمًا، وعلامة (–) قبل كلمة لاستبعادها، وعلامتا «» حول عبارة محددة للبحث عنها بالضبط. وحدّد وقتًا قصيرًا للبحث لتوازن صحي بين الترفيه والرياضة والقراءة."
+],
+terms:[["المتصفح الآمن","ينبّهك للموقع غير الآمن"],["الكلمات المفتاحية","كلمات دقيقة نبحث بها"],["الفلاتر","ترشّح الفيديوهات غير اللائقة"],["البحث بالصورة","نبحث بصورة بدل الكلمات"]],
+qs:[
+{t:"tf",story:"المتصفح قالك: «تنبيه! هذا الموقع غير آمن».",q:"المتصفحات الآمنة هي التي ترسل تنبيهات إلى المستخدمين عند محاولة الدخول إلى موقع إلكتروني غير آمن.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. المتصفح الآمن يحذرك من المواقع غير الآمنة ومن تنزيلات خطيرة."},
+{t:"tf",story:"كتبت في البحث كلمات واضحة ومحددة عن موضوعك.",q:"من الأفضل كتابة كلمات مفتاحية دقيقة للحصول على نتائج بحث أفضل.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الكلمات الدقيقة توصلك للإجابة الصح بسرعة."},
+{t:"tf",story:"فتحت متصفح الأطفال الخاص بك.",q:"تعرض المتصفحات المخصصة للأطفال محتوى مناسبًا لفئاتهم العمرية.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح، وفيها أيضًا رقابة أبوية ونصائح أمان تساعدك وأهلك."},
+{t:"tf",story:"شفت صورة حيوان غريب، وعايز تعرف اسمه.",q:"باستخدام صورة معينة يمكنك البحث عن معلومات حولها بدلًا من الكلمات.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. بزر الكاميرا ورفع الصورة (بمساعدة معلمك) تقدر تبحث بالصورة نفسها."},
+{t:"tf",story:"ماما بتتابع بحثك من تطبيق الرقابة الأبوية.",q:"تسمح المتصفحات المتخصصة للأطفال للوالدين بمراقبة ومتابعة أطفالهم.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الرقابة الأبوية تساعد الأهل يطمئنوا عليك أثناء البحث."},
+{t:"tf",story:"مش عايز نتائج فيها كلمة «ممل» خالص.",q:"أثناء عملية البحث يمكنك استخدام الرمز (–) قبل الكلمات التي لا تريد أن تشملها نتائج البحث.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح، وعلامة (+) قبل كلمة تضمن وجودها، و«» حول عبارة تجعل البحث عنها بالضبط."},
+{t:"mcq",story:"وصلتك رسالة غريبة من شخص لا تعرفه.",q:"عندما يرسل إليك شخص لا تعرفه رسالة تحذيرية عبر شبكة الإنترنت، فيجب عليك…",opts:["طلب المساعدة من والدك","فتح الرسالة","نشر الرسالة على الإنترنت","إرسال طلب صداقة للمرسل"],a:0,why:"الأذكى والأأمن: اطلب مساعدة والدك أو معلمك، ولا تفتح رسائل الغرباء."}
+]},
+{id:10,unit:2,icon:"🆘",color:"#ff75a8",title:"مين يساعدنا على الإنترنت؟",en:"Who Helps With Internet Problems",desc:"لو حد ضايقك أو حاول يخدعك على الإنترنت متخافش وتسكت: اعرف مين الأبطال الحقيقيين اللي هيساعدوك.",
+learn:[
+"أحيانًا نتعرض لمضايقات أو تنمّر إلكتروني: شخص ينشر أو يرسل إليك رسائل فيها كلام يسيء إليك وبشكل متكرر. لا تقلق! يمكنك عمل block للشخص الذي يتنمّر عليك، أو التوجه إلى معلمك أو أحد أفراد أسرتك لمساعدتك.",
+"كما يمكنك التوجه إلى إدارة مكافحة جرائم الإنترنت لمساعدتك وتقديم الشكوى لاتخاذ الإجراءات القانونية، خصوصًا إذا سرقت معلوماتك أو حساباتك.",
+"الاحتيال الإلكتروني له حيل: التصيّد الإلكتروني، حيث تُرسل رسائل مزيفة تبدو وكأنها من جهات موثوقة لخداعك وسرقة بياناتك مثل كلمات المرور أو بيانات البطاقات.",
+"انتحال الهوية: يقوم بعض الأشخاص بانتحال شخصية أحد المواطنين أو الهيئات المعروفة لإقناع الضحية بتحويل أموال أو مشاركة معلومات حساسة.",
+"سرقة الهوية: أن يستخدم أحد معلوماتك الشخصية أو حسابك على مواقع التواصل أو عنوانك أو بريدك أو رقم تليفونك في أشياء سيئة.",
+"احمِ نفسك دائمًا: لا تتعامل مع أشخاص مجهولين، وأغلق جهازك أو حسابك بعد كل استخدام، وأبلغ أسرتك فورًا عند التعرض لأي مشكلة متعلقة بالإنترنت."
+],
+terms:[["التنمر الإلكتروني","كلام سيئ متكرر على الإنترنت"],["التصيد الإلكتروني","رسائل مزيفة لسرقة بياناتك"],["انتحال الهوية","حد يتنكّر في شخصية حد تاني"],["سرقة الهوية","حد يستخدم معلوماتك من غير إذنك"]],
+qs:[
+{t:"tf",story:"شخص بيبعت لك كلامًا سيئًا كل يوم على الإنترنت.",q:"التنمر هو تصرف أحد الأشخاص بطريقة سيئة تجاه شخص آخر بشكل متكرر.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. التنمر إساءة متكررة، والحل: block + إخبار معلمك أو أسرتك."},
+{t:"tf",story:"حد دخل حسابك باسمك وكتب حاجات من غير إذنك.",q:"سرقة الهوية هي استخدام الآخرين لمعلوماتك الشخصية وحساباتك على مواقع التواصل الاجتماعي بدون إذن.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. سرقة الهوية تعني استخدام معلوماتك وحسابك في أشياء سيئة من غير إذنك."},
+{t:"tf",story:"رسالة غريبة بتقولك: «اكتب كلمة المرور بسرعة».",q:"يستخدم التصيد الإلكتروني لسرقة البيانات مثل كلمات المرور.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. التصيد رسائل مزيفة تبدو موثوقة لسرقة كلمات المرور وبيانات البطاقات."},
+{t:"tf",story:"حسابك اتسرق ومعلوماتك ضاعت.",q:"يمكنك طلب المساعدة من إدارة مكافحة جرائم الإنترنت إذا تم سرقة معلوماتك وحساباتك الشخصية.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. إدارة مكافحة جرائم الإنترنت تساعدك وتتخذ الإجراءات القانونية."},
+{t:"tf",story:"فيه مشكلة على الإنترنت ومش عارف تحلها لوحدك.",q:"يمكنك الاستعانة بمعلمك لمساعدتك في معالجة المشكلات التي تواجهها عبر شبكة الإنترنت.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. معلمك وأسرتك أول من نلجأ إليهم، وهم أبطال حمايتك على الإنترنت."},
+{t:"mcq",story:"رسالة تبدو من البنك وتطلب منك كلمة المرور بسرعة.",q:"هذه الرسالة غالبًا… وماذا تفعل؟",opts:["رسالة حقيقية، أكتب كلمة المرور بسرعة","تصيّد إلكتروني، لا أكتبها وأخبر أهلي أو معلمي","لعبة ممتعة، أرسلها لأصدقائي","إعلان، أفتح الرابط"],a:1,why:"دي حيلة تصيّد: رسالة مزيفة لسرقة بياناتك. لا تكتب كلمة المرور وأخبر كبيرًا تثق فيه."},
+{t:"sort",story:"صنّف كل موقف على الإنترنت.",q:"حط كل موقف تحت نوع الخطر الصح:",buckets:["خداع لسرقة بياناتي","يتنكّر في شخصية حد","يستخدم معلوماتي أنا","كلام سيئ متكرر"],items:[{txt:"رسالة مزيفة من البنك تطلب كلمة المرور",b:0},{txt:"شخص يدّعي أنه معلمك ليطلب معلومات",b:1},{txt:"حد دخل حسابي وكتب باسمي من غير إذني",b:2},{txt:"شخص يبعت لي كلامًا سيئًا كل يوم",b:3}],why:"التصيد خداع لسرقة البيانات، والانتحال تنكّر في شخصية، وسرقة الهوية استخدام معلوماتك، والتنمر إساءة متكررة."}
+]},
+{id:11,unit:2,icon:"🔐",color:"#ffd166",title:"الأمان الرقمي وكلمة المرور",en:"Digital Safety & Strong Passwords",desc:"اصنع لنفسك مفتاحًا سريًا قويًا لحساباتك، وتعلم كيف تحمي جهازك من الفيروسات والمخترقين.",
+learn:[
+"الأمان الرقمي يعني حماية أجهزتك وحساباتك على الإنترنت. وأهم أداة هي كلمة مرور قوية يصعب تخمينها، لحماية أجهزتك من القرصنة أو الاختراق.",
+"غالبًا تتكون كلمة المرور القوية من ٨ أحرف على الأقل، وتحتوي على حروف وأرقام ورموز خاصة. مثال من الكتاب: i2re&5Mo — تبدو غريبة لكنها قوية!",
+"انتبه: لا تستخدم معلوماتك الشخصية مثل اسمك أو تاريخ ميلادك أو عنوانك عند إنشاء كلمة المرور. وكلمة 123abc ضعيفة وسهلة التخمين.",
+"لا تستخدم كلمة المرور نفسها لكل حساباتك؛ اجعل لكل حساب كلمة مختلفة. ويمكنك الاستعانة ببرنامج لإدارة كلمات المرور لأنه يساعدك في إنشائها وحفظها بشكل آمن.",
+"اختر برنامجًا مضادًا للفيروسات: يكشف الفيروسات والبرامج الضارة، وقد يصلح الملفات التي أتلفتها الفيروسات. ثبّت برنامج حماية على كل أجهزتك.",
+"القرصنة تعني دخول أحد الأشخاص على جهاز الكمبيوتر من خلال شبكة الإنترنت. لا تعطِ كلمة مرورك لأي شخص أبدًا."
+],
+terms:[["كلمة مرور قوية","٨ أحرف على الأقل: حروف وأرقام ورموز"],["برنامج مكافحة الفيروسات","يكشف الفيروسات ويحمي ملفاتك"],["القرصنة","دخول شخص على جهازك عبر الإنترنت"],["إدارة كلمات المرور","برنامج يحفظ كلماتك بأمان"]],
+qs:[
+{t:"tf",story:"كلمة مرورك زي قفل باب غرفتك بالظبط.",q:"من المهم أن تمتلك كلمة مرور قوية لحماية حساباتك الإلكترونية.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الكلمة القوية هي المفتاح السري اللي بيحمي حساباتك من القرصنة."},
+{t:"tf",story:"زميلك بيقول: «كلمة 123abc سهلة وأنا بحبها».",q:"تعتبر كلمة (123abc) من كلمات المرور القوية التي يمكن استخدامها لحساباتك الإلكترونية.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. 123abc سهلة التخمين وضعيفة؛ القوية ٨ أحرف على الأقل بحروف وأرقام ورموز."},
+{t:"tf",story:"الفيروسات حاجات وحشة بتتلف الملفات… صح؟",q:"تعتبر الفيروسات من البرمجيات المفيدة لجهاز الكمبيوتر.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. الفيروسات برامج ضارة تتلف الجهاز، ومضاد الفيروسات هو اللي بيحميك منها."},
+{t:"tf",story:"البرنامج المضاد للفيروسات شغال على جهازك وبيحرس ملفاتك.",q:"يستخدم برنامج مكافحة الفيروسات في حماية ملفاتك على جهاز الكمبيوتر من التلف.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. برنامج مكافحة الفيروسات يكشف الفيروسات ويحمي ملفاتك وقد يصلح التالف منها."},
+{t:"tf",story:"شفت كلمة غريبة فيها حروف وأرقام ورمز: VM@VLI7.",q:"تعتبر كلمة (VM@VLI7) من كلمات المرور القوية التي يمكن استخدامها لحساباتك الإلكترونية.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح! فيها حروف وأرقام ورمز، وطولها مناسب، وصعبة التخمين."},
+{t:"mcq",story:"عايز تحمي حسابك من أي حد يحاول يدخل عليه.",q:"يمكنك حماية حساباتك الشخصية على شبكة الإنترنت عن طريق إنشاء…",opts:["بياناتك الشخصية","عنوانك","تاريخ ميلادك","كلمة مرور قوية"],a:3,why:"كلمة المرور القوية (٨ أحرف على الأقل بحروف وأرقام ورموز) هي المفتاح السري لحمايتك."},
+{t:"mcq",story:"حد غريب دخل على جهازك من خلال الإنترنت وعبث بملفاتك.",q:"اللي حصل ده اسمه…",opts:["الفضول","المشاركة","التنمر","القرصنة"],a:3,why:"القرصنة هي دخول أحد الأشخاص على جهازك من خلال شبكة الإنترنت. كلمة مرور قوية ومضاد فيروسات يحميانك."}
+]},
+{id:12,unit:2,icon:"🎬",color:"#78e6a7",title:"مشروعي الرقمي الأول",en:"My First Digital Project",desc:"اجمع كل اللي اتعلمته واعمل تقريرًا رقميًا جميلًا عن موضوع مهم، واعرضه على أصحابك كأنك بطل صغير.",
+learn:[
+"في المشروع التطبيقي هنعمل تقريرًا رقميًا باستخدام أحد البرامج المكتبية. التقرير الرقمي يعني نشارك معلوماتنا بشكل جميل ومنظم.",
+"أداة العرض الأولى: برنامج العروض التقديمية PowerPoint. تقدر تضيف به تأثيرات جميلة على النصوص والصور، وحتى مؤثرات صوتية وفيديو على الشرائح، فيبقى عرضك مشوقًا وممتعًا.",
+"أداة العرض الثانية: محادثة الفيديو. تقدر تعمل محادثة فورية مع أشخاص عبر الجهاز والكاميرا الملحقة به، لتعرض تقريرك وتتكلم معهم.",
+"أداة العرض الثالثة: الملصق الإعلاني (البوستر). اجعله بألوان متناسقة ورسومات وصور، مع أحجام خطوط مناسبة للعناوين الرئيسة والفرعية، وسهلة القراءة.",
+"خطوات مشروعي: أناقش زملائي في الموضوعات التي نريد البحث عنها ← أختار موضوعًا مهمًا لتوعية الآخرين (مثل ترشيد المياه في مصر أو المشروعات القومية) ← أبحث من مصادر موثوقة ← أختار أداة العرض المناسبة.",
+"تذكّر دائمًا توثيق مصادر معلوماتك: اكتب من أين حصلت على كل معلومة وصورة. البطل الحقيقي أمين في معلومته!"
+],
+terms:[["PowerPoint","برنامج العروض التقديمية بالصور والتأثيرات"],["التقرير الرقمي","معلوماتي منظمة في ملف رقمي"],["الملصق الإعلاني (بوستر)","لوحة ملونة بخطوط واضحة"],["توثيق المصادر","نذكر من أين أخذنا المعلومة"]],
+qs:[
+{t:"tf",story:"عملت شرائح جميلة بصور عن ترشيد المياه وعرضتها على فصلك.",q:"يستخدم برنامج العروض التقديمية في إعداد التقارير الرقمية حول الموضوعات المختلفة.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. PowerPoint مصمم لعمل تقارير وعروض رقمية مشوقة بالصور والتأثيرات."},
+{t:"tf",story:"زميلك بيقول إن الشرائح ما ينفعش يتحط فيها صور.",q:"لا يسمح برنامج العروض التقديمية من إضافة صور وتأثيرات على الشرائح.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. PowerPoint يسمح بالصور والتأثيرات الجميلة وحتى المؤثرات الصوتية والفيديو."},
+{t:"tf",story:"أصحابك انبسطوا جدًا من عرضك عن المشروعات القومية.",q:"يعتبر برنامج العروض التقديمية طريقة ممتعة لعرض أفكار الآخرين.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. العرض الجيد بالصور والألوان يجعل الأفكار واضحة وممتعة للجميع."},
+{t:"tf",story:"عايز تحط فيديو قصير جوه شريحة العرض بتاعتك.",q:"لا يمكنك برنامج العروض التقديمية من إضافة فيديو على الشرائح.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. يمكنك إضافة فيديو على الشرائح في PowerPoint ليجعل التقرير أجمل."},
+{t:"tf",story:"رتبت شرائحك على شكل قصة مصورة عن الماء.",q:"يمكن استخدام برنامج العروض التقديمية لعمل عرض تقديمي على شكل كتاب.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح، وهو من الاستخدامات الممتعة للبرنامج في عرض المعلومات."},
+{t:"tf",story:"زميلك بيستخدم PowerPoint لحل مسائل الرياضيات.",q:"يفضل استخدام برنامج العروض التقديمية في إنشاء المعادلات الحسابية.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. PowerPoint للعروض والشرائح، أما المعادلات والحسابات فلها برامج أخرى مثل Excel."},
+{t:"order",story:"هتبدأ مشروعك الرقمي الأول عن ترشيد المياه.",q:"رتب خطوات عمل مشروعك:",steps:["أناقش زملائي وأختار موضوعًا مهمًا للتوعية","أبحث عن المعلومات من مصادر موثوقة","أختار أداة العرض المناسبة (PowerPoint أو فيديو أو بوستر)","أعرض تقريري وأوثّق مصادري"],why:"نختار الموضوع ← نبحث بموثوقية ← نختار الأداة ← نعرض ونوثّق المصادر. برافو يا بطل المشروع!"}
+]}
+];
+
+/* ================= منهج الصف الخامس الابتدائي (الترم الأول) — لغة بسيطة وسيناريوهات تناسب طفل 9 سنين ================= */
+const MISSIONS_P5=[
+{id:1,unit:1,icon:"🔌",color:"#62e9ed",title:"أصدقاء الكمبيوتر الملحقون",en:"Computer Peripherals",desc:"قابل الأجهزة الذكية اللي بنوصلها بالكمبيوتر، واتعلم وحدات القياس وحلول المشاكل الشائعة.",
+learn:[
+"في الصف الرابع عرفنا أجزاء الكمبيوتر الأساسية. دلوقتي هنتعرف على أجهزة ملحقة بنوصلها بالحاسب الآلي تساعدنا في شغلنا وتخزيننا واتصالنا.",
+"القرص الصلب الخارجي: مخزن متنقل بنوصلّه بمنافذ الحاسب، وهو أسرع من القرص الصلب التقليدي لأن اتصاله مباشر.",
+"كابل ومنفذ Ethernet (الإيثرنت): سلك ذكي يربط الحاسب الآلي بالموجه Router، وهو أسرع وأكثر استقرارًا من شبكة الواي فاي.",
+"ذاكرة الفلاش مثل USB وSSD: سريعة جدًا لأنها لا تحتوي على أجزاء متحركة.",
+"الموجه Router: جهاز يوصّل عدة أجهزة بالإنترنت عبر الواي فاي أو الإيثرنت. وكابل HDMI ينقل الصوت والفيديو بين الأجهزة.",
+"وحدات القياس: البت Bit أصغر وحدة بيانات، والبايت Byte = 8 بت ويمثل حرفًا واحدًا، ثم كيلوبايت = 1024 بايت، فميجابايت، فجيجابايت، فتيرابايت (كل واحد = 1024 من اللي قبله). وMbps يقيس سرعة الشبكة، وHz يقيس سرعة المعالج بعدد الدورات في الثانية.",
+"مشاكل وحلول سريعة: لا صورة على الشاشة؟ تأكد من كابل HDMI بإحكام أو جرّب كابلًا آخر. مكالمة مرئية ضعيفة؟ جرّب اتصالًا سلكيًا. لا تستطيع التخزين؟ انقل ملفات إلى قرص خارجي. الإنترنت لا يعمل؟ جرّب اتصالًا سلكيًا أو تواصل مع مزود خدمة الإنترنت."
+],
+terms:[["Ethernet","كابل سلكي يربط الحاسب بالراوتر بسرعة وثبات"],["Router الموجه","يوصّل عدة أجهزة بالإنترنت"],["HDMI","ينقل الصوت والفيديو بين الأجهزة"],["Bit وByte","البت أصغر وحدة، والبايت ٨ بت = حرف واحد"]],
+qs:[
+{t:"mcq",story:"عايز توصل الكمبيوتر بالراوتر بسلك سريع وثابت.",q:"كابل… يربط أجهزة الحاسب الآلي بجهاز الراوتر.",opts:["Wi-Fi","USB","ذاكرة الفلاش","Ethernet (إيثرنت)"],a:3,why:"كابل Ethernet سلكي يربط الحاسب بالراوتر، وهو أسرع وأكثر استقرارًا من الواي فاي."},
+{t:"mcq",story:"محرك خارجي شكله مثل القرص الثابت، بس بيشتغل أسرع منه.",q:"يُعدّ محرك… مثل محرك القرص الثابت ولكنه يعمل بشكل أسرع.",opts:["سلك إيثرنت","الشاشة","لوحة المفاتيح","القرص الصلب الخارجي"],a:3,why:"القرص الصلب الخارجي أسرع من القرص الصلب التقليدي HDD لأنه يتصل مباشرة بمنافذ الحاسب."},
+{t:"mcq",story:"أصغر قطعة معلومة ممكن نتخيلها.",q:"تعتبر… أصغر وحدة بيانات.",opts:["TB تيرابايت","MB ميجا بايت","Byte بايت","Bit بت"],a:3,why:"البت Bit هو أصغر وحدة بيانات، والبايت = 8 بت ويمثل حرفًا واحدًا."},
+{t:"mcq",story:"المعالج بيشتغل بسرعة كبيرة وبيعدّ دوراته في كل ثانية.",q:"وحدة القياس… تستخدم لقياس عدد الدورات التي تنفذها وحدة المعالجة المركزية في الثانية.",opts:["Mbps ميجا بايت في الثانية","Bit بت","GB جيجا بايت","Hz هيرتز"],a:3,why:"الهيرتز Hz يقيس سرعة المعالج بعدد الدورات التي يقوم بها في الثانية الواحدة."},
+{t:"mcq",story:"بتشوف سرعة الإنترنت عندك مكتوبة برقم ووحدة.",q:"وحدة القياس… تستخدم لقياس سرعة الشبكة أو الاتصال بشبكة الإنترنت.",opts:["TB تيرابايت","MB ميجا بايت","Mbps ميجا بايت في الثانية","Byte بايت"],a:2,why:"Mbps وحدة قياس سرعة الشبكة والاتصال بالإنترنت."},
+{t:"mcq",story:"وصلت الكمبيوتر بالشاشة، لكن الشاشة فاضية تمامًا.",q:"لحل مشكلة عدم ظهور أي صورة على الشاشة بعد توصيل جهاز الكمبيوتر بها…",opts:["أغلق جهاز الكمبيوتر","استخدام كابل HDMI آخر","تحميل برنامج الوورد","تغيير كابل الإيثرنت"],a:1,why:"السبب غالبًا أن كابل HDMI غير متصل جيدًا أو تالف، فنثبّته بإحكام أو نجرّب كابلًا آخر."},
+{t:"mcq",story:"الكمبيوتر بيقولك: «مساحة التخزين امتلأت!»",q:"لحل مشكلة عدم القدرة على تخزين الملفات بالحاسب الآلي، يمكنك…",opts:["توصيل جهاز الكمبيوتر بالراوتر","توصيل جهاز الكمبيوتر بالإنترنت","نقل الملفات القديمة على قرص صلب خارجي","نقل جهاز الكمبيوتر لمكان آخر"],a:2,why:"امتلاء المساحة يعني أنك استهلكت التخزين المتاح، فانقل بعض الملفات إلى قرص خارجي."}
+]},
+{id:2,unit:1,icon:"🌐",color:"#78e6a7",title:"الشبكات: مدينتنا المتصلة",en:"Networks and Their Types",desc:"تخيّل الشبكة زي عيلة كبيرة متصلة! اعرف الشبكة المحلية وشبكة الإنترنت العملاقة والفرق بينهما.",
+learn:[
+"الشبكة هي مجموعة من الأشخاص أو الأجهزة المتصلة بهدف مشترك. كما أن شبكة العائلة تربط بين أقاربك جميعًا، فإن شبكة الحاسب الآلي تربط أجهزة الحاسب معًا لتبادل المعلومات.",
+"الشبكة المحلية LAN: تربط أجهزة الحاسب داخل منزل أو مكتب صغير، ويمكنها ربط الطابعات وأجهزة التوجيه (الراوتر).",
+"شبكة الإنترنت Internet: شبكة عالمية تربط أجهزة الحاسب في مختلف أنحاء العالم. ويمكنك الوصول إليها باستخدام بوابة Gateway مثل جهاز التوجيه (الراوتر)، ووظيفته ربط الأجهزة بمزود خدمة الإنترنت ISP.",
+"الإنترنت يحتوي على كم هائل من المعلومات، أشبه بمكتبة ضخمة تضم كتبًا وصورًا وفيديوهات ومواقع إلكترونية. ومن المواقع المفيدة: بنك المعرفة المصري، وهو متاح مجانًا للمصريين.",
+"بعض الشبكات مفتوحة مثل الإنترنت Internet، بينما أخرى مغلقة مثل شبكة الإنترانت Intranet. وتعتبر شبكة معمل الحاسب الموجود بالمدرسة مثالًا لإحدى الشبكات المغلقة."
+],
+terms:[["LAN الشبكة المحلية","تربط أجهزة منزل أو مكتب صغير"],["Internet الإنترنت","شبكة عالمية تربط العالم كله"],["ISP مزود خدمة الإنترنت","الجهة التي توصلنا بالإنترنت"],["Intranet الإنترانت","شبكة مغلقة داخل مؤسسة واحدة"]],
+qs:[
+{t:"mcq",story:"أجهزة الكمبيوتر بتبادل معلومات وملفات مع بعضها.",q:"تربط… أجهزة الحاسب الآلي ببعضها البعض لتبادل المعلومات والبيانات المهمة.",opts:["شبكات الكمبيوتر","البصمة الرقمية","معالج الكلمات","الجداول الحسابية"],a:0,why:"شبكة الكمبيوتر تربط الأجهزة ببعضها لتبادل المعلومات والبيانات."},
+{t:"mcq",story:"وصلت حاسبين آليين ببعضهما البعض في نفس المكان.",q:"عند توصيل حاسبين آليين ببعضهما في نفس المكان، فقد أصبح لديك…",opts:["CPU","ماسح ضوئي","LAN شبكة محلية","ISP"],a:2,why:"حاسبان في نفس المكان الصغير يعني شبكة محلية LAN."},
+{t:"mcq",story:"تقدر تكلم قرصًا في دولة تانية وتشوف فيديوهات من العالم.",q:"تربط شبكة… أجهزة الحاسب الآلي ومستخدميها حول أنحاء العالم.",opts:["المغلقة","البصمة الرقمية","الإنترنت","المحلية"],a:2,why:"الإنترنت شبكة عالمية تربط الأجهزة والمستخدمين في كل أنحاء العالم."},
+{t:"mcq",story:"شبكة جوه شركة واحدة، لا يدخلها إلا موظفوها وعملاؤها.",q:"شبكة… يقتصر استخدامها على الأشخاص الذين تربطهم علاقة عمل في مؤسسة معينة.",opts:["Intranet الإنترانت","WWW الشبكة العنكبوتية","تطبيقات الكمبيوتر","برامج التشغيل"],a:0,why:"الإنترانت شبكة مغلقة داخل مؤسسة معينة لأشخاص بينهم علاقة عمل."},
+{t:"mcq",story:"في معمل الحاسب بالمدرسة، أجهزة محدودة ومقفولة على المدرسة بس.",q:"شبكة معمل الحاسب الآلي بالمدرسة، هي شبكة…",opts:["closed network مغلقة","Intranet إنترانت","WWW الشبكة العنكبوتية","opened network مفتوحة"],a:0,why:"شبكة معمل المدرسة مثال للشبكات المغلقة: قاصرة على المدرسة ومن فيها."},
+{t:"mcq",story:"عايز تدخل بنك المعرفة المصري وتقرأ كتب مجانًا.",q:"موقع بنك المعرفة المصري EKB متاح على… مجانًا لجميع المصريين.",opts:["الجداول الحسابية","التطبيقات المختلفة","الشبكة العنكبوتية العالمية","العروض التقديمية"],a:2,why:"بنك المعرفة متاح على شبكة الإنترنت العالمية (الشبكة العنكبوتية)، مجانًا للمصريين."},
+{t:"mcq",story:"جهاز صغير في البيت هو البوابة اللي بتوصلنا بالعالم.",q:"جهاز… يربط جهاز الكمبيوتر بمزود خدمة الإنترنت ISP.",opts:["CPU وحدة المعالجة المركزية","البلوتوث","الشبكات المفتوحة","التوجيه (الراوتر)"],a:3,why:"الراوتر يعمل كبوابة Gateway تربط أجهزتنا بمزود خدمة الإنترنت ISP."}
+]},
+{id:3,unit:1,icon:"📡",color:"#a18cff",title:"أنظمة التواصل الذكية",en:"Smart Communication Systems",desc:"البيوت الذكية والأجهزة اللي بتتكلم مع بعضها! اكتشف إنترنت الأشياء IoT والبلوتوث.",
+learn:[
+"الأنظمة الذكية جزء من حياتنا اليومية. ففي كل مرة ترسل رسالة نصية، أو تتسوق عبر الإنترنت، أو تشارك دروسًا، أو ترفع أو تحمّل مقاطع فيديو، فإنك تستخدم شبكات الحاسب الآلي.",
+"تستخدم الشركات كلًا من الشبكات الخاصة، المعروفة أيضًا بالشبكات المغلقة Closed networks، والشبكات المفتوحة Open networks لتبادل المعلومات.",
+"إنترنت الأشياء IoT ‏(Internet of Things): تقنية ربط الأجهزة الرقمية بالإنترنت من خلال تقنية الواي فاي. فمن خلال هذه التقنية يمكنك التحكم في الأجهزة مثل مكبرات الصوت العاملة بالبلوتوث من أي مكان.",
+"كما تمكّن تقنية البلوتوث من نقل البيانات لاسلكيًا بين الأجهزة على مسافات قصيرة. وتعد هذه التقنية مفيدة أيضًا للأشخاص ذوي الاحتياجات الخاصة.",
+"تمنح شبكات الحاسب الآلي ذوي الاحتياجات الخاصة مزيدًا من الاستقلالية وزيادة ثقتهم بأنفسهم، وتساعدهم على الوصول للمعلومات والتسوق عبر الإنترنت.",
+"كما تساعد ضعاف البصر على أداء واجباتهم المنزلية باستخدام قارئات الشاشة والقراءة بطريقة برايل، وتمكّنهم من الوصول للملفات وكتابة الأبحاث بسهولة."
+],
+terms:[["IoT إنترنت الأشياء","ربط الأجهزة بالإنترنت عبر الواي فاي"],["البلوتوث Bluetooth","نقل لاسلكي لمسافات قصيرة"],["شبكات مغلقة Closed","خاصة بأشخاص أو مؤسسة معينة"],["قارئ الشاشة","يقرأ الشاشة لضعاف البصر"]],
+qs:[
+{t:"mcq",story:"البنك بيحفظ معلومات عملائه في شبكة خاصة لا يدخلها أي حد غريب.",q:"تستخدم البنوك شبكات… لمشاركة المعلومات الخاصة بها.",opts:["البرامج الرسومية","Closed networks مغلقة","Opened networks مفتوحة","مواقع التواصل الاجتماعي"],a:1,why:"البنوك تستخدم الشبكات المغلقة الخاصة لحماية معلومات عملائها."},
+{t:"mcq",story:"بتبعت رسالة لصاحبك وتشاركه فيديو لعبته المفضلة.",q:"نستخدم… للتواصل مع بعضنا البعض.",opts:["الماسح الضوئي","الفأرة","شبكات الحاسب الآلي","الطابعة"],a:2,why:"شبكات الحاسب الآلي هي وسيلة التواصل بيننا: رسائل ودروس وفيديوهات وتسوق."},
+{t:"mcq",story:"صاحبك من ذوي الهمم بقى يعتمد على نفسه أكتر وبيسوق أونلاين لوحده.",q:"تمنح… ذوي الهمم مزيدًا من الاستقلالية وزيادة ثقتهم بأنفسهم.",opts:["الراوتر","شبكات الحاسب الآلي","الكاميرا","الطابعات"],a:1,why:"شبكات الحاسب تمنح ذوي الاحتياجات الخاصة استقلالية وثقة أكبر وتساعدهم في الوصول للمعلومات والتسوق."},
+{t:"mcq",story:"زميلك ضعيف البصر بيحل واجبه ببرنامج يقرأ له الشاشة بصوت عالٍ.",q:"يستعين… ببرامج قارئات الشاشة لتأدية واجباته المدرسية عبر الإنترنت.",opts:["ضعاف السمع","ضعاف البصر","ذوي الإعاقة الحركية","ضعاف الحركة"],a:1,why:"قارئات الشاشة تساعد ضعاف البصر يقرأوا ويكتبوا أبحاثهم وينجزوا واجباتهم بسهولة."},
+{t:"mcq",story:"البرنامج بيقرأ كل حاجة على الشاشة لصاحبك ويكتب بها واجبه.",q:"تساعد برامج… ضعاف البصر في كتابة الأبحاث على الحاسب الآلي.",opts:["الطابعات","الميكروفون","قارئات الشاشة","الماسح الضوئي"],a:2,why:"قارئات الشاشة تمكّن ضعاف البصر من الوصول للملفات وكتابة الأبحاث بسهولة، والقراءة بطريقة برايل."},
+{t:"mcq",story:"بتطلب لعبة هدية من متجر على الإنترنت.",q:"يُسمى التسوق عبر الإنترنت بـ…",opts:["الراوتر","مكبرات الصوت","البحث","التجارة الإلكترونية"],a:3,why:"التسوق عبر الإنترنت يسمى التجارة الإلكترونية، وهو من خدمات الأنظمة الذكية."},
+{t:"mcq",story:"عايز تنقل صورة من موبايلك للسماعة اللي جنبك من غير سلك.",q:"لنقل البيانات بين الأجهزة المحمولة اللاسلكية تستخدم التقنية الشبكية…",opts:["الماسح الضوئي","المؤشر","البلوتوث","لوحة التحكم"],a:2,why:"البلوتوث ينقل البيانات لاسلكيًا بين الأجهزة على مسافات قصيرة، وبه تتحكم في أجهزة مثل مكبرات الصوت من أي مكان."}
+]},
+{id:4,unit:1,icon:"📶",color:"#ff9f68",title:"حلول ذكية لمشاكل الإنترنت",en:"Internet Problems & Troubleshooting",desc:"الإنترنت بطيء أو فاصل؟ اتعلم خطة المحققين من ٥ خطوات تلاقي بيها أي مشكلة وتصلحها.",
+learn:[
+"يستخدم العلماء برامج مثل Word وExcel وPowerPoint، بالإضافة إلى البريد الإلكتروني ومؤتمرات الفيديو لمشاركة أبحاثهم مع الآخرين. ولكن ماذا يفعلون عندما يرفض الحاسب التعاون معهم؟ إليك خمس خطوات لحل أي مشكلة.",
+"الخطوة ١ تحديد المشكلة: هل هي متعلقة بالأجهزة Hardware أم بالبرامج Software أم بخطأ من المستخدم؟",
+"الخطوة ٢ التخطيط للحلول: ما الذي قد يصلح المشكلة؟ ربما إعادة تشغيل الحاسب أو التحقق من تحديثات. الخطوة ٣ تجربة الحلول: طبّق الحلول واحدًا تلو الآخر حتى تجد ما يعمل.",
+"الخطوة ٤ المراجعة: أي حل نجح؟ ولماذا؟ وإذا لم ينجح أي منها، ماذا تعلمت من المحاولة؟ الخطوة ٥ طلب المساعدة: إذا لم تستطع إيجاد الحل، اطلب مساعدة معلمك أو أحد أفراد عائلتك.",
+"مشاكل شائعة وحلولها: بطء الحاسب عند فتح تطبيق ← إعادة تشغيل + تحديثات + حذف تطبيقات غير مرغوبة. بطء المتصفح ← فحص إشارة الواي فاي + تحديث التطبيقات. بطء سرعة التحميل ← إعادة تشغيل الحاسب والراوتر + التحقق من سرعة الإنترنت + حذف التطبيقات.",
+"عدم وجود اتصال بالإنترنت ← استخدام أداة إصلاح Wi-Fi + التحقق من اتصال الراوتر + إعادة تشغيل الراوتر + التواصل مع مزود خدمة الإنترنت + تجربة كابل إيثرنت جديد. وتذكّر: اتباع خطوات محددة يساعدك أسرع، وحتى الحل الفاشل يعلّمك شيئًا!"
+],
+terms:[["تحديد المشكلة","أول خطوة: نعرف المشكلة فين بالظبط"],["التخطيط وتجربة الحلول","نفكر في حلول ونجربها واحدًا واحدًا"],["المراجعة","أي حل نجح؟ ولماذا؟"],["طلب المساعدة","من معلمك أو أحد أفراد أسرتك"]],
+qs:[
+{t:"tf",story:"أول حاجة بيعملها المحقق: بيوصف المشكلة بدقة.",q:"تعتبر تحديد المشكلة هي الخطوة الأولى من خطوات اكتشاف المشكلات وحلها.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الخطوة الأولى هي تحديد المشكلة: هل هي في الأجهزة أم البرامج أم الاتصال؟"},
+{t:"tf",story:"الحاسب بطيء، وزميلك بيقولك: «شوف الواي فاي».",q:"أحد الحلول المقترحة لحل مشكلة بطء الحاسب الآلي هو التحقق من الاتصال بالـ Wi-Fi.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. بطء الحاسب يُحل بإعادة التشغيل والتحقق من التحديثات وحذف التطبيقات غير المرغوبة. أما فحص الواي فاي فهو لبطء المتصفح."},
+{t:"tf",story:"بعد التحديد، المحقق بيبدأ يفكر في حلول ممكنة.",q:"دراسة الحلول المقترحة هي الخطوة الثانية من خطوات اكتشاف المشكلات وحلها.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الخطوة الثانية هي التخطيط للحلول: ما الذي قد يصلح المشكلة؟"},
+{t:"tf",story:"المتصفح بيفتح ببطء جدًا.",q:"التحقق من الاتصال بالـ Wi-Fi هي أحد الحلول المقترحة في حالة بطء محرك البحث.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. بطء المتصفح يُحل بفحص إشارة الواي فاي وتحديث التطبيقات."},
+{t:"tf",story:"الإنترنت فاصل تمامًا عندك.",q:"أحد الحلول المحتملة لانقطاع الإنترنت هو تغيير سلك Ethernet.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. من حلول انقطاع الإنترنت: إصلاح الواي فاي، فحص الراوتر، إعادة تشغيله، الاتصال بمزود الخدمة، أو كابل إيثرنت جديد."},
+{t:"mcq",story:"جربت كل الحلول ومفيش حاجة نفعت.",q:"الخطوة الأخيرة من خطوات اكتشاف المشكلات وحلها…",opts:["تحديد المشكلة","التوصل إلى الحل المناسب للمشكلة","الاستعانة بمعلمك أو بأحد أفراد أسرتك","دراسة الحلول المحتملة للمشكلة"],a:2,why:"الخطوة الأخيرة هي طلب المساعدة من معلمك أو أحد أفراد أسرتك، بعد التحديد والتخطيط والتجربة والمراجعة."},
+{t:"order",story:"الإنترنت فاصل عندك في البيت!",q:"رتب خطوات المحقق الذكي لحل المشكلة:",steps:["تحديد المشكلة: هل هي في الجهاز أم البرامج أم الاتصال؟","التخطيط للحلول المقترحة","تجربة الحلول واحدًا تلو الآخر","المراجعة: أي حل نجح ولماذا؟","طلب المساعدة من معلمك أو أسرتك"],why:"حدّد ← خطّط ← جرّب ← راجع ← اطلب مساعدة. خمس خطوات توصلك للحل أسرع!"}
+]},
+{id:5,unit:1,icon:"🗂️",color:"#ffd166",title:"ملفاتي الرقمية المنظمة",en:"Digital Files & File Management",desc:"رتّب ملفاتك وصورك زي مكتبة مرتبة: مجلدات بأسماء واضحة، واحفظ بياناتك بأمان من الفلاشات المجهولة.",
+learn:[
+"اليوم سنتعرف على بعض الأجهزة الملحقة التي نستخدمها مع الحاسب الآلي لإدخال البيانات والمعلومات مثل النصوص والصور ولقطات الفيديو والأصوات. كما يمكنك الحصول على المعلومات من أحد مواقع شبكة الإنترنت الموثوقة، بالإضافة إلى مكتبة المدرسة، ورمز الاستجابة السريعة QR code.",
+"ملحقات الأجهزة الإلكترونية: اللوحة Keyboard، الماسح الضوئي Scanner، الميكروفون Microphone، كاميرا الويب Web Cam. ونختار وحدة الإدخال المناسبة لنوع البيانات المدخلة.",
+"حفظ الملفات يكون على: القرص الصلب Hard Disk Drive، وهو المكان الرئيسي لحفظ الملفات داخل الحاسب الآلي ويمتاز بمساحة تخزينية كبيرة جدًا تحفظ كل ملفاتك. أو وحدة تخزين الفلاش Flash Memory، وهو جهاز صغير متنقل توصّله بالحاسب لوضع ملفاتك فيه ونقلها إلى أي جهاز آخر.",
+"تنبيه مهم: استخدام ذاكرة فلاش مجهولة المصدر قد يعرض الأجهزة والبيانات لخطر الفيروسات أو سرقة المعلومات. لذلك تجنّب توصيل أي وحدة تخزين غير معروفة بجهازك؛ استخدم فلاش موثوقة من أشخاص معروفين، وافحصها ببرنامج مكافحة فيروسات محدّث قبل فتح الملفات الموجودة عليها.",
+"تخيّل مكتبتك مليئة بالكتب المتناثرة على الأرض؛ ستجد صعوبة في العثور على كتابك المفضل! تنظيم المعلومات على الحاسب يشبه تنظيم الكتب في المكتبة. عندما ننشئ مجلدات ونضع كل نوع في مكانه الصحيح يصبح العثور عليها سريعًا وسهلًا، وهو ما يسمى إدارة الملفات.",
+"إدارة الملفات تعني أننا ننظم ملفاتنا داخل الحاسب بطريقة تسهّل علينا إيجادها، ويساعدنا نظام التشغيل مثل ويندوز عن طريق: إنشاء المجلدات Folders (المجلد مثل الصندوق)، وتسمية الملفات بأسماء واضحة، ونقل الملفات، وحفظ الصور والفيديو في مجلد مخصص وتنظيمها حسب التاريخ أو الحدث.",
+"خطوات إنشاء مجلد جديد: اذهب إلى المكان الذي تريد إنشاء المجلد فيه (سطح المكتب Desktop أو المستندات Documents أو الصور Pictures)، اضغط بزر الفأرة الأيمن في أي مساحة فارغة، ضع المؤشر على كلمة «جديد New»، اختر «مجلد Folder» بالزر الأيسر، اكتب الاسم الذي تريده وتثبيته بزر Enter. لاحظ أن المجلد الرئيسي يمكن أن يحتوي على مجلد فرعي واحد أو أكثر."
+],
+terms:[["إدارة الملفات","تنظيم ملفاتنا في مجلدات يسهل إيجادها"],["المجلد Folder","صندوق نضع فيه ملفات متشابهة"],["Flash Memory","جهاز تخزين صغير متنقل"],["QR code","رمز الاستجابة السريعة"]],
+qs:[
+{t:"tf",story:"عايز تدخّل صورة ورقة من كتابك المدرسي للكمبيوتر.",q:"يستخدم الماسح الضوئي لإدخال الصور لجهاز الحاسب الآلي.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الماسح الضوئي من ملحقات الإدخال المستخدمة لإدخال الصور للكمبيوتر."},
+{t:"tf",story:"عملت مجلد «واجبات الرياضيات» وحطيت فيه كل واجباتك.",q:"نستخدم المجلدات لتنظيم الملفات على جهاز الحاسب الآلي.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. المجلد مثل الصندوق؛ نضع فيه كل نوع متشابه، مثل صور العائلة أو واجبات المدرسة."},
+{t:"tf",story:"حطيت صورك على فلاش صغير ونقلتها لكمبيوتر بابا.",q:"تعتبر ذاكرة فلاش أحد طرق حفظ المعلومات.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الفلاش جهاز تخزين متنقل لنقل الملفات، والقرص الصلب هو المكان الرئيسي الأكبر."},
+{t:"tf",story:"مجلد «صور العائلة» جواه مجلد «عيد ميلاد سارة».",q:"المجلد الرئيسي يمكن أن يحتوي على مجلد فرعي واحد أو أكثر.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. المجلد الرئيسي يمكن أن يحتوي على مجلدات فرعية بداخله لتنظيم أدق."},
+{t:"mcq",story:"عايز تحفظ صورة جديدة من الكاميرا وما تضيعش منك.",q:"أحد طرق حفظ المعلومات وتخزينها…",opts:["اللوحة","الشاشة","الطابعة","ذاكرة الفلاش"],a:3,why:"ذاكرة الفلاش وسيلة حفظ ونقل متنقلة، ويجب أن تكون موثوقة حتى لا تنقل فيروسات."},
+{t:"mcq",story:"لقيت فلاش غريبة مرمية على الأرض.",q:"استخدامك Flash Memory مجهولة المصدر قد يعرض الأجهزة والبيانات لـ…",opts:["سرقة الملفات","إصلاح الطابعة","توصيل الأجهزة بشكل آمن","حماية جهازك من الفيروسات"],a:0,why:"الفلاش المجهولة قد تنقل فيروسات أو تسرق معلوماتك؛ استخدم فلاش موثوقة وافحصها بمضاد فيروسات."},
+{t:"order",story:"هتعمل مجلدًا جديدًا اسمه «واجبات الرياضيات».",q:"رتب خطوات إنشاء مجلد جديد:",steps:["اذهب إلى المكان الذي تريد إنشاء المجلد فيه","اضغط بزر الفأرة الأيمن في أي مساحة فارغة","ضع المؤشر على «جديد New» واختر «مجلد Folder»","اكتب الاسم الذي تريده واضغط Enter"],why:"مكان مناسب ← كليك يمين ← جديد ثم مجلد ← اكتب الاسم وEnter. مبروك مجلدك الجديد!"}
+]},
+{id:6,unit:1,icon:"🎁",color:"#ff75a8",title:"شارك المعلومة بحكمة",en:"Sharing Information: When, Where & How",desc:"مشاركة المعلومات زي إعطاء هدية: لازم تعرف لمن تعطيها ومتى وكيف، ومتى تكون على شبكة داخلية آمنة أو إنترنت واسع.",
+learn:[
+"مشاركة المعلومات تشبه إعطاء هدية، يجب أن نعرف لمن نعطيها، ومتى، وكيف. تخيّل أن لديك سرًا عائليًا، هل ستشاركه مع كل الناس في الشارع؟ بالطبع لا!",
+"الشبكة الداخلية إنترانت Intranet مثل شبكة المدرسة أو المنزل تشبه عائلتنا، وهي مكان آمن لمشاركة المعلومات مع أشخاص نعرفهم ونثق بهم فقط (معلمك - زميلك بالمدرسة).",
+"متى نقرر نشر المعلومات على شبكة داخلية؟ في المنزل عندما تريد إرسال صورة عائلية لأخيك أو أختك على جهاز الحاسب في المنزل. وللمدرسة عندما تريد إرسال واجبًا لمعلمك، أو تشارك مشروعًا مع زملائك في الفصل.",
+"الإنترنت هو العالم الكبير فيه كل أنواع الناس والغرباء، لذلك يجب أن نكون حذرين جدًا عند مشاركة أي شيء عليه. متى نقرر نشر المعلومات على الإنترنت؟ معلومات عامة عندما تريد نشر فيديو عن رحلة إلى حديقة الحيوان ليراه أصدقاؤك حول العالم. معلومات مفيدة للجميع عندما تشارك معلومات علمية عن الفضاء أو الطبيعة في مدونة.",
+"تذكّر دائمًا: لا تشارك أبدًا معلوماتك الشخصية مثل اسمك بالكامل أو عنوان منزلك أو رقم هاتفك على الإنترنت.",
+"الجداول الحسابية مثل مايكروسوفت إكسل MS Excel أدوات رائعة تساعدنا في تنظيم الأرقام والحسابات. لإجراء العمليات الحسابية نكتب علامة (=) أولًا ثم العملية: الجمع =A1+B1، الطرح =A1-B1، الضرب =A1*B1، القسمة =A1/B1. كما يمكن ترتيب المعلومات أبجديًا من شريط الأدوات: علامة تبويب «بيانات Data» ثم «فرز Sort»."
+],
+terms:[["الإنترانت Intranet","شبكة داخلية آمنة لأشخاص نثق بهم"],["الإنترنت","عالم كبير فيه غرباء، احذر عند المشاركة"],["صيغة Excel","تبدأ بعلامة = ثم العملية"],["فرز Sort","ترتيب المعلومات أبجديًا في Excel"]],
+qs:[
+{t:"mcq",story:"هتنشر فيديو رحلة حديقة الحيوان على شبكة الإنترنت.",q:"تعتبر مشاركة المعلومات عبر شبكة الإنترنت…",opts:["أكثر مصداقية","أكثر دقة","أقل أمانًا","أكثر أمانًا"],a:2,why:"الإنترنت عالم كبير فيه غرباء، فالمشاركة عليه أقل أمانًا ويجب الحذر جدًا."},
+{t:"mcq",story:"هتبعت واجبك لمعلمك على شبكة المدرسة الداخلية.",q:"تُعتبر مشاركة المعلومات عبر شبكة الإنترانت…",opts:["أقل أمانًا","أكثر أمانًا","أكثر دقة","أكثر مصداقية"],a:1,why:"الإنترانت مثل العائلة: مكان آمن لأشخاص نعرفهم ونثق بهم فقط."},
+{t:"mcq",story:"في جدول Excel عايز تجمع القيم في الأعمدة A وB وC بالصف رقم ٣.",q:"لجمع القيم الموجودة في الأعمدة A وB وC بالصف رقم ٣ نكتب الصيغة…",opts:["=A1+B2+C3","=A3+B3+C3","=A1+A2+A3","=A1+82"],a:1,why:"في الصف الثالث نجمع A3 + B3 + C3 ونبدأ الصيغة بعلامة =."},
+{t:"mcq",story:"عايز تجمع الخلية A8 مع الخلية B8 في Excel.",q:"لجمع الخلية A8 والخلية B8 نكتب الصيغة…",opts:["=A8+B9","=C8-B8","=A8+B8","=A8-B8"],a:2,why:"الجمع يكون بعلامة + بعد علامة البداية: =A8+B8."},
+{t:"mcq",story:"محتاج آلة حاسبة ذكية تنظم أرقام درجات فصلك وتجمعها.",q:"يساعد… على إجراء العمليات الحسابية.",opts:["برنامج الرسام","برنامج الفيروسات","برنامج إكسل","برنامج نظام التشغيل"],a:2,why:"Excel برنامج جداول حسابية يساعدنا في تنظيم الأرقام والحسابات بصيغ تبدأ بـ =."},
+{t:"mcq",story:"أول حرف بكتبه دائمًا لما أعمل صيغة جمع في Excel.",q:"إنشاء صيغة بسيطة داخل برنامج إكسل يجب البدء بكتابة علامة… في الخلية.",opts:["&","=","$","@"],a:1,why:"كل صيغة حسابية تبدأ بعلامة = ثم نكتب العملية مثل =A1+B1 للجمع."},
+{t:"order",story:"هترتب أسماء زملائك أبجديًا في جدول Excel.",q:"رتب خطوات ترتيب المعلومات أبجديًا:",steps:["اكتب الأسماء في العمود الأول A","انقر على علامة التبويب «بيانات Data»","انقر على «فرز Sort» من شريط الأدوات"],why:"بعد كتابة الجدول: بيانات Data ثم فرز Sort لترتيب المعلومات أبجديًا."}
+]},
+{id:7,unit:2,icon:"🛡️",color:"#62e9ed",title:"احمِ معلوماتك الشخصية",en:"Protecting Data and Information",desc:"خمس طرق ذكية تحمي بيها نفسك وملفاتك من القراصنة والفيروسات: قلّل المشاركة، قوِّ كلمتك، واعمل نسخًا احتياطيًا.",
+learn:[
+"هل تعتقد أنك في مأمن؟ يمكن لقراصنة الحاسب الآلي سرقة معلوماتك الشخصية المعرفة لهويتك، مثل اسمك وكلمة المرور الخاصة بك، وحتى تفاصيل حسابك البنكي ثم استخدامها لنشر الفيروسات أو سرقة أموالك. لا تدع ذلك يحدث لك!",
+"الطريقة ١: شارك قدرًا أقل من المعلومات الشخصية عبر الإنترنت. الأمر بهذه البساطة، فكلما قلت المعلومات التي تنشرها، قلّت فرص سرقتها.",
+"الطريقة ٢: استخدم كلمات مرور قوية وفريدة. الطريقة ٣: ثبّت برنامج مكافحة الفيروسات (مضاد الفيروسات)، فهو يساعد على اكتشاف الفيروسات وإزالتها من أجهزتك تلقائيًا عبر تطبيق، أو يدويًا باستخدام وحدة ذاكرة (فلاش) أو قرص صلب خارجي.",
+"الطريقة ٤: الحفاظ على أمان المعلومات والملفات بتحديث أجهزتك باستمرار يساعدك على مواجهة المخاطر التي قد تتعرض لها عبر شبكة الإنترنت، إذ تتضمن التحديثات غالبًا تحديثات أمنية تسد الثغرات التي قد يستغلها القراصنة.",
+"الطريقة ٥: انسخ بياناتك احتياطيًا. يمكنك القيام بذلك تلقائيًا عبر تطبيق، أو يدويًا باستخدام وحدة ذاكرة (فلاش) أو قرص صلب خارجي. وتعد الأقراص الخارجية خيارًا ممتازًا لأنها توفر مساحة أكبر وتحافظ على ملفاتك المهمة من الفيروسات."
+],
+terms:[["النسخ الاحتياطي","نسخة ثانية من ملفاتك تحميها من الضياع"],["التحديثات الأمنية","تسد ثغرات يستغلها القراصنة"],["المعلومات الشخصية","بيانات تعرف هويتك، قلّل مشاركتها"],["مضاد الفيروسات","يكتشف الفيروسات ويزيلها"]],
+qs:[
+{t:"tf",story:"عندك قرص صلب خارجي وحفظت عليه نسخة من صورك.",q:"يمكن استخدام قرص صلب خارجي لعمل نسخة احتياطية من ملفاتك وحفظها.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. النسخ الاحتياطي على قرص خارجي أو فلاش يحمي ملفاتك المهمة من الفقدان والفيروسات."},
+{t:"tf",story:"القرص الخارجي مساحته كبيرة وقوي.",q:"يعد القرص الصلب الخارجي أحد الأجهزة الملحقة التي تستخدم لحفظ الملفات بشكل آمن.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الأقراص الخارجية خيار ممتاز لمساحتها الأكبر وحفاظها على الملفات المهمة."},
+{t:"tf",story:"طنش النسخ الاحتياطي وقال: «مش مهم».",q:"لا يهم عمل نسخ احتياطية من الملفات المهمة منعًا لاحتمالية فقدانها على جهازك.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. النسخ الاحتياطي مهم جدًا حتى لا تفقد ملفاتك المهمة عند أي عطل أو فيروس."},
+{t:"tf",story:"قرصان سرق اسمك وكلمة مرورك من الإنترنت.",q:"يستخدم قراصنة الحاسب الآلي معلوماتك الشخصية مثل اسمك وعنوانك لاقتحام نظام الكمبيوتر الخاص بك.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. القراصنة قد يسرقون اسمك وكلمة مرورك وتفاصيل حسابك لنشر الفيروسات أو سرقة الأموال."},
+{t:"tf",story:"بتنشر أقل معلومات شخصية ممكنة على الإنترنت.",q:"أحد الطرق للحفاظ على أمان معلومات التعريف الشخصية الخاصة بك هو الحد من المعلومات الشخصية التي تشاركها عبر الإنترنت.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. كلما قلت المعلومات الشخصية التي تنشرها، قلّت فرص سرقتها."},
+{t:"mcq",story:"عايز جهاز إضافي تحفظ فيه ملفاتك بأمان بعيدًا عن الكمبيوتر.",q:"يعد أحد الأجهزة الملحقة التي تستخدم لحفظ الملفات بشكل آمن…",opts:["اللوحة","الفأرة","القرص الصلب الخارجي","الشاشة"],a:2,why:"القرص الصلب الخارجي جهاز ملحق ممتاز لحفظ الملفات والنسخ الاحتياطي بأمان ومساحة كبيرة."},
+{t:"mcq",story:"التحديثات الأمنية نزلت على جهازك.",q:"تحديث أجهزتك باستمرار يساعدك في…",opts:["تغيير لوحة المفاتيح","حذف البرامج","مواجهة المخاطر المحتملة","زيادة مساحة تخزين الملفات"],a:2,why:"التحديثات تتضمن تحديثات أمنية تسد الثغرات التي قد يستغلها القراصنة، فتحميك من المخاطر."}
+]},
+{id:8,unit:2,icon:"🔑",color:"#a18cff",title:"مفاتيحك السرية بأمان",en:"Password Management & MFA",desc:"القراصنة بيصطادوا كلمات مرورك برسائل مزيفة! اتعلم تكتشفهم وتحمي حساباتك بمدير كلمات مرور ورمز إضافي.",
+learn:[
+"عزيزي الطالب، درست العام الماضي بعض أساليب حماية بياناتك الشخصية من عمليات سرقة المعلومات وانتحال الشخصية. وفي هذا الدرس سوف نتعرف على بعض الأساليب التي يستخدمها القراصنة لسرقة كلمات مرورك من خلال التصيد الإلكتروني Phishing، حيث يرسلون رسائل بريد إلكتروني أو رسائل مزيفة تبدو حقيقية. كل ما عليهم فعله هو أن يجعلوك تضغط على رابط، ثم يتمكنون من سرقة بياناتك الشخصية أو المصرفية.",
+"كما يوجد نوع آخر يسمى التصيد عبر الرسائل النصية Smishing. كما توجد أنواع كثيرة من التصيد الاحتيالي للوصول إلى معلوماتك. ومن علامات التحذير على هجمات التصيد وجود أخطاء إملائية أو نحوية، وطلب الكثير من المعلومات الشخصية.",
+"للحفاظ على أمانك، استخدم كلمة مرور قوية ومدير كلمات مرور. فمدير كلمات المرور الجيد سينشئ كلمات مرور فريدة لك، ويفحص ما إذا كانت أي من كلمات مرورك ضعيفة أو مستخدمة من قبل شخص آخر، كما ينبهك إذا تمت سرقة أي من كلمات مرورك.",
+"كما يمكنك أيضًا تعزيز أمانك باستخدام المصادقة متعددة العوامل MFA، وهي تتطلب عاملين أو أكثر من وسائل التحقق مثل كلمة المرور (عامل) يعرفه المستخدم ورمز يرسل إلى الهاتف (عامل) يمتلكه المستخدم. وحتى إذا سرق القراصنة كلمة مرورك فلن يتمكنوا من الوصول إلى حسابك ما لم يمتلكوا الرمز المؤقت."
+],
+terms:[["التصيد Phishing","رسائل مزيفة لسرقة كلمة المرور"],["Smishing","تصيد عبر الرسائل النصية"],["مدير كلمات المرور","ينشئ كلمات فريدة وينبهك للسرقة"],["MFA المصادقة المتعددة","كلمة مرور + رمز على الهاتف"]],
+qs:[
+{t:"tf",story:"بتنشر أقل معلومات شخصية ممكنة على الإنترنت.",q:"أحد الطرق للحفاظ على أمان معلومات التعريف الشخصية الخاصة بك هو الحد من معلوماتك الشخصية التي تشاركها عبر الإنترنت.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. تقليل المعلومات الشخصية المنشورة يقلل فرص سرقتها واختراق حساباتك."},
+{t:"tf",story:"موقع غريب بيطلب منك اسمك وعنوانك ومدرستك وتليفونك كلهم مرة واحدة!",q:"يفضل الاشتراك في المواقع الإلكترونية التي تطلب منك الكثير من المعلومات الشخصية.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. طلب الكثير من المعلومات الشخصية وأخطاء الإملاء علامات تحذير على هجمات التصيد."},
+{t:"mcq",story:"عايز تحمي حسابك، بس مش عارف أنهي طريقة صح.",q:"كل الطرق التالية تمكنك من الحفاظ على أمان معلوماتك الشخصية ما عدا…",opts:["مشاركة اسمك وعنوانك مع جميع المواقع التي تطلبها","استخدام مضاد الفيروسات","استخدام كلمات مرور قوية تحتوي على حروف وأرقام ورموز","الحد من المعلومات الشخصية التي تشاركها عبر الإنترنت"],a:0,why:"مشاركة اسمك وعنوانك مع كل من يطلبها خطر؛ الصح: قلّل المشاركة، واستخدم كلمات قوية ومضاد فيروسات."},
+{t:"mcq",story:"المخترق دخل بريدك الإلكتروني بكلمة مرورك المسروقة.",q:"يمكن للمخترق إرسال فيروس إلى جميع العناوين الموجودة في بريدك الإلكتروني إذا تمكن من معرفة…",opts:["عنوان بريدك الإلكتروني وكلمة المرور","عناوين أصدقائك","رقم حسابك المصرفي","تاريخ ميلادك"],a:0,why:"بالبريد وكلمة المرور يستطيع المخترق الدخول وإرسال فيروسات لكل عناوينك؛ لذلك احمِ كلمتك بمدير كلمات وMFA."},
+{t:"mcq",story:"أي موقع تثق فيه وتدخله بقلب مطمئن؟",q:"كل من المواقع التالية يمكنك تصفحه بشكل آمن ما عدا…",opts:["موقع وزارة التربية والتعليم","بوابة مصر الرقمية","مكتبة الإسكندرية","مواقع الإعلانات"],a:3,why:"المواقع الرسمية الموثوقة آمنة، أما مواقع الإعلانات المجهولة فقد تكون احتيالية تطلب بياناتك."},
+{t:"sort",story:"صنّف كل حيلة أو أداة حماية.",q:"حط كل مثال تحت نوعه الصح:",buckets:["تصيد احتيالي","أداة حماية"],items:[{txt:"رسالة بريد مزيفة تبدو حقيقية وتطلب كلمة المرور",b:0},{txt:"رسالة نصية مزيفة على الهاتف تطلب رمزًا",b:0},{txt:"مدير كلمات مرور ينشئ كلمات فريدة لكل حساب",b:1},{txt:"رمز مؤقت يصل إلى هاتفك مع كلمة المرور (MFA)",b:1}],why:"Phishing بالبريد وSmishing بالنصوص خداع لسرقة كلماتك؛ أما مدير كلمات المرور وMFA فحماية حقيقية."},
+{t:"order",story:"اتعرض حسابك لخطر السرقة، وعايز تحصّنه بسرعة.",q:"رتب خطوات حماية حسابك بكلمة المرور:",steps:["استخدم كلمة مرور قوية وفريدة لكل حساب","ثبّت برنامج إدارة كلمات مرور موثوق","فعّل المصادقة متعددة العوامل MFA برمز على الهاتف","لا تضغط أي رابط مشبوه يطلب كلمة المرور"],why:"كلمة فريدة + مدير كلمات + رمز MFA + حظر روابط التصيد = حساب محصن!"}
+]},
+{id:9,unit:2,icon:"🎭",color:"#ff75a8",title:"اوعى تقع في فخ المحتالين",en:"Dealing with Fraudulent Websites",desc:"مواقع مزيفة وجوائز وهمية ورسائل تخوفك! اتعلم تكشف خطة المحتالين من ٣ خطوات وتحمي نفسك.",
+learn:[
+"تستخدم بعض الجهات المحتالة أساليب مختلفة لخداع المستخدمين عبر الإنترنت بهدف سرقة البيانات أو الأموال. ومن أشهر أساليب خداع المستخدمين: الرسائل الوهمية التي تدّعي الفوز بجوائز أو تطلب تحديث البيانات الشخصية، وإنشاء مواقع وصفحات مزيفة تشبه المواقع الرسمية لخداع المستخدم وإقناعه بإدخال كلمة المرور أو البيانات البنكية، وإرسال بعض الرسائل الضارة عبر البريد الإلكتروني أو تطبيقات التواصل الاجتماعي.",
+"المواقع المزيفة من الحيل الشائعة، فهي تخدع الناس ليكشفوا معلوماتهم الشخصية أو أموالهم أو حتى ليمنحوهم الوصول إلى أجهزتهم الخاصة. قد تكون مواقع للتسوق عبر الإنترنت، أو مواقع لبرمجيات التخويف، أو مواقع الاحتيال عبر المكافآت.",
+"غالبًا ما تتبع المواقع الاحتيالية ثلاث خطوات: أولًا تغريك بشيء يجذب انتباهك أو يثير حماسك. ثانيًا تعرّضك للخطر بجعلك تضغط على رابط أو زر، مما يسمح لها بجمع بياناتك الشخصية أو الحصول على وصول إلى جهازك. ثالثًا تستغلك باستخدام بياناتك لجني المال أو إلحاق الضرر بك من خلال برمجيات التخويف Scareware.",
+"ولتجنب الوقوع ضحية للاحتيال، تحقق دائمًا من عنوان الموقع URL لترى إن كان حقيقيًا وموثوقًا، وانتبه لأي أخطاء إملائية أو نحوية، إذ غالبًا ما يرتكبها المحتالون. وتأكد أيضًا من البحث عبر الإنترنت لترى إن كان ذلك الموقع مدرجًا ضمن عمليات الاحتيال المعروفة قبل إدخال أي من معلوماتك.",
+"يتكون عنوان الموقع URL من ثلاثة أجزاء رئيسية: مسار الملف، اسم المورد، البروتوكول. مثال: https://www.moe.gov.eg. وإذا وقعت فعلًا ضحية احتيال ما، يجب عليك إبلاغ أحد أفراد أسرتك، أو معلمك، أو خط مساعدة الأطفال، أو إدارة مكافحة جرائم الإنترنت."
+],
+terms:[["URL عنوان الموقع","نتحقق منه أنه حقيقي وموثوق"],["Scareware برمجيات التخويف","تحذيرات مزيفة تخيفك لتسرق بياناتك"],["المواقع المزيفة","تشبه الرسمية لتخدعك"],["خط مساعدة الأطفال","نبلغه إذا وقعنا في احتيال"]],
+qs:[
+{t:"tf",story:"ظهرت رسالة تخوفك: «جهازك فيه فيروس! ادفع الآن».",q:"برمجيات التخويف تتضمن تحذيرات مزيفة حول وجود مشكلة ما في الحاسب الآلي.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. Scareware تحذيرات مزيفة تخيفك حتى تضغط أو تدفع أو تكشف بياناتك."},
+{t:"tf",story:"رسالة بتقولك: «كسبت موبايل! اضغط هنا بسرعة».",q:"من طرق الاحتيال عبر الإنترنت عرض المكافآت أو الجوائز الوهمية.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الرسائل الوهمية التي تدّعي الفوز بجوائز من أشهر أساليب الخداع."},
+{t:"tf",story:"صفحة مزيفة شبه موقع رسمي طلبت كلمة مرورك.",q:"المواقع الاحتيالية تحاول اختراق خصوصيتك من خلال الحصول على معلوماتك الشخصية.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. المواقع المزيفة تشبه الرسمية لتخدعك وتأخذ كلمة مرورك أو بياناتك البنكية."},
+{t:"tf",story:"قبل ما تكتب أي معلومة، دورت على اسم الموقع وشفت عنوانه.",q:"لتجنب المواقع الإلكترونية الاحتيالية يجب البحث عنها عبر الإنترنت للتأكد من مصداقيتها.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. ابحث عن الموقع وتأكد أنه غير معروف بالاحتيال، وافحص عنوان URL والأخطاء الإملائية."},
+{t:"mcq",story:"مواقع التخويف Scareware بتحذرك من فيروس وهمي.",q:"مواقع برمجيات التخويف Scareware تعتبر من المواقع…",opts:["الموثوقة","التعليمية","الاحتيالية","العلمية"],a:2,why:"Scareware مواقع احتيالية تستخدم تحذيرات مزيفة لاستغلالك وسرقة بياناتك أو أموالك."},
+{t:"mcq",story:"لا قدر الله كتبت بياناتك في موقع احتيالي.",q:"في حال وقعت ضحية لأحد المواقع الإلكترونية الاحتيالية…",opts:["يجب الإبلاغ عن الأمر","يجب الوثوق بالموقع","يجب التعامل معهم بشكل أكبر","لا يجب إخبار أحد بذلك"],a:0,why:"أبلغ فورًا أسرتك أو معلمك أو خط مساعدة الأطفال أو إدارة مكافحة جرائم الإنترنت."},
+{t:"order",story:"كودي بيشرحلك خطة المحتالين في ٣ خطوات.",q:"رتب خطوات عمل المواقع الاحتيالية:",steps:["أولًا: تغريك بجائزة أو شيء يجذب انتباهك","ثانيًا: تجعلك تضغط على رابط أو زر لتجمع بياناتك","ثالثًا: تستغلك لجني المال أو إلحاق الضرر بك"],why:"إغراء ← ضغط رابط وسرقة بيانات ← استغلال. وانتَ تكشفها بفحص عنوان الموقع URL والأخطاء الإملائية!"}
+]},
+{id:10,unit:2,icon:"©️",color:"#ffd166",title:"حقوق النشر: احترم شغل غيرك",en:"Copyrights",desc:"صور وكتب وألعاب من صنع مبدعين! اتعلم تحترم حقوقهم وتستخدم أعمالهم بإذن وبذكر اسم صاحبها.",
+learn:[
+"هل تعرف كيف تستخدم المواد المحمية بحقوق الطبع والنشر من دون التعرض للمساءلة القانونية؟ حقوق النشر تحمي أعمال المبدعين، بما في ذلك الكتب والصور والموسيقى والأفلام والألعاب والبرامج والمواقع الإلكترونية.",
+"وتمنع حقوق الطبع والنشر الناس من نسخ أو استخدام المحتوى من دون إذن. وإذا أردت استخدام عمل يخص شخصًا آخر، فيجب أن تطلب الإذن وتشير إلى صاحب الحق.",
+"بعض الأعمال لا تشملها حقوق الطبع والنشر، مثل المواد الموجودة في الملكية العامة والحقائق والاكتشافات والمستندات الرسمية، والأعمال التي مضى على وفاة صاحبها خمسون عامًا في مصر. كما أن رخصة المشاع الإبداعي Creative Commons تسمح باستخدام بعض الأعمال مجانًا.",
+"بالنسبة للمحتوى المكتوب، يمكنك استخدام جزء صغير فقط، إما بالاقتباس المباشر أو بإعادة الصياغة، ولكن يجب أن تنسبه إلى المؤلف. أما بالنسبة للصور، فيلزمك ذكر العنوان واسم المنشئ والرابط ونوع حقوق الطبع والنشر.",
+"الرمز الدولي لحقوق النشر هو الحرف C مع دائرة حوله ©. تحمي حقوق النشر أعمال المبدعين والمؤلفين، وتغطي أنواعًا متعددة من الإبداعات والأعمال."
+],
+terms:[["حقوق النشر ©","تحمي أعمال المبدعين من النسخ دون إذن"],["الملكية العامة","أعمال لا تشملها حقوق النشر"],["المشاع الإبداعي Creative Commons","رخصة تسمح باستخدام بعض الأعمال مجانًا"],["نسب العمل لصاحبه","نذكر اسم المؤلف والرابط"]],
+qs:[
+{t:"tf",story:"كتب وألعاب وصور على الإنترنت… هل أي حد يقدر ينسخها كده على طول؟",q:"قانون حقوق النشر يحمى المحتوى المطبوع والرقمي على حد سواء.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. حقوق النشر تحمي الكتب والصور والموسيقى والألعاب والبرامج والمواقع، مطبوعة أو رقمية."},
+{t:"tf",story:"أخذت صورة من موقع وحطيتها في بحثك من غير ما تقول الرابط.",q:"عند استخدام الصور المشمولة بحقوق النشر لا يجب ذكر رابط النسخة الأصلية من الصورة.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. للصور يجب ذكر العنوان واسم المنشئ والرابط ونوع حقوق الطبع والنشر."},
+{t:"tf",story:"شفت علامة غريبة على كتاب: حرف C جوه دائرة.",q:"الرمز الدولي لحقوق النشر هو حرف C حوله دائرة ©.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح، وهو الرمز الدولي لحقوق النشر © وتحته اسم صاحب الحق غالبًا."},
+{t:"tf",story:"زميلك بيقول: «الحقائق محمية بحقوق نشر زي الأغاني».",q:"الأعمال الإبداعية التي تحميها حقوق النشر هى الأعمال التي تصنف ملكية عامة والحقائق.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. الملكية العامة والحقائق والاكتشافات والمستندات الرسمية لا تشملها حقوق النشر."},
+{t:"tf",story:"صاحب رسمة جميلة قال: «استخدموها مجانًا برخصة المشاع الإبداعي».",q:"المشاع الإبداعي هو أن يعطى صاحب العمل الإبداعي الإذن بإعادة استخدام عمله في أي وقت.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. رخصة Creative Commons تسمح باستخدام بعض الأعمال مجانًا بشروطها."},
+{t:"mcq",story:"لقيت معلومات وحقائق عامة في كتاب قديم.",q:"الملكية العامة والمشاع الإبداعي…",opts:["تحمل رمز حقوق النشر","لا تُستخدم دون إذن مالكها","لا تخضع لحقوق النشر","تخضع لحقوق النشر"],a:2,why:"الملكية العامة والمشاع الإبداعي لا تخضع لحقوق النشر وتسمح بالاستخدام."},
+{t:"mcq",story:"أي عمل من دول لسه محمي ومحتاج إذن صاحبه؟",q:"جميع الأعمال التالية لا تغطيها حقوق النشر ما عدا…",opts:["أعمال الملكية العامة","الأعمال الحاصلة لرمز حقوق النشر","أعمال مر عليها ٥٠ عامًا","الوقائع والحقائق"],a:1,why:"الأعمال الحاملة لرمز © محمية بحقوق النشر؛ أما الملكية العامة والحقائق وما مر عليه ٥٠ عامًا على وفاة صاحبها فلا تغطيها."}
+]},
+{id:11,unit:2,icon:"🧭",color:"#78e6a7",title:"الأمن الوقائي والمصادر الموثوقة",en:"Preventive Security & Selecting Digital Sources",desc:"المثل بيقول: الوقاية خير من العلاج! اتعلم تحمي نفسك قبل ما المشكلة تحصل، وتفرّق بين الحقيقة والرأي.",
+learn:[
+"الأمن الوقائي هو مجموعة الإجراءات والتدابير التي يتم اتخاذها مسبقًا لحماية الأفراد أو المؤسسات أو الأنظمة من المخاطر والتهديدات قبل حدوثها، بهدف منع المشكلات وتقليل فرص وقوع الحوادث أو الاختراقات من خلال التخطيط الجيد، ونشر الوعي، واستخدام وسائل الحماية المناسبة.",
+"وتكمن أهمية الأمن الوقائي في الحفاظ على سلامة المعلومات والأجهزة والأشخاص، وتقليل الخسائر المادية والمعنوية، وتحقيق بيئة آمنة ومستقرة سواء في الحياة اليومية أو عند استخدام التكنولوجيا والإنترنت.",
+"الخطوة الأولى هي اختيار المصادر المعتمدة والموثوقة لبحثك. يمكن أن تكون مصادرك عبارة عن موقع إلكتروني أوصى به معلمك، مثل بنك المعرفة المصري، أو يمكنك إدخال عنوان إلكتروني URL مباشرة، وإن واجهتك صعوبة في العثور على مصدر جيد فاسأل معلمك أو أحد أفراد أسرتك لمساعدتك.",
+"ومن المهم أيضًا أن تفهم الفرق بين الحقائق والآراء. فالحقائق هي عبارات يمكن إثبات صحتها أو خطئها، ويمكن للجميع أن يتفقوا عليها. أما الآراء فهي وجهات نظر ومعتقدات شخصية، ويمكن الجدال حولها. لذا يجب أن يركز بحثك على الحقائق.",
+"وإذا كنت تستخدم مصادر عدة، فمن الأفضل دائمًا أن تتأكد من أنها متفقة فيما بينها. فليس معنى أن مصدرًا واحدًا ذكر شيئًا أن نعتبره حقيقة ونسلم بها. تأكد من أن جميع مصادرك موثوقة، ومستندة إلى حقائق لا آراء.",
+"وتذكّر أن المصادر الموثوقة ليست مواقع نصية فقط، بل يمكن أن تكون خرائط أو رسومًا بيانية، أو جداول، أو مخططات معلوماتية Infographics، أو صورًا، أو فيديوهات، أو سجلات، أو قواعد بيانات. فكل هذه يمكن أن تكون مفيدة في عرض الأفكار بشكل واضح وموثوق.",
+"إرشادات لتجنب إدخال بياناتك في صفحات مجهولة أو غير موثوقة: التأكد أولًا من صحة الموقع الإلكتروني قبل كتابة أي معلومات شخصية أو مالية، وفحص عنوان الموقع والتأكد من وجود علامة القفل بجوار الرابط، وعدم الضغط على الروابط المرسلة من مصادر غير معروفة أو رسائل مشبوهة، واستخدام برامج الحماية وتحديث المتصفح باستمرار، وعدم مشاركة كلمات المرور أو بيانات البطاقات البنكية إلا عبر مواقع موثوقة ومعروفة."
+],
+terms:[["الأمن الوقائي","إجراءات مسبقة تحمينا قبل حدوث الخطر"],["الحقائق Facts","عبارات يمكن إثباتها ويتفق عليها الجميع"],["الآراء Opinions","وجهات نظر شخصية يمكن الجدال حولها"],["المصادر الموثوقة","مثل بنك المعرفة المصري"]],
+qs:[
+{t:"tf",story:"للوصول لموقع بنك المعرفة، كتبت عنوانه في متصفح البحث.",q:"للوصول للموقع يتم كتابة محدد موقع المعلومات URL في محرك البحث.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. نكتب عنوان الموقع URL في المتصفح للوصول إليه، أو نتبع مواقع اقترحها معلمك."},
+{t:"tf",story:"معلمك قال: «ابدأ دائمًا ببنك المعرفة المصري، ده صديق موثوق».",q:"للحصول على المواقع الرقمية الموثوقة يفضل اتباع المواقع المقترحة من معلمك مثل بنك المعرفة المصري.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الخطوة الأولى هي اختيار المصادر المعتمدة والموثوقة، مثل بنك المعرفة المصري."},
+{t:"tf",story:"زميلك بيقول: «أنا بحب اللون الأزرق، دي حقيقة مثبتة».",q:"الآراء تنتج عن البحث والملاحظة ويمكن إثباتها.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. الآراء وجهات نظر ومعتقدات شخصية يمكن الجدال حولها، أما الحقائق فيمكن إثباتها."},
+{t:"tf",story:"قارنت ٣ مصادر موثوقة لقيتهم كلهم بيقولوا نفس المعلومة.",q:"يجب استخدام مصادر متعددة أثناء بحثك لضمان معرفتك بكل الحقائق المهمة.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. تأكد أن مصادرك متعددة ومتفقة وموثوقة ومستندة إلى حقائق لا آراء."},
+{t:"tf",story:"استخدمت خريطة ورسمًا بيانيًا في بحثك عن الطقس.",q:"نستخدم المخططات والجداول والخرائط للحصول على حقائق يمكن قياسها.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. المصادر الموثوقة ليست نصوصًا فقط؛ بل خرائط ورسوم وجداول ومخططات معلوماتية وصور وفيديوهات وسجلات."},
+{t:"tf",story:"«أنا أظن أن القاهرة أجمل مدينة»… هل دي حقيقة؟",q:"الحقائق تستند إلى وجهات نظر الشخص وخبراته.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. الحقائق يمكن إثباتها ويتفق عليها الجميع؛ أما وجهات النظر الشخصية فهي آراء."},
+{t:"mcq",story:"عايز تعرف معنى الأمن الوقائي قبل ما تبدأ بحثك.",q:"يُعرّف… على أنه الإجراءات والتدابير التي يتم اتخاذها مسبقًا لحمايتك من المخاطر الرقمية.",opts:["البرمجيات الخبيثة","برمجيات التخويف","الأمن الوقائي","البصمة الرقمية"],a:2,why:"الأمن الوقائي هو إجراءات مسبقة تمنع المشكلات وتقلل فرص الاختراقات بالتخطيط الجيد والوعي والحماية."}
+]},
+{id:12,unit:2,icon:"📚",color:"#ff9f68",title:"وثّق معلوماتك كبطل باحث",en:"Documenting Information",desc:"لقيت معلومة رائعة في بحثك؟ طبعًا! بس لازم توثقها صح: اكتبها بكلماتك، واذكر اسم صاحبها ومصدرها.",
+learn:[
+"عندما تجري بحثًا وقد عثرت على معلومات رائعة تريد استخدامها في ورقتك البحثية، كيف توثقها بشكل صحيح؟ إليك الطرق باختصار.",
+"أولًا: اكتب الملاحظات بكلماتك الخاصة، ضمن اسم المؤلف وعنوان الموقع الإلكتروني URL الذي تستخدمه. وإذا نسخت أي كلمات حرفيًا، فتأكد من وضعها بين علامتي اقتباس « ».",
+"ثانيًا: أعد صياغة أفكار المؤلف بكلماتك الخاصة. يمكنك تغيير المفردات وبنية الجملة وحتى ترتيب الجمل، لكن تأكد من أنك ما زلت تحترم العمل الأصلي. كذلك إذا أردت استخدام اقتباس مباشر من النص، فاستخدم علامات الاقتباس. ومرة أخرى اشرح دائمًا مصدر اقتباساتك وسبب تضمينها.",
+"ثالثًا: اذكر مصادرك. في نهاية تقريرك ضع قائمة بالمراجع في صفحة «الأعمال المقتبس منها». رتبها ترتيبًا أبجديًا بحسب اسم عائلة المؤلف، أو بحسب العنوان إذا لم يكن هناك مؤلف ضمن المصدر، والتاريخ، وعنوان الموقع الإلكتروني، وإذا كان هناك رابط دائم Permalink فاستخدمه بدلًا من عنوان الموقع.",
+"وبالنسبة لمقاطع فيديو يوتيوب، اذكر اسم القائم بالتحميل، وتاريخ النشر، وعنوان الفيديو، واسم الموقع، والرابط لتوثيق مصادرك بشكل صحيح."
+],
+terms:[["الاقتباس","كلمات حرفية من مصدر بين علامتي « »"],["إعادة الصياغة","شرح فكرة المؤلف بأسلوبك الخاص"],["قائمة المراجع","مصادرك مرتبة أبجديًا في نهاية التقرير"],["Permalink","رابط دائم للموقع المقتبس منه"]],
+qs:[
+{t:"tf",story:"أخذت جملة حلوة من كتاب وحطيتها في بحثك.",q:"عندما تقتبس قولًا ما يجب تحديد مصدره وسبب استخدامه.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. الاقتباس الحرفي يوضع بين «» مع تحديد المصدر وسبب تضمينه."},
+{t:"tf",story:"وجدت فيديو مفيدًا على يوتيوب عن الفضاء.",q:"عندما يكون المصدر من اليوتيوب يكون المؤلف هو اسم من قام برفع الفيديو.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. لليوتيوب نذكر اسم القائم بالتحميل وتاريخ النشر والعنوان والموقع والرابط."},
+{t:"tf",story:"كتبت فكرة الكاتب بأسلوبك الخاص وبكلمات جديدة.",q:"إعادة صياغة النص هى استخدام أسلوبك الخاص لشرح فكرة الكاتب أو المؤلف.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح. نغيّر المفردات وبنية الجملة وترتيبها مع احترام العمل الأصلي."},
+{t:"tf",story:"زميلك بيقول: «اكتب المراجع في أول التقرير».",q:"في بداية التقرير البحثى يتم إدراج المصادر في صفحة قائمة الأعمال المقتبس منها.",opts:["صح ✓","خطأ ✗"],a:1,why:"خطأ. قائمة المراجع تكون في نهاية التقرير في صفحة «الأعمال المقتبس منها» مرتبة أبجديًا."},
+{t:"tf",story:"غيّرت بعض الكلمات ورتبت الجمل بطريقتك.",q:"تغيير بعض المفردات وترتيب الأفكار وبناء الجمل يعتبر إعادة صياغة النص.",opts:["صح ✓","خطأ ✗"],a:0,why:"صح، وهذه هي إعادة الصياغة بأسلوبك مع ذكر المصدر دائمًا."},
+{t:"mcq",story:"هتختم تقريرك بقائمة المصادر… هترتبها إزاي؟",q:"رتّب قائمة المراجع في نهاية التقرير بشكل صحيح…",opts:["أبجديًا بحسب اسم عائلة المؤلف أو العنوان، مع التاريخ والرابط الدائم","عشوائيًا كما أتذكرها","في أول صفحة قبل العنوان","بدون أسماء مؤلفين مطلقًا"],a:0,why:"رتّب أبجديًا باسم عائلة المؤلف (أو العنوان عند غياب المؤلف) مع التاريخ وعنوان الموقع، واستخدم Permalink إن وجد."},
+{t:"order",story:"هتكتب تقريرك البحثي عن حديقة الحيوان.",q:"رتب خطوات توثيق معلوماتك:",steps:["اكتب ملاحظاتك بكلماتك مع اسم المؤلف وعنوان الموقع URL","ضع أي كلمات منسوخة حرفيًا بين علامتي « »","أعد صياغة الأفكار بأسلوبك الخاص مع احترام الأصل","اذكر كل المصادر في قائمة المراجع بنهاية التقرير"],why:"لاحظ بكلماتك ووثق المصدر، اقتبس بحرفية بين «»، أعد الصياغة بأسلوبك، واختم بقائمة مراجع أبجدية."}
+]}
+];
+
 let MISSIONS=MISSIONS_AR;
 const UNITS_META=new Map([
  [MISSIONS_AR,[{icon:"🤖",name:"الذكاء الاصطناعي ولغات البرمجة"},{icon:"🛡️",name:"الذكاء الاصطناعي والأمن السيبراني"}]],
  [MISSIONS_EN,[{icon:"🤖",name:"الذكاء الاصطناعي ولغات البرمجة"},{icon:"🛡️",name:"الذكاء الاصطناعي والأمن السيبراني"}]],
  [MISSIONS_PREP2,[{icon:"🤖",name:"الذكاء الاصطناعي وحماية بياناتنا الرقمية"},{icon:"🌐",name:"تصميم وإنشاء مواقع الويب"}]],
  [MISSIONS_PREP2_EN,[{icon:"🤖",name:"الذكاء الاصطناعي وحماية بياناتنا الرقمية"},{icon:"🌐",name:"تصميم وإنشاء مواقع الويب"}]],
- [MISSIONS_PREP1,[{icon:"💻",name:"البرامج والتطبيقات الرقمية"},{icon:"☁️",name:"الحوسبة والمشروعات الرقمية"}]]
+ [MISSIONS_PREP1,[{icon:"💻",name:"البرامج والتطبيقات الرقمية"},{icon:"☁️",name:"الحوسبة والمشروعات الرقمية"}]],
+ [MISSIONS_P4,[{icon:"🔍",name:"دور تكنولوجيا المعلومات في حياتنا"},{icon:"🛡️",name:"احتياطات الأمن والسلامة الرقمية"}]],
+ [MISSIONS_P5,[{icon:"🔌",name:"دور تكنولوجيا المعلومات في حياتنا"},{icon:"🛡️",name:"احتياطات الأمن والسلامة الرقمية"}]]
 ]);
 function unitMeta(u){const arr=UNITS_META.get(MISSIONS)||UNITS_META.get(MISSIONS_AR);return arr[u-1]||arr[0]}
 function gradeLabelOf(p){if(isPrimaryProfile(p))return "للصف "+GRADE_WORDS[gradeNumOf(p)]+" الابتدائي ("+termLabel(termOf(p))+")";return (isPrep1Profile(p)?"للصف الأول الإعدادي":isPrep2LangsProfile(p)?"للصف الثاني الإعدادي لغات":isPrep2Profile(p)?"للصف الثاني الإعدادي":isLangsProfile(p)?"للصف الثالث الإعدادي لغات":"للصف الثالث الإعدادي")+" ("+termLabel(termOf(p))+")"}
@@ -2203,8 +2700,10 @@ function isLangsProfile(p){return !!(p&&/لغات/.test(p.grade||""))}
 function isPrep1Profile(p){return !!(p&&/أولى|اولى/.test(p.grade||""))}
 function isPrep2Profile(p){return !!(p&&/ثانية/.test(p.grade||""))}
 function isPrep2LangsProfile(p){return !!(p&&/ثانية/.test(p.grade||"")&&/لغات/.test(p.grade||""))}
-function curriculumFor(p){return isPrep1Profile(p)?MISSIONS_PREP1:isPrep2LangsProfile(p)?MISSIONS_PREP2_EN:isPrep2Profile(p)?MISSIONS_PREP2:isLangsProfile(p)?MISSIONS_EN:MISSIONS_AR}
-function gradeGroupOf(p){return isPrep1Profile(p)?"prep1":isPrep2LangsProfile(p)?"prep2langs":isPrep2Profile(p)?"prep2":isLangsProfile(p)?"langs":"prep3"}
+function isPrim4Profile(p){return stageOf(p)==="primary"&&gradeNumOf(p)===4}
+function isPrim5Profile(p){return stageOf(p)==="primary"&&gradeNumOf(p)===5}
+function curriculumFor(p){return isPrim4Profile(p)?MISSIONS_P4:isPrim5Profile(p)?MISSIONS_P5:isPrep1Profile(p)?MISSIONS_PREP1:isPrep2LangsProfile(p)?MISSIONS_PREP2_EN:isPrep2Profile(p)?MISSIONS_PREP2:isLangsProfile(p)?MISSIONS_EN:MISSIONS_AR}
+function gradeGroupOf(p){return isPrim4Profile(p)?"prim4":isPrim5Profile(p)?"prim5":isPrep1Profile(p)?"prep1":isPrep2LangsProfile(p)?"prep2langs":isPrep2Profile(p)?"prep2":isLangsProfile(p)?"langs":"prep3"}
 function syncCurriculum(){MISSIONS=curriculumFor(prof())}
 function levelOf(xp){let i=0;for(let k=0;k<LEVELS.length;k++)if(xp>=LEVELS[k].xp)i=k;const cur=LEVELS[i],next=LEVELS[i+1]||null;const pct=next?Math.min(100,Math.round((xp-cur.xp)/(next.xp-cur.xp)*100)):100;return{idx:i,title:cur.title,next:next?next.xp:null,pct:next?pct:100}}
 function totalStars(p){return Object.values(p.missions||{}).reduce((s,m)=>s+(m.stars||0),0)}
@@ -2251,15 +2750,17 @@ function allQuestionPool(){const pool=[];MISSIONS.forEach((m,mi)=>{m.qs.forEach(
 function tagOrigins(items){return items.map(x=>{if(x&&x.q){const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c}return x})}
 function nextMissionIdx(p){for(let i=0;i<MISSIONS.length;i++)if(!p.missions[i])return i;return MISSIONS.length-1}
 /* ================= Home ================= */
+/* أوضاع إضافية بتاعة صفوف أكبر (بايثون/خوارزميات/تزييف): بنسيبها ظاهرة لطالب ابتدائي بشارة "لما تكبر" بدل ما يدخلها ويتعقد منها */
+function applyGrownLocks(p){const locked=isPrimaryProfile(p);document.querySelectorAll(".minicard[data-for]").forEach(card=>{card.classList.toggle("grownlocked",locked);let badge=card.querySelector(".grownbadge");if(locked&&!badge){badge=document.createElement("div");badge.className="grownbadge";badge.textContent="🔒 دي بتاعة "+card.dataset.for+" — لما تكبر وتوصلها هتلعب بيها 🌱";card.prepend(badge)}if(!locked&&badge)badge.remove();card.querySelectorAll("button").forEach(btn=>{if(btn.dataset.origText===undefined)btn.dataset.origText=btn.textContent;if(locked){btn.disabled=true;btn.textContent="🔒 لما تكبر 🌱"}else{btn.disabled=false;btn.textContent=btn.dataset.origText}})})}
 let zeroTipTimer=null;
 function renderHome(){const p=prof();if(!p)return;renderHeader();setMusicTheme(0,1);syncCurriculum();
 $("heroTitle").textContent="أهلاً يا "+p.name+"! مستعد تكمل؟ 🚀";
  const hr=new Date().getHours();const greet=hr<5?"🌙 ليلة هادية.. كودي صاحي معاك!":hr<12?"☀️ صباح الخير يا بطل!":hr<18?"🌤️ نهارك سعيد!":"🌙 مساء الخير!";
  const hey=document.querySelector("#view-home .hero .eyebrow");if(hey)hey.textContent=greet+" 🤖 رفيقك كودي بيقولك أهلاً!";
  document.body.dataset.time=(hr<6||hr>=18)?"night":"day";
- const langs=isLangsProfile(p),prep2=isPrep2Profile(p),prep2langs=isPrep2LangsProfile(p),prep1=isPrep1Profile(p);
-$("heroText").textContent=prep1?"10 مهمات من منهج الكمبيوتر للصف الأول الإعدادي: التكنولوجيا الخضراء، التحول الرقمي، أنظمة التشغيل، البريد الإلكتروني، الحوسبة السحابية، قواعد البيانات، ومشروعك الرقمي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2langs?"8 مهمات من منهج ICT للصف الثاني الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2?"8 مهمات من منهج الكمبيوتر للصف الثاني الإعدادي: أنظمة ذكية وتغيرات مناخية، تهديدات سيبرانية، بيانات ضخمة وذكاء اصطناعي، وتصميم مواقع إنترنت. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":langs?"9 مهمات من منهج ICT للصف الثالث الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":"9 مهمات من منهج الكمبيوتر للصف الثالث الإعدادي: تفكير حاسوبي، خوارزميات، Python، ذكاء اصطناعي وأمن سيبراني. اتعلم الأول، بعدين العب واجمع النجوم والشارات!";
-if(stageOf(p)==="primary"||termOf(p)===2||(prep1&&trackOf(p)==="languages")){$("heroText").textContent="🎒 اخترت "+gradeFullLabel(p)+" — منهج المرحلة والترم ده لسه بيجهز، ودلوقتي تقدر تتدرب على المهام الموجودة لحد ما منهجك ينزل. "+$("heroText").textContent}
+ const langs=isLangsProfile(p),prep2=isPrep2Profile(p),prep2langs=isPrep2LangsProfile(p),prep1=isPrep1Profile(p),prim4=isPrim4Profile(p),prim5=isPrim5Profile(p);
+$("heroText").textContent=prim4?"١٢ مهمة ممتعة من منهج الكمبيوتر للصف الرابع الابتدائي (الترم الأول): أدوات المستكشفين، أجزاء الكمبيوتر، مدير الكمبيوتر، التكنولوجيا المساعدة، وأن تكون بطلًا آمنًا على الإنترنت. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prim5?"١٢ مهمة ممتعة من منهج الكمبيوتر للصف الخامس الابتدائي (الترم الأول): الأجهزة الملحقة والشبكات الذكية، تنظيم الملفات، وحماية بياناتك وكلمات مرورك من المحتالين. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep1?"10 مهمات من منهج الكمبيوتر للصف الأول الإعدادي: التكنولوجيا الخضراء، التحول الرقمي، أنظمة التشغيل، البريد الإلكتروني، الحوسبة السحابية، قواعد البيانات، ومشروعك الرقمي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2langs?"8 مهمات من منهج ICT للصف الثاني الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":prep2?"8 مهمات من منهج الكمبيوتر للصف الثاني الإعدادي: أنظمة ذكية وتغيرات مناخية، تهديدات سيبرانية، بيانات ضخمة وذكاء اصطناعي، وتصميم مواقع إنترنت. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":langs?"9 مهمات من منهج ICT للصف الثالث الإعدادي لغات: التعريفات والأسئلة بالإنجليزي زي الكتاب، والواجهة والشرح بالعربي. اتعلم الأول، بعدين العب واجمع النجوم والشارات!":"9 مهمات من منهج الكمبيوتر للصف الثالث الإعدادي: تفكير حاسوبي، خوارزميات، Python، ذكاء اصطناعي وأمن سيبراني. اتعلم الأول، بعدين العب واجمع النجوم والشارات!";
+if(!prim4&&!prim5&&(stageOf(p)==="primary"||termOf(p)===2||(prep1&&trackOf(p)==="languages"))){$("heroText").textContent="🎒 اخترت "+gradeFullLabel(p)+" — منهج المرحلة والترم ده لسه بيجهز، ودلوقتي تقدر تتدرب على المهام الموجودة لحد ما منهجك ينزل. "+$("heroText").textContent}
 const lnBtn=document.querySelector('[data-action="learn-next"]');if(lnBtn)lnBtn.textContent=langs?"📘 مصطلحات قبل ما تلعب":"📘 اتعلم قبل ما تلعب";
 const done=doneCount(p),pct=Math.round(done/MISSIONS.length*100);
 $("overallBar").style.width=pct+"%";$("overallPct").textContent=pct+"%";
@@ -2308,6 +2809,7 @@ if(mc>0){if(md)md.innerHTML="في <b>"+mc+"</b> غلطات مستنية تتصل
 else{if(md)md.innerHTML="مفيش ولا غلطة دلوقتي. ده معناه إنك ماشي جامد — ولو غلطت في سؤال هيتحفظ هنا عشان تصلّحه.";if(mt)mt.textContent="الدفتر فاضي… بطل! 🌟";if(bw)bw.style.display="none";if(mm)mm.textContent="";if(b5)b5.style.display="none";}
 $("freeToggle").checked=!!p.freePlay;
 updateInstallUI();
+applyGrownLocks(p);
 playPendingWalk();
 }
 function journeyNode(p,m,i){const un=unlocked(p,i),rec=p.missions[i],isCur=un&&!rec&&i===nextMissionIdx(p);
@@ -3707,13 +4209,28 @@ let onboardingReturn=false;
 let obSel={stage:"",term:0,gradeNum:0,track:"arabic"};
 let edSel={stage:"",term:0,gradeNum:0,track:"arabic"};
 function pickState(role){return role==="ed"?edSel:obSel}
+/* ---- خطوات تسجيل الدخول (ob بس — تعديل البروفايل ed بيضل زي ما هو في كل الاختيارات ظاهرة لأنه بيتعدّل بعد ما الطالب عرف يستخدم التطبيق) ---- */
+let obStep="stage";
+const OB_STEP_META={stage:{icon:"🎒",label:"المرحلة"},term:{icon:"📚",label:"الترم"},grade:{icon:"🎓",label:"الصف"},track:{icon:"🌍",label:"نوع الدراسة"},who:{icon:"✏️",label:"اسمك وشكلك"}};
+function obSteps(){const st=["stage","term","grade"];if(obSel.stage==="prep")st.push("track");st.push("who");return st}
+function obStepDone(k){return k==="stage"?!!obSel.stage:k==="term"?!!obSel.term:k==="grade"?!!obSel.gradeNum:true}
+function obGoStep(k){if(!obSteps().includes(k))return;obStep=k;updateObWizard();const p=$("view-onboard");if(p)p.scrollIntoView({behavior:"smooth",block:"start"})}
+function updateObWizard(){const steps=obSteps();if(!steps.includes(obStep))obStep="who";const idx=steps.indexOf(obStep);
+document.querySelectorAll("[data-obstep]").forEach(elm=>elm.classList.toggle("active",elm.dataset.obstep===obStep));
+const tf=$("obTrackField");if(tf)tf.style.display="";
+const dots=$("obDots");if(dots)dots.innerHTML=steps.map((k,i)=>{const done=k!=="who"&&obStepDone(k)&&steps.slice(0,i).every(s=>obStepDone(s));const locked=!done&&i>idx&&!steps.slice(0,i).every(s=>obStepDone(s));const cls=k===obStep?"now":done?"done":locked?"locked":"";return `<button type="button" class="obdot ${cls}" data-action="ob-goto" data-step="${k}" aria-label="${esc(OB_STEP_META[k].label)}" title="${esc(OB_STEP_META[k].label)}">${done?"✓":OB_STEP_META[k].icon}</button>`}).join("");
+const st=$("obStepText");if(st)st.textContent="خطوة "+(idx+1)+" من "+steps.length+": "+OB_STEP_META[obStep].label;
+const sm=$("obSummary");if(sm){const parts=[];if(obSel.stage&&obSel.gradeNum)parts.push(esc(gradeStringFor(obSel.stage,obSel.gradeNum,obSel.track)));if(obSel.term)parts.push(termLabel(obSel.term));sm.innerHTML=parts.length?"✅ اختيارك لحد دلوقتي: <b>"+parts.join(" · ")+"</b> — تقدر ترجع تغيّره بدوسة على النقطة اللي فوق 👆":"👆 اختار إجابة واحدة بس في كل خطوة، وهنمشي واحدة واحدة 💪"}
+const bk=$("obBackBtn");if(bk)bk.style.display=idx>0?"":"none";
+const nx=$("obNextBtn");if(nx)nx.style.display=idx===steps.length-1?"none":"";
+const sb=$("obStartBtn");if(sb)sb.style.display=idx===steps.length-1?"":"none"}
 function refreshPickers(role){const s=pickState(role);const pre=role==="ed"?"ed":"ob";
 document.querySelectorAll(`[data-picker="${pre}"]`).forEach(b=>{const k=b.dataset.kind;let on=false;if(k==="stage")on=b.dataset.stage===s.stage;else if(k==="term")on=Number(b.dataset.term)===s.term;else if(k==="track")on=s.stage==="prep"&&b.dataset.track===s.track;else if(k==="grade")on=Number(b.dataset.grade)===s.gradeNum;b.classList.toggle("sel",on)});
 const gc=$(pre+"Grades");if(gc){if(s.stage&&s.term){const opts=s.stage==="primary"?[4,5,6]:[1,2,3];gc.innerHTML=opts.map(n=>`<button type="button" class="pickcard ${n===s.gradeNum?"sel":""}" data-action="pick-grade" data-picker="${pre}" data-kind="grade" data-grade="${n}"><b>${GRADE_WORDS[n]} ${s.stage==="primary"?"ابتدائي":"إعدادي"}</b></button>`).join("")}else gc.innerHTML=""}
 const hint=$(pre+"GradeHint");if(hint)hint.style.display=(s.stage&&s.term)?"none":"block";
-const tf=$(pre+"TrackField");if(tf)tf.style.display=(s.stage==="prep"&&s.gradeNum)?"block":"none";
-const sm=$(pre+"Summary");if(sm){sm.innerHTML=!s.stage?"👆 ابدأ باختيار <b>المرحلة الدراسية</b>":!s.term?"👆 دلوقتي اختار <b>الترم</b>":!s.gradeNum?"👆 دلوقتي اختار <b>الصف الدراسي</b>":"✅ اختيارك: <b>"+esc(gradeStringFor(s.stage,s.gradeNum,s.track))+" · "+termLabel(s.term)+"</b>"}}
-function fillOnboard(fromProfile){obAvatarSel="🤖";obSel={stage:"",term:0,gradeNum:0,track:"arabic"};const ob=$("obAvatars");if(ob)ob.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===obAvatarSel?"sel":""}" data-action="pick-avatar" data-role="ob" data-av="${a}">${a}</button>`).join("");$("obName").value="";$("obSchool").value="";const oc=$("obClass");if(oc)oc.value="";refreshPickers("ob");$("obCancel").style.display=fromProfile?"inline-block":"none";$("onboardTitle").textContent=fromProfile?"أنشئ ملف بطل جديد":"أنشئ ملف البطل بتاعك";$("topbar").style.display="none";show("onboard")}
+const tf=$(pre+"TrackField");if(tf&&role==="ed")tf.style.display=(s.stage==="prep"&&s.gradeNum)?"block":"none";
+const sm=$(pre+"Summary");if(sm){sm.innerHTML=!s.stage?"👆 ابدأ باختيار <b>المرحلة الدراسية</b>":!s.term?"👆 دلوقتي اختار <b>الترم</b>":!s.gradeNum?"👆 دلوقتي اختار <b>الصف الدراسي</b>":"✅ اختيارك: <b>"+esc(gradeStringFor(s.stage,s.gradeNum,s.track))+" · "+termLabel(s.term)+"</b>"}if(role==="ob")updateObWizard()}
+function fillOnboard(fromProfile){obAvatarSel="🤖";obSel={stage:"",term:0,gradeNum:0,track:"arabic"};obStep="stage";const om=$("obMore");if(om)om.removeAttribute("open");const ob=$("obAvatars");if(ob)ob.innerHTML=AVATARS.map(a=>`<button type="button" class="avatarpick ${a===obAvatarSel?"sel":""}" data-action="pick-avatar" data-role="ob" data-av="${a}">${a}</button>`).join("");$("obName").value="";$("obSchool").value="";const oc=$("obClass");if(oc)oc.value="";refreshPickers("ob");$("obCancel").style.display=fromProfile?"inline-block":"none";$("onboardTitle").textContent=fromProfile?"أنشئ ملف بطل جديد":"أنشئ ملف البطل بتاعك";$("topbar").style.display="none";show("onboard")}
 /* ================= v3.7: محرر الكود داخل سؤال wcode ================= */
 let _wcodeBusy=false;
 function wcodeRun(submit){
@@ -4217,6 +4734,8 @@ function authorValidate(){
 }
 document.addEventListener("click",e=>{if(Date.now()-_orderDragEndAt<400)return;const el=e.target.closest("[data-action]");if(!el)return;const a=el.dataset.action;const p=prof();
 function home(){stopTimer();Q=null;renderHome();show("home")}
+const GROWN_FOR={lab:"الصف الثاني والثالث الإعدادي","lab-selftest-home":"الصف الثاني والثالث الإعدادي",flowbuild:"الصف الثالث الإعدادي","interactive-lab":"الصف الثالث الإعدادي",detect:"المرحلة الإعدادية",trap:"الصف الثالث الإعدادي",rush:"الصف الثالث الإعدادي"};
+if(p&&isPrimaryProfile(p)&&GROWN_FOR[a]){toast("🌱 دي بتاعة "+GROWN_FOR[a]+" — لما تكبر وتوصل لصفها هتلعب بيها. دلوقتي كمّل مهمات صفك 💪");return}
 if(a==="home"){if(!p)fillOnboard(false);else home()}
 else if(a==="profile"){renderAvatarPickers();renderProfile()}
 else if(a==="haptics"){DB.settings.haptics=(DB.settings.haptics===false);saveDB();renderProfile();toast(DB.settings.haptics===false?"📳 تم إيقاف الاهتزاز":"📳 الاهتزاز شغّال وقت الإجابات")}
@@ -4267,11 +4786,14 @@ else if(a==="story-choice"){if(!p)return;const key=el.dataset.key,ok=el.dataset.
 else if(a==="story"){renderStory()}
 else if(a==="boss"){startBoss(Number(el.dataset.unit))}
 else if(a==="print-cert"){window.print()}
-else if(a==="pick-stage"||a==="pick-term"||a==="pick-grade"||a==="pick-track"){const role=el.dataset.picker==="ed"?"ed":"ob";const s=pickState(role);if(a==="pick-stage"){s.stage=el.dataset.stage;s.gradeNum=0;if(s.stage==="primary")s.track="arabic"}else if(a==="pick-term"){s.term=Number(el.dataset.term)}else if(a==="pick-grade"){s.gradeNum=Number(el.dataset.grade)}else{s.track=el.dataset.track}refreshPickers(role);if(DB.settings.sound)beep(a==="pick-stage"?520:a==="pick-grade"?760:640,.06)}
+else if(a==="ob-next"){const steps=obSteps();const idx=steps.indexOf(obStep);const k=steps[idx];if(!obStepDone(k)){toast(k==="stage"?"🎒 اختار المرحلة الأول 👆":k==="term"?"📚 اختار الترم الأول 👆":"🎓 اختار الصف الأول 👆");if(DB.settings.sound)beep(300,.08)}else if(steps[idx+1]){obGoStep(steps[idx+1]);if(DB.settings.sound)beep(640,.06)}}
+else if(a==="ob-back"){const steps=obSteps();const idx=steps.indexOf(obStep);if(idx>0)obGoStep(steps[idx-1])}
+else if(a==="ob-goto"){const steps=obSteps();const ti=steps.indexOf(el.dataset.step);if(ti>=0){if(steps.slice(0,ti).every(s=>obStepDone(s)))obGoStep(el.dataset.step);else toast("👆 كمّل الخطوة اللي فاضلة الأول وبعدين ارجع لها")}}
+else if(a==="pick-stage"||a==="pick-term"||a==="pick-grade"||a==="pick-track"){const role=el.dataset.picker==="ed"?"ed":"ob";const s=pickState(role);if(a==="pick-stage"){s.stage=el.dataset.stage;s.gradeNum=0;if(s.stage==="primary")s.track="arabic"}else if(a==="pick-term"){s.term=Number(el.dataset.term)}else if(a==="pick-grade"){s.gradeNum=Number(el.dataset.grade)}else{s.track=el.dataset.track}refreshPickers(role);if(DB.settings.sound)beep(a==="pick-stage"?520:a==="pick-grade"?760:640,.06);if(role==="ob"){const from=a.replace("pick-","");setTimeout(()=>{const steps=obSteps();const fi=steps.indexOf(from);if(obStep===from&&fi>=0&&obStepDone(from)&&steps[fi+1])obGoStep(steps[fi+1])},550)}}
 else if(a==="pick-avatar"){const role=el.dataset.role,av=el.dataset.av;
 document.querySelectorAll(`[data-role="${role}"]`).forEach(b=>b.classList.toggle("sel",b.dataset.av===av));
 if(role==="ob")obAvatarSel=av;else editAvatar=av;beep(600,.07)}
-else if(a==="create-profile"){if(!obSel.stage||!obSel.term||!obSel.gradeNum){toast("🎒 اختار المرحلة والترم والصف الدراسي الأول 👆");window.scrollTo({top:0,behavior:"smooth"});return}
+else if(a==="create-profile"){if(!obSel.stage||!obSel.term||!obSel.gradeNum){toast("🎒 اختار المرحلة والترم والصف الدراسي الأول 👆");obGoStep(!obSel.stage?"stage":!obSel.term?"term":"grade");return}
 let name=$("obName").value.trim().slice(0,20);if(!name)name="بطل رقمي";
 const np=blankProfile(name,obAvatarSel||"🤖",gradeStringFor(obSel.stage,obSel.gradeNum,obSel.track),$("obSchool").value.trim(),{stage:obSel.stage,term:obSel.term,gradeNum:obSel.gradeNum,track:obSel.track,className:($("obClass")?$("obClass").value.trim():"")});
 DB.profiles.push(np);DB.activeId=np.id;saveDB();Q=null;renderHome();show("home");toast("أهلاً يا "+np.name+"! كودي مستنيك في أول مهمة 🚀");confetti(30);melody()}
