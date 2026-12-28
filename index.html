@@ -1411,6 +1411,8 @@ const GUIDES_PREP3=[
  {name:"واعي الألعاب",emoji:"🎮",tag:"مرشد الوعي الرقمي والألعاب",line:"احذر حيل الألعاب الخطيرة: صناديق غامضة وعدّادات FOMO والدفع للفوز والقوالب المظلمة، والعب بوقت محدد وبدائل صحية!"},
  {name:"محقق التزييف",emoji:"🔍",tag:"مرشد كشف التزييف العميق",line:"في Deepfakes المولد يصنع الزيف والمميز يحاول كشفه: افحص الرمش والإضاءة وحركة الشفاه والحواف، وتحقق من ٣ مصادر!"}];
 function guidesFor(p){try{const c=curriculumFor(p);if(c===MISSIONS_P4)return GUIDES_P4;if(c===MISSIONS_P5)return GUIDES_P5;if(c===MISSIONS_P6)return GUIDES_P6;if(c===MISSIONS_PREP1)return GUIDES_PREP1;if(c===MISSIONS_PREP2||c===MISSIONS_PREP2_EN)return GUIDES_PREP2;if(c===MISSIONS_AR||c===MISSIONS_EN)return GUIDES_PREP3}catch(_){}return GUIDES}
+function missionCollectible(m,p){const prim=isPrimaryProfile(p);const icons=["🔎","💡","🧩","🛡️","⚙️","🎨","🌐","🔑","📁","🤖","⭐","🏅"];const icon=icons[((m.id||1)-1)%icons.length]||m.icon||"⭐";const name=prim?("وسام "+m.title):("شارة "+m.title);return {icon,name};}
+function missionBrief(m,p){const g=guideFor((m.id||1)-1,p);const prim=isPrimaryProfile(p);const col=missionCollectible(m,p);const goal=(m.desc&&String(m.desc).trim())?String(m.desc).trim():(prim?"أكمل تحديات المهمة وجمع الوسام.":"أكمل تحديات الدرس وجمع الشارة.");const action=prim?"ساعد بطلك يكمل المهمة خطوة بخطوة.":"اتعلم ثم طبّق ما تعلمته في التحدي.";return {guide:g,goal,action,reward:"ستحصل على "+col.icon+" "+col.name+" عندما تنهي المهمة.",rewardIcon:col.icon,rewardName:col.name};}
 function guideFor(i,p){const arr=guidesFor(p||(typeof prof==="function"?prof():null));const n=arr.length;return arr[(((i||0)%n)+n)%n]}
 /* قصة المغامرة: 5 مشاهد لكل وحدة بتتفتح مع تقدم المهمات */
 const STORY=[
@@ -3463,21 +3465,34 @@ function playPendingWalk(){if(!pendingWalk)return;const w=pendingWalk;pendingWal
 function journeyCap(kind,p){const fin=kind==="finish";const all=doneCount(p)>=curriculumFor(p).length;
 return `<div class="jnode jcap ${fin?"jfinish":""}"><div class="jrail"><span class="jflag">${fin?(all?esc(p.avatar):"🏁"):"🚩"}</span></div><div class="jcapTxt"><b>${fin?"نهاية الرحلة":"بداية الرحلة"}</b><span class="muted">${fin?(all?"وصلت للنهاية! كل المهمات مكتملة — شهادتك مستنياك 🎓":"هنا آخر محطة.. كمّل المهمات اللي فاضلة توصل للشهادة"):("أهلاً يا "+esc(p.name)+"! كل مهمة هتقربك خطوة من الشهادة")}</span></div></div>`}
 function missionCard(p,m,i){const un=unlocked(p,i);const rec=p.missions[i];const stars=rec?rec.stars:0;const prim=isPrimaryProfile(p);
+
 const starsHtml=[1,2,3].map(s=>`<span class="${s<=stars?"":"off"}">★</span>`).join("");
+
 const meta=rec?`أفضل نتيجة: ${rec.correct}/${rec.total} (${rec.pct}%)`:`${m.qs.length} تحديات`;
+const col=missionCollectible(m,p);
+
 return `<article class="mission ${un?"":"locked"}">
-${un?"":`<span class="lockbadge">🔒 خلّص المهمة ${i} الأول</span>`}
+
+${un?"":`<span class="lockbadge">🔒 خلّص المهمة ${i} الأول عشان تفتحها</span>`}
+
 <div class="icon" style="border-color:${m.color}55;background:${m.color}1a">${m.icon}</div>
+
 <div class="eyebrow" style="color:${m.color}">${prim?"المهمة":"الدرس"} ${m.id} · الوحدة ${m.unit===1?"الأولى":"الثانية"}</div>
+
 <h4>${esc(m.title)}</h4><p>${esc(m.desc)}</p>
+
 <div class="meta"><span>🎯 ${esc(meta)}</span><span class="stars">${starsHtml}</span></div>
+<div class="muted" style="margin-top:8px;font-size:12px">🎁 مكافأة المهمة: ${esc(col.icon)} ${esc(col.name)}</div>
+
 ${rec?`<div class="progressline" style="margin-top:8px"><i style="width:${rec.pct}%"></i></div>`:""}
 <div class="actionsrow"><button class="btn small" data-action="play" data-i="${i}" ${un?"":"disabled"}>${rec?(prim?"العب تاني ↻":"العب مرة تانية ↻"):(prim?"ابدأ التحدي ←":"ابدأ اللعب ←")}</button><button class="btn small secondary" data-action="learn" data-i="${i}" ${un?"":"disabled"}>📘 ${isLangsProfile(p)?"المصطلحات":"اتعلم"}</button></div>
 </article>`}
 /* ================= Learn ================= */
 function typeLabelsOf(qs){const map={mcq:"اختيار من متعدد",tf:"صح/خطأ",order:"ترتيب الخطوات",match:"توصيل",sort:"تصنيف",fill:"إكمال الفراغات",hotspot:"اضغط على الشكل",flow:"تشغيل المخطط",trap:"اصطد الحيلة",schedule:"تنظيم الجدول",input:"كتابة الإجابة",bug:"اكتشاف الخطأ",inspect:"محقق التزييف",trace:"تتبع الكود",trysim:"تجربة الكود",linlab:"المختبر الخطي",wcode:"كتابة الكود"};const out=[];(qs||[]).forEach(q=>{const l=map[q.t];if(l&&!out.includes(l))out.push(l)});return out.join("، ")}
-function renderLearn(i){const p=prof();syncCurriculum();const m=MISSIONS[i];if(!p||!m)return;if(!unlocked(p,i)){toast("🔒 دي مهمة مقفولة: خلّص المهمة اللي قبلها أو شغّل «العب بحرية»");return}
+function renderLearn(i){const p=prof();syncCurriculum();const m=MISSIONS[i];if(!p||!m)return;if(!unlocked(p,i)){toast("🔒 المهمة دي لسه مقفولة. خلّص المهمة اللي قبلها الأول، أو فعّل «العب بحرية» من الخريطة.");return}
 const g=guideFor(i,p);const prim=isPrimaryProfile(p);const tlist=typeLabelsOf(m.qs);
+const _unitFirst = (MISSIONS||[]).findIndex(x=>x.unit===m.unit)===i;
+const _storyOpen = (!(_unitFirst)?null:(STORY||[]).find(s=>s.u===m.unit&&s.k===0)||null);
 $("learnCard").innerHTML=`
 <div class="backrow"><button class="btn secondary small" data-action="home">← رجوع للخريطة</button><span class="tag" style="border-color:${m.color}66;color:${m.color}">${m.icon} ${prim?"المهمة":"الدرس"} ${m.id} · ${m.unit===1?"الوحدة الأولى":"الوحدة الثانية"}</span></div>
 <div class="codyrow"><div class="codyStage" data-mood="ask"><span class="codyHero">${zeroRobotSVG("learn")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> ${prim?"اقرأ الملخص السريع ده، ولو حبيت اضغط «🔊 اسمع» وأنا أقراه لك بصوت عالي — وبعدين يلا بينا على التحدي! 📖":isLangsProfile(p)?"اقرأ المصطلحات الإنجليزي الأول وبعدين ابدأ التحديات 💪":"اقرأ الملخص ده كله الأول — المعلومة اللي هتتعلمها هنا هي نفسها اللي هتظهر في الامتحان 📖"}</div></div>
@@ -3485,6 +3500,17 @@ $("learnCard").innerHTML=`
 <h2 style="margin:4px 0 2px;font-size:clamp(21px,4vw,28px)">${esc(m.title)}</h2>
 <div class="muted" dir="ltr" style="text-align:right;font-size:13px">${esc(m.en)}</div>
 <div class="guiderow"><span class="gav">${g.emoji}</span><div class="guidebubble"><span class="who">${esc(g.name)} · ${esc(g.tag)}</span>${esc(g.line)}</div></div>
+
+<div class="panel" style="margin-top:12px;border-color:${m.color}55;background:linear-gradient(180deg,${m.color}14,rgba(255,255,255,.03))">
+  <div class="eyebrow" style="margin-top:0">🎯 مهمة البطل</div>
+  <div style="display:grid;gap:8px">
+    <div><b>هدفك:</b> ${esc(missionBrief(m,p).goal)}</div>
+    <div><b>خطوتك:</b> ${esc(missionBrief(m,p).action)}</div>
+    <div><b>المكافأة:</b> <span class="tag" style="border-color:${m.color}66;color:${m.color}">${esc(missionBrief(m,p).rewardIcon)} ${esc(missionBrief(m,p).rewardName)}</span> <span class="muted">— تفتحها لما تنهي المهمة.</span></div>
+  </div>
+</div>
+
+${_storyOpen?`<div class="panel" style="margin-top:10px;border-color:#7cc7ff44;background:#7cc7ff10"><div class="eyebrow" style="margin-top:0">📖 مشهد بداية الوحدة</div><div style="font-weight:900;margin-bottom:4px">${esc(_storyOpen.icon||"📖")} ${esc(_storyOpen.title||"")}</div><div class="muted" style="line-height:1.8">${esc(_storyOpen.text||"")}</div></div>`:""}
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn secondary small" data-action="tts-learn" data-i="${i}">🔊 اسمع الملخص</button>${prim&&gradeNumOf(p)===6&&m.id===6?`<button class="btn pink small" data-action="htmlworkshop">🧑‍💻 جرّب ورشة HTML</button>`:""}</div>
 <div class="eyebrow" style="margin-top:10px">${isLangsProfile(p)?"📘 English Terms & Definitions (from the book)":prim?"📘 ملخص مهمتك في دقائق (من الكتاب)":"📘 ملخص الدرس في دقائق (من الكتاب)"}</div>
 <div class="learnpts">${m.learn.map(x=>`<div class="learnpt"><span class="ck">✓</span><span>${x}</span></div>`).join("")}</div>
@@ -3708,6 +3734,9 @@ else if(cfg.kind==="boss")setMusicTheme(4,1);
 else if(cfg.kind==="exam"||cfg.kind==="final")setMusicTheme(3,1);
 else setMusicTheme(1,1);
 if(cfg.kind==="exam"||cfg.kind==="final"||cfg.kind==="boss")sfxAlert();else sfxStart();
+if(cfg.kind==="mission"){const _m=MISSIONS[cfg.missionIdx];toast("🎮 بدأت المهمة"+(_m?": "+_m.title:"")+" — ركّز وجمع الوسام!");}
+else if(cfg.kind==="boss")toast("👹 تحدي البوس! كل إجابة صح بتقلل قوته.");
+else if(cfg.kind==="final")toast("🏁 التحدي النهائي! أظهر كل اللي اتعلمته.");
 let rng=null;
 if(cfg.kind==="daily")rng=mulberry32(hashSeed("daily-"+todayStr()));
 let questions;
@@ -3861,7 +3890,7 @@ ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
 <div class="actionsrow2"><span class="muted" id="qHintTxt">💡 زر "ساعدني" بيشيل اختيارات غلط بس بيقلل نقاط السؤال للنص · ⌨️ اختصارات: 1-4 · Enter للمتابعة</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary small" data-action="tts-question" id="ttsQBtn" title="اسمع السؤال بصوت عالي">🔊 اسمع</button><button class="btn secondary small" data-action="hint" id="hintBtn">💡 ساعدني</button><button class="btn secondary small" data-action="quit">⏸ حفظ وعودة</button><button class="btn small" id="nextBtn" data-action="next" style="display:none">${Q.idx===total-1?"اعرف نتيجتي 🏆":"التحدي التالي ←"}</button></span></div>`;
 startTimerIfNeeded();Q._nagged=false;saveSessionProgress();
-if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}codySay(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔","ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);if(q.t==="gan")ganApply("qgan",q.ganRound==null?-1:q.ganRound);if(q.t==="linlab")linlabSetup();if(q.t==="emailbuild")emailSetup();if(q.t==="sensorlab")sensorSetup();const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
+if(Q._animIdx!==Q.idx){Q._animIdx=Q.idx;const gc0=$("gameCard");if(gc0){gc0.classList.remove("qin");void gc0.offsetWidth;gc0.classList.add("qin")}}const _gcl={mcq:"🎯 تحدي اختيار",tf:"⚖️ تحدي صح/خطأ",fill:"🧩 تحدي أكمل الفراغ",sort:"🗂️ تحدي ترتيب",flow:"🧠 تحدي المخطط",hotspot:"🗺️ تحدي اكتشف المكان",match:"🔗 تحدي وصّل",trap:"🛡️ تحدي اكتشف الخطأ",trace:"🔍 تحدي تتبّع",inspect:"🕵️ تحدي فحص",gan:"🤖 تحدي GAN",trysim:"🧪 تحدي جرّب",linlab:"📈 تحدي المختبر",schedule:"📅 تحدي الجدول",order:"🧱 تحدي الخطوات",build:"🛠️ تحدي ابنِ",emailbuild:"📧 تحدي البريد",sensorlab:"📡 تحدي الحساسات",installlab:"💿 تحدي التثبيت"};codySay(((_gcl[q.t]?(_gcl[q.t]+" — "):"")+(q.story||"يلا نشوف إجابة السؤال ده يا بطل 🤔")),"ask",0);if(q.t==="match")requestAnimationFrame(drawMatchLines);if(q.t==="gan")ganApply("qgan",q.ganRound==null?-1:q.ganRound);if(q.t==="linlab")linlabSetup();if(q.t==="emailbuild")emailSetup();if(q.t==="sensorlab")sensorSetup();const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true})}
 function startTimerIfNeeded(){startTimer()}
 function bossBarHTML(){const b=BOSSES[Q.bossUnit];const hp=Math.max(0,Q.bossHp);const w=Math.round(hp/Q.bossMax*100);
 return `<div class="bossbar ${hp<=Q.bossMax*.3?"rage":""}" id="bossBar"><span class="bossface">${b.icon}</span><div style="flex:1;min-width:0"><div class="bosstop"><b>${esc(b.name)}</b><span id="bossHpTxt">${hp} / ${Q.bossMax} HP</span></div><div class="bosshp"><i id="bossHpFill" style="width:${w}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:4px">كل إجابة صح = ${BOSS_DMG} ضرر · محتاج ${Math.ceil(BOSS_HP/BOSS_DMG)} إجابات صح من ${BOSS_QS}</div></div><div class="bosstaunt" id="bossTaunt"></div></div>`}
@@ -3869,8 +3898,9 @@ function calcPoints(isCorrect){if(!isCorrect)return 0;const isTimed=Q.kind==="ex
 function flyXP(txt,x,y){const el=document.createElement("div");el.className="xpfly";el.textContent=txt;el.style.left=(x||window.innerWidth/2-30)+"px";el.style.top=(y||window.innerHeight/2)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}
 function submitAnswer(isCorrect,chosenText,timedOut){if(!Q||Q.locked)return;Q.locked=true;stopTimer();const q=Q.list[Q.idx];const p=prof();
 let pts=0;const lvPre=levelOf(p.xp).idx;
-if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();setComboBoost(Q.combo);if(Q.combo===3||Q.combo===5||Q.combo===8||Q.combo===12)sfxCombo(Q.combo);confetti(Q.combo>=3?18:12);haptic(Q.combo>=3?[25,45,25]:25);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;const srcEl=document.querySelector('.option[data-chosen="1"]')||r;const sr=srcEl?srcEl.getBoundingClientRect():null;flyXP("+"+pts+" XP",sr?sr.left+sr.width/2-34:(rc?rc.left:innerWidth/2),sr?sr.top-6:(rc?rc.top-10:innerHeight/2));burstAt(srcEl);flyCoin(srcEl);const lvPost=levelOf(p.xp).idx;if(lvPost>lvPre)setTimeout(()=>levelUpFX(lvPost,levelOf(p.xp).title),420)}
-else{Q.combo=0;sfxWrong();setComboBoost(0);haptic([45,70,45]);shakeCard()}
+if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pts=calcPoints(true);Q.earned+=pts;p.xp+=pts;sfxCorrect();setComboBoost(Q.combo);if(Q.combo===3||Q.combo===5||Q.combo===8||Q.combo===12)sfxCombo(Q.combo);
+if(Q.combo===3||Q.combo===5){try{const mm=(Q.kind==="mission"&&MISSIONS[Q.missionIdx])?MISSIONS[Q.missionIdx]:null;const fact=mm&&mm.learn&&mm.learn.length?mm.learn[Math.min(mm.learn.length-1,(Q.combo===3?0:1))]:null;if(fact)toast("🎴 بطاقة معرفة: "+String(fact).slice(0,90)+(String(fact).length>90?"…":""));}catch(e){}}confetti(Q.combo>=3?18:12);haptic(Q.combo>=3?[25,45,25]:25);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;const srcEl=document.querySelector('.option[data-chosen="1"]')||r;const sr=srcEl?srcEl.getBoundingClientRect():null;flyXP("+"+pts+" XP",sr?sr.left+sr.width/2-34:(rc?rc.left:innerWidth/2),sr?sr.top-6:(rc?rc.top-10:innerHeight/2));burstAt(srcEl);flyCoin(srcEl);const lvPost=levelOf(p.xp).idx;if(lvPost>lvPre)setTimeout(()=>levelUpFX(lvPost,levelOf(p.xp).title),420)}
+else{const hadCombo=Q.combo;Q.combo=0;sfxWrong();setComboBoost(0);haptic([45,70,45]);shakeCard();if(hadCombo>=2)toast("💪 كومبو جميل! ولا يهمك — غلطات التعلم بتخلّيك أقوى.");else toast("💡 قريب! اقرأ سبب الإجابة وهتكمل أحسن.");}
 zeroReact(isCorrect);
 if(Q.kind==="boss"){bossHitFX(isCorrect);if(isCorrect){Q.bossHp=Math.max(0,Q.bossHp-BOSS_DMG);const hf=$("bossHpFill");if(hf)hf.style.width=Math.round(Q.bossHp/Q.bossMax*100)+"%";const ht=$("bossHpTxt");if(ht)ht.textContent=Q.bossHp+" / "+Q.bossMax+" HP";if(Q.bossHp<=0){const nb0=$("nextBtn");if(nb0)nb0.textContent="اهزمته! شوف الجايزة 🏆";confetti(50);haptic([40,60,40,60,80])}}else{const bb=BOSSES[Q.bossUnit];if(bb)toast("😈 "+bb.taunt)}}
 if(p){p.stats.answered++;if(isCorrect)p.stats.correct++;p.stats.bestCombo=Math.max(p.stats.bestCombo||0,Q.bestCombo)}
@@ -3922,11 +3952,20 @@ let extraLine="",gradeLine="";
 const lvBefore=levelOf(Q.xpBefore);
 let title,icon;
 if(Q.kind==="mission"){const m=MISSIONS[Q.missionIdx];const prev=p.missions[Q.missionIdx];const walkFrom=nextMissionIdx(p);
+
 if(!prev||pct>prev.pct)p.missions[Q.missionIdx]={correct:Q.correct,total,pct,stars:Math.max(prev?prev.stars:0,stars),ts:todayStr()};
+
 const walkTo=nextMissionIdx(p);if(walkTo===walkFrom+1)queueWalk(walkFrom,walkTo);
+
 icon=pct===100?"🏆":pct>=70?"🎖️":"🌟";
-title=pct===100?"يا سلام يا بطل! علامة كاملة!":pct>=70?"شغل ممتاز!":"محاولة حلوة.. وكل محاولة بتعلمك!";
-extraLine="⭐ نجوم المهمة: <b>"+Math.max(prev?prev.stars:0,stars)+" من 3</b>"+(Q.replayFactor<1?"<br>↻ دي إعادة لعب: النقاط 25% من الأصل عشان متتضاعفش (نقاط تدريب).":"");
+
+title=pct===100?"🎉 مهمة مكتملة! علامة كاملة يا بطل!":pct>=70?"🎉 مهمة مكتملة! شغل ممتاز!":"💪 محاولة شجاعة.. وكودي معاك تكمل!";
+
+const col=missionCollectible(m,p);if(!p.collectibles)p.collectibles={};const cKey=(p.curriculum||"cur")+"-"+m.id;const wasGot=!!p.collectibles[cKey];if(pct>=70)p.collectibles[cKey]={icon:col.icon,name:col.name,stars:Math.max((p.collectibles[cKey]&&p.collectibles[cKey].stars)||0,stars),ts:todayStr()};const gotStars=Math.max(prev?prev.stars:0,stars);const learned=(m.learn||[]).slice(0,2).map(x=>"<li>"+esc(String(x))+"</li>").join("");const rewardLine=pct>=70?("🎁 <b>مكافأتك:</b> "+col.icon+" "+esc(col.name)+(wasGot?" (حسّنتها!)":" (فتحتها بإنجازك!)")):("🎁 <b>مكافأتك قريبة:</b> "+col.icon+" "+esc(col.name)+" — خلّص المهمة بنسبة 70% أو أكتر عشان تفتحها.");
+extraLine="⭐ نجوم المهمة: <b>"+gotStars+" من 3</b><br>"+rewardLine+(learned?"<div style='margin-top:8px'><b>إيه اللي اتعلمته في المهمة دي:</b><ul style='margin:6px 0 0 18px;line-height:1.8'>"+learned+"</ul></div>":"")+(Q.replayFactor<1?"<br>↻ دي إعادة لعب للتدريب: النقاط 25% من الأصل عشان التعلم يبقى عادل.":"");
+try{const ns=latestStory(p);const beforeMax=storyIdxBefore.length?Math.max.apply(null,storyIdxBefore):-1;const nowMax=ns?ns.idx:-1;if(nowMax>beforeMax&&ns&&ns.sc){extraLine+="<div style='margin-top:10px;padding:10px 12px;border-radius:14px;border:1px solid #7cc7ff44;background:#7cc7ff10'><b>📖 مشهد قصة جديد اتفتح!</b><div class='muted' style='margin-top:4px'>"+esc(ns.sc.title||"مشهد جديد")+" — افتح صفحة القصة من الخريطة/البروفايل.</div></div>";}}catch(e){}
+try{const uidxs=unitMissionIdxs(m.unit,p);const unitDone=uidxs.every(ix=>p.missions&&p.missions[ix]&&p.missions[ix].pct>=70);const wasUnitDone=uidxs.every(ix=>{if(ix===Q.missionIdx) return !!(prev&&prev.pct>=70); return !!(p.missions&&p.missions[ix]&&p.missions[ix].pct>=70);});if(unitDone&&!wasUnitDone){extraLine+="<div style='margin-top:10px;padding:10px 12px;border-radius:14px;border:1px solid #ffd36a55;background:#ffd36a12'><b>🏁 أنهيت وحدة كاملة!</b><div class='muted' style='margin-top:4px'>فتحت معلم جديد في رحلتك. تقدر تتحدى البوس من الخريطة.</div></div>";}}catch(e){}
+
 gradeLine=m.title}
 else if(Q.kind==="final"){p.finalAttempts=(p.finalAttempts||0)+1;p.finalBest=Math.max(p.finalBest||0,pct);
 icon=pct>=85?"🏆":pct>=70?"🎖️":pct>=60?"🌟":"📚";
@@ -4004,6 +4043,10 @@ if(lvAfter.idx>lvBefore.idx)setTimeout(()=>{toast("🎉 مستوى جديد: "+l
 function renderProfile(){const p=prof();if(!p)return;renderHeader();syncCurriculum();
 const lv=levelOf(p.xp);const acc=p.stats.answered?Math.round(p.stats.correct/p.stats.answered*100):0;
 const badges=badgesOf(p);const got=badges.filter(b=>b.got).length;
+if(!p.collectibles||typeof p.collectibles!=="object")p.collectibles={};
+try{(MISSIONS||[]).forEach((m,i)=>{const r=p.missions&&p.missions[i];if(!r||!(r.pct>=70))return;const cKey=(p.curriculum||"cur")+"-"+m.id;if(p.collectibles[cKey])return;const col=missionCollectible(m,p);p.collectibles[cKey]={icon:col.icon,name:col.name,stars:r.stars||0,ts:r.ts||""};});}catch(e){}
+const colMap=p.collectibles;const colList=Object.keys(colMap).map(k=>({k,...colMap[k]})).sort((a,b)=> (b.ts||"").localeCompare(a.ts||""));const colGot=colList.filter(x=>x&&x.name).length;
+const collectiblesHTML=`<div class="panel" style="margin-top:14px"><div class="eyebrow" style="margin-top:0">🎒 شنطة البطل (المقتنيات)</div><div class="muted" style="margin-bottom:10px">كل مهمة تكملها بتفتحلك وسام/قطعة مرتبطة بيها. المكافأة مكتسبة بالمجهود — بدون عشوائية.</div>${colGot?`<div style="display:flex;gap:8px;flex-wrap:wrap">${colList.map(c=>`<span class="tag" style="border-color:#7fefb455;background:#7fefb412">${esc(c.icon||"⭐")} ${esc(c.name||"مكافأة")}${c.stars?` <span class="muted">(${c.stars}★)</span>`:""}</span>`).join("")}</div>`:`<div class="muted">لسه الشنطة فاضية — أكمل أول مهمة بنسبة 70% أو أكتر وافتح أول وسام 🎁</div>`}</div>`;
 const dailyDays=Object.keys(p.dailyDone||{}).length;
 const primP=isPrimaryProfile(p);
 const profLine=primP?(doneCount(p)>=curriculumFor(p).length?"خلصت كل مهمات المغامرة يا "+p.name+"! 👑 اطبع شهادتك وواجه البوس النهائي، كودي واثق فيك":"كمّل مهماتك واجمع النجوم يا "+p.name+".. كودي معاك في كل خطوة 💪"):(doneCount(p)>=curriculumFor(p).length?"خلّصت المنهج كله يا "+p.name+"! 🎓 اطبع شهادتك وادخل الامتحان النهائي، كودي واثق فيك":((p.activeDays||p.streakDays||0)>=3?"نشاطك متراكم في "+(p.activeDays||p.streakDays)+" أيام مختلفة يا "+p.name+"! 🔥 على مهلك، كل يوم تذاكر فيه بيتحسب":(p.xp>=1000?"جبت "+p.xp+" XP — قربت تفتح الإطار الذهبي 🥇":"كمّل مهماتك واجمع النجوم.. كودي معاك في كل خطوة 💪")));
@@ -4019,7 +4062,8 @@ $("profileCard").innerHTML=`
 <div class="statgrid2">
 ${[["⭐",p.xp,"نقطة خبرة"],["🏆",lv.title.replace(/^[^\s]+\s/,''),"المستوى"],["🎯",acc+"%","الدقة"],["✅",p.stats.correct+"/"+p.stats.answered,"إجابات صحيحة"],["🗺️",doneCount(p)+"/"+curriculumFor(p).length,"مهمات مكتملة"],["⭐",totalStars(p)+"/"+(curriculumFor(p).length*3),"نجوم مجمعة"],["🔥",(p.streakDays||0)+" يوم","أيام نشاط متراكمة"],["📝",p.examBest+"%",primP?"أفضل تحدي معرفة":"أفضل امتحان"],["🏆",(p.finalBest||0)+"%",primP?"أفضل بوس نهائي":"أفضل امتحان نهائي"],["👹",bossesWon(p)+"/2","بوسات مهزومة"],["🃏",guideCardsOf(p).filter(c=>c.got).length+"/"+guidesFor(p).length,"بطاقات شخصيات"]].map(c=>`<div class="statcard"><div class="ic">${c[0]}</div><b>${esc(String(c[1]))}</b><span>${esc(c[2])}</span></div>`).join("")}
 </div>
-<div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🏅 الشارات (${got}/${badges.length})</h3></div>
+<div class="sectionhead" style="margin-top:22px">${collectiblesHTML}
+<h3 style="font-size:18px">🏅 الشارات (${got}/${badges.length})</h3></div>
 <div class="badges">${badges.map(b=>`<div class="badge ${b.got?"":"locked"}" data-action="flip-badge" role="button" tabindex="0" title="اضغط لتعرف تفاصيل الشارة"><div class="bflip"><div class="bfront"><div class="bi">${b.icon}</div><b>${esc(b.name)}</b><div style="font-size:10.5px;color:${b.got?"var(--green)":"var(--muted)"}">${b.got?"✓ مكتسبة":"🔒 مقفولة"}</div></div><div class="bback"><div style="font-size:24px">${b.icon}</div><b style="font-size:11.5px">${esc(b.name)}</b><div class="bdesc">${esc(b.desc)}</div></div></div></div>`).join("")}</div>
 <div class="sectionhead" style="margin-top:22px"><h3 style="font-size:18px">🎓 شهادات التكريم (${certCount(p)}/${CERTS.length})</h3><span class="muted">كل شهادة بتفتح سكن جديد للأفاتار</span></div>
 <div class="certgrid">${certsOf(p).map(c=>`<div class="certcard ${c.got?"":"locked"}"><div class="ci">${c.icon}</div><b>${esc(c.title)}</b><div class="cd">${c.got?"✓ مكتسبة":esc(c.desc)}</div>${c.got?`<button class="btn small secondary" data-action="cert-view" data-cert="${c.id}">👁️ اعرضها</button>`:""}</div>`).join("")}</div>
