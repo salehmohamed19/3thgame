@@ -216,6 +216,28 @@ body[data-stage="primary"] .cpopt{background:#f8fbff;border-color:#cfe3f2;color:
 body[data-stage="primary"] .cpopt:hover:not(:disabled){background:#eee9ff;border-color:#8e7ce0}
 body[data-stage="primary"] .cpnudge{background:#f3efff;border-color:#d2c6f7;color:#3f3675}
 body[data-stage="primary"] .cpoutcome{background:#eaf9f1;color:#0f5c3e}
+.jfork{margin:12px 0}
+.jforkcard{border:1.5px dashed var(--violet);background:linear-gradient(140deg,#a18cff16,#62e9ed10);border-radius:18px;padding:14px}
+.jforkopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.worldroute{text-align:right;border:1px solid var(--line);background:#ffffff0a;color:var(--text);border-radius:14px;padding:11px 13px;cursor:pointer;transition:.16s;line-height:1.75}
+.worldroute:hover:not(:disabled){border-color:var(--violet);transform:translateY(-2px);background:#a18cff18}
+.worldroute b{display:block;font-size:14px;margin-bottom:3px}
+.worldroute .muted{font-size:12px}
+.worldroute.chosen{border-color:var(--green);background:#78e6a71a;cursor:default}
+.gallerygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px}
+.galleryitem{border:1px solid var(--line);background:#ffffff08;border-radius:14px;padding:11px;line-height:1.7}
+.galleryitem .gi{font-size:26px;line-height:1.2}
+.galleryitem b{display:block;font-size:13px;margin-top:4px}
+.galleryitem .muted{font-size:11.5px}
+.landmarkrow{display:flex;gap:8px;flex-wrap:wrap}
+.landmarkcard{border:1px solid #ffd16655;background:#ffd16610;border-radius:13px;padding:9px 12px;font-size:12.5px;font-weight:800}
+.landmarkcard.locked{border-color:var(--line);background:#ffffff06;opacity:.55}
+body[data-stage="primary"] .jforkcard{background:linear-gradient(140deg,#f4efff,#eaf9fc);border-color:#a892ea}
+body[data-stage="primary"] .worldroute{background:#ffffff;border-color:#cfe3f2;color:#17304f}
+body[data-stage="primary"] .worldroute:hover:not(:disabled){background:#f4efff;border-color:#8e7ce0}
+body[data-stage="primary"] .galleryitem{background:#f8fbff;border-color:#d7e9f6}
+body[data-stage="primary"] .landmarkcard{background:#fff6df;border-color:#efd28c}
+@media(max-width:640px){.jforkopts{grid-template-columns:1fr}}
 .orderpool,.orderans{display:flex;gap:8px;flex-wrap:wrap;min-height:52px;border-radius:14px;padding:11px}
 .orderpool{background:#ffffff08;border:1px dashed #53658e}
 .orderans{background:#62e9ed0d;border:1.5px dashed var(--cyan);margin-bottom:9px}
@@ -1441,7 +1463,30 @@ const GUIDES_PREP3=[
  {name:"واعي الألعاب",emoji:"🎮",tag:"مرشد الوعي الرقمي والألعاب",line:"احذر حيل الألعاب الخطيرة: صناديق غامضة وعدّادات الخوف من فوات الفرصة (FOMO) والدفع للفوز والقوالب المظلمة، والعب بوقت محدد وبدائل صحية!"},
  {name:"محقق التزييف",emoji:"🔍",tag:"مرشد كشف التزييف العميق",line:"في Deepfakes المولد يصنع الزيف والمميز يحاول كشفه: افحص الرمش والإضاءة وحركة الشفاه والحواف، وتحقق من ٣ مصادر!"}];
 function guidesFor(p){try{const c=curriculumFor(p);if(c===MISSIONS_P4)return GUIDES_P4;if(c===MISSIONS_P5)return GUIDES_P5;if(c===MISSIONS_P6)return GUIDES_P6;if(c===MISSIONS_PREP1)return GUIDES_PREP1;if(c===MISSIONS_PREP2||c===MISSIONS_PREP2_EN)return GUIDES_PREP2;if(c===MISSIONS_AR||c===MISSIONS_EN)return GUIDES_PREP3}catch(_){}return GUIDES}
-function missionCollectible(m,p){const prim=isPrimaryProfile(p);const icons=["🔎","💡","🧩","🛡️","⚙️","🎨","🌐","🔑","📁","🤖","⭐","🏅"];const icon=icons[((m.id||1)-1)%icons.length]||m.icon||"⭐";const name=prim?("وسام "+m.title):("شارة "+m.title);return {icon,name};}
+function missionCollectible(m,p){const prim=isPrimaryProfile(p);const txt=String((m&&m.title||"")+" "+(m&&m.en||"")).toLowerCase();
+ const rules=[
+  [/أمان|حماية|خصوصية|احتيال|محتال|فخ|تزييف|آمن|safe|security|privacy|scam|deepfake|phishing/,"🛡️","درع الأمان"],
+  [/كلمة.*سر|password|تشفير|مفتاح/,"🔑","مفتاح الحماية"],
+  [/ملف|مجلد|تنظيم|بيانات|file|folder|data|database|استعلام/,"📁","مفتاح التنظيم"],
+  [/html|ويب|موقع|تصميم|واجهة|css|web|design|ux/,"🎨","أداة التصميم"],
+  [/شبكة|إنترنت|سحابة|اتصال|network|cloud|internet/,"🌐","بوابة الشبكة"],
+  [/بايثون|كود|برمج|خوارزم|تدفق|流动|python|code|algorithm|flow|program/,"🧩","وحدة الخوارزمية"],
+  [/كمبيوتر|جهاز|أجزاء|نظام|تثبيت|معالج|computer|hardware|system|install/,"⚙️","مفتاح الصيانة"],
+  [/ذكاء|روبوت|مساعد|تقنية|مستقبل|ai|robot|assistive|future/,"🤖","رفيق الذكاء"],
+  [/لعب|وقت|إدمان|توازن|game|balance|screen/,"⏱️","ساعة التوازن"],
+  [/طاقة|بيئة|خضراء|مناخ|green|climate|energy/,"🌱","بذرة المستقبل"]
+ ];
+ const hit=rules.find(r=>r[0].test(txt))||["⭐","وسام المغامرة"];
+ return {icon:hit[1],kind:hit[2],name:prim?("وسام "+m.title):("شارة "+m.title)};}
+function worldOf(p){if(!p)return {routes:{},landmarks:{},relics:{}};if(!p.world||typeof p.world!=="object")p.world={};if(!p.world.routes||typeof p.world.routes!=="object")p.world.routes={};if(!p.world.landmarks||typeof p.world.landmarks!=="object")p.world.landmarks={};if(!p.world.relics||typeof p.world.relics!=="object")p.world.relics={};return p.world}
+const WORLD_ROUTES={
+ care:{icon:"🛡️",name:"مسار الفحص والأمان",desc:"تلميح المرشد مجاناً في أول تحدي بالمهمة الجاية",effect:"+ تلميح المرشد"},
+ explore:{icon:"🧭",name:"مسار الاستكشاف",desc:"+20 XP ثابتة وفتح معلم الاستكشاف",effect:"+20 XP"}
+};
+const LANDMARK_NAMES={"1-care":"🗼 برج الفحص","1-explore":"🧭 بوصلة المستكشف","2-care":"🛡️ حصن الأمان","2-explore":"🚀 منارة المستقبل"};
+function landmarksOf(p){const w=worldOf(p);return [1,2].map(u=>["care","explore"].map(r=>({id:u+"-"+r,u,r,name:LANDMARK_NAMES[u+"-"+r],...WORLD_ROUTES[r],got:!!w.landmarks[u+"-"+r]}))).flat()}
+function storyRelicsOf(p){const w=worldOf(p);return Object.keys(w.relics||{}).map(k=>({k,...w.relics[k]}))}
+
 function missionBrief(m,p){const g=guideFor((m.id||1)-1,p);const prim=isPrimaryProfile(p);const col=missionCollectible(m,p);const goal=(m.desc&&String(m.desc).trim())?String(m.desc).trim():(prim?"أكمل تحديات المهمة وجمع الوسام.":"أكمل تحديات الدرس وجمع الشارة.");const action=prim?"ساعد بطلك يكمل المهمة خطوة بخطوة.":"اتعلم ثم طبّق ما تعلمته في التحدي.";return {guide:g,goal,action,reward:"ستحصل على "+col.icon+" "+col.name+" عندما تنهي المهمة.",rewardIcon:col.icon,rewardName:col.name};}
 /* 🎒 شنطة أدوات البطل: أدوات مكتسبة بالمجهود تُستخدم بقرار داخل التحدي (مرة واحدة لكل جولة، بدون عشوائية أو عقاب) */
 const HERO_TOOLS=[
@@ -3441,7 +3486,7 @@ let html="";
 [1,2].forEach(u=>{const list=MISSIONS.map((m,i)=>({m,i})).filter(x=>x.m.unit===u);const um=unitMeta(u);
 html+=`<div class="unitbanner ${u===2?"u2":""}"><div class="uic">${um.icon}</div><div><h3>الوحدة ${u===1?"الأولى":"الثانية"}: ${um.name}</h3><p>${list.length} ${prim?"مهمات":"دروس"} · ${list.reduce((s,x)=>s+x.m.qs.length,0)} ${prim?"تحدياً تفاعلياً":"سؤالاً وتحدياً تفاعلياً"}</p></div></div><div class="journey">`;
 if(u===1)html+=journeyCap("start",p);
-list.forEach(({m,i})=>{html+=journeyNode(p,m,i)});
+list.forEach(({m,i})=>{html+=journeyNode(p,m,i);if(i===list[Math.floor(list.length/2)-1].i)html+=journeyFork(p,u)});
 html+=bossNode(p,u);
 if(u===2)html+=journeyCap("finish",p);
 html+="</div>"});
@@ -3505,6 +3550,10 @@ function journeyNode(p,m,i){const un=unlocked(p,i),rec=p.missions[i],isCur=un&&!
 return `<div class="jnode ${rec?"done":""} ${un?"":"locked"} ${isCur?"current":""}">
 <div class="jrail"><span class="jdot" data-mi="${i}" data-tip="${isCur?"أنت هنا":esc(m.title)}" title="${isCur?"أنت هنا":esc(m.title)}">${isCur?esc(p.avatar):m.icon}${isCur?'<i class="jnow">أنت هنا</i>':""}</span></div>
 ${missionCard(p,m,i)}</div>`}
+function journeyFork(p,u){const idxs=unitMissionIdxs(p,u),doneN=idxs.filter(i=>p.missions&&p.missions[i]).length,half=Math.ceil(idxs.length/2),w=worldOf(p),chosen=w.routes[u];
+ if(doneN<half)return `<div class="jnode jfork"><div class="jrail"><span class="jdot" title="منعطف الطريق">🧭</span></div><div class="jforkcard"><div class="muted" style="font-size:12.5px">🔒 منعطف الطريق — كمّل ${half-doneN} مهمات في الوحدة ${u} عشان تختار مسارك</div></div></div>`;
+ if(chosen){const r=WORLD_ROUTES[chosen];return `<div class="jnode jfork"><div class="jrail"><span class="jdot" title="مسارك">${r.icon}</span></div><div class="jforkcard"><div class="eyebrow" style="margin-top:0">🧭 مسارك في الوحدة ${u}</div><b>${r.icon} ${esc(r.name)}</b><div class="muted" style="font-size:12.5px">${esc(r.desc)} · فتحت <b>${esc(LANDMARK_NAMES[u+"-"+chosen])}</b> ${chosen==="care"?"🗼":chosen==="explore"?"🚀":""}</div></div></div>`}
+ return `<div class="jnode jfork"><div class="jrail"><span class="jdot" title="منعطف الطريق">🧭</span></div><div class="jforkcard"><div class="eyebrow" style="margin-top:0">🧭 منعطف الطريق · الوحدة ${u}</div><div style="font-weight:900;font-size:14px">وصلت لمفترق الطرق! اختار مسارك (اختيار واحد، وكل مسار له مكافأة واضحة)</div><div class="jforkopts">${["care","explore"].map(r=>{const x=WORLD_ROUTES[r];return `<button type="button" class="worldroute" data-action="world-route" data-u="${u}" data-r="${r}"><b>${x.icon} ${esc(x.name)}</b><span class="muted">${esc(x.desc)}<br>المعلم: ${esc(LANDMARK_NAMES[u+"-"+r])}</span></button>`}).join("")}</div></div></div>`}
 function bossNode(p,u){const b=BOSSES[u];const un=unitComplete(p,u);const beaten=bossBeaten(p,u);
 return `<div class="jnode jboss ${un?"":"locked"} ${beaten?"done":""}">
 <div class="jrail"><span class="jdot bossdot" title="${esc(b.name)}">${b.icon}</span></div>
@@ -3834,6 +3883,12 @@ else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi
  else if(cfg.kind==="rush"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
 Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,toolUses:{},_keyUsed:false,_freeHint:false,cpActive:null,cpQueue:[],cpResults:[],_nextNudge:null,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:(cfg.kind==="speed"||cfg.kind==="rush")?Date.now()+(cfg.seconds||(cfg.kind==="speed"?60:90))*1000:0,rushLabel:cfg.label||"تحدي السرعة",timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:cfg.kind==="boss"?cfg.bossUnit:null,bossHp:cfg.kind==="boss"?BOSS_HP:0,bossMax:BOSS_HP,bossShield:cfg.kind==="boss"?BOSS_SHIELD:0,bossShieldMax:BOSS_SHIELD,_bossWeakpoint:0,_bossCharge:0,_bossBlocked:0};
 if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])Q.cpQueue=checkpointAfterIndices(Q.list,p);
+if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx]&&p.world){
+ const cur=(p.curriculum||"cur"),u=MISSIONS[cfg.missionIdx].unit,m=MISSIONS[cfg.missionIdx],w=worldOf(p);
+ const raw=((m&&m.learn&&m.learn[0])||"").replace(/<[^>]+>/g,""),fb=raw?String(raw).slice(0,110)+(raw.length>110?"…":""):"";
+ if(w.pendingNudge===cur+"-"+u){Q._nextNudge={idx:0,text:w.pendingText||fb,from:w.pendingFrom||"مسارك في الخريطة"};delete w.pendingNudge;delete w.pendingText;delete w.pendingFrom;saveDB()}
+ else if(w.storyBoost===cur+"-"+u){Q._nextNudge={idx:0,text:fb||w.storyBoostText||"",from:"قرارك في القصة"};delete w.storyBoost;delete w.storyBoostText;saveDB()}
+}
 setComboBoost(0);
 setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":(cfg.kind==="speed"||cfg.kind==="rush")?"hype":cfg.kind==="review"?"focus":"focus");show("game");
 if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])buddySay(isPrimaryProfile(p)?"🚀 بدأت مهمة «"+MISSIONS[cfg.missionIdx].title+"» — كودي معاك في كل تحدٍ!":"🚀 بدأت مهمة «"+MISSIONS[cfg.missionIdx].title+"» — كودي معاك في كل سؤال!",6500);
@@ -3968,7 +4023,7 @@ ${COOP.on?`<div class="guidebar" style="border-color:#78e6a766;background:#78e6a
 <div class="timerwrap" id="timerWrap"><svg class="tring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tringbg" cx="18" cy="18" r="15.9155"/><circle class="tringfg" id="timerRing" cx="18" cy="18" r="15.9155"/></svg><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 ${Q.kind==="speed"||Q.kind==="rush"?"":`<div class="stepdots">${dots}</div>`}
 ${heroToolBarHTML(p,q)}
-${Q._nextNudge&&Q._nextNudge.idx===Q.idx&&Q._nextNudge.text?`<div class="cpnudge">🧭 <b>تلميح المرشد (من قرارك):</b> ${esc(Q._nextNudge.text)}</div>`:""}
+${Q._nextNudge&&Q._nextNudge.idx===Q.idx&&Q._nextNudge.text?`<div class="cpnudge">🧭 <b>${esc(Q._nextNudge.from||"تلميح المرشد (من قرارك)")}:</b> ${esc(Q._nextNudge.text)}</div>`:""}
 <div class="codyrow"><div class="codyStage" id="codyStage" data-mood="ask" data-action="cody-tip" title="اضغط على كودي وهيدّيك نصيحة"><span class="codyHero">${zeroRobotSVG("game")}</span></div><div class="story codybubble" id="mascotLine"><span class="who">🤖 كودي:</span> <span id="codyText"></span></div></div>
 ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
@@ -4218,7 +4273,13 @@ if(!p.collectibles||typeof p.collectibles!=="object")p.collectibles={};
 try{(MISSIONS||[]).forEach((m,i)=>{const r=p.missions&&p.missions[i];if(!r||!(r.pct>=70))return;const cKey=(p.curriculum||"cur")+"-"+m.id;if(p.collectibles[cKey])return;const col=missionCollectible(m,p);p.collectibles[cKey]={icon:col.icon,name:col.name,stars:r.stars||0,ts:r.ts||""};});}catch(e){}
 const colMap=p.collectibles;const colList=Object.keys(colMap).map(k=>({k,...colMap[k]})).sort((a,b)=> (b.ts||"").localeCompare(a.ts||""));const colGot=colList.filter(x=>x&&x.name).length;
 const doneWell=missionsDoneWell(p);const toolCards=HERO_TOOLS.map(t=>{const got=doneWell>=t.need;return `<span class="tag" style="border-color:${got?"#78e6a755":"#7a8cb0"};background:${got?"#78e6a712":"transparent"};opacity:${got?1:.6}" title="${esc(t.why)}">${got?t.icon:"🔒"} ${esc(t.name)} <span class="muted">${got?esc(t.help):("افتحها بعد "+t.need+" مهمات")}</span></span>`}).join("");
-const collectiblesHTML=`<div class="panel" style="margin-top:14px"><div class="eyebrow" style="margin-top:0">🎒 شنطة البطل (المقتنيات والأدوات)</div><div class="muted" style="margin-bottom:10px">كل مهمة تكملها بنسبة 70%+ بتفتحلك وسام مرتبط بيها، ومع كل خطوة تفتح أداة تقدر تستخدمها بقرار جوه التحديات. المكافآت مكتسبة بالمجهود — بدون عشوائية.</div><div style="font-weight:900;margin-bottom:7px">🛠️ أدوات البطل (${heroToolsOf(p).length}/${HERO_TOOLS.length}) · كل أداة مرة واحدة في كل جولة</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${toolCards}</div><div style="font-weight:900;margin-bottom:7px">🏅 أوسمة المهمات (${colGot})</div>${colGot?`<div style="display:flex;gap:8px;flex-wrap:wrap">${colList.map(c=>`<span class="tag" style="border-color:#7fefb455;background:#7fefb412">${esc(c.icon||"⭐")} ${esc(c.name||"مكافأة")}${c.stars?` <span class="muted">(${c.stars}★)</span>`:""}</span>`).join("")}</div>`:`<div class="muted">لسه الشنطة فاضية — أكمل أول مهمة بنسبة 70% أو أكتر وافتح أول وسام 🎁</div>`}</div>`;
+const lmList=landmarksOf(p),lmGot=lmList.filter(x=>x.got).length,relics=storyRelicsOf(p),relicGot=relics.filter(x=>x.ok).length;
+const galleryHTML=colGot?`<div class="gallerygrid">${colList.map(c=>{const mi=(MISSIONS||[]).find(mm=>String((p.curriculum||"cur")+"-"+mm.id)===c.k),kind=(mi&&missionCollectible(mi,p).kind)||"";return `<div class="galleryitem"><div class="gi">${esc(c.icon||"⭐")}</div><b>${esc(c.name||"مكافأة")}</b><div class="muted">${esc((mi&&mi.unit===1?"الوحدة الأولى":"الوحدة الثانية")+(kind?" · "+kind:""))}${c.stars?" · "+c.stars+"★":""}</div></div>`}).join("")}</div>`:`<div class="muted">لسه المعرض فاضي — أكمل أول مهمة بنسبة 70% أو أكتر وافتح أول وسام 🎁</div>`;
+const collectiblesHTML=`<div class="panel" style="margin-top:14px" id="heroGallery"><div class="eyebrow" style="margin-top:0">🏛️ معرض البطل</div><div class="muted" style="margin-bottom:10px">عالمك بيكبر مع كل قرار: معالم فتحتها من الخريطة، آثار من حكايات القصة، أدوات تستخدمها في التحديات، وأوسمة مرتبطة بكل مهمة. كل حاجة مكتسبة بالمجهود — بدون عشوائية.</div>
+<div style="font-weight:900;margin-bottom:7px">🗺️ معالم الرحلة (${lmGot}/${lmList.length})</div><div class="landmarkrow" style="margin-bottom:14px">${lmList.map(l=>`<span class="landmarkcard ${l.got?"":"locked"}">${l.got?esc(l.name):"🔒 "+esc(l.name)}</span>`).join("")}</div>
+<div style="font-weight:900;margin-bottom:7px">🛠️ أدوات البطل (${heroToolsOf(p).length}/${HERO_TOOLS.length}) · كل أداة مرة واحدة في كل جولة</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${toolCards}</div>
+${relics.length?`<div style="font-weight:900;margin-bottom:7px">🕊️ آثار الحكاية (${relicGot} قرار واعي)</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${relics.map(r=>`<span class="tag" style="border-color:${r.ok?"#a18cff66":"#7a8cb0"}">${esc(r.icon||"🕊️")} ${esc(r.title)}${r.ok?"":" <span class='muted'>(درس)</span>"}</span>`).join("")}</div>`:""}
+<div style="font-weight:900;margin-bottom:7px">🏅 أوسمة المهمات (${colGot})</div>${galleryHTML}</div>`;
 const dailyDays=Object.keys(p.dailyDone||{}).length;
 const primP=isPrimaryProfile(p);
 const profLine=primP?(doneCount(p)>=curriculumFor(p).length?"خلصت كل مهمات المغامرة يا "+p.name+"! 👑 اطبع شهادتك وواجه البوس النهائي، كودي واثق فيك":"كمّل مهماتك واجمع النجوم يا "+p.name+".. كودي معاك في كل خطوة 💪"):(doneCount(p)>=curriculumFor(p).length?"خلّصت المنهج كله يا "+p.name+"! 🎓 اطبع شهادتك وادخل الامتحان النهائي، كودي واثق فيك":((p.activeDays||p.streakDays||0)>=3?"نشاطك متراكم في "+(p.activeDays||p.streakDays)+" أيام مختلفة يا "+p.name+"! 🔥 على مهلك، كل يوم تذاكر فيه بيتحسب":(p.xp>=1000?"جبت "+p.xp+" XP — قربت تفتح الإطار الذهبي 🥇":"كمّل مهماتك واجمع النجوم.. كودي معاك في كل خطوة 💪")));
@@ -5723,7 +5784,11 @@ else if(a==="resume-session"){resumeSession()}
 else if(a==="end-session"){sessionBreak()}
 else if(a==="cert"){renderCert("curriculum")}
 else if(a==="cert-view"){renderCert(el.dataset.cert||"curriculum")}
-else if(a==="story-choice"){if(!p)return;const key=el.dataset.key,ok=el.dataset.ok==="1";const ch=STORY_CHOICES[key];if(!ch)return;if(p.storyChoices&&p.storyChoices[key]){toast("الاختيار ده اتاخد خلاص في المشهد ده");return}const opt=ch.opts.find(o=>!!o.ok===ok)||ch.opts[0];p.storyChoices=p.storyChoices||{};p.storyChoices[key]={ok,why:opt.why};if(ok){p.xp+=30}saveDB();renderHeader();if(el.closest(".storyscene,.storyhome"))applyStoryChoiceUI(el,ok,opt.why);else renderStory();toast(ok?"✅ قرار صح! +30 XP — كده يتعمل الأبطال":"💡 قرار محتاج تفكير.. اقرأ التوضيح تحت المشهد");if(ok){confetti(22);sfxReward()}else haptic(35)}
+else if(a==="story-choice"){if(!p)return;const key=el.dataset.key,ok=el.dataset.ok==="1";const ch=STORY_CHOICES[key];if(!ch)return;if(p.storyChoices&&p.storyChoices[key]){toast("الاختيار ده اتاخد خلاص في المشهد ده");return}const opt=ch.opts.find(o=>!!o.ok===ok)||ch.opts[0];p.storyChoices=p.storyChoices||{};p.storyChoices[key]={ok,why:opt.why};
+ const w=worldOf(p),sc=(STORY||[]).find(s=>(s.u+"-"+s.k)===key);
+ w.relics[key]={icon:ok?((sc&&sc.icon)||"🕊️"):"💡",title:(sc&&sc.title)||"أثر الحكاية",ok:ok?1:0,ts:todayStr()};
+ if(ok){p.xp+=30;w.storyBoost=(p.curriculum||"cur")+"-"+((sc&&sc.u)||1)}
+ saveDB();renderHeader();if(el.closest(".storyscene,.storyhome"))applyStoryChoiceUI(el,ok,opt.why);else renderStory();toast(ok?"✅ قرار صح! +30 XP وفتحت أثر الحكاية — المهمة الجاية هتبدأ بتلميح المرشد":"💡 قرار محتاج تفكير.. اقرأ التوضيح تحت المشهد، مفيش أي خصم");if(ok){confetti(22);sfxReward()}else haptic(35)}
 else if(a==="story"){renderStory()}
 else if(a==="boss"){startBoss(Number(el.dataset.unit))}
 else if(a==="print-cert"){window.print()}
@@ -5861,6 +5926,15 @@ else if(a==="cp-choice"){if(!Q||!Q.cpActive||Q.cpActive.chosen!=null)return;cons
  const out=$("cpOutcome");if(out){out.className="cpoutcome"+(opt.ok?"":" soft");out.innerHTML=`<b>${opt.ok?"✅ قرار ذكي!":"💡 درس من الموقف"}</b><br>${esc(opt.why)}<br><span class="muted">${effect}</span><div style="margin-top:10px"><button type="button" class="btn" data-action="cp-continue">كمّل المغامرة ←</button></div>`}
  codySay(opt.ok?"🧭 اختيار واعي! جهّزتلك مساعدة للتحدي الجاي 🎒":"💡 ولا يهمك، الغلط هنا بيعلّمنا من غير أي عقاب — يلا نكمّل!",opt.ok?"happy":"think",4400);saveSessionProgress()}
 else if(a==="cp-continue"){if(!Q||!Q.cpActive||Q.cpActive.chosen==null)return;Q.cpActive=null;Q.idx++;renderQuestion()}
+else if(a==="world-route"){if(!p)return;const u=Number(el.dataset.u),r=el.dataset.r;if(!WORLD_ROUTES[r])return;const w=worldOf(p);if(w.routes[u]){toast("🗺️ اخترت مسار الوحدة دي خلاص");return}
+ w.routes[u]=r;w.landmarks[u+"-"+r]={got:1,ts:todayStr()};
+ const idxs=unitMissionIdxs(p,u),nx=idxs.find(i=>!(p.missions&&p.missions[i]));
+ const nm=MISSIONS[nx!=null?nx:idxs[0]],raw=((nm&&nm.learn&&nm.learn[0])||"").replace(/<[^>]+>/g,""),nudge=raw?String(raw).slice(0,110)+(raw.length>110?"…":""):"";
+ let effect="";
+ if(r==="care"){w.pendingNudge=(p.curriculum||"cur")+"-"+u;w.pendingText=nudge;w.pendingFrom="مسارك في الخريطة";effect="تلميح المرشد هيظهرلك مجاناً في أول تحدي بالمهمة الجاية"}
+ else{p.xp+=20;effect="+20 XP ثابتة"}
+ saveDB();renderHeader();renderHome();confetti(20);sfxReward();
+ toast("🧭 اخترت "+WORLD_ROUTES[r].name+"! فتحت "+LANDMARK_NAMES[u+"-"+r]+" · "+effect)}
 else if(a==="order-add"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.pool[k];q.pool.splice(k,1);q.selected.push(val);refreshOrder()}
 else if(a==="order-remove"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.selected[k];q.selected.splice(k,1);q.pool.push(val);refreshOrder()}
 else if(a==="order-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const ok=q.selected.join("|")===q.steps.join("|");submitAnswer(ok,q.selected.join(" ← "),false)}
