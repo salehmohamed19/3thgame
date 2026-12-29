@@ -202,6 +202,20 @@ body[data-stage="primary"] .herotools{background:#f4fbff;border-color:#bcdff0}
 body[data-stage="primary"] .herotool{background:#e5f8fc;border-color:#9cdbe7;color:#17304f}
 body[data-stage="primary"] .herotool:hover:not(:disabled){background:#d2f2f9}
 body[data-stage="primary"] .herotool.locked{background:#f4f7fa}
+.cpcard{border:1.5px solid #a18cff66;background:linear-gradient(180deg,#a18cff18,#141f42);border-radius:20px;padding:18px;margin-top:12px;text-align:right}
+.cpopt{display:block;width:100%;text-align:right;border:1px solid var(--line);background:#ffffff0a;color:var(--text);border-radius:14px;padding:12px 14px;font-weight:800;font-size:14px;cursor:pointer;margin-top:8px;transition:.15s;line-height:1.7}
+.cpopt:hover:not(:disabled){border-color:var(--violet);transform:translateX(-3px);background:#a18cff14}
+.cpopt.ok{border-color:var(--green);background:#78e6a71a}
+.cpopt.no{border-color:var(--pink);background:#ff75a81a}
+.cpopt .cp-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--green);margin-right:8px}
+.cpnudge{margin-top:10px;padding:10px 13px;border-radius:14px;border:1px solid #a18cff66;background:#a18cff12;font-size:13.5px;line-height:1.8}
+.cpoutcome{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--green);background:#78e6a712;line-height:1.85}
+.cpoutcome.soft{border-color:var(--line);background:#ffffff08}
+body[data-stage="primary"] .cpcard{background:linear-gradient(180deg,#f3efff,#ffffff);border-color:#c9bcf5}
+body[data-stage="primary"] .cpopt{background:#f8fbff;border-color:#cfe3f2;color:#17304f}
+body[data-stage="primary"] .cpopt:hover:not(:disabled){background:#eee9ff;border-color:#8e7ce0}
+body[data-stage="primary"] .cpnudge{background:#f3efff;border-color:#d2c6f7;color:#3f3675}
+body[data-stage="primary"] .cpoutcome{background:#eaf9f1;color:#0f5c3e}
 .orderpool,.orderans{display:flex;gap:8px;flex-wrap:wrap;min-height:52px;border-radius:14px;padding:11px}
 .orderpool{background:#ffffff08;border:1px dashed #53658e}
 .orderans{background:#62e9ed0d;border:1.5px dashed var(--cyan);margin-bottom:9px}
@@ -1446,6 +1460,31 @@ function heroToolButtonsHTML(p,q){const done=missionsDoneWell(p);const usedN=Obj
   return `<button type="button" class="herotool ${used?"used":""}" data-action="tool" data-tool="${t.id}" ${ok?"":"disabled"} title="${esc(t.help)}${used?" (استُخدمت في الجولة دي)":""}">${t.icon} ${esc(t.name)} <span class="ht-small">${used?"✓ استُخدمت":esc(t.help)}</span></button>`}).join("");
  return `<span class="herotools-label">🎒 أدواتك (${heroToolsOf(p).length}/${HERO_TOOLS.length}) · استخدمت ${usedN} في الجولة دي</span>${btns}`}
 function heroToolBarHTML(p,q){if(!Q||Q.kind==="speed"||Q.kind==="rush")return "";return `<div class="herotools" id="heroToolBar" role="group" aria-label="شنطة أدوات البطل">${heroToolButtonsHTML(p,q)}</div>`}
+/* 🧭 محطات القرار: مشهد قصير بين تحديات المهمة، قرار الطفل بيأثر على التحدي الجاي وشنطة الأدوات (بدون عقاب ولا عشوائية) */
+function checkpointAfterIndices(qs,p){if(!p||!isPrimaryProfile(p)||!Array.isArray(qs)||qs.length<5)return [];const a=Math.max(1,Math.floor(qs.length*.35)),b=Math.max(a+1,Math.floor(qs.length*.72));return b<qs.length-1?[a,b]:[a]}
+function decisionForMission(m,cpNum,refreshLabel){
+ const id=(m&&m.id)||1,title=(m&&m.title)||"المهمة",icon=(m&&m.icon)||"🧭";
+ const raw=((m&&m.learn&&m.learn[0])||"").replace(/<[^>]+>/g,"");const nudge=raw?String(raw).slice(0,110)+(raw.length>110?"…":""):"";
+ const bonus="🧭 تلميح المرشد"+(refreshLabel?" + "+refreshLabel:"")+" +15 XP";
+ const sets=[
+  {scene:`وصلت رسالة جوّه مهمة «${title}» بتقول: «اضغط هنا وابعtdata عشان تفتح المكافأة فوراً!»`,q:"إيه أول تصرف آمن قبل ما تضغط أي حاجة؟",opts:[
+   {t:"أتحقق من المصدر وأسأل المرشد قبل ما أشارك أي بيانات",ok:1,why:"صح! التحقق الأول قاعدة ذهبية في الأمان الرقمي — البيانات الشخصية مش بتتشارك مع رسالة مجهولة."},
+   {t:"أبعtdata بسرعة عشان أخلص المهمة وأكسب المكافأة",ok:0,why:"المكافأة الحقيقية مبتطلبش بياناتك؛ إرسالها هو بالظبط اللي بيوقّعك في الفخ."},
+   {t:"أحوّل الرسالة لكل أصحابي عشان يحذروا",ok:0,why:"نبلّغ شخص كبير موثوق، مش ننشر رسالة مش متحقق منها على كل أصحابنا."}]},
+  {scene:`في مهمة «${title}»، الشاشة وقفت فجأة وما ردّتش…`,q:"إيه الخطوة الذكية اللي تبدأ بيها؟",opts:[
+   {t:"أفكّك المشكلة لخطوات صغيرة وأفحص سبب واحد في كل مرة",ok:1,why:"صح! ده التفكير الحاسوبي: تقسيم المشكلة ثم فحص الأسباب بهدوء بدل التخمين."},
+   {t:"أضغط على كل الأزرار بسرعة لحد ما تظبط",ok:0,why:"الضغط العشوائي ممكن يخبّي السبب الحقيقي ويزوّد المشكلة."},
+   {t:"أقفل الجهاز وأسيب المهمة تماماً",ok:0,why:"تقدر تاخد استراحة، بس الأفضل ترجع تحل خطوة صغيرة واحدة على الأقل."}]},
+  {scene:`أثناء مهمة «${title}» ظهرت معلومة قالت إنها «مؤكدة 100%» من غير أي مصدر…`,q:"إيه التصرف الصح قبل ما تعتمد عليها؟",opts:[
+   {t:"أدوّر على مصدر موثوق وأتأكد قبل ما أستخدمها",ok:1,why:"صح! المعلومة من غير مصدر مش دليل — التحقق بيحميك من الخطأ والتزييف."},
+   {t:"أصدّقها فوراً لأن شكلها رسمي",ok:0,why:"الشكل الرسمي وحده مش دليل؛ التصميم ممكن يتقلّد بسهولة."},
+   {t:"أحفظها وأستخدمها في كل التحديات الجاية",ok:0,why:"لو المعلومة غلط، هتضلّ تجرّك للغلطة في كل خطوة جاية."}]},
+  {scene:`رفيقك في مهمة «${title}» وقف عند خطوة ومحتاج مساعدة…`,q:"إيه أفضل طريقة تساعده بيها وتتعلّموا مع بعض؟",opts:[
+   {t:"أشرح له الفكرة خطوة بخطوة ونجرّب مع بعض",ok:1,why:"صح! الشرح والتجربة المشتركة بتثبّت الفهم عندكم الاتنين."},
+   {t:"أقول له الإجابة بسرعة من غير ما أشرح",ok:0,why:"الإجابة الجاهزة بتخلّيه يعدّي من غير ما يفهم، وده مش تعاون حقيقي."},
+   {t:"أكمّل المهمة لوحدي وأسيبه",ok:0,why:"اللعب مع بعض جزء من المغامرة، ومفيش منافسة تضايق أحد."}]}
+ ];
+ const s=sets[(id+cpNum*2)%sets.length];s.icon=icon;s.nudge=nudge;s.bonus=bonus;return s}
 function guideFor(i,p){const arr=guidesFor(p||(typeof prof==="function"?prof():null));const n=arr.length;return arr[(((i||0)%n)+n)%n]}
 /* قصة المغامرة: 5 مشاهد لكل وحدة بتتفتح مع تقدم المهمات */
 const STORY=[
@@ -3698,7 +3737,7 @@ function playTick(){if(document.hidden)return;const p=prof();if(!p)return;SESSIO
 function sessionBreak(){const p=prof();if(p){flushPlayTime(p)}saveSessionProgress(true);stopTimer();Q=null;if(p){renderHome();show("home")}saveDB();toast("🛌 استراحة سعيدة! جسمك وعقلك محتاجين راحة — ارجع وقت ما تحب، تقدمك محفوظ 💪")}
 function resumableKind(k){return k==="mission"||k==="custom"||k==="calm"}
 function saveSessionProgress(force){const p=prof();if(!p||!Q||!resumableKind(Q.kind))return false;const effIdx=Q.locked?Q.idx+1:Q.idx;if(effIdx>=Q.list.length){p.session=null;return false}let listCopy,attCopy;try{listCopy=JSON.parse(JSON.stringify(Q.list));attCopy=JSON.parse(JSON.stringify((Q.attempts||[]).map(a=>{let qq={};try{qq=JSON.parse(JSON.stringify(a.q||{}))}catch(_){qq={q:a.q?a.q.q:""}}["displayOpts","lefts","rights","matched","pool","selected","selToken","stepIdx","vars","out","mins","alt","chosen"].forEach(k=>{delete qq[k]});return{q:qq,correct:!!a.correct,chosen:a.chosen||"—",correctText:a.correctText||"",why:a.why||(qq&&qq.why)||"",timedOut:!!a.timedOut,hint:!!a.hint}})))}catch(_){return false}p.session={v:1,kind:Q.kind,missionIdx:Q.missionIdx,label:Q.label||"",idx:effIdx,correct:Q.correct,combo:Q.combo||0,bestCombo:Q.bestCombo||0,earned:Q.earned||0,list:listCopy,attempts:attCopy,xpBefore:Q.xpBefore,replayFactor:Q.replayFactor,firstCompletion:!!Q.firstCompletion,mistakesBefore:Q.mistakesBefore||0,total:Q.list.length};saveDB();return true}
-function resumeSession(){const p=prof();if(!p||!p.session||!Array.isArray(p.session.list)||!p.session.list.length){toast("مفيش تقدم متوقف حالياً");return}const s=p.session;if(s.idx>=s.list.length){p.session=null;saveDB();return}stopTimer();syncCurriculum();Q={kind:s.kind,missionIdx:s.missionIdx,label:s.label||"",list:s.list,idx:s.idx,correct:s.correct,combo:0,bestCombo:s.bestCombo||0,earned:s.earned||0,attempts:s.attempts||[],locked:false,hintUsed:false,toolUses:{},_keyUsed:false,_freeHint:false,started:Date.now(),xpBefore:s.xpBefore!=null?s.xpBefore:(p.xp-(s.earned||0)),replayFactor:s.replayFactor!=null?s.replayFactor:1,firstCompletion:!!s.firstCompletion,mistakesBefore:s.mistakesBefore||0,examDeadline:0,rushLabel:"",timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:null,bossHp:0,bossMax:0};QQmission=s.missionIdx!=null?s.missionIdx:null;setComboBoost(0);setMood("focus");show("game");renderQuestion();toast("▶ رجعنا من حيث توقفت — أهلاً بعودتك يا بطل!")}
+function resumeSession(){const p=prof();if(!p||!p.session||!Array.isArray(p.session.list)||!p.session.list.length){toast("مفيش تقدم متوقف حالياً");return}const s=p.session;if(s.idx>=s.list.length){p.session=null;saveDB();return}stopTimer();syncCurriculum();Q={kind:s.kind,missionIdx:s.missionIdx,label:s.label||"",list:s.list,idx:s.idx,correct:s.correct,combo:0,bestCombo:s.bestCombo||0,earned:s.earned||0,attempts:s.attempts||[],locked:false,hintUsed:false,toolUses:{},_keyUsed:false,_freeHint:false,cpActive:null,cpQueue:[],cpResults:[],_nextNudge:null,started:Date.now(),xpBefore:s.xpBefore!=null?s.xpBefore:(p.xp-(s.earned||0)),replayFactor:s.replayFactor!=null?s.replayFactor:1,firstCompletion:!!s.firstCompletion,mistakesBefore:s.mistakesBefore||0,examDeadline:0,rushLabel:"",timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:null,bossHp:0,bossMax:0};QQmission=s.missionIdx!=null?s.missionIdx:null;setComboBoost(0);setMood("focus");show("game");renderQuestion();toast("▶ رجعنا من حيث توقفت — أهلاً بعودتك يا بطل!")}
 function renderResumeWrap(p){const el=$("resumeWrap");if(!el)return;const s=p?p.session:null;const wk=weekKeyOf();const wsec=p&&p.weeklyPlay&&p.weeklyPlay.key===wk?(p.weeklyPlay.sec||0)+Math.max(0,SESSION.activeSec-SESSION.flushedSec):0;const wmin=Math.round(wsec/60);const lim=p?p.playLimitMin||0:0;if(!s&&!wsec&&!lim){el.innerHTML="";return}const mTitle=s&&s.missionIdx!=null&&MISSIONS[s.missionIdx]?MISSIONS[s.missionIdx].title:(s?s.label||"جولة متوقفة":"");const pct=wsec?(Math.min(100,wsec/(180*60)*100)):0;const primR=isPrimaryProfile(p);el.innerHTML=`<div class="bigcard" style="${primR?"border-color:#f0d59a;background:linear-gradient(115deg,#e9f7ff,#fff2e3)":"border-color:#2f6f8e;background:linear-gradient(115deg,#153a56,#17403f)"}"><div><div class="eyebrow" style="color:var(--cyan)">⏰ جلستك</div><h3>${s?("عندك تقدم متوقف: "+esc(mTitle)+" — "+(primR?"تحدي ":"سؤال ")+(s.idx+1)+" من "+s.total):"مفيش تقدم متوقف"}</h3><p>${wsec?("وقت لعبك هذا الأسبوع: <b>"+wmin+" دقيقة</b> من هدف الكتاب (بحد أقصى 3 ساعات أسبوعياً). ده مجرد مقياس بهدوء — مفيش عقاب ولا حاجة بتفوتك."):""}</p>${wsec?`<div class="progressline" style="margin-top:8px"><i style="width:${pct}%;background:${pct>=100?"linear-gradient(90deg,#ff5f7e,#ff75a8)":"linear-gradient(90deg,var(--cyan),var(--green))"}"></i></div><div class="muted" style="font-size:12px;margin-top:5px">${pct>=100?"وصلت لهدف الأسبوع اللي في الكتاب 🎉 خد راحة وارجع الأسبوع الجاي على مهلك":""}${lim?(" · خطة الأسرة: تذكير استراحة بعد "+lim+" دقيقة من اللعب المتواصل"):""}</div>`:""}</div>${s?`<button class="btn" data-action="resume-session">▶ أكمل من حيث توقفت</button>`:""}</div>`}
 function prepareQuestions(list,seedRng){return list.map(q=>{const c=clone(q);
 if(c.t==="match"){c.lefts=shuffle(c.pairs.map(p=>p[0]),seedRng);c.rights=shuffle(c.pairs.map(p=>p[1]),seedRng);c.matched={};c.mistakes=0}
@@ -3787,7 +3826,8 @@ else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi
  else if(cfg.kind==="calm"){questions=tagOrigins(shuffle(questionPool()).slice(0,20))}
  else if(cfg.kind==="speed"){questions=tagOrigins(shuffle(questionPool()).slice(0,40))}
  else if(cfg.kind==="rush"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
-Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,toolUses:{},_keyUsed:false,_freeHint:false,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:(cfg.kind==="speed"||cfg.kind==="rush")?Date.now()+(cfg.seconds||(cfg.kind==="speed"?60:90))*1000:0,rushLabel:cfg.label||"تحدي السرعة",timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:cfg.kind==="boss"?cfg.bossUnit:null,bossHp:cfg.kind==="boss"?BOSS_HP:0,bossMax:BOSS_HP};
+Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,toolUses:{},_keyUsed:false,_freeHint:false,cpActive:null,cpQueue:[],cpResults:[],_nextNudge:null,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:(cfg.kind==="speed"||cfg.kind==="rush")?Date.now()+(cfg.seconds||(cfg.kind==="speed"?60:90))*1000:0,rushLabel:cfg.label||"تحدي السرعة",timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:cfg.kind==="boss"?cfg.bossUnit:null,bossHp:cfg.kind==="boss"?BOSS_HP:0,bossMax:BOSS_HP};
+if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])Q.cpQueue=checkpointAfterIndices(Q.list,p);
 setComboBoost(0);
 setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":(cfg.kind==="speed"||cfg.kind==="rush")?"hype":cfg.kind==="review"?"focus":"focus");show("game");
 if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])buddySay(isPrimaryProfile(p)?"🚀 بدأت مهمة «"+MISSIONS[cfg.missionIdx].title+"» — كودي معاك في كل تحدٍ!":"🚀 بدأت مهمة «"+MISSIONS[cfg.missionIdx].title+"» — كودي معاك في كل سؤال!",6500);
@@ -3919,6 +3959,7 @@ ${COOP.on?`<div class="guidebar" style="border-color:#78e6a766;background:#78e6a
 <div class="timerwrap" id="timerWrap"><svg class="tring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tringbg" cx="18" cy="18" r="15.9155"/><circle class="tringfg" id="timerRing" cx="18" cy="18" r="15.9155"/></svg><span id="timerText" style="min-width:86px">⏱️ --</span><div class="timerbar" id="timerBar"><i id="timerFill"></i></div></div>
 ${Q.kind==="speed"||Q.kind==="rush"?"":`<div class="stepdots">${dots}</div>`}
 ${heroToolBarHTML(p,q)}
+${Q._nextNudge&&Q._nextNudge.idx===Q.idx&&Q._nextNudge.text?`<div class="cpnudge">🧭 <b>تلميح المرشد (من قرارك):</b> ${esc(Q._nextNudge.text)}</div>`:""}
 <div class="codyrow"><div class="codyStage" id="codyStage" data-mood="ask" data-action="cody-tip" title="اضغط على كودي وهيدّيك نصيحة"><span class="codyHero">${zeroRobotSVG("game")}</span></div><div class="story codybubble" id="mascotLine"><span class="who">🤖 كودي:</span> <span id="codyText"></span></div></div>
 ${body}
 <div id="feedback" class="feedback" aria-live="polite"></div>
@@ -3957,6 +3998,20 @@ else if(q.t==="schedule"){toast("💡 الجدول الصح: الأسبوع ≤ 
 if(free){Q._keyUsed=true;const hb=$("hintBtn");if(hb)hb.disabled=true;toast("🗝️ مفتاح المعرفة: تلميح مجاني من غير ما يقلّل نقاطك!")}
 else toast("💡 استخدمت التلميح.. نقاط السؤال هتبقى للنص");
 codySay(pickCody(CODY_HINT),"think",3600);Q._freeHint=false}
+function renderCheckpoint(){stopTimer();stopSpeak();const p=prof();if(!Q||!p||!Q.cpActive)return;const cp=Q.cpActive,m=Q.missionIdx!=null?MISSIONS[Q.missionIdx]:null;
+ const totalCp=Q.cpResults.length+Q.cpQueue.length+1,cpNum=Q.cpResults.length+1;
+ $("gameCard").innerHTML=`<div class="gamebar"><span class="tag">🧭 محطة قرار · ${esc(m?m.title:"المغامرة")}</span><span>المحطة ${cpNum} من ${totalCp}</span></div>
+ <div class="cpcard">
+  <div class="codyrow"><div class="codyStage" data-mood="ask"><span class="codyHero">${zeroRobotSVG("learn")}</span></div><div class="story codybubble"><span class="who">🤖 كودي:</span> وقفنا شوية قبل التحدي الجاي — قرارك بيغيّر اللي هيحصل بعده! خد وقتك، مفيش مؤقت ولا غلطة تخصم نقاط.</div></div>
+  <div style="font-size:34px;margin-top:6px">${esc(cp.icon)}</div>
+  <div class="eyebrow" style="margin-top:0">🎬 موقف من المغامرة</div>
+  <p style="font-size:15px;line-height:1.9;margin:6px 0 10px">${esc(cp.scene)}</p>
+  <div class="muted" style="font-size:12.5px;margin-bottom:10px">🎁 القرار الواعي بيمنحك: ${esc(cp.bonus)} · القرارات التانية بلا عقاب ولا خصم نقاط</div>
+  <div style="font-weight:900;font-size:15px;margin-bottom:6px">${esc(cp.q)}</div>
+  <div id="cpChoices">${cp.opts.map((o,k)=>`<button type="button" class="cpopt" data-action="cp-choice" data-k="${k}">${esc(o.t)}</button>`).join("")}</div>
+  <div id="cpOutcome"></div>
+ </div>`;
+ setMood("ask");codySay("🧭 محطة قرار جديدة! اختار تصرفك بهدوء — كل اختيار له أثر وشرح.",6500);saveSessionProgress()}
 function useHeroTool(id){const p=prof();if(!Q||!p)return;const q=Q.list[Q.idx];if(!heroToolAvailable(id,q,p)){if((Q.toolUses||{})[id])toast("🎒 استخدمت الأداة دي مرة واحدة في الجولة دي — هتجدد في الجولة الجاية");return}
  const tool=HERO_TOOLS.find(t=>t.id===id);if(!tool)return;if(!Q.toolUses)Q.toolUses={};Q.toolUses[id]=true;
  if(id==="lens"){
@@ -4025,7 +4080,9 @@ if(Q.kind==="speed"||Q.kind==="rush"){const rs=document.querySelector(".rushscor
 const hb=$("hintBtn");if(hb)hb.disabled=true;
 const nb=$("nextBtn");if(nb){nb.style.display="inline-block";nb.focus({preventScroll:true})}
 if(p){touchStreak(p);saveDB();saveSessionProgress();renderHeader();const pill=$("hXp");if(pill&&pill.parentElement){pill.parentElement.classList.remove("bump");void pill.parentElement.offsetWidth;pill.parentElement.classList.add("bump")}}}
-function nextQuestion(){if(!Q)return;if(Q.kind==="boss"&&Q.bossHp<=0){finishQuiz();return}if((Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush")&&Date.now()>Q.examDeadline){finishQuiz();return}if(Q.idx<Q.list.length-1){Q.idx++;renderQuestion()}else finishQuiz()}
+function nextQuestion(){if(!Q||Q.cpActive)return;if(Q.kind==="boss"&&Q.bossHp<=0){finishQuiz();return}if((Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush")&&Date.now()>Q.examDeadline){finishQuiz();return}
+if(Q.kind==="mission"&&Q.cpQueue&&Q.cpQueue.length&&Q.cpQueue[0]===Q.idx){Q.cpQueue.shift();const used=Object.keys(Q.toolUses||{});const rf=used.length?HERO_TOOLS.find(t=>t.id===used[0]):null;const m=Q.missionIdx!=null?MISSIONS[Q.missionIdx]:null;Q.cpActive=decisionForMission(m,Q.cpResults.length+1,rf?("تجديد "+rf.icon+" "+rf.name):"");Q.cpActive.refresh=rf||null;renderCheckpoint();return}
+if(Q.idx<Q.list.length-1){Q.idx++;renderQuestion()}else finishQuiz()}
 function finishQuiz(){stopTimer();stopSpeak();const p=prof();if(!p)return;p.session=null;touchStreak(p);const primRes=isPrimaryProfile(p);
 const certIdsBefore=certsOf(p).filter(c=>c.got).map(c=>c.id);
 const storyIdxBefore=storyScenesOf(p).map((s,ix)=>s.got?ix:-1).filter(ix=>ix>=0);
@@ -4049,6 +4106,7 @@ const col=missionCollectible(m,p);if(!p.collectibles)p.collectibles={};const cKe
 extraLine="⭐ نجوم المهمة: <b>"+gotStars+" من 3</b><br>"+rewardLine+(learned?"<div style='margin-top:8px'><b>إيه اللي اتعلمته في المهمة دي:</b><ul style='margin:6px 0 0 18px;line-height:1.8'>"+learned+"</ul></div>":"")+(Q.replayFactor<1?"<br>↻ دي إعادة لعب للتدريب: النقاط 25% من الأصل عشان التعلم يبقى عادل.":"");
  const newTools=heroToolsOf(p).filter(t=>!toolsBefore.includes(t.id));
  if(newTools.length)extraLine+="<div style='margin-top:10px;padding:10px 12px;border-radius:14px;border:1px solid #78e6a755;background:#78e6a712'><b>🎒 فتحت أداة جديدة في شنطة البطل!</b><div class='muted' style='margin-top:4px'>"+newTools.map(t=>t.icon+" <b>"+esc(t.name)+"</b> — "+esc(t.help)).join(" · ")+" · استخدمها مرة في كل جولة من غير ما تخسر نقاط.</div></div>";
+ if((Q.cpResults||[]).length){const smart=Q.cpResults.filter(x=>x.ok).length;extraLine+="<br>🧭 <b>قرارات المغامرة:</b> "+smart+" قرار ذكي من "+Q.cpResults.length+" محطات"+(smart?" (+"+(smart*15)+" XP وتلميح المرشد للتحديات الجاية)":" — جرّب تتحقق وتفكّر قبل التصرف في الجولة الجاية");}
 try{const ns=latestStory(p);const beforeMax=storyIdxBefore.length?Math.max.apply(null,storyIdxBefore):-1;const nowMax=ns?ns.idx:-1;if(nowMax>beforeMax&&ns&&ns.sc){extraLine+="<div style='margin-top:10px;padding:10px 12px;border-radius:14px;border:1px solid #7cc7ff44;background:#7cc7ff10'><b>📖 مشهد قصة جديد اتفتح!</b><div class='muted' style='margin-top:4px'>"+esc(ns.sc.title||"مشهد جديد")+" — افتح صفحة القصة من الخريطة/البروفايل.</div></div>";}}catch(e){}
 try{const uidxs=unitMissionIdxs(m.unit,p);const unitDone=uidxs.every(ix=>p.missions&&p.missions[ix]&&p.missions[ix].pct>=70);const wasUnitDone=uidxs.every(ix=>{if(ix===Q.missionIdx) return !!(prev&&prev.pct>=70); return !!(p.missions&&p.missions[ix]&&p.missions[ix].pct>=70);});if(unitDone&&!wasUnitDone){extraLine+="<div style='margin-top:10px;padding:10px 12px;border-radius:14px;border:1px solid #ffd36a55;background:#ffd36a12'><b>🏁 أنهيت وحدة كاملة!</b><div class='muted' style='margin-top:4px'>فتحت معلم جديد في رحلتك. تقدر تتحدى البوس من الخريطة.</div></div>";}}catch(e){}
 
@@ -5766,6 +5824,16 @@ else if(a==="author-play"){if(!p)return;const k=Number(el.dataset.k);const it=au
 else if(a==="author-playall"){if(!p)return;const list=authorList().slice();if(!list.length){toast("مفيش أسئلة لسه ✍️");return}startQuiz({kind:"custom",questions:shuffle(list),label:"بنك أسئلتي ("+list.length+")",replayFactor:1})}
 else if(a==="hint"){applyHint(el,false)}
 else if(a==="tool"){useHeroTool(el.dataset.tool)}
+else if(a==="cp-choice"){if(!Q||!Q.cpActive||Q.cpActive.chosen!=null)return;const k=Number(el.dataset.k),opt=Q.cpActive.opts[k];if(!opt)return;
+ const cp=Q.cpActive;cp.chosen=k;let effect="";
+ if(opt.ok){Q._nextNudge={idx:Q.idx+1,text:cp.nudge||""};p.xp+=15;Q.earned+=15;effect="🎁 +15 XP · 🧭 التحدي الجاي هيبدأ بتلميح المرشد";
+  if(cp.refresh&&Q.toolUses&&Q.toolUses[cp.refresh.id]){delete Q.toolUses[cp.refresh.id];effect+=" · 🎒 "+cp.refresh.icon+" "+esc(cp.refresh.name)+" رجع جاهز في شنطتك";}
+  sfxReward();confetti(16);saveDB();renderHeader()}else{beep(520,.1);effect="💡 ولا يهمك، مفيش أي خصم — خُد الدرس ده معاك للتحدي الجاي"}
+ Q.cpResults.push({ok:!!opt.ok,why:opt.why,bonus:opt.ok?15:0});
+ document.querySelectorAll("#cpChoices .cpopt").forEach((b,j)=>{b.disabled=true;if(j===k)b.classList.add(opt.ok?"ok":"no")});
+ const out=$("cpOutcome");if(out){out.className="cpoutcome"+(opt.ok?"":" soft");out.innerHTML=`<b>${opt.ok?"✅ قرار ذكي!":"💡 درس من الموقف"}</b><br>${esc(opt.why)}<br><span class="muted">${effect}</span><div style="margin-top:10px"><button type="button" class="btn" data-action="cp-continue">كمّل المغامرة ←</button></div>`}
+ codySay(opt.ok?"🧭 اختيار واعي! جهّزتلك مساعدة للتحدي الجاي 🎒":"💡 ولا يهمك، الغلط هنا بيعلّمنا من غير أي عقاب — يلا نكمّل!",opt.ok?"happy":"think",4400);saveSessionProgress()}
+else if(a==="cp-continue"){if(!Q||!Q.cpActive||Q.cpActive.chosen==null)return;Q.cpActive=null;Q.idx++;renderQuestion()}
 else if(a==="order-add"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.pool[k];q.pool.splice(k,1);q.selected.push(val);refreshOrder()}
 else if(a==="order-remove"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const k=Number(el.dataset.k);const val=q.selected[k];q.selected.splice(k,1);q.pool.push(val);refreshOrder()}
 else if(a==="order-check"){if(!Q||Q.locked)return;const q=Q.list[Q.idx];const ok=q.selected.join("|")===q.steps.join("|");submitAnswer(ok,q.selected.join(" ← "),false)}
