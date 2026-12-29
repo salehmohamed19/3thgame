@@ -573,6 +573,8 @@ kbd{background:#0b142c;border:1px solid #39507e;border-bottom-width:2px;border-r
 .bossbar .bossface{font-size:36px;flex:none;animation:bossfloat 2.4s ease-in-out infinite}
 @keyframes bossfloat{50%{transform:translateY(-5px) rotate(-4deg)}}
 .bosstop{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;flex-wrap:wrap}
+.bossshield{height:10px;border-radius:99px;background:#ffffff22;overflow:hidden;margin-top:5px}
+.bossshield i{display:block;height:100%;background:linear-gradient(90deg,#62e9ed,#a18cff);transition:width .5s ease}
 .bosshp{height:13px;border-radius:99px;background:#ffffff22;overflow:hidden;margin-top:5px}
 .bosshp i{display:block;height:100%;background:linear-gradient(90deg,#ff75a8,#ffd166);transition:width .5s ease}
 .walkghost{position:fixed;z-index:130;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#0f1b3a;border:2px solid var(--cyan);box-shadow:0 0 18px #62e9ed88;pointer-events:none;transition:left .3s ease,top .3s ease;animation:walkbob .3s ease-in-out infinite}
@@ -1040,6 +1042,7 @@ body[data-stage="primary"] .bosscard p{color:#5b3550}
 body[data-stage="primary"] .bossdot{background:#fff0f6!important;border-color:#e5568a!important}
 body[data-stage="primary"] .bossbar{background:linear-gradient(115deg,#fff0f6,#f3eaff);border-color:#f3a7c1}
 body[data-stage="primary"] .bosshp{background:#f3dbe6}
+body[data-stage="primary"] .bossshield{background:#e2eaf6}
 body[data-stage="primary"] .bosstaunt{background:#ffffff;border-color:#f3a7c1;color:#8a2451;box-shadow:0 6px 14px #8a245122}
 body[data-stage="primary"] .walkghost{background:#ffffff;border-color:#2bb4c9;box-shadow:0 0 16px #2bb4c966}
 body[data-stage="primary"] .achtoast{background:#ffffff;border-color:#e0a020;box-shadow:0 16px 34px #2b6a9a2e}
@@ -1502,7 +1505,10 @@ const STORY=[
 const BOSSES={
  1:{icon:"🦠",name:"الفيروس الجائع",title:"بوس الوحدة الأولى",taunt:"هاهاها! مفيش حد بيعدي من هنا!",reward:300},
  2:{icon:"👁️",name:"الكيان المجهول",title:"بوس الوحدة الثانية",taunt:"إجاباتك مش كفاية… أنا عارف كل خطواتك!",reward:400}};
-const BOSS_HP=10,BOSS_DMG=2,BOSS_QS=8;
+const BOSS_HP=8,BOSS_SHIELD=4,BOSS_DMG=2,BOSS_QS=9;
+function bossPhaseOf(idx,total){const a=Math.ceil((total||BOSS_QS)/3),b=Math.ceil(2*(total||BOSS_QS)/3);return idx<a?1:idx<b?2:3}
+function currentBossPhase(){if(!Q)return 1;return Q.bossShield>0?1:Math.max(2,bossPhaseOf(Q.idx,Q.list.length))}
+const BOSS_PHASES={1:{label:"كسر الدرع",hint:"🛡️ اضرب الدرع بإجابات صح — 🔎 عدسة الفاحص بتكشف نقطة ضعف وتزيد الضرر"},2:{label:"موجة الهجوم",hint:"⚡ تحديات تفاعلية — 🛡️ درع الهدوء بيصدّ الموجة ويزيد وقتك"},3:{label:"الضربة القاضية",hint:"🔥 استخدم أدواتك لتشحن ضربة البطل وتضاعف الضرر"}};
 const MISSIONS_AR=[
 {id:1,unit:1,icon:"🧩",color:"#62e9ed",title:"شفرة الإنقاذ: التفكير الحاسوبي",en:"Computational Thinking & Problem Solving",desc:"اتعلم تفكر زي الكمبيوتر: قسّم المشكلة، لاحظ الأنماط، ركز على المهم، واكتب خطوات الحل.",
 learn:["التفكير الحاسوبي (Computational Thinking): طريقة منظمة للتفكير تساعدنا نحل المشكلات زي ما الكمبيوتر بيحلها، وتقدر تستخدمها في حياتك اليومية مش في البرمجة بس.","أربع خطوات أساسية: (1) تقسيم المشكلة Decomposition يعني نجزّأ المشكلة الكبيرة لأجزاء صغيرة. (2) التعرف على الأنماط Pattern Recognition يعني نلاحظ أوجه التشابه بين المشكلات. (3) التجريد Abstraction يعني نركز على المعلومات المهمة ونسيب التفاصيل غير الضرورية. (4) تصميم الخوارزمية Algorithm Design يعني نكتب خطوات واضحة ومرتبة للحل.","خطوات حل أي مشكلة بالترتيب: فهم المشكلة ← تحديد المدخلات والمخرجات ← وضع خطوات الحل (الخوارزمية) ← تحويل الحل إلى كود ← اختبار الحل. والتفكير الحاسوبي هو الأساس النظري، وخطوات الحل هي تطبيقه العملي.","أمثلة الكتاب: العدد الزوجي باقي قسمته على 2 يساوي صفر (num % 2 == 0). متوسط 3 أعداد = (a+b+c)/3 ونستخدم float عشان الناتج ممكن يكون عشري زي 85.5. مساحة المستطيل = الطول × العرض.","تنبيهات امتحانية: الدالة int() لا تحول كلمة مثل «five» أو «ten» لرقم، بل تعطي ValueError. والدالة range(1, 6) تعطي الأعداد 1 إلى 5 فقط (الحد الأخير غير داخل). والرمز % يعني باقي القسمة."],
@@ -3505,7 +3511,7 @@ return `<div class="jnode jboss ${un?"":"locked"} ${beaten?"done":""}">
 <article class="bosscard ${un?"":"locked"}">
 <div class="eyebrow" style="color:var(--pink)">${b.title} · معركة ختامية</div>
 <h4>${b.icon} ${esc(b.name)} ${beaten?'<span class="tag gold" style="font-size:11px">اهزمته ✓</span>':""}</h4>
-<p>${un?(beaten?"البوس ده سقط قبل كده… تقدر تتحداه تاني للمتعة ونقاط تدريب (25%).":"كل مهمات الوحدة خلصت! جاهز للمعركة؟ 8 أسئلة من الوحدة، دم البوس 10، وكل إجابة صح بتنقصه 2 — يعني محتاج 5 إجابات صح على الأقل."):"🔒 كمّل كل مهمات الوحدة الأول، وبعدها البوس هيتفتح."}</p>
+<p>${un?(beaten?"البوس ده سقط قبل كده… تقدر تتحداه تاني للمتعة ونقاط تدريب (25%).":"كل مهمات الوحدة خلصت! جاهز للمعركة؟ 3 مراحل: اكسر الدرع، صدّ موجة الهجوم، ثم وجّه الضربة القاضية بأدوات شنطتك. محتاج 6 إجابات صح على الأقل من 9 تحديات."):"🔒 كمّل كل مهمات الوحدة الأول، وبعدها البوس هيتفتح."}</p>
 <div class="actionsrow"><button class="btn pink small" data-action="boss" data-unit="${u}" ${un?"":"disabled"}>${beaten?"تحداه تاني ⚔️":"واجه البوس ⚔️"}</button></div>
 </article></div>`}
 function renderStoryStrip(p){const el=$("storyWrap");if(!el)return;const scenes=storyScenesOf(p);const got=scenes.filter(s=>s.got).length;const last=latestStory(p);
@@ -3807,7 +3813,7 @@ else if(cfg.kind==="exam"||cfg.kind==="final")setMusicTheme(3,1);
 else setMusicTheme(1,1);
 if(cfg.kind==="exam"||cfg.kind==="final"||cfg.kind==="boss")sfxAlert();else sfxStart();
 if(cfg.kind==="mission"){const _m=MISSIONS[cfg.missionIdx];toast("🎮 بدأت المهمة"+(_m?": "+_m.title:"")+" — ركّز وجمع الوسام!");}
-else if(cfg.kind==="boss")toast("👹 تحدي البوس! كل إجابة صح بتقلل قوته.");
+else if(cfg.kind==="boss")toast("👹 معركة 3 مراحل: اكسر الدرع، صدّ الموجة، واستخدم أدواتك للضربة القاضية!");
 else if(cfg.kind==="final")toast("🏁 التحدي النهائي! أظهر كل اللي اتعلمته.");
 let rng=null;
 if(cfg.kind==="daily")rng=mulberry32(hashSeed("daily-"+todayStr()));
@@ -3826,14 +3832,14 @@ else if(cfg.kind==="review"){const ms=(p.mistakes||[]).filter(mk=>MISSIONS[mk.mi
  else if(cfg.kind==="calm"){questions=tagOrigins(shuffle(questionPool()).slice(0,20))}
  else if(cfg.kind==="speed"){questions=tagOrigins(shuffle(questionPool()).slice(0,40))}
  else if(cfg.kind==="rush"){questions=(cfg.questions||[]).map(qq=>clone(qq))}
-Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,toolUses:{},_keyUsed:false,_freeHint:false,cpActive:null,cpQueue:[],cpResults:[],_nextNudge:null,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:(cfg.kind==="speed"||cfg.kind==="rush")?Date.now()+(cfg.seconds||(cfg.kind==="speed"?60:90))*1000:0,rushLabel:cfg.label||"تحدي السرعة",timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:cfg.kind==="boss"?cfg.bossUnit:null,bossHp:cfg.kind==="boss"?BOSS_HP:0,bossMax:BOSS_HP};
+Q={kind:cfg.kind,missionIdx:cfg.missionIdx!=null?cfg.missionIdx:null,label:cfg.label||"",list:prepareQuestions(questions,rng),idx:0,correct:0,combo:0,bestCombo:0,earned:0,attempts:[],locked:false,hintUsed:false,toolUses:{},_keyUsed:false,_freeHint:false,cpActive:null,cpQueue:[],cpResults:[],_nextNudge:null,started:Date.now(),xpBefore:p.xp,replayFactor:cfg.replayFactor!=null?cfg.replayFactor:(cfg.kind==="mission"&&p.missions[cfg.missionIdx]?0.25:1),firstCompletion:cfg.kind==="mission"&&!p.missions[cfg.missionIdx],mistakesBefore:(p.mistakes||[]).length,examDeadline:cfg.kind==="exam"?Date.now()+15*60*1000:cfg.kind==="final"?Date.now()+20*60*1000:(cfg.kind==="speed"||cfg.kind==="rush")?Date.now()+(cfg.seconds||(cfg.kind==="speed"?60:90))*1000:0,rushLabel:cfg.label||"تحدي السرعة",timerId:null,deadline:0,qStart:0,matchSelLeft:null,matchSelRight:null,bossUnit:cfg.kind==="boss"?cfg.bossUnit:null,bossHp:cfg.kind==="boss"?BOSS_HP:0,bossMax:BOSS_HP,bossShield:cfg.kind==="boss"?BOSS_SHIELD:0,bossShieldMax:BOSS_SHIELD,_bossWeakpoint:0,_bossCharge:0,_bossBlocked:0};
 if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])Q.cpQueue=checkpointAfterIndices(Q.list,p);
 setComboBoost(0);
 setMood(cfg.kind==="final"||cfg.kind==="exam"?"exam":(cfg.kind==="speed"||cfg.kind==="rush")?"hype":cfg.kind==="review"?"focus":"focus");show("game");
 if(cfg.kind==="mission"&&MISSIONS[cfg.missionIdx])buddySay(isPrimaryProfile(p)?"🚀 بدأت مهمة «"+MISSIONS[cfg.missionIdx].title+"» — كودي معاك في كل تحدٍ!":"🚀 بدأت مهمة «"+MISSIONS[cfg.missionIdx].title+"» — كودي معاك في كل سؤال!",6500);
 else if(cfg.kind==="final")buddySay(isPrimaryProfile(p)?"👑 البوس النهائي بدأ! 30 سؤالاً في 20 دقيقة — ركّز يا بطل، و60%+ يفتح شهادة البطل!":"🏆 الامتحان النهائي: 30 سؤالاً في 20 دقيقة — ركّز يا بطل، النتيجة بتتسجل للمعلم!",7000);
 else if(cfg.kind==="exam")buddySay(isPrimaryProfile(p)?"🌟 تحدي المعرفة بدأ! خد وقتك وركز، وبعدها نشوف نتيجتك 💪":"⏱️ امتحان السرعة ابدأ — خد وقتك وركز، أحسن نتيجة ليك هي اللي بتتسجل 📝",6500);
-else if(cfg.kind==="boss")buddySay("⚔️ معركة البوس بدأت! "+BOSSES[cfg.bossUnit].name+" قدامك — كل إجابة صح بتنقص دمه، وركز في «ليه؟» لو غلطت!",7500);
+else if(cfg.kind==="boss")buddySay("⚔️ معركة 3 مراحل! "+BOSSES[cfg.bossUnit].name+" قدامك: اكسر درعه، صدّ موجته، واستخدم أدوات شنطتك في الضربة القاضية!",7500);
 else if(cfg.kind==="calm")buddySay("🧘 جولة هادية: مفيش مؤقت ولا سباق — فكر على مهلك وخد وقتك",5000);
 else if(cfg.kind==="speed")buddySay("⚡ تحدي السرعة: 60 ثانية وبس — جولة قصيرة، وبعدها خد راحتك",5000);
 else if(cfg.kind==="rush")buddySay("⏱️ صحح الكود بسرعة: 90 ثانية — دوس على السطر الغلط في كل كود!",5000);
@@ -3843,8 +3849,11 @@ function startBoss(u){const p=prof();if(!p)return;if(!unitComplete(p,u)){toast("
  syncCurriculum();
  const pool=[];MISSIONS.forEach((m,mi)=>{if(m.unit!==u)return;m.qs.forEach((q,qi)=>pool.push({q,mi,qi}))});
  if(!pool.length){toast("مفيش أسئلة كفاية للبوس");return}
- const picked=shuffle(pool).slice(0,BOSS_QS).map(x=>{const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c});
- while(picked.length<BOSS_QS){const x=pool[Math.floor(Math.random()*pool.length)];const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;picked.push(c)}
+ const interactive=["order","match","sort","fill","hotspot","flow","trap","schedule","trace","inspect"];
+ const part=Math.ceil(BOSS_QS/3),mk=x=>{const c=clone(x.q);c._mi=x.mi;c._qi=x.qi;return c};
+ const simple=shuffle(pool.filter(x=>interactive.indexOf(x.q.t)<0)),tricky=shuffle(pool.filter(x=>interactive.indexOf(x.q.t)>=0)),allS=shuffle(pool);
+ const fillFrom=(src,n)=>{const out=[];for(let i=0;i<n;i++){const x=src[i%src.length]||allS[i%allS.length];out.push(mk(x))}return out};
+ const picked=fillFrom(simple.length?simple:allS,part).concat(fillFrom(tricky.length?tricky:allS,part)).concat(fillFrom(allS,BOSS_QS-part*2));
  startQuiz({kind:"boss",bossUnit:u,questions:picked,label:BOSSES[u].name,replayFactor:bossBeaten(p,u)?0.25:1})}
 function qTimeLimit(q){return q.t==="wcode"?150:q.t==="trace"?90:(q.t==="order"||q.t==="match"||q.t==="sort")?90:q.t==="trap"?60:q.t==="inspect"?60:q.t==="gan"?60:q.t==="trysim"?70:q.t==="linlab"?70:q.t==="emailbuild"?70:q.t==="sensorlab"?60:q.t==="installlab"?70:45}
 function startTimer(){stopTimer();if(!Q)return;const q=Q.list[Q.idx];if(!q)return;if(Q.kind==="calm"){const t0=$("timerText"),b0=$("timerFill");if(t0)t0.textContent="🧘 بدون مؤقت";if(b0)b0.style.width="100%";Q.qStart=Date.now();Q.deadline=0;return}const isExam=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const limit=isExam?null:qTimeLimit(q);Q.qStart=Date.now();Q.deadline=isExam?Q.examDeadline:Date.now()+limit*1000;Q._tick=99;
@@ -4027,11 +4036,21 @@ function useHeroTool(id){const p=prof();if(!Q||!p)return;const q=Q.list[Q.idx];i
   try{applyHint($("hintBtn"),true)}finally{Q._freeHint=false}
   sfxReward();codySay("🗝️ "+tool.why,"think",4400);
  }
+ if(Q.kind==="boss"){
+  const ph=currentBossPhase();
+  if(ph===1&&id==="lens"){Q._bossWeakpoint=Math.min(2,(Q._bossWeakpoint||0)+1);toast("🔎 كشفت نقطة ضعف درع البوس — إجابتك الجاية هتعمل ضرر زيادة!")}
+  else if(ph===2&&id==="shield"){Q._bossBlocked=(Q._bossBlocked||0)+1;toast("🛡️ صدّيت موجة البوس وزوّدت وقتك 20 ثانية!")}
+  else if(ph===3){Q._bossCharge=Math.min(2,(Q._bossCharge||0)+1);toast("⚔️ اتشحن ضربة البطل ×"+Q._bossCharge+" — إجابتك الجاية هتعمل ضرر زيادة!")}
+ }
  const bar=$("heroToolBar");if(bar)bar.innerHTML=heroToolButtonsHTML(p,q);
  saveSessionProgress();
 }
-function bossBarHTML(){const b=BOSSES[Q.bossUnit];const hp=Math.max(0,Q.bossHp);const w=Math.round(hp/Q.bossMax*100);
-return `<div class="bossbar ${hp<=Q.bossMax*.3?"rage":""}" id="bossBar"><span class="bossface">${b.icon}</span><div style="flex:1;min-width:0"><div class="bosstop"><b>${esc(b.name)}</b><span id="bossHpTxt">${hp} / ${Q.bossMax} HP</span></div><div class="bosshp"><i id="bossHpFill" style="width:${w}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:4px">كل إجابة صح = ${BOSS_DMG} ضرر · محتاج ${Math.ceil(BOSS_HP/BOSS_DMG)} إجابات صح من ${BOSS_QS}</div></div><div class="bosstaunt" id="bossTaunt"></div></div>`}
+function bossBarHTML(){const b=BOSSES[Q.bossUnit],hp=Math.max(0,Q.bossHp),w=Math.round(hp/Q.bossMax*100),ph=currentBossPhase(),info=BOSS_PHASES[ph];
+ const sw=Math.round(Math.max(0,Q.bossShield)/Q.bossShieldMax*100);
+ return `<div class="bossbar ${ph===3||hp<=Q.bossMax*.3?"rage":""}" id="bossBar"><span class="bossface">${b.icon}</span><div style="flex:1;min-width:0"><div class="bosstop"><b>${esc(b.name)}</b><span id="bossPhaseTxt">المرحلة ${ph}/3 · ${esc(info.label)}</span></div>
+ ${Q.bossShield>0?`<div class="bossshield"><i id="bossShieldFill" style="width:${sw}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:3px" id="bossShieldTxt">🛡️ درع البوس: ${Q.bossShield} / ${Q.bossShieldMax}</div>`:""}
+ <div class="bosshp"><i id="bossHpFill" style="width:${w}%"></i></div><div class="muted" style="font-size:11.5px;margin-top:4px" id="bossHpTxt">❤️ دم البوس: ${hp} / ${Q.bossMax}</div><div class="muted" style="font-size:11.5px;margin-top:3px">${esc(info.hint)}</div></div><div class="bosstaunt" id="bossTaunt"></div></div>`}
+function refreshBossBar(){const hp=Math.max(0,Q.bossHp),hf=$("bossHpFill");if(hf)hf.style.width=Math.round(hp/Q.bossMax*100)+"%";const ht=$("bossHpTxt");if(ht)ht.textContent="❤️ دم البوس: "+hp+" / "+Q.bossMax;const sf=$("bossShieldFill");if(sf)sf.style.width=Math.round(Math.max(0,Q.bossShield)/Q.bossShieldMax*100)+"%";const st=$("bossShieldTxt");if(st){if(Q.bossShield>0)st.textContent="🛡️ درع البوس: "+Q.bossShield+" / "+Q.bossShieldMax;else{st.remove();if(sf&&sf.parentElement)sf.parentElement.remove()}}const bar=$("bossBar");if(bar&&currentBossPhase()===3)bar.classList.add("rage");const pt=$("bossPhaseTxt");if(pt){const ph=currentBossPhase();pt.textContent="المرحلة "+ph+"/3 · "+BOSS_PHASES[ph].label}}
 function calcPoints(isCorrect){if(!isCorrect)return 0;const isTimed=Q.kind==="exam"||Q.kind==="final"||Q.kind==="speed"||Q.kind==="rush";const base=isTimed?60:100;const remainFrac=(isTimed||!Q.deadline)?0:Math.max(0,Math.min(1,(Q.deadline-Date.now())/(qTimeLimit(Q.list[Q.idx])*1000)));let pts=base+Math.round(remainFrac*50);if(Q.combo>=2)pts+=Math.min(40,(Q.combo-1)*10);if(Q.hintUsed)pts=Math.round(pts/2);pts=Math.round(pts*Q.replayFactor);return Math.max(10,pts)}
 function flyXP(txt,x,y){const el=document.createElement("div");el.className="xpfly";el.textContent=txt;el.style.left=(x||window.innerWidth/2-30)+"px";el.style.top=(y||window.innerHeight/2)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1200)}
 function submitAnswer(isCorrect,chosenText,timedOut){if(!Q||Q.locked)return;Q.locked=true;stopTimer();const q=Q.list[Q.idx];const p=prof();
@@ -4040,7 +4059,15 @@ if(isCorrect){Q.combo++;Q.bestCombo=Math.max(Q.bestCombo,Q.combo);Q.correct++;pt
 if(Q.combo===3||Q.combo===5){try{const mm=(Q.kind==="mission"&&MISSIONS[Q.missionIdx])?MISSIONS[Q.missionIdx]:null;const fact=mm&&mm.learn&&mm.learn.length?mm.learn[Math.min(mm.learn.length-1,(Q.combo===3?0:1))]:null;if(fact)toast("🎴 بطاقة معرفة: "+String(fact).slice(0,90)+(String(fact).length>90?"…":""));}catch(e){}}confetti(Q.combo>=3?18:12);haptic(Q.combo>=3?[25,45,25]:25);const r=$("nextBtn"),rc=r?r.getBoundingClientRect():null;const srcEl=document.querySelector('.option[data-chosen="1"]')||r;const sr=srcEl?srcEl.getBoundingClientRect():null;flyXP("+"+pts+" XP",sr?sr.left+sr.width/2-34:(rc?rc.left:innerWidth/2),sr?sr.top-6:(rc?rc.top-10:innerHeight/2));burstAt(srcEl);flyCoin(srcEl);const lvPost=levelOf(p.xp).idx;if(lvPost>lvPre)setTimeout(()=>levelUpFX(lvPost,levelOf(p.xp).title),420)}
 else{const hadCombo=Q.combo;Q.combo=0;sfxWrong();setComboBoost(0);haptic([45,70,45]);shakeCard();if(hadCombo>=2)toast("💪 كومبو جميل! ولا يهمك — غلطات التعلم بتخلّيك أقوى.");else toast("💡 قريب! اقرأ سبب الإجابة وهتكمل أحسن.");}
 zeroReact(isCorrect);
-if(Q.kind==="boss"){bossHitFX(isCorrect);if(isCorrect){Q.bossHp=Math.max(0,Q.bossHp-BOSS_DMG);const hf=$("bossHpFill");if(hf)hf.style.width=Math.round(Q.bossHp/Q.bossMax*100)+"%";const ht=$("bossHpTxt");if(ht)ht.textContent=Q.bossHp+" / "+Q.bossMax+" HP";if(Q.bossHp<=0){const nb0=$("nextBtn");if(nb0)nb0.textContent="اهزمته! شوف الجايزة 🏆";confetti(50);haptic([40,60,40,60,80])}}else{const bb=BOSSES[Q.bossUnit];if(bb)toast("😈 "+bb.taunt)}}
+if(Q.kind==="boss"){
+ if(isCorrect){
+  let dmg=BOSS_DMG;
+  if(Q.bossShield>0){const extra=Q._bossWeakpoint||0;Q._bossWeakpoint=0;dmg+=extra;const abs=Math.min(Q.bossShield,dmg);Q.bossShield-=abs;const over=dmg-abs;if(over>0)Q.bossHp=Math.max(0,Q.bossHp-over);
+   if(Q.bossShield===0)toast("🛡️ انكسر درع البوس! دخلت المرحلة 2: موجة الهجوم ⚡");
+  }else{const charge=Q._bossCharge||0;Q._bossCharge=0;dmg+=charge;Q.bossHp=Math.max(0,Q.bossHp-dmg);if(charge)toast("⚔️ ضربة البطل بشحن الأدوات: "+dmg+" ضرر!")}
+  bossHitFX(true,dmg);refreshBossBar();
+  if(Q.bossHp<=0){const nb0=$("nextBtn");if(nb0)nb0.textContent="اهزمته! شوف الجايزة 🏆";confetti(50);haptic([40,60,40,60,80])}
+ }else{bossHitFX(false);const bb=BOSSES[Q.bossUnit];if(bb)toast("😈 "+bb.taunt)}}
 if(p){p.stats.answered++;if(isCorrect)p.stats.correct++;p.stats.bestCombo=Math.max(p.stats.bestCombo||0,Q.bestCombo)}
 Q.attempts.push({q,correct:isCorrect,chosen:chosenText||"—",correctText:correctTextOf(q),why:q.why,timedOut:!!timedOut,hint:Q.hintUsed});
 if(q._mi!=null&&q._qi!=null&&p){if(!Array.isArray(p.mistakes))p.mistakes=[];const ix=p.mistakes.findIndex(x=>x.mi===q._mi&&x.qi===q._qi);if(isCorrect&&(Q.kind==="review"||Q.kind==="custom")&&ix>=0)p.mistakes.splice(ix,1);else if(!isCorrect&&Q.kind!=="review"&&ix<0)p.mistakes.push({mi:q._mi,qi:q._qi})}
@@ -4133,8 +4160,8 @@ else if(Q.kind==="boss"){const u=Q.bossUnit;const b=BOSSES[u];if(!p.bosses)p.bos
  if(won){const prev=p.bosses[u]||{};p.bosses[u]={beaten:true,best:Math.max(prev.best||0,Q.correct),ts:todayStr()};
   const bonus=first?b.reward:Math.round(b.reward*0.25);p.xp+=bonus;Q.earned+=bonus;
   icon="🏆";title=first?("غلبت "+b.name+"! "+b.title+" سقط 🎉"):("غلبت البوس تاني! تدريب ممتاز ⚔️");
-  extraLine=(first?("🎁 مكافأة قهر البوس: <b>+"+b.reward+" XP</b>"):("↻ إعادة معركة: <b>+"+bonus+" XP</b> تدريبي"))+"<br>👹 دم البوس المتبقي: <b>"+Math.max(0,Q.bossHp)+"</b> من "+Q.bossMax;
- }else{icon="👹";title="البوس لسه واقف! جرّب تاني";extraLine="💪 محتاج "+Math.ceil(BOSS_HP/BOSS_DMG)+" إجابات صح على الأقل عشان تهزمه. راجع أخطاءك وجرب تاني!"}
+  extraLine=(first?("🎁 مكافأة قهر البوس: <b>+"+b.reward+" XP</b>"):("↻ إعادة معركة: <b>+"+bonus+" XP</b> تدريبي"))+"<br>⚔️ عبرت المراحل الثلاث (درع · موجة هجوم · ضربة قاضية) · دم البوس المتبقي: <b>"+Math.max(0,Q.bossHp)+"</b> من "+Q.bossMax+" · استخدمت <b>"+Object.keys(Q.toolUses||{}).length+"</b> أداة من شنطتك";
+ }else{icon="👹";title="البوس لسه واقف! جرّب تاني";extraLine="💪 محتاج "+Math.ceil((BOSS_HP+BOSS_SHIELD)/BOSS_DMG)+" إجابات صح على الأقل عشان تكسر الدرع وتقضي عليه — وأدوات شنطتك بتزوّد ضررك. راجع أخطاءك وجرب تاني!"}
  gradeLine=b.title+" · "+Q.correct+"/"+total+" صح"}
 else if(Q.kind==="speed"||Q.kind==="rush"){icon=pct>=70?"🏆":"⚡";title=Q.kind==="speed"?"سباق سريع!":(Q.rushLabel==="ملحمة البوسين"?"غلبت الملحمة! ⚔️":"تحدي تصحيح الكود خلص!");
  extraLine="⚡ جاوبت صح على <b>"+Q.correct+"</b> من "+total+" سؤال · أفضل كومبو ×"+Q.bestCombo+" · مدة الجولة "+Math.round((Date.now()-Q.started)/1000)+" ثانية";
@@ -6058,11 +6085,11 @@ function queueNewBadges(p){
 function sfxBossHit(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;
  tone(110,{vol:.06,dur:.32,attack:.004,glideTo:55,when:t});tone(330,{type:"triangle",vol:.03,dur:.16,attack:.002,when:t});tone(1400,{type:"sine",vol:.016,dur:.1,attack:.002,when:t})}
 function sfxLevelUp(){if(!DB.settings.sound)return;if(!ensureAudio())return;const t=audioCtx.currentTime;[523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach((f,i)=>tone(f,{vol:.04,dur:.7,attack:.006,harm:true,echo:true,when:t+i*.075}))}
-function bossHitFX(ok){
+function bossHitFX(ok,dmg){
  const bar=$("bossBar");if(!bar)return;
  if(ok){
   bar.classList.remove("hit");void bar.offsetWidth;bar.classList.add("hit");setTimeout(()=>bar.classList.remove("hit"),470);
-  const fr=bar.getBoundingClientRect();damageNumber(fr.left+fr.width*.72,fr.top+14,"-"+BOSS_DMG);
+  const fr=bar.getBoundingClientRect();damageNumber(fr.left+fr.width*.72,fr.top+14,"-"+(dmg||BOSS_DMG));
   document.body.classList.add("shakeit");setTimeout(()=>document.body.classList.remove("shakeit"),540);sfxBossHit();
  }else{
   const tp=$("bossTaunt");if(!tp)return;
